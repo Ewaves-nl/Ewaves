@@ -1,10 +1,12 @@
 import { type ReactNode } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
+import { SiteBanner } from "./SiteBanner";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-background text-foreground antialiased min-h-screen flex flex-col">
+      <SiteBanner />
       <Nav />
       <main className="flex-1 pt-16">{children}</main>
       <Footer />
