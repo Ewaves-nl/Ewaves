@@ -5,8 +5,9 @@ import { getProductImage, productImage } from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.status === "sold-out";
-  const image = getProductImage(product.slug, product.brand);
-  const hasProductPhoto = Boolean(productImage[product.slug]);
+  const fallback = getProductImage(product.slug, product.brand);
+  const image = product.imageUrl || fallback;
+  const hasProductPhoto = Boolean(product.imageUrl) || Boolean(productImage[product.slug]);
 
   return (
     <Link
