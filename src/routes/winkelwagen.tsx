@@ -5,7 +5,6 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
 
 export const Route = createFileRoute("/winkelwagen")({
   head: () => ({
@@ -19,9 +18,8 @@ export const Route = createFileRoute("/winkelwagen")({
 
 function Winkelwagen() {
   const { detailed, total, setQty, remove, clear, count } = useCart();
-  const [submitted, setSubmitted] = useState(false);
 
-  if (count === 0 && !submitted) {
+  if (count === 0) {
     return (
       <Layout>
         <PageHeader eyebrow="Winkelwagen" title="Jouw bestelling." />
@@ -42,24 +40,7 @@ function Winkelwagen() {
     );
   }
 
-  if (submitted) {
-    return (
-      <Layout>
-        <PageHeader eyebrow="Bedankt" title="Aanvraag ontvangen." />
-        <section className="py-20 bg-background">
-          <div className="mx-auto max-w-2xl px-6 lg:px-10 text-center rounded-3xl border border-border bg-surface p-12">
-            <p className="text-foreground/70">
-              We nemen binnen één werkdag persoonlijk contact op om de bestelling, levering
-              en eventuele proefrit door te nemen.
-            </p>
-            <Link to="/" className="mt-8 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-              Terug naar home
-            </Link>
-          </div>
-        </section>
-      </Layout>
-    );
-  }
+
 
   return (
     <Layout>
@@ -116,15 +97,16 @@ function Winkelwagen() {
               <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
               <span className="font-display text-2xl font-semibold">{formatPrice(total)}</span>
             </div>
-            <button
-              onClick={() => { setSubmitted(true); clear(); }}
-              className="mt-6 w-full h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
+            <Link
+              to="/checkout"
+              className="mt-6 w-full inline-flex items-center justify-center h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
             >
-              Bestelling aanvragen
-            </button>
+              Doorgaan naar checkout
+            </Link>
             <p className="mt-3 text-[11px] text-foreground/50 text-center">
-              Wij nemen telefonisch contact op om bezorging en betaling persoonlijk af te stemmen.
+              Veilig afrekenen — we nemen contact op om bezorging af te stemmen.
             </p>
+
           </aside>
         </div>
       </section>

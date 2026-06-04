@@ -17,6 +17,7 @@ import { Route as OnderdelenRouteImport } from './routes/onderdelen'
 import { Route as OccasionsRouteImport } from './routes/occasions'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as IndexRouteImport } from './routes/index'
@@ -62,6 +63,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
   '/blog': typeof BlogRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/occasions': typeof OccasionsRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
   '/blog': typeof BlogRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/occasions': typeof OccasionsRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
   '/blog': typeof BlogRoute
+  '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/occasions': typeof OccasionsRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessoires'
     | '/blog'
+    | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/occasions'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessoires'
     | '/blog'
+    | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/occasions'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/'
     | '/accessoires'
     | '/blog'
+    | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/occasions'
@@ -175,6 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccessoiresRoute: typeof AccessoiresRoute
   BlogRoute: typeof BlogRoute
+  CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
   OccasionsRoute: typeof OccasionsRoute
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
@@ -290,6 +310,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccessoiresRoute: AccessoiresRoute,
   BlogRoute: BlogRoute,
+  CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
   OccasionsRoute: OccasionsRoute,
