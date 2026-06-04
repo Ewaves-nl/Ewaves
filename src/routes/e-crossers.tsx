@@ -39,36 +39,35 @@ function ECrossers() {
     });
   }, [cat, brand, query]);
 
+  const resetAll = () => {
+    setCat(undefined);
+    setBrand(undefined);
+    setQuery("");
+  };
+  const hasFilters = !!cat || !!brand || !!query;
+
   return (
     <Layout>
       <PageHeader
         eyebrow="E-Crossers"
-        title="Alle nieuwste modellen."
-        description="Van lichte instapmodellen tot high-end machines. Direct uit voorraad of op aanvraag — bij twijfel adviseren wij je graag."
+        title="Alle modellen op één plek."
+        description="Filter op categorie of merk en vind direct het juiste model. Alles uit voorraad of op aanvraag, geleverd met garantie en eigen service."
       />
 
       <section className="py-12 lg:py-16 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          {/* Filters */}
-          <div className="rounded-2xl border border-border bg-surface p-5 mb-10 flex flex-col lg:flex-row gap-4 lg:items-center justify-between">
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Zoek een model..."
-              className="bg-background border border-border rounded-full px-5 h-11 text-sm focus:border-brand outline-none w-full lg:w-72"
-            />
-            <div className="flex flex-wrap gap-2">
+          {/* FILTERS — boven de search bar, simpel en overzichtelijk */}
+          <div className="space-y-4 mb-6">
+            <FilterRow label="Categorie">
               <Pill active={!cat} onClick={() => setCat(undefined)}>Alle</Pill>
               {categories.map((c) => (
                 <Pill key={c.id} active={cat === c.id} onClick={() => setCat(c.id)}>
                   {c.label}
                 </Pill>
               ))}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Pill active={!brand} onClick={() => setBrand(undefined)}>
-                Alle merken
-              </Pill>
+            </FilterRow>
+            <FilterRow label="Merk">
+              <Pill active={!brand} onClick={() => setBrand(undefined)}>Alle</Pill>
               {brands.map((b) => (
                 <Pill
                   key={b.name}
@@ -78,15 +77,34 @@ function ECrossers() {
                   {b.name}
                 </Pill>
               ))}
-            </div>
+            </FilterRow>
           </div>
 
-          <p className="text-sm text-foreground/50 mb-6">{filtered.length} resultaten</p>
+          {/* SEARCH BAR */}
+          <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between mb-10">
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Zoek een model..."
+              className="bg-surface border border-border rounded-full px-5 h-12 text-sm focus:border-brand outline-none w-full sm:max-w-sm"
+            />
+            <div className="flex items-center gap-4 text-sm text-foreground/60">
+              <span>{filtered.length} resultaten</span>
+              {hasFilters && (
+                <button
+                  onClick={resetAll}
+                  className="text-brand hover:underline"
+                >
+                  Reset filters
+                </button>
+              )}
+            </div>
+          </div>
 
           {filtered.length === 0 ? (
             <div className="text-center py-20 text-foreground/60">
               Geen modellen gevonden.{" "}
-              <button onClick={() => { setCat(undefined); setBrand(undefined); setQuery(""); }} className="text-brand">
+              <button onClick={resetAll} className="text-brand">
                 Reset filters
               </button>
             </div>
@@ -116,6 +134,23 @@ function ECrossers() {
         </div>
       </section>
     </Layout>
+  );
+}
+
+function FilterRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 sm:w-24 shrink-0">
+        {label}
+      </div>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </div>
   );
 }
 
