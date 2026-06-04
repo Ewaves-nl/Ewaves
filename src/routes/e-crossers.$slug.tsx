@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
+// Placeholder no longer needed — direct <img> with hue-rotate filter
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, getProduct, products } from "@/lib/products";
 import { getProductImage } from "@/lib/images";
