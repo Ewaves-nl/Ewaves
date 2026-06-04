@@ -114,7 +114,7 @@ function ProductDetail() {
                   loading="eager"
                   decoding="sync"
                   style={filterStyle}
-                  className="absolute inset-0 size-full object-cover transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]"
+                  className={`absolute inset-0 size-full ${canColor ? "object-contain p-6" : "object-cover"} transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]`}
                 />
                 {canColor && (
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
@@ -134,7 +134,7 @@ function ProductDetail() {
                       loading="lazy"
                       decoding="async"
                       style={filterStyle}
-                      className="absolute inset-0 size-full object-cover transition-[filter] duration-500"
+                      className={`absolute inset-0 size-full ${canColor ? "object-contain p-3" : "object-cover"} transition-[filter] duration-500`}
                     />
                   </div>
                 ))}
