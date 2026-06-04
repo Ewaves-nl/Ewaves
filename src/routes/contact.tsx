@@ -43,8 +43,8 @@ function Contact() {
     <Layout>
       <PageHeader
         eyebrow="Contact"
-        title="Bel ons. Echt — wij nemen op."
-        description="Twijfel je tussen modellen, wil je een proefrit, of heb je een technische vraag? Een EWaves-specialist staat klaar. Persoonlijk, snel en zonder verkooppraat."
+        title="Even contact opnemen?"
+        description="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
       />
 
       {/* QUICK CONTACT CARDS — direct trust + actie */}
@@ -97,7 +97,7 @@ function Contact() {
               Showroom & werkplaats
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-8 leading-tight">
-              Kom langs en voel het verschil.
+              Kom langs in Heemstede.
             </h2>
 
             <ul className="space-y-5 text-foreground/80">

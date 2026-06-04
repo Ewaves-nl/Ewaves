@@ -73,17 +73,17 @@ function Hero() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-24 pt-40 w-full">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-3 py-1 text-xs uppercase tracking-[0.2em] text-foreground/70 mb-8 animate-fade-up">
           <span className="size-1.5 rounded-full bg-brand animate-pulse-glow" />
-          E-crosser specialist · regio Amsterdam
+          Elektrische crossmotoren · Heemstede
         </div>
 
         <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl font-semibold leading-[0.95] tracking-tight text-balance max-w-5xl animate-fade-up">
-          De nieuwste generatie{" "}
-          <span className="text-brand text-glow-brand">elektrische crossers</span>.
+          Elektrisch crossen,{" "}
+          <span className="text-brand text-glow-brand">zonder concessies</span>.
         </h1>
 
         <p className="mt-8 max-w-2xl text-lg text-foreground/70 leading-relaxed animate-fade-up">
-          Van lichte, wendbare modellen tot high-performance machines. Wij testen,
-          leveren en onderhouden — direct uit voorraad, met garantie en eigen werkplaats.
+          Sur-Ron, Talaria, E-Ride Pro en meer. Wij verkopen, leveren en
+          onderhouden — uit eigen voorraad, met garantie en eigen werkplaats.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-4 animate-fade-up">
@@ -130,14 +130,14 @@ function BrandsSection() {
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">
-              Onze merken
+              Merken
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-semibold">
-              Topmerken die wij voeren.
+              De merken die wij verkopen.
             </h2>
             <p className="mt-3 text-sm text-foreground/60 max-w-md">
-              Zorgvuldig geselecteerd en uitvoerig getest. Geleverd met garantie
-              en eigen service.
+              Allemaal zelf gereden en gecontroleerd. Geleverd met garantie en
+              service uit onze eigen werkplaats.
             </p>
           </div>
           <Link
@@ -174,7 +174,7 @@ function CategoriesSection() {
             Categorieën
           </p>
           <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-            Voor elke rijder, het juiste vermogen.
+            Het juiste model voor elk niveau.
           </h2>
         </div>
 
@@ -222,7 +222,7 @@ function FeaturedSection({ products }: { products: typeof import("@/lib/products
               Uitgelicht
             </p>
             <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-              Onze meest gekozen modellen.
+              Populair in de showroom.
             </h2>
           </div>
           <Link
@@ -271,7 +271,7 @@ function ShopSection() {
         <div className="max-w-2xl mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Shop</p>
           <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-            Alles voor jouw e-crosser.
+            Onderdelen, accessoires en occasions.
           </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
@@ -307,15 +307,15 @@ function ServiceSection() {
           />
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
-              Werkplaats & service
+              Werkplaats
             </p>
             <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-              Onderhoud, reparatie en tuning door specialisten.
+              Onderhoud en reparatie in eigen huis.
             </h2>
             <p className="mt-6 text-foreground/70 leading-relaxed max-w-lg">
-              Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen
-              werkplaats kun je terecht voor onderhoud, reparatie en tuning. Wij
-              hebben elk model dat wij verkopen uitgebreid getest.
+              Elke nieuwe e-crosser wordt geleverd met garantie. Voor onderhoud,
+              reparatie en tuning kun je terecht in onze werkplaats — kennis van
+              de modellen die we zelf verkopen.
             </p>
             <ul className="mt-8 grid grid-cols-2 gap-3 max-w-lg">
               {["Onderhoud", "Reparatie", "Tuning", "Garantie"].map((s) => (
@@ -358,12 +358,12 @@ function AboutSection() {
             Over EWaves
           </p>
           <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-            Dé specialist in elektrische crossmotoren.
+            Gespecialiseerd in elektrische crossmotoren.
           </h2>
           <p className="mt-6 text-foreground/70 leading-relaxed max-w-lg">
-            EWaves richt zich volledig op elektrische crossmotoren en offroad
-            voertuigen. Eigen showroom, eigen werkplaats en eerlijk advies van
-            specialisten die elk model zelf rijden.
+            EWaves richt zich volledig op elektrisch offroad rijden. Showroom en
+            werkplaats in Heemstede, en advies van mensen die de modellen zelf
+            rijden.
           </p>
           <Link
             to="/over-ons"
@@ -390,11 +390,11 @@ function ContactCTA() {
           Bezoek op afspraak
         </p>
         <h2 className="font-display text-4xl lg:text-6xl font-semibold leading-tight text-balance">
-          Kom je modellen in het echt bekijken.
+          Eerst zelf zien? Kom langs.
         </h2>
         <p className="mt-6 text-foreground/70 max-w-2xl mx-auto leading-relaxed">
-          Bij serieuze interesse kan er proefgereden worden. Bestellingen zijn ook
-          op locatie op te halen. Bezoek is uitsluitend op afspraak.
+          Bij serieuze interesse is een proefrit mogelijk. Bestellingen kun je
+          ook in de showroom ophalen. Bezoek gaat op afspraak.
         </p>
         <div className="mt-10 flex flex-wrap gap-3 justify-center">
           <Link
