@@ -298,8 +298,8 @@ function ServiceSection() {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           <Placeholder
             aspect="aspect-[4/5]"
-            label="Werkplaats / monteur"
-            note="vervang met foto's van LB2Wielers"
+            src={images.workshop}
+            alt="EWaves werkplaats"
           />
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
@@ -371,8 +371,8 @@ function AboutSection() {
         </div>
         <Placeholder
           aspect="aspect-[5/4]"
-          label="Showroom / team"
-          note="vervang met foto's van de zaak"
+          src={images.showroom}
+          alt="EWaves showroom"
         />
       </div>
     </section>
