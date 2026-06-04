@@ -1,9 +1,10 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 // Placeholder no longer needed — direct <img> with hue-rotate filter
 import { ProductCard } from "@/components/site/ProductCard";
-import { formatPrice, getProduct, products } from "@/lib/products";
+import { formatPrice, getProduct, products as staticProducts, mapDbProduct, useDbProducts, type Product } from "@/lib/products";
+import { supabase } from "@/integrations/supabase/client";
 import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
