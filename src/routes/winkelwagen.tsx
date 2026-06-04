@@ -116,15 +116,16 @@ function Winkelwagen() {
               <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
               <span className="font-display text-2xl font-semibold">{formatPrice(total)}</span>
             </div>
-            <button
-              onClick={() => { setSubmitted(true); clear(); }}
-              className="mt-6 w-full h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
+            <Link
+              to="/checkout"
+              className="mt-6 w-full inline-flex items-center justify-center h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
             >
-              Bestelling aanvragen
-            </button>
+              Doorgaan naar checkout
+            </Link>
             <p className="mt-3 text-[11px] text-foreground/50 text-center">
-              Wij nemen telefonisch contact op om bezorging en betaling persoonlijk af te stemmen.
+              Veilig afrekenen — we nemen contact op om bezorging af te stemmen.
             </p>
+
           </aside>
         </div>
       </section>
