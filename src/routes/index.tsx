@@ -175,8 +175,9 @@ function CategoriesSection() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {categories.map((c) => {
+          {categories.map((c, idx) => {
             const count = products.filter((p) => p.category === c.id).length;
+            const catImg = [brandImage["Sur-Ron"], brandImage["Talaria"], brandImage["Stark"]][idx];
             return (
               <Link
                 key={c.id}
@@ -184,11 +185,7 @@ function CategoriesSection() {
                 search={{ cat: c.id } as never}
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
               >
-                <Placeholder
-                  aspect="aspect-[4/3]"
-                  label={c.label}
-                  note={c.power}
-                />
+                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} />
                 <div className="p-7">
                   <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">
                     {c.power}
@@ -205,6 +202,7 @@ function CategoriesSection() {
             );
           })}
         </div>
+
       </div>
     </section>
   );
@@ -244,21 +242,25 @@ function FeaturedSection({ products }: { products: typeof import("@/lib/products
 function ShopSection() {
   const items = [
     {
-      to: "/onderdelen",
+      to: "/onderdelen" as const,
       title: "Onderdelen",
       desc: "Originele onderdelen voor alle merken die wij voeren.",
+      img: images.onderdelen,
     },
     {
-      to: "/accessoires",
+      to: "/accessoires" as const,
       title: "Accessoires",
       desc: "Helmen, kleding, beschermers, opladers en upgrades.",
+      img: images.accessoires,
     },
     {
-      to: "/occasions",
+      to: "/occasions" as const,
       title: "Occasions",
       desc: "Inruil-, demo- en testmodellen tegen aantrekkelijke prijzen.",
+      img: brandImage["E-Ride Pro"],
     },
   ];
+
   return (
     <section className="py-24 lg:py-32 bg-surface border-y border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -275,7 +277,7 @@ function ShopSection() {
               to={i.to}
               className="group rounded-3xl border border-border bg-background p-8 hover:border-brand/50 transition-all flex flex-col"
             >
-              <Placeholder aspect="aspect-[4/3]" label={i.title} className="mb-6" />
+              <Placeholder aspect="aspect-[4/3]" src={i.img} alt={i.title} className="mb-6" />
               <h3 className="font-display text-2xl font-semibold group-hover:text-brand transition">
                 {i.title}
               </h3>
