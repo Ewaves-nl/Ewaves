@@ -43,7 +43,7 @@ function Accessoires() {
                 to="/contact"
                 className="group rounded-2xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition"
               >
-                <Placeholder aspect="aspect-square" label={c} />
+                <Placeholder aspect="aspect-square" src={accImg} alt={c} />
                 <div className="p-5">
                   <div className="font-display text-lg font-semibold group-hover:text-brand transition">
                     {c}

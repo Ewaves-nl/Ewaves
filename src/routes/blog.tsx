@@ -67,7 +67,7 @@ function Blog() {
                 to="/contact"
                 className="group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col"
               >
-                <Placeholder aspect="aspect-[16/10]" label="Artikel beeld" />
+                <Placeholder aspect="aspect-[16/10]" src={blogImg} alt="Artikel" />
                 <div className="p-7 flex-1 flex flex-col">
                   <h2 className="font-display text-xl font-semibold group-hover:text-brand transition">
                     {p.title}
