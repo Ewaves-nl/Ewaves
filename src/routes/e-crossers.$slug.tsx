@@ -4,9 +4,30 @@ import { Layout } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, getProduct, products } from "@/lib/products";
-import { brandImage } from "@/lib/images";
+import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
+
+// Color variants — recoloring is done via CSS hue-rotate so the original
+// product photo stays 100% intact (no AI re-generation).
+type ColorOption = {
+  id: string;
+  label: string;
+  swatch: string; // hex for UI dot
+  hueRotate: number; // degrees, 0 = original red
+  saturate?: number; // multiplier, default 1
+};
+
+const COLOR_OPTIONS: ColorOption[] = [
+  { id: "red", label: "Rood", swatch: "#E63946", hueRotate: 0 },
+  { id: "yellow", label: "Geel", swatch: "#F1C40F", hueRotate: 55 },
+  { id: "green", label: "Groen", swatch: "#27AE60", hueRotate: 110 },
+  { id: "blue", label: "Blauw", swatch: "#2E86DE", hueRotate: 200 },
+  { id: "purple", label: "Paars", swatch: "#8E44AD", hueRotate: 260 },
+];
+
+// Slugs that ship with the recolor swatch picker
+const COLORIZABLE = new Set(["79bike-falcon-pro-l1e"]);
 
 
 export const Route = createFileRoute("/e-crossers/$slug")({
@@ -48,12 +69,17 @@ function ProductDetail() {
   const { add } = useCart();
   const navigate = useNavigate();
   const [notify, setNotify] = useState(false);
+  const [color, setColor] = useState<ColorOption>(COLOR_OPTIONS[0]);
   const related = products
     .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
-  const img = brandImage[product.brand as keyof typeof brandImage];
+  const img = getProductImage(product.slug, product.brand);
+  const canColor = COLORIZABLE.has(product.slug);
+  const filterStyle = canColor
+    ? { filter: `hue-rotate(${color.hueRotate}deg) saturate(${color.saturate ?? 1})` }
+    : undefined;
 
 
   const specs = [
