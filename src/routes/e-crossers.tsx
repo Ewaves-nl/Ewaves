@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -25,6 +25,16 @@ export const Route = createFileRoute("/e-crossers")({
 });
 
 function ECrossers() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  if (pathname !== "/e-crossers") {
+    return <Outlet />;
+  }
+
+  return <ECrossersOverview />;
+}
+
+function ECrossersOverview() {
   const search = Route.useSearch();
   const [cat, setCat] = useState<Search["cat"]>(search.cat);
   const [brand, setBrand] = useState<string | undefined>(search.brand);

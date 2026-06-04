@@ -4,6 +4,7 @@ type Props = {
   label?: string;
   aspect?: string;
   className?: string;
+  imageClassName?: string;
   note?: string;
   src?: string;
   alt?: string;
@@ -17,6 +18,7 @@ export function Placeholder({
   label = "Vervang met foto",
   aspect = "aspect-[4/3]",
   className = "",
+  imageClassName = "object-cover",
   note,
   src,
   alt,
@@ -30,7 +32,7 @@ export function Placeholder({
           alt={alt ?? label}
           loading={priority ? "eager" : "lazy"}
           decoding={priority ? "sync" : "async"}
-          className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] hover:scale-[1.04]"
+          className={`absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`}
         />
       </div>
     );

@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Placeholder } from "./Placeholder";
 import { formatPrice, type Product } from "@/lib/products";
-import { brandImage } from "@/lib/images";
+import { getProductImage, productImage } from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.status === "sold-out";
+  const image = getProductImage(product.slug, product.brand);
+  const hasProductPhoto = Boolean(productImage[product.slug]);
+
   return (
     <Link
       to="/e-crossers/$slug"
@@ -14,8 +17,9 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative">
         <Placeholder
           aspect="aspect-[4/3]"
-          src={brandImage[product.brand]}
+          src={image}
           alt={product.name}
+          imageClassName={hasProductPhoto ? "object-contain p-4" : "object-cover"}
         />
 
         {product.badge && (
