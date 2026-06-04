@@ -24,6 +24,7 @@ import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
@@ -106,6 +107,11 @@ const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ECrossersRoute,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -150,7 +156,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -173,7 +180,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -183,6 +190,7 @@ export interface FileRoutesByTo {
   '/service': typeof ServiceRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -197,7 +205,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRoute
+  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -208,6 +216,7 @@ export interface FileRoutesById {
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -233,6 +242,7 @@ export interface FileRouteTypes {
     | '/werkplaats'
     | '/winkelwagen'
     | '/admin'
+    | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/admin/berichten'
     | '/admin/bestellingen'
@@ -255,6 +265,7 @@ export interface FileRouteTypes {
     | '/service'
     | '/werkplaats'
     | '/winkelwagen'
+    | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/admin/berichten'
     | '/admin/bestellingen'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/werkplaats'
     | '/winkelwagen'
     | '/_authenticated/admin'
+    | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/_authenticated/admin/berichten'
     | '/_authenticated/admin/bestellingen'
@@ -293,7 +305,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AccessoiresRoute: typeof AccessoiresRoute
   AuthRoute: typeof AuthRoute
-  BlogRoute: typeof BlogRoute
+  BlogRoute: typeof BlogRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
@@ -412,6 +424,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ECrossersSlugRouteImport
       parentRoute: typeof ECrossersRoute
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -496,6 +515,16 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 interface ECrossersRouteChildren {
   ECrossersSlugRoute: typeof ECrossersSlugRoute
 }
@@ -513,7 +542,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AccessoiresRoute: AccessoiresRoute,
   AuthRoute: AuthRoute,
-  BlogRoute: BlogRoute,
+  BlogRoute: BlogRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
@@ -527,3 +556,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import blogImg from "@/assets/workshop.jpg";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog")({
   head: () => ({
@@ -17,41 +19,26 @@ export const Route = createFileRoute("/blog")({
   component: Blog,
 });
 
-// Echte artikelen van ewaves.nl
-const posts = [
-  {
-    title: "Onze ervaring met de Sur-Ron Ultra Bee HP 2025",
-    excerpt:
-      "Sinds vandaag hebben wij de nieuwe Sur-Ron Ultra Bee HP 2025 aan ons assortiment toegevoegd. Natuurlijk konden we het niet laten om deze direct uitgebreid te testen.",
-  },
-  {
-    title: "Altis Sigma — E-crosser review (98V 23kW)",
-    excerpt:
-      "Een model dat op het eerste gezicht kleiner oogt dan hij daadwerkelijk is. Het gewicht en de bouw zijn duidelijk anders dan bijvoorbeeld een Surron — dit is een serieuzere machine.",
-  },
-  {
-    title: "Surron kopen in Nederland — dit is gewoon mogelijk",
-    excerpt:
-      "Waar veel mensen denken dat het lastig of niet toegestaan is, zien wij juist dat de vraag de afgelopen jaren alleen maar is gegroeid.",
-  },
-  {
-    title: "Ventus One Plus V1 — 28 kW in Nederland",
-    excerpt:
-      "Ventus positioneert zich duidelijk in het hogere segment en dat zie je terug in de specificaties en afwerking.",
-  },
-  {
-    title: "E-Ride Pro SR — 6 maanden later",
-    excerpt:
-      "De flagship van E-Ride en het snelste model binnen de line-up. Na 6 maanden rijden draait alles om power.",
-  },
-  {
-    title: "79Bike Falcon Pro — 3 maanden test ervaring",
-    excerpt:
-      "We hebben de Falcon Pro intensief gereden, zowel op straat als offroad. Een goed beeld van prestaties, betrouwbaarheid en dagelijks gebruik.",
-  },
+const fallbackPosts = [
+  { slug: "surron-ultra-bee", title: "Onze ervaring met de Sur-Ron Ultra Bee HP 2025", excerpt: "Sinds vandaag hebben wij de nieuwe Sur-Ron Ultra Bee HP 2025 aan ons assortiment toegevoegd.", cover_image: null },
+  { slug: "altis-sigma", title: "Altis Sigma — E-crosser review (98V 23kW)", excerpt: "Een model dat op het eerste gezicht kleiner oogt dan hij daadwerkelijk is.", cover_image: null },
+  { slug: "surron-kopen-nederland", title: "Surron kopen in Nederland — dit is gewoon mogelijk", excerpt: "Waar veel mensen denken dat het lastig of niet toegestaan is, zien wij juist dat de vraag is gegroeid.", cover_image: null },
 ];
 
 function Blog() {
+  const [posts, setPosts] = useState<any[] | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from("blog_posts")
+      .select("slug,title,excerpt,cover_image,published_at")
+      .eq("is_published", true)
+      .order("published_at", { ascending: false })
+      .then(({ data }) => setPosts(data ?? []));
+  }, []);
+
+  const list = posts && posts.length > 0 ? posts : posts === null ? [] : fallbackPosts;
+
   return (
     <Layout>
       <PageHeader
@@ -61,14 +48,22 @@ function Blog() {
       />
       <section className="py-16 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          {list.length === 0 && posts !== null && (
+            <p className="text-center text-foreground/60 py-16">Nog geen artikelen.</p>
+          )}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {posts.map((p) => (
+            {list.map((p: any) => (
               <Link
-                key={p.title}
-                to="/contact"
+                key={p.slug ?? p.title}
+                to="/blog/$slug"
+                params={{ slug: p.slug ?? "" }}
                 className="group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col"
               >
-                <Placeholder aspect="aspect-[16/10]" src={blogImg} alt="Artikel" />
+                {p.cover_image ? (
+                  <img src={p.cover_image} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+                ) : (
+                  <Placeholder aspect="aspect-[16/10]" src={blogImg} alt="Artikel" />
+                )}
                 <div className="p-7 flex-1 flex flex-col">
                   <h2 className="font-display text-xl font-semibold group-hover:text-brand transition">
                     {p.title}
