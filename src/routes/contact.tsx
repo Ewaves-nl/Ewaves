@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { supabase } from "@/integrations/supabase/client";
 import {
   Mail,
   Phone,
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
+
 
 const PHONE_DISPLAY = "+31 6 39291034";
 const PHONE_TEL = "+31639291034";
