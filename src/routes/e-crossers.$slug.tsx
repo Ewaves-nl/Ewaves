@@ -53,7 +53,7 @@ function ProductDetail() {
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
-  const img = brandImage[product.brand];
+  const img = brandImage[product.brand as keyof typeof brandImage];
 
 
   const specs = [
