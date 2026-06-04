@@ -39,7 +39,24 @@ type Topic = "Proefrit" | "Modeladvies" | "Service & reparatie" | "Onderdelen" |
 
 function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [topic, setTopic] = useState<Topic>("Proefrit");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    const { error } = await supabase.from("contact_messages").insert({
+      name, email, phone, topic, message,
+    });
+    setSending(false);
+    if (!error) setSent(true);
+  }
+
+
 
   return (
     <Layout>
