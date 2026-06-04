@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Placeholder } from "./Placeholder";
 import { formatPrice, type Product } from "@/lib/products";
+import { brandImage } from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.status === "sold-out";
@@ -13,9 +14,10 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative">
         <Placeholder
           aspect="aspect-[4/3]"
-          label={product.name}
-          note="foto vervangen"
+          src={brandImage[product.brand]}
+          alt={product.name}
         />
+
         {product.badge && (
           <span className="absolute top-4 left-4 z-10 rounded-full bg-brand text-brand-foreground text-[10px] font-semibold uppercase tracking-wider px-3 py-1">
             {product.badge}
