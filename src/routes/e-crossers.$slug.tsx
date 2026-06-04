@@ -107,18 +107,41 @@ function ProductDetail() {
 
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
             <div className="lg:col-span-3 space-y-4">
-              <Placeholder
-                aspect="aspect-[4/3]"
-                src={img}
-                alt={product.name}
-                priority
-              />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
+                <img
+                  src={img}
+                  alt={`${product.name}${canColor ? ` — ${color.label.toLowerCase()}` : ""}`}
+                  loading="eager"
+                  decoding="sync"
+                  style={filterStyle}
+                  className="absolute inset-0 size-full object-cover transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]"
+                />
+                {canColor && (
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
+                    Kleur: <span className="text-foreground font-semibold">{color.label}</span>
+                  </div>
+                )}
+              </div>
               <div className="grid grid-cols-3 gap-4">
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border"
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} detail`}
+                      loading="lazy"
+                      decoding="async"
+                      style={filterStyle}
+                      className="absolute inset-0 size-full object-cover transition-[filter] duration-500"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
+
+
 
 
             <div className="lg:col-span-2">
