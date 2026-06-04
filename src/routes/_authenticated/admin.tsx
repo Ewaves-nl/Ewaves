@@ -9,14 +9,14 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
 });
 
-const NAV = [
+const NAV: { to: string; label: string; icon: any; exact?: boolean }[] = [
   { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
   { to: "/admin/producten", label: "Producten", icon: Package },
   { to: "/admin/blogs", label: "Blogs", icon: FileText },
   { to: "/admin/berichten", label: "Berichten", icon: Mail },
   { to: "/admin/instellingen", label: "Instellingen", icon: Settings },
-] as const;
+];
 
 function AdminLayout() {
   const navigate = useNavigate();
