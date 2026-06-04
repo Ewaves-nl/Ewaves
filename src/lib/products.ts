@@ -1,4 +1,7 @@
 // Echte product data van ewaves.nl
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+
 export type Product = {
   slug: string;
   name: string;
@@ -15,7 +18,47 @@ export type Product = {
   weight?: string;
   battery?: string;
   shortDescription: string;
+  longDescription?: string;
+  imageUrl?: string;
+  stock?: number;
 };
+
+export function mapDbProduct(row: any): Product {
+  return {
+    slug: row.slug,
+    name: row.name,
+    brand: row.brand,
+    price: Number(row.price),
+    oldPrice: row.old_price != null ? Number(row.old_price) : undefined,
+    status: row.status,
+    badge: row.badge ?? undefined,
+    category: row.category,
+    street: row.street ?? undefined,
+    power: row.power ?? undefined,
+    topSpeed: row.top_speed ?? undefined,
+    range: row.range_km ?? undefined,
+    weight: row.weight ?? undefined,
+    battery: row.battery ?? undefined,
+    shortDescription: row.short_description ?? "",
+    longDescription: row.long_description ?? undefined,
+    imageUrl: row.image_url ?? undefined,
+    stock: row.stock ?? 0,
+  };
+}
+
+export function useDbProducts() {
+  const [items, setItems] = useState<Product[] | null>(null);
+  useEffect(() => {
+    supabase
+      .from("products")
+      .select("*")
+      .eq("is_visible", true)
+      .order("sort_order")
+      .then(({ data }) => setItems((data ?? []).map(mapDbProduct)));
+  }, []);
+  return items;
+}
+
 
 export type Brand = "Sur-Ron" | "Talaria" | "E-Ride Pro" | "79Bike" | "Altis" | "Ventus" | "Stark";
 
