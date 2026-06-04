@@ -29,8 +29,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-surface: var(--surface);
-  --color-neon: var(--neon);
-  --color-neon-foreground: var(--neon-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, sans-serif;
 }
@@ -38,43 +38,34 @@
 :root {
   --radius: 0.5rem;
 
-  /* Brand */
   --background: oklch(0.06 0 0);            /* #0A0A0A */
   --surface: oklch(0.13 0 0);               /* #131313 */
   --foreground: oklch(1 0 0);               /* #FFFFFF */
 
-  --neon: oklch(0.93 0.27 130);             /* #C4FF00 */
-  --neon-foreground: oklch(0.06 0 0);
+  --brand: oklch(0.7 0.2 45);               /* #FF6B00 */
+  --brand-foreground: oklch(1 0 0);
 
   --card: oklch(0.13 0 0);
   --card-foreground: oklch(1 0 0);
   --popover: oklch(0.13 0 0);
   --popover-foreground: oklch(1 0 0);
 
-  --primary: var(--neon);
-  --primary-foreground: oklch(0.06 0 0);
+  --primary: var(--brand);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.18 0 0);
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.18 0 0);
   --muted-foreground: oklch(0.7 0 0);
-  --accent: var(--neon);
-  --accent-foreground: oklch(0.06 0 0);
+  --accent: var(--brand);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.6 0.22 25);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(1 0 0 / 8%);
   --input: oklch(1 0 0 / 12%);
-  --ring: var(--neon);
+  --ring: var(--brand);
 }
 
 .dark { color-scheme: dark; }
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-  src: local("Space Grotesk");
-}
 
 @layer base {
   * { border-color: var(--color-border); }
@@ -90,18 +81,18 @@
     letter-spacing: -0.02em;
     font-weight: 600;
   }
+  ::selection { background: var(--brand); color: #fff; }
 }
 
-/* Utilities */
 @utility text-balance { text-wrap: balance; }
 
-@utility glow-neon {
-  box-shadow: 0 0 40px -8px color-mix(in oklab, var(--neon) 60%, transparent),
-              0 0 120px -20px color-mix(in oklab, var(--neon) 40%, transparent);
+@utility glow-brand {
+  box-shadow: 0 8px 30px -8px color-mix(in oklab, var(--brand) 45%, transparent),
+              0 0 80px -30px color-mix(in oklab, var(--brand) 50%, transparent);
 }
 
-@utility text-glow {
-  text-shadow: 0 0 24px color-mix(in oklab, var(--neon) 50%, transparent);
+@utility text-glow-brand {
+  text-shadow: 0 0 28px color-mix(in oklab, var(--brand) 40%, transparent);
 }
 
 @utility grid-bg {
@@ -115,25 +106,13 @@
   mask-image: linear-gradient(to bottom, black 60%, transparent);
 }
 
-/* Fonts via Google CDN imported in HTML head would be ideal; use system fallback. */
-
-@keyframes float-slow {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes pulse-glow {
   0%,100% { opacity: .6; }
   50% { opacity: 1; }
 }
-
-@utility animate-float { animation: float-slow 6s ease-in-out infinite; }
-@utility animate-marquee { animation: marquee 40s linear infinite; }
+@utility animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
