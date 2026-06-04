@@ -3,7 +3,9 @@ import { Layout } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, products } from "@/lib/products";
+import { images, brandImage } from "@/lib/images";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,13 +57,16 @@ function Home() {
 function Hero() {
   return (
     <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-background">
-      <Placeholder
-        aspect="absolute inset-0"
-        label="Hero video / foto"
-        note="vervang door bewegende beelden van e-crossers"
-        className="!rounded-none border-0"
+      <img
+        src={images.hero}
+        alt="Premium elektrische crossmotor"
+        className="absolute inset-0 size-full object-cover"
+        fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/40" />
+      <div className="absolute inset-0 grid-bg opacity-20 mask-fade-b" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
+
       <div className="absolute inset-0 grid-bg opacity-30 mask-fade-b" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
 
