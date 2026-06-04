@@ -3,7 +3,7 @@ import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
-import { brandImage } from "@/lib/images";
+import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 
@@ -70,7 +70,12 @@ function Winkelwagen() {
             {detailed.map((i) => (
               <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-4 items-center">
                 <div className="w-28 shrink-0">
-                  <Placeholder aspect="aspect-square" src={brandImage[i.product.brand]} alt={i.product.name} />
+                  <Placeholder
+                    aspect="aspect-square"
+                    src={getProductImage(i.product.slug, i.product.brand)}
+                    alt={i.product.name}
+                    imageClassName={productImage[i.product.slug] ? "object-contain p-2" : "object-cover"}
+                  />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-[10px] uppercase tracking-wider text-foreground/50">{i.product.brand}</div>
