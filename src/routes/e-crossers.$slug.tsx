@@ -172,6 +172,44 @@ function ProductDetail() {
                 {product.shortDescription}
               </p>
 
+              {canColor && (
+                <div className="mt-8">
+                  <div className="flex items-baseline justify-between mb-3">
+                    <span className="text-xs uppercase tracking-[0.25em] text-foreground/50">
+                      Kleur
+                    </span>
+                    <span className="text-sm text-foreground/80 font-medium">
+                      {color.label}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {COLOR_OPTIONS.map((c) => {
+                      const active = c.id === color.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => setColor(c)}
+                          aria-label={c.label}
+                          aria-pressed={active}
+                          className={`relative size-11 rounded-full border-2 transition-all ${
+                            active
+                              ? "border-foreground scale-110"
+                              : "border-border hover:border-foreground/60"
+                          }`}
+                          style={{ backgroundColor: c.swatch }}
+                        >
+                          {active && (
+                            <span className="absolute inset-0 rounded-full ring-2 ring-offset-2 ring-offset-background ring-brand" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+
               <div className="mt-8 flex flex-wrap gap-3">
                 {soldOut ? (
                   <>
