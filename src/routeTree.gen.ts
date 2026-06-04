@@ -9,38 +9,254 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
+import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
+import { Route as ServiceRouteImport } from './routes/service'
+import { Route as OverOnsRouteImport } from './routes/over-ons'
+import { Route as OnderdelenRouteImport } from './routes/onderdelen'
+import { Route as OccasionsRouteImport } from './routes/occasions'
+import { Route as ECrossersRouteImport } from './routes/e-crossers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 
+const WinkelwagenRoute = WinkelwagenRouteImport.update({
+  id: '/winkelwagen',
+  path: '/winkelwagen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WerkplaatsRoute = WerkplaatsRouteImport.update({
+  id: '/werkplaats',
+  path: '/werkplaats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceRoute = ServiceRouteImport.update({
+  id: '/service',
+  path: '/service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverOnsRoute = OverOnsRouteImport.update({
+  id: '/over-ons',
+  path: '/over-ons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnderdelenRoute = OnderdelenRouteImport.update({
+  id: '/onderdelen',
+  path: '/onderdelen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OccasionsRoute = OccasionsRouteImport.update({
+  id: '/occasions',
+  path: '/occasions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ECrossersRoute = ECrossersRouteImport.update({
+  id: '/e-crossers',
+  path: '/e-crossers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessoiresRoute = AccessoiresRouteImport.update({
+  id: '/accessoires',
+  path: '/accessoires',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ECrossersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accessoires': typeof AccessoiresRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/e-crossers': typeof ECrossersRouteWithChildren
+  '/occasions': typeof OccasionsRoute
+  '/onderdelen': typeof OnderdelenRoute
+  '/over-ons': typeof OverOnsRoute
+  '/service': typeof ServiceRoute
+  '/werkplaats': typeof WerkplaatsRoute
+  '/winkelwagen': typeof WinkelwagenRoute
+  '/e-crossers/$slug': typeof ECrossersSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accessoires': typeof AccessoiresRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/e-crossers': typeof ECrossersRouteWithChildren
+  '/occasions': typeof OccasionsRoute
+  '/onderdelen': typeof OnderdelenRoute
+  '/over-ons': typeof OverOnsRoute
+  '/service': typeof ServiceRoute
+  '/werkplaats': typeof WerkplaatsRoute
+  '/winkelwagen': typeof WinkelwagenRoute
+  '/e-crossers/$slug': typeof ECrossersSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/accessoires': typeof AccessoiresRoute
+  '/blog': typeof BlogRoute
+  '/contact': typeof ContactRoute
+  '/e-crossers': typeof ECrossersRouteWithChildren
+  '/occasions': typeof OccasionsRoute
+  '/onderdelen': typeof OnderdelenRoute
+  '/over-ons': typeof OverOnsRoute
+  '/service': typeof ServiceRoute
+  '/werkplaats': typeof WerkplaatsRoute
+  '/winkelwagen': typeof WinkelwagenRoute
+  '/e-crossers/$slug': typeof ECrossersSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/accessoires'
+    | '/blog'
+    | '/contact'
+    | '/e-crossers'
+    | '/occasions'
+    | '/onderdelen'
+    | '/over-ons'
+    | '/service'
+    | '/werkplaats'
+    | '/winkelwagen'
+    | '/e-crossers/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/accessoires'
+    | '/blog'
+    | '/contact'
+    | '/e-crossers'
+    | '/occasions'
+    | '/onderdelen'
+    | '/over-ons'
+    | '/service'
+    | '/werkplaats'
+    | '/winkelwagen'
+    | '/e-crossers/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/accessoires'
+    | '/blog'
+    | '/contact'
+    | '/e-crossers'
+    | '/occasions'
+    | '/onderdelen'
+    | '/over-ons'
+    | '/service'
+    | '/werkplaats'
+    | '/winkelwagen'
+    | '/e-crossers/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessoiresRoute: typeof AccessoiresRoute
+  BlogRoute: typeof BlogRoute
+  ContactRoute: typeof ContactRoute
+  ECrossersRoute: typeof ECrossersRouteWithChildren
+  OccasionsRoute: typeof OccasionsRoute
+  OnderdelenRoute: typeof OnderdelenRoute
+  OverOnsRoute: typeof OverOnsRoute
+  ServiceRoute: typeof ServiceRoute
+  WerkplaatsRoute: typeof WerkplaatsRoute
+  WinkelwagenRoute: typeof WinkelwagenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/winkelwagen': {
+      id: '/winkelwagen'
+      path: '/winkelwagen'
+      fullPath: '/winkelwagen'
+      preLoaderRoute: typeof WinkelwagenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/werkplaats': {
+      id: '/werkplaats'
+      path: '/werkplaats'
+      fullPath: '/werkplaats'
+      preLoaderRoute: typeof WerkplaatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service': {
+      id: '/service'
+      path: '/service'
+      fullPath: '/service'
+      preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/over-ons': {
+      id: '/over-ons'
+      path: '/over-ons'
+      fullPath: '/over-ons'
+      preLoaderRoute: typeof OverOnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen': {
+      id: '/onderdelen'
+      path: '/onderdelen'
+      fullPath: '/onderdelen'
+      preLoaderRoute: typeof OnderdelenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/occasions': {
+      id: '/occasions'
+      path: '/occasions'
+      fullPath: '/occasions'
+      preLoaderRoute: typeof OccasionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-crossers': {
+      id: '/e-crossers'
+      path: '/e-crossers'
+      fullPath: '/e-crossers'
+      preLoaderRoute: typeof ECrossersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessoires': {
+      id: '/accessoires'
+      path: '/accessoires'
+      fullPath: '/accessoires'
+      preLoaderRoute: typeof AccessoiresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +264,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/e-crossers/$slug': {
+      id: '/e-crossers/$slug'
+      path: '/$slug'
+      fullPath: '/e-crossers/$slug'
+      preLoaderRoute: typeof ECrossersSlugRouteImport
+      parentRoute: typeof ECrossersRoute
+    }
   }
 }
 
+interface ECrossersRouteChildren {
+  ECrossersSlugRoute: typeof ECrossersSlugRoute
+}
+
+const ECrossersRouteChildren: ECrossersRouteChildren = {
+  ECrossersSlugRoute: ECrossersSlugRoute,
+}
+
+const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
+  ECrossersRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessoiresRoute: AccessoiresRoute,
+  BlogRoute: BlogRoute,
+  ContactRoute: ContactRoute,
+  ECrossersRoute: ECrossersRouteWithChildren,
+  OccasionsRoute: OccasionsRoute,
+  OnderdelenRoute: OnderdelenRoute,
+  OverOnsRoute: OverOnsRoute,
+  ServiceRoute: ServiceRoute,
+  WerkplaatsRoute: WerkplaatsRoute,
+  WinkelwagenRoute: WinkelwagenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
