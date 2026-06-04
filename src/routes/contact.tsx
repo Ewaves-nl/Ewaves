@@ -30,7 +30,7 @@ export const Route = createFileRoute("/contact")({
       },
     ],
   }),
-  component: Contact;
+  component: Contact,
 });
 
 type Topic = "Proefrit" | "Modeladvies" | "Service & reparatie" | "Onderdelen" | "Anders";

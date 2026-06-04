@@ -6,11 +6,11 @@ import showroomImg from "@/assets/showroom.jpg";
 export const Route = createFileRoute("/over-ons")({
   head: () => ({
     meta: [
-      { title: "Over EWaves — onderdeel van LB2Wielers" },
+      { title: "Over EWaves — specialist in elektrische crossmotoren" },
       {
         name: "description",
         content:
-          "EWaves is het e-gedeelte van LB2Wielers. Met meer dan 6 jaar ervaring in scooters, motoren en alles op twee wielen, richten wij ons volledig op elektrische mobiliteit.",
+          "EWaves is dé Nederlandse specialist in elektrische crossmotoren en offroad voertuigen. Eigen showroom, werkplaats en service in Heemstede.",
       },
     ],
   }),
@@ -22,27 +22,28 @@ function OverOns() {
     <Layout>
       <PageHeader
         eyebrow="Over ons"
-        title="Het e-gedeelte van LB2Wielers."
-        description="Vakmanschap, techniek en persoonlijke service. EWaves combineert moderne elektrische mobiliteit met de ervaring en passie van LB2Wielers."
+        title="Dé specialist in elektrische crossmotoren."
+        description="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."
       />
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
           <Placeholder aspect="aspect-[4/5]" src={showroomImg} alt="Showroom" />
           <div className="space-y-6 text-foreground/80 leading-relaxed">
             <p>
-              EWaves is onderdeel van LB2Wielers, onze traditionele tweewielerzaak met
-              meer dan 6 jaar ervaring in scooters, motoren en alles op twee wielen.
-              Vakmanschap, techniek en persoonlijke service staan bij ons centraal.
+              EWaves is een Nederlandse specialist die zich volledig richt op
+              elektrische crossmotoren en offroad voertuigen. Van Sur-Ron tot
+              Talaria, van E-Ride Pro tot 79Bike — wij kennen elk model dat we
+              verkopen en rijden ze zelf.
             </p>
             <p>
-              Met EWaves richten we ons volledig op het elektrische gedeelte van
-              mobiliteit. Door onze jarenlange ervaring in de tweewielerbranche
-              combineren we betrouwbare service en technische kennis met de nieuwste
-              elektrische ontwikkelingen.
+              In onze showroom en werkplaats in Heemstede combineren we eerlijk
+              advies met technische kennis en snelle service. Geen verkooppraat,
+              wel échte ervaring — zodat jij met vertrouwen op het juiste model
+              stapt.
             </p>
             <p className="text-foreground">
-              EWaves staat voor moderne elektrische mobiliteit, ondersteund door de
-              ervaring en passie van LB2Wielers.
+              EWaves staat voor moderne elektrische mobiliteit: stiller, slimmer
+              en sneller dan ooit.
             </p>
           </div>
         </div>
