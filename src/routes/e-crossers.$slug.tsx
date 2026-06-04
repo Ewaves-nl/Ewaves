@@ -45,11 +45,16 @@ export const Route = createFileRoute("/e-crossers/$slug")({
 
 function ProductDetail() {
   const { product } = Route.useLoaderData();
+  const { add } = useCart();
+  const navigate = useNavigate();
+  const [notify, setNotify] = useState(false);
   const related = products
     .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
+  const img = brandImage[product.brand];
+
 
   const specs = [
     ["Merk", product.brand],
@@ -78,15 +83,17 @@ function ProductDetail() {
             <div className="lg:col-span-3 space-y-4">
               <Placeholder
                 aspect="aspect-[4/3]"
-                label={product.name}
-                note="hoofdfoto vervangen"
+                src={img}
+                alt={product.name}
+                priority
               />
               <div className="grid grid-cols-3 gap-4">
-                <Placeholder aspect="aspect-square" label="Detail 1" />
-                <Placeholder aspect="aspect-square" label="Detail 2" />
-                <Placeholder aspect="aspect-square" label="Detail 3" />
+                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
+                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
+                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
               </div>
             </div>
+
 
             <div className="lg:col-span-2">
               <div className="text-xs uppercase tracking-[0.2em] text-brand mb-3">
@@ -119,8 +126,11 @@ function ProductDetail() {
               <div className="mt-8 flex flex-wrap gap-3">
                 {soldOut ? (
                   <>
-                    <button className="inline-flex items-center h-13 px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-                      Houd mij op de hoogte
+                    <button
+                      onClick={() => setNotify(true)}
+                      className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
+                    >
+                      {notify ? "Bedankt — we mailen je ✓" : "Houd mij op de hoogte"}
                     </button>
                     <Link
                       to="/contact"
@@ -131,7 +141,10 @@ function ProductDetail() {
                   </>
                 ) : (
                   <>
-                    <button className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+                    <button
+                      onClick={() => { add(product.slug, 1); navigate({ to: "/winkelwagen" }); }}
+                      className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
+                    >
                       In winkelwagen
                     </button>
                     <Link
@@ -143,6 +156,7 @@ function ProductDetail() {
                   </>
                 )}
               </div>
+
 
               <ul className="mt-8 space-y-3 text-sm">
                 {[
