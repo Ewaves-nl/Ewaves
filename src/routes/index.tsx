@@ -354,13 +354,12 @@ function AboutSection() {
             Over EWaves
           </p>
           <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-            Het e-gedeelte van LB2Wielers.
+            Dé specialist in elektrische crossmotoren.
           </h2>
           <p className="mt-6 text-foreground/70 leading-relaxed max-w-lg">
-            EWaves is onderdeel van LB2Wielers, onze traditionele tweewielerzaak met
-            meer dan 6 jaar ervaring in scooters, motoren en alles op twee wielen.
-            Met EWaves richten we ons volledig op het elektrische gedeelte van
-            mobiliteit.
+            EWaves richt zich volledig op elektrische crossmotoren en offroad
+            voertuigen. Eigen showroom, eigen werkplaats en eerlijk advies van
+            specialisten die elk model zelf rijden.
           </p>
           <Link
             to="/over-ons"

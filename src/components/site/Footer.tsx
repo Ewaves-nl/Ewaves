@@ -50,11 +50,11 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-foreground/60 leading-relaxed">
-              Specialist in elektrische crossmotoren. Onderdeel van LB2Wielers
-              met meer dan 6 jaar ervaring in de tweewielerbranche.
+              Dé Nederlandse specialist in elektrische crossmotoren. Verkoop,
+              onderdelen, accessoires en eigen werkplaats onder één dak.
             </p>
             <div className="mt-8 space-y-1.5 text-sm text-foreground/70">
-              <div className="font-semibold text-foreground">EWaves / LB2Wielers</div>
+              <div className="font-semibold text-foreground">EWaves Showroom</div>
               <div>Cruquiusweg 114A-04</div>
               <div>2103 LT Heemstede</div>
               <div className="pt-2">
@@ -68,7 +68,7 @@ export function Footer() {
                 </a>
               </div>
             </div>
-            <div className="mt-6 flex gap-3 text-sm">
+            <div className="mt-6 flex flex-wrap gap-3 text-sm">
               <a
                 href="https://instagram.com/ewaves.nl"
                 target="_blank"
@@ -84,6 +84,14 @@ export function Footer() {
                 className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition"
               >
                 TikTok
+              </a>
+              <a
+                href="https://youtube.com/@ewaves"
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition"
+              >
+                YouTube
               </a>
             </div>
           </div>
@@ -111,8 +119,8 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <p className="text-xs text-foreground/40">
-            © {new Date().getFullYear()} EWaves — onderdeel van LB2Wielers. Bezorging
-            in Nederland, België en Duitsland.
+            © {new Date().getFullYear()} EWaves. Bezorging in Nederland, België
+            en Duitsland.
           </p>
           <div className="flex gap-6 text-xs text-foreground/40">
             <Link to="/contact" className="hover:text-foreground/80">Contact</Link>
