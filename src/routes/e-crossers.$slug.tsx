@@ -66,17 +66,27 @@ export const Route = createFileRoute("/e-crossers/$slug")({
 });
 
 function ProductDetail() {
-  const { product } = Route.useLoaderData();
+  const { product: initialProduct } = Route.useLoaderData();
+  const [product, setProduct] = useState<Product>(initialProduct);
+  const dbList = useDbProducts();
   const { add } = useCart();
   const navigate = useNavigate();
   const [notify, setNotify] = useState(false);
   const [color, setColor] = useState<ColorOption>(COLOR_OPTIONS[0]);
-  const related = products
+
+  useEffect(() => {
+    supabase.from("products").select("*").eq("slug", initialProduct.slug).eq("is_visible", true).maybeSingle()
+      .then(({ data }) => { if (data) setProduct(mapDbProduct(data)); });
+  }, [initialProduct.slug]);
+
+  const productsList = dbList ?? staticProducts;
+  const related = productsList
     .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
-  const img = getProductImage(product.slug, product.brand);
+  const fallbackImg = getProductImage(product.slug, product.brand);
+  const img = product.imageUrl || fallbackImg;
   const canColor = COLORIZABLE.has(product.slug);
   const filterStyle = canColor
     ? { filter: `hue-rotate(${color.hueRotate}deg) saturate(${color.saturate ?? 1})` }
