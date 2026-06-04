@@ -133,8 +133,12 @@ function BrandsSection() {
               Onze merken
             </p>
             <h2 className="font-display text-3xl lg:text-4xl font-semibold">
-              Officieel dealer.
+              Topmerken die wij voeren.
             </h2>
+            <p className="mt-3 text-sm text-foreground/60 max-w-md">
+              Zorgvuldig geselecteerd en uitvoerig getest. Geleverd met garantie
+              en eigen service.
+            </p>
           </div>
           <Link
             to="/e-crossers"
