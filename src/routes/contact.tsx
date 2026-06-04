@@ -165,10 +165,7 @@ function Contact() {
 
           {/* RIGHT: form */}
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-            }}
+            onSubmit={handleSubmit}
             className="rounded-3xl border border-border bg-surface p-8 lg:p-10 space-y-5 h-fit"
           >
             <div>
@@ -206,6 +203,8 @@ function Contact() {
               <Field label="Naam" required>
                 <input
                   required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   maxLength={100}
                   className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
                 />
@@ -214,6 +213,8 @@ function Contact() {
                 <input
                   required
                   type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   maxLength={20}
                   className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
                 />
@@ -224,6 +225,8 @@ function Contact() {
               <input
                 required
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 maxLength={255}
                 className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
               />
@@ -233,6 +236,8 @@ function Contact() {
               <textarea
                 required
                 rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 maxLength={1000}
                 placeholder={
                   topic === "Proefrit"
@@ -245,10 +250,10 @@ function Contact() {
 
             <button
               type="submit"
-              disabled={sent}
-              className="w-full h-14 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand text-base"
+              disabled={sent || sending}
+              className="w-full h-14 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand text-base disabled:opacity-70"
             >
-              {sent ? "Bericht verstuurd — we bellen je snel ✓" : "Verstuur bericht"}
+              {sent ? "Bericht verstuurd — we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
             </button>
 
             <div className="flex items-center justify-center gap-2 text-xs text-foreground/50">
@@ -256,6 +261,7 @@ function Contact() {
               Reactie binnen 1 werkdag — meestal sneller.
             </div>
           </form>
+
         </div>
       </section>
     </Layout>
