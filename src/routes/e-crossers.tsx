@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-r
 import { useMemo, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
-import { brands, categories, products } from "@/lib/products";
+import { brands, categories, products as staticProducts, useDbProducts } from "@/lib/products";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
 
@@ -39,6 +39,8 @@ function ECrossersOverview() {
   const [cat, setCat] = useState<Search["cat"]>(search.cat);
   const [brand, setBrand] = useState<string | undefined>(search.brand);
   const [query, setQuery] = useState("");
+  const dbProducts = useDbProducts();
+  const products = dbProducts ?? staticProducts;
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -47,7 +49,7 @@ function ECrossersOverview() {
       if (query && !p.name.toLowerCase().includes(query.toLowerCase())) return false;
       return true;
     });
-  }, [cat, brand, query]);
+  }, [cat, brand, query, products]);
 
   const resetAll = () => {
     setCat(undefined);
