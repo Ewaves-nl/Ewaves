@@ -30,20 +30,16 @@ function OverOns() {
           <Placeholder aspect="aspect-[4/5]" src={showroomImg} alt="Showroom" />
           <div className="space-y-6 text-foreground/80 leading-relaxed">
             <p>
-              EWaves is een Nederlandse specialist die zich volledig richt op
-              elektrische crossmotoren en offroad voertuigen. Van Sur-Ron tot
-              Talaria, van E-Ride Pro tot 79Bike — wij kennen elk model dat we
-              verkopen en rijden ze zelf.
+              EWaves is volledig gericht op elektrische crossmotoren en offroad
+              voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis — de
+              modellen die we verkopen rijden we zelf.
             </p>
             <p>
               In onze showroom en werkplaats in Heemstede combineren we eerlijk
-              advies met technische kennis en snelle service. Geen verkooppraat,
-              wel échte ervaring — zodat jij met vertrouwen op het juiste model
-              stapt.
+              advies met technische kennis en snelle service.
             </p>
             <p className="text-foreground">
-              EWaves staat voor moderne elektrische mobiliteit: stiller, slimmer
-              en sneller dan ooit.
+              Stiller, slimmer en sneller — elektrisch rijden zoals het hoort.
             </p>
           </div>
         </div>

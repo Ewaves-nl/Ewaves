@@ -155,7 +155,7 @@ function Contact() {
             <div>
               <h2 className="font-display text-2xl font-semibold">Stuur ons een bericht</h2>
               <p className="text-sm text-foreground/60 mt-2">
-                Vul in waar je over twijfelt — we denken met je mee, zonder verkooppraat.
+                Laat hieronder een bericht achter — we komen er snel op terug.
               </p>
             </div>
 
