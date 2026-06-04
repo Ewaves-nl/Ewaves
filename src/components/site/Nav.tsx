@@ -1,6 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ShoppingBag } from "lucide-react";
+import { useCart } from "@/lib/cart";
+
 
 const links = [
   { to: "/e-crossers", label: "E-Crossers" },
@@ -17,6 +19,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { count } = useCart();
+
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -63,11 +67,17 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <Link
             to="/winkelwagen"
-            className="size-10 rounded-full border border-border flex items-center justify-center hover:border-brand hover:text-brand transition-colors"
+            className="relative size-10 rounded-full border border-border flex items-center justify-center hover:border-brand hover:text-brand transition-colors"
             aria-label="Winkelwagen"
           >
             <ShoppingBag className="size-4" />
+            {count > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-brand text-brand-foreground text-[10px] font-semibold flex items-center justify-center">
+                {count}
+              </span>
+            )}
           </Link>
+
           <Link
             to="/e-crossers"
             className="hidden md:inline-flex items-center h-10 px-5 rounded-full bg-brand text-brand-foreground text-sm font-semibold hover:opacity-90 transition glow-brand"

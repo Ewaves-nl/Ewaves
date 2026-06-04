@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
+import partsImg from "@/assets/onderdelen.jpg";
 
 export const Route = createFileRoute("/onderdelen")({
   head: () => ({
@@ -43,7 +44,7 @@ function Onderdelen() {
                 to="/contact"
                 className="group rounded-2xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition"
               >
-                <Placeholder aspect="aspect-[4/3]" label={g} />
+                <Placeholder aspect="aspect-[4/3]" src={partsImg} alt={g} />
                 <div className="p-5">
                   <div className="font-display text-lg font-semibold group-hover:text-brand transition">
                     {g}

@@ -3,7 +3,9 @@ import { Layout } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, products } from "@/lib/products";
+import { images, brandImage } from "@/lib/images";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,13 +57,16 @@ function Home() {
 function Hero() {
   return (
     <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-background">
-      <Placeholder
-        aspect="absolute inset-0"
-        label="Hero video / foto"
-        note="vervang door bewegende beelden van e-crossers"
-        className="!rounded-none border-0"
+      <img
+        src={images.hero}
+        alt="Premium elektrische crossmotor"
+        className="absolute inset-0 size-full object-cover"
+        fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/40" />
+      <div className="absolute inset-0 grid-bg opacity-20 mask-fade-b" />
+      <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
+
       <div className="absolute inset-0 grid-bg opacity-30 mask-fade-b" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
 
@@ -170,8 +175,9 @@ function CategoriesSection() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {categories.map((c) => {
+          {categories.map((c, idx) => {
             const count = products.filter((p) => p.category === c.id).length;
+            const catImg = [brandImage["Sur-Ron"], brandImage["Talaria"], brandImage["Stark"]][idx];
             return (
               <Link
                 key={c.id}
@@ -179,11 +185,7 @@ function CategoriesSection() {
                 search={{ cat: c.id } as never}
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
               >
-                <Placeholder
-                  aspect="aspect-[4/3]"
-                  label={c.label}
-                  note={c.power}
-                />
+                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} />
                 <div className="p-7">
                   <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">
                     {c.power}
@@ -200,6 +202,7 @@ function CategoriesSection() {
             );
           })}
         </div>
+
       </div>
     </section>
   );
@@ -239,21 +242,25 @@ function FeaturedSection({ products }: { products: typeof import("@/lib/products
 function ShopSection() {
   const items = [
     {
-      to: "/onderdelen",
+      to: "/onderdelen" as const,
       title: "Onderdelen",
       desc: "Originele onderdelen voor alle merken die wij voeren.",
+      img: images.onderdelen,
     },
     {
-      to: "/accessoires",
+      to: "/accessoires" as const,
       title: "Accessoires",
       desc: "Helmen, kleding, beschermers, opladers en upgrades.",
+      img: images.accessoires,
     },
     {
-      to: "/occasions",
+      to: "/occasions" as const,
       title: "Occasions",
       desc: "Inruil-, demo- en testmodellen tegen aantrekkelijke prijzen.",
+      img: brandImage["E-Ride Pro"],
     },
   ];
+
   return (
     <section className="py-24 lg:py-32 bg-surface border-y border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -270,7 +277,7 @@ function ShopSection() {
               to={i.to}
               className="group rounded-3xl border border-border bg-background p-8 hover:border-brand/50 transition-all flex flex-col"
             >
-              <Placeholder aspect="aspect-[4/3]" label={i.title} className="mb-6" />
+              <Placeholder aspect="aspect-[4/3]" src={i.img} alt={i.title} className="mb-6" />
               <h3 className="font-display text-2xl font-semibold group-hover:text-brand transition">
                 {i.title}
               </h3>
@@ -291,8 +298,8 @@ function ServiceSection() {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           <Placeholder
             aspect="aspect-[4/5]"
-            label="Werkplaats / monteur"
-            note="vervang met foto's van LB2Wielers"
+            src={images.workshop}
+            alt="EWaves werkplaats"
           />
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
@@ -364,8 +371,8 @@ function AboutSection() {
         </div>
         <Placeholder
           aspect="aspect-[5/4]"
-          label="Showroom / team"
-          note="vervang met foto's van de zaak"
+          src={images.showroom}
+          alt="EWaves showroom"
         />
       </div>
     </section>

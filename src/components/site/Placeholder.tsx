@@ -5,18 +5,36 @@ type Props = {
   aspect?: string;
   className?: string;
   note?: string;
+  src?: string;
+  alt?: string;
+  priority?: boolean;
 };
 
 /**
- * Visuele placeholder voor afbeeldingen.
- * Vervang later door echte foto's/video's.
+ * Visuele placeholder die ook als image-frame werkt wanneer `src` is opgegeven.
  */
 export function Placeholder({
   label = "Vervang met foto",
   aspect = "aspect-[4/3]",
   className = "",
   note,
+  src,
+  alt,
+  priority,
 }: Props) {
+  if (src) {
+    return (
+      <div className={`relative ${aspect} ${className} overflow-hidden rounded-2xl bg-surface border border-border`}>
+        <img
+          src={src}
+          alt={alt ?? label}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          className="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] hover:scale-[1.04]"
+        />
+      </div>
+    );
+  }
   return (
     <div
       className={`relative ${aspect} ${className} overflow-hidden rounded-2xl bg-surface border border-border flex items-center justify-center group`}
@@ -40,9 +58,6 @@ export function Placeholder({
             {note}
           </div>
         )}
-      </div>
-      <div className="absolute top-3 right-3 text-[10px] uppercase tracking-wider text-foreground/30 border border-border rounded-full px-2 py-0.5 bg-background/40 backdrop-blur">
-        placeholder
       </div>
     </div>
   );
