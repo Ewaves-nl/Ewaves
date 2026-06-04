@@ -19,9 +19,18 @@ import { Route as ECrossersRouteImport } from './routes/e-crossers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
+import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
+import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
+import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
+import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
 
 const WinkelwagenRoute = WinkelwagenRouteImport.update({
   id: '/winkelwagen',
@@ -73,9 +82,18 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccessoiresRoute = AccessoiresRouteImport.update({
   id: '/accessoires',
   path: '/accessoires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -88,10 +106,50 @@ const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ECrossersRoute,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminProductenRoute =
+  AuthenticatedAdminProductenRouteImport.update({
+    id: '/producten',
+    path: '/producten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminInstellingenRoute =
+  AuthenticatedAdminInstellingenRouteImport.update({
+    id: '/instellingen',
+    path: '/instellingen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminBestellingenRoute =
+  AuthenticatedAdminBestellingenRouteImport.update({
+    id: '/bestellingen',
+    path: '/bestellingen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBerichtenRoute =
+  AuthenticatedAdminBerichtenRouteImport.update({
+    id: '/berichten',
+    path: '/berichten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -102,11 +160,19 @@ export interface FileRoutesByFullPath {
   '/service': typeof ServiceRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
+  '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
+  '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/accessoires': typeof AccessoiresRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -118,11 +184,19 @@ export interface FileRoutesByTo {
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
+  '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
+  '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/accessoires': typeof AccessoiresRoute
+  '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
@@ -133,13 +207,21 @@ export interface FileRoutesById {
   '/service': typeof ServiceRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
+  '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
+  '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/accessoires'
+    | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
@@ -150,11 +232,19 @@ export interface FileRouteTypes {
     | '/service'
     | '/werkplaats'
     | '/winkelwagen'
+    | '/admin'
     | '/e-crossers/$slug'
+    | '/admin/berichten'
+    | '/admin/bestellingen'
+    | '/admin/blogs'
+    | '/admin/instellingen'
+    | '/admin/producten'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/accessoires'
+    | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
@@ -166,10 +256,18 @@ export interface FileRouteTypes {
     | '/werkplaats'
     | '/winkelwagen'
     | '/e-crossers/$slug'
+    | '/admin/berichten'
+    | '/admin/bestellingen'
+    | '/admin/blogs'
+    | '/admin/instellingen'
+    | '/admin/producten'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/accessoires'
+    | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
@@ -180,12 +278,21 @@ export interface FileRouteTypes {
     | '/service'
     | '/werkplaats'
     | '/winkelwagen'
+    | '/_authenticated/admin'
     | '/e-crossers/$slug'
+    | '/_authenticated/admin/berichten'
+    | '/_authenticated/admin/bestellingen'
+    | '/_authenticated/admin/blogs'
+    | '/_authenticated/admin/instellingen'
+    | '/_authenticated/admin/producten'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AccessoiresRoute: typeof AccessoiresRoute
+  AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
@@ -270,11 +377,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/accessoires': {
       id: '/accessoires'
       path: '/accessoires'
       fullPath: '/accessoires'
       preLoaderRoute: typeof AccessoiresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -291,8 +412,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ECrossersSlugRouteImport
       parentRoute: typeof ECrossersRoute
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/producten': {
+      id: '/_authenticated/admin/producten'
+      path: '/producten'
+      fullPath: '/admin/producten'
+      preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/instellingen': {
+      id: '/_authenticated/admin/instellingen'
+      path: '/instellingen'
+      fullPath: '/admin/instellingen'
+      preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/blogs': {
+      id: '/_authenticated/admin/blogs'
+      path: '/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/bestellingen': {
+      id: '/_authenticated/admin/bestellingen'
+      path: '/bestellingen'
+      fullPath: '/admin/bestellingen'
+      preLoaderRoute: typeof AuthenticatedAdminBestellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/berichten': {
+      id: '/_authenticated/admin/berichten'
+      path: '/berichten'
+      fullPath: '/admin/berichten'
+      preLoaderRoute: typeof AuthenticatedAdminBerichtenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminBerichtenRoute: typeof AuthenticatedAdminBerichtenRoute
+  AuthenticatedAdminBestellingenRoute: typeof AuthenticatedAdminBestellingenRoute
+  AuthenticatedAdminBlogsRoute: typeof AuthenticatedAdminBlogsRoute
+  AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
+  AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminBerichtenRoute: AuthenticatedAdminBerichtenRoute,
+  AuthenticatedAdminBestellingenRoute: AuthenticatedAdminBestellingenRoute,
+  AuthenticatedAdminBlogsRoute: AuthenticatedAdminBlogsRoute,
+  AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
+  AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface ECrossersRouteChildren {
   ECrossersSlugRoute: typeof ECrossersSlugRoute
@@ -308,7 +510,9 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AccessoiresRoute: AccessoiresRoute,
+  AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
@@ -323,3 +527,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
