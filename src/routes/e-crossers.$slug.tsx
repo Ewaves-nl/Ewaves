@@ -1,12 +1,33 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
+// Placeholder no longer needed — direct <img> with hue-rotate filter
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, getProduct, products } from "@/lib/products";
-import { brandImage } from "@/lib/images";
+import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
+
+// Color variants — recoloring is done via CSS hue-rotate so the original
+// product photo stays 100% intact (no AI re-generation).
+type ColorOption = {
+  id: string;
+  label: string;
+  swatch: string; // hex for UI dot
+  hueRotate: number; // degrees, 0 = original red
+  saturate?: number; // multiplier, default 1
+};
+
+const COLOR_OPTIONS: ColorOption[] = [
+  { id: "red", label: "Rood", swatch: "#E63946", hueRotate: 0 },
+  { id: "yellow", label: "Geel", swatch: "#F1C40F", hueRotate: 55 },
+  { id: "green", label: "Groen", swatch: "#27AE60", hueRotate: 110 },
+  { id: "blue", label: "Blauw", swatch: "#2E86DE", hueRotate: 200 },
+  { id: "purple", label: "Paars", swatch: "#8E44AD", hueRotate: 260 },
+];
+
+// Slugs that ship with the recolor swatch picker
+const COLORIZABLE = new Set(["79bike-falcon-pro-l1e"]);
 
 
 export const Route = createFileRoute("/e-crossers/$slug")({
@@ -48,12 +69,17 @@ function ProductDetail() {
   const { add } = useCart();
   const navigate = useNavigate();
   const [notify, setNotify] = useState(false);
+  const [color, setColor] = useState<ColorOption>(COLOR_OPTIONS[0]);
   const related = products
     .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
-  const img = brandImage[product.brand as keyof typeof brandImage];
+  const img = getProductImage(product.slug, product.brand);
+  const canColor = COLORIZABLE.has(product.slug);
+  const filterStyle = canColor
+    ? { filter: `hue-rotate(${color.hueRotate}deg) saturate(${color.saturate ?? 1})` }
+    : undefined;
 
 
   const specs = [
@@ -81,18 +107,41 @@ function ProductDetail() {
 
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
             <div className="lg:col-span-3 space-y-4">
-              <Placeholder
-                aspect="aspect-[4/3]"
-                src={img}
-                alt={product.name}
-                priority
-              />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
+                <img
+                  src={img}
+                  alt={`${product.name}${canColor ? ` — ${color.label.toLowerCase()}` : ""}`}
+                  loading="eager"
+                  decoding="sync"
+                  style={filterStyle}
+                  className="absolute inset-0 size-full object-cover transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]"
+                />
+                {canColor && (
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
+                    Kleur: <span className="text-foreground font-semibold">{color.label}</span>
+                  </div>
+                )}
+              </div>
               <div className="grid grid-cols-3 gap-4">
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
-                <Placeholder aspect="aspect-square" src={img} alt={`${product.name} detail`} />
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border"
+                  >
+                    <img
+                      src={img}
+                      alt={`${product.name} detail`}
+                      loading="lazy"
+                      decoding="async"
+                      style={filterStyle}
+                      className="absolute inset-0 size-full object-cover transition-[filter] duration-500"
+                    />
+                  </div>
+                ))}
               </div>
             </div>
+
+
 
 
             <div className="lg:col-span-2">
@@ -122,6 +171,44 @@ function ProductDetail() {
               <p className="mt-6 text-foreground/70 leading-relaxed">
                 {product.shortDescription}
               </p>
+
+              {canColor && (
+                <div className="mt-8">
+                  <div className="flex items-baseline justify-between mb-3">
+                    <span className="text-xs uppercase tracking-[0.25em] text-foreground/50">
+                      Kleur
+                    </span>
+                    <span className="text-sm text-foreground/80 font-medium">
+                      {color.label}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-3">
+                    {COLOR_OPTIONS.map((c) => {
+                      const active = c.id === color.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          onClick={() => setColor(c)}
+                          aria-label={c.label}
+                          aria-pressed={active}
+                          className={`relative size-11 rounded-full border-2 transition-all ${
+                            active
+                              ? "border-foreground scale-110"
+                              : "border-border hover:border-foreground/60"
+                          }`}
+                          style={{ backgroundColor: c.swatch }}
+                        >
+                          {active && (
+                            <span className="absolute inset-0 rounded-full ring-2 ring-offset-2 ring-offset-background ring-brand" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {soldOut ? (

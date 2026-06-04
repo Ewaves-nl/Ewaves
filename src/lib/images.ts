@@ -10,6 +10,7 @@ import ventus from "@/assets/bike-ventus.jpg";
 import stark from "@/assets/bike-stark.jpg";
 import accessoires from "@/assets/accessoires.jpg";
 import onderdelen from "@/assets/onderdelen.jpg";
+import falconPro from "@/assets/79bike-falcon-pro.png.asset.json";
 import type { Brand } from "./products";
 
 export const images = {
@@ -29,3 +30,12 @@ export const brandImage: Record<Brand, string> = {
   Ventus: ventus,
   Stark: stark,
 };
+
+// Per-product overrides (real product photography)
+export const productImage: Record<string, string> = {
+  "79bike-falcon-pro-l1e": falconPro.url,
+};
+
+export function getProductImage(slug: string, brand: Brand): string {
+  return productImage[slug] ?? brandImage[brand];
+}
