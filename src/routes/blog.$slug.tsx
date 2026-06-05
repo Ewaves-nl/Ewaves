@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import DOMPurify from "dompurify";
 import { Layout } from "@/components/site/Layout";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -41,7 +42,7 @@ function BlogPost() {
         {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
         <div
           className="prose prose-invert mt-8 max-w-none text-foreground/80 leading-relaxed whitespace-pre-wrap"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content ?? "") }}
         />
       </article>
     </Layout>
