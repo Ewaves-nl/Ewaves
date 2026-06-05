@@ -123,7 +123,7 @@ function ProductDetail() {
                   alt={`${product.name}${canColor ? ` — ${color.label.toLowerCase()}` : ""}`}
                   loading="eager"
                   decoding="sync"
-                  style={filterStyle}
+
                   className={`absolute inset-0 size-full ${canColor ? "object-contain p-6" : "object-cover"} transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]`}
                 />
                 {canColor && (
