@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
-import { brands, categories, products } from "@/lib/products";
+import { brands, categories, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
 
