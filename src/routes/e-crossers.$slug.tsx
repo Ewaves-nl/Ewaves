@@ -88,11 +88,8 @@ function ProductDetail() {
 
   const soldOut = product.status === "sold-out";
   const fallbackImg = getProductImage(product.slug, product.brand);
-  const img = product.imageUrl || fallbackImg;
   const canColor = COLORIZABLE.has(product.slug);
-  const filterStyle = canColor
-    ? { filter: `hue-rotate(${color.hueRotate}deg) saturate(${color.saturate ?? 1})` }
-    : undefined;
+  const img = canColor ? color.image : (product.imageUrl || fallbackImg);
 
 
   const specs = [
