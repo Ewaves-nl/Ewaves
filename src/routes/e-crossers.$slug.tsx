@@ -80,7 +80,7 @@ function ProductDetail() {
     ...(product.weight ? [["Gewicht", product.weight] as [string, string]] : []),
     ...(product.battery ? [["Accu", product.battery] as [string, string]] : []),
   ];
-  const extraSpecs: [string, string][] = (product.specs ?? []).map((s) => [s.label, s.value]);
+  const extraSpecs: [string, string][] = (product.specs ?? []).map((s: { label: string; value: string }) => [s.label, s.value]);
   const specs = useMemo(() => [...baseSpecs, ...extraSpecs], [product]);
 
   return (
