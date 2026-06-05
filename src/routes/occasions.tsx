@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
-import { products } from "@/lib/products";
+import { useDbProducts } from "@/lib/products";
 
 export const Route = createFileRoute("/occasions")({
   head: () => ({
@@ -19,7 +19,8 @@ export const Route = createFileRoute("/occasions")({
 
 function Occasions() {
   // Toon uitverkochte modellen als illustratief occasion-aanbod (placeholder)
-  const items = products.filter((p) => p.status === "sold-out").slice(0, 6);
+  const all = useDbProducts() ?? [];
+  const items = all.filter((p) => p.status === "sold-out").slice(0, 12);
 
   return (
     <Layout>

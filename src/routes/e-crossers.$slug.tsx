@@ -1,43 +1,23 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
-// Placeholder no longer needed — direct <img> with hue-rotate filter
 import { ProductCard } from "@/components/site/ProductCard";
-import { formatPrice, getProduct, products as staticProducts, mapDbProduct, useDbProducts, type Product } from "@/lib/products";
+import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
-import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
-
-import falconPurpleBlack from "@/assets/falcon-purple-black.png.asset.json";
-import falconPurpleWhite from "@/assets/falcon-purple-white.png.asset.json";
-import falconRedBlack from "@/assets/falcon-red-black.png.asset.json";
-import falconYellowBlack from "@/assets/falcon-yellow-black.png.asset.json";
-
-// Color variants — real product photography per colorway (white background removed).
-type ColorOption = {
-  id: string;
-  label: string;
-  swatch: string; // hex for UI dot
-  image: string;
-};
-
-const COLOR_OPTIONS: ColorOption[] = [
-  { id: "red-black", label: "Rood / Zwart", swatch: "#E63946", image: falconRedBlack.url },
-  { id: "yellow-black", label: "Geel / Zwart", swatch: "#F1C40F", image: falconYellowBlack.url },
-  { id: "purple-black", label: "Paars / Zwart", swatch: "#7B3FA0", image: falconPurpleBlack.url },
-  { id: "purple-white", label: "Paars / Wit", swatch: "#B49CD8", image: falconPurpleWhite.url },
-];
-
-// Slugs that ship with the per-color image picker
-const COLORIZABLE = new Set(["79bike-falcon-pro-l1e"]);
-
+import { ShieldCheck, Truck, Wrench } from "lucide-react";
 
 export const Route = createFileRoute("/e-crossers/$slug")({
-  loader: ({ params }) => {
-    const product = getProduct(params.slug);
-    if (!product) throw notFound();
-    return { product };
+  loader: async ({ params }) => {
+    const { data } = await supabase
+      .from("products")
+      .select("*")
+      .eq("slug", params.slug)
+      .eq("is_visible", true)
+      .maybeSingle();
+    if (!data) throw notFound();
+    return { product: mapDbProduct(data) };
   },
   head: ({ loaderData }) => ({
     meta: loaderData
@@ -46,6 +26,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
           { name: "description", content: loaderData.product.shortDescription },
           { property: "og:title", content: `${loaderData.product.name} — EWaves` },
           { property: "og:description", content: loaderData.product.shortDescription },
+          ...(loaderData.product.imageUrl ? [{ property: "og:image", content: loaderData.product.imageUrl }] : []),
         ]
       : [],
   }),
@@ -68,40 +49,39 @@ export const Route = createFileRoute("/e-crossers/$slug")({
 });
 
 function ProductDetail() {
-  const { product: initialProduct } = Route.useLoaderData();
-  const [product, setProduct] = useState<Product>(initialProduct);
+  const { product } = Route.useLoaderData();
   const dbList = useDbProducts();
   const { add } = useCart();
   const navigate = useNavigate();
   const [notify, setNotify] = useState(false);
-  const [color, setColor] = useState<ColorOption>(COLOR_OPTIONS[0]);
 
-  useEffect(() => {
-    supabase.from("products").select("*").eq("slug", initialProduct.slug).eq("is_visible", true).maybeSingle()
-      .then(({ data }) => { if (data) setProduct(mapDbProduct(data)); });
-  }, [initialProduct.slug]);
+  const colors: ColorVariant[] = product.colors ?? [];
+  const [color, setColor] = useState<ColorVariant | null>(colors[0] ?? null);
+  useEffect(() => { setColor(colors[0] ?? null); }, [product.slug]);
 
-  const productsList = dbList ?? staticProducts;
+  const productsList = dbList ?? [];
   const related = productsList
     .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
     .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
   const fallbackImg = getProductImage(product.slug, product.brand);
-  const canColor = COLORIZABLE.has(product.slug);
-  const img = canColor ? color.image : (product.imageUrl || fallbackImg);
+  const hasColors = colors.length > 0;
+  const heroImg = (hasColors && color?.image) || product.imageUrl || fallbackImg;
+  const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [heroImg, heroImg, heroImg].slice(0, 3);
 
-
-  const specs = [
-    ["Merk", product.brand],
+  const baseSpecs: [string, string][] = [
+    ["Merk", String(product.brand)],
     ["Categorie", product.category],
-    ["Type", product.street ?? "—"],
-    ["Vermogen", product.power ?? "—"],
-    ["Topsnelheid", product.topSpeed ?? "—"],
-    ["Actieradius", product.range ?? "—"],
-    ["Gewicht", product.weight ?? "—"],
-    ["Accu", product.battery ?? "—"],
-  ] as const;
+    ...(product.street ? [["Type", String(product.street)] as [string, string]] : []),
+    ...(product.power ? [["Vermogen", product.power] as [string, string]] : []),
+    ...(product.topSpeed ? [["Topsnelheid", product.topSpeed] as [string, string]] : []),
+    ...(product.range ? [["Actieradius", product.range] as [string, string]] : []),
+    ...(product.weight ? [["Gewicht", product.weight] as [string, string]] : []),
+    ...(product.battery ? [["Accu", product.battery] as [string, string]] : []),
+  ];
+  const extraSpecs: [string, string][] = (product.specs ?? []).map((s: { label: string; value: string }) => [s.label, s.value]);
+  const specs = useMemo(() => [...baseSpecs, ...extraSpecs], [product]);
 
   return (
     <Layout>
@@ -119,40 +99,29 @@ function ProductDetail() {
             <div className="lg:col-span-3 space-y-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
                 <img
-                  src={img}
-                  alt={`${product.name}${canColor ? ` — ${color.label.toLowerCase()}` : ""}`}
+                  src={heroImg}
+                  alt={`${product.name}${hasColors && color ? ` — ${color.label.toLowerCase()}` : ""}`}
                   loading="eager"
                   decoding="sync"
-
-                  className={`absolute inset-0 size-full ${canColor ? "object-contain p-6" : "object-cover"} transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]`}
+                  className={`absolute inset-0 size-full ${hasColors ? "object-contain p-6" : "object-cover"} transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]`}
                 />
-                {canColor && (
+                {hasColors && color && (
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
                     Kleur: <span className="text-foreground font-semibold">{color.label}</span>
                   </div>
                 )}
               </div>
-              <div className="grid grid-cols-3 gap-4">
-                {[0, 1, 2].map((i) => (
-                  <div
-                    key={i}
-                    className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border"
-                  >
-                    <img
-                      src={img}
-                      alt={`${product.name} detail`}
-                      loading="lazy"
-                      decoding="async"
-
-                      className={`absolute inset-0 size-full ${canColor ? "object-contain p-3" : "object-cover"} transition-[filter] duration-500`}
-                    />
-                  </div>
-                ))}
-              </div>
+              {gallery.length > 0 && (
+                <div className="grid grid-cols-3 gap-4">
+                  {gallery.slice(0, 3).map((src: string, i: number) => (
+                    <div key={i} className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border">
+                      <img src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
+                        className={`absolute inset-0 size-full ${hasColors ? "object-contain p-3" : "object-cover"}`} />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-
-
-
 
             <div className="lg:col-span-2">
               <div className="text-xs uppercase tracking-[0.2em] text-brand mb-3">
@@ -182,43 +151,32 @@ function ProductDetail() {
                 {product.shortDescription}
               </p>
 
-              {canColor && (
+              {hasColors && color && (
                 <div className="mt-8">
                   <div className="flex items-baseline justify-between mb-3">
-                    <span className="text-xs uppercase tracking-[0.25em] text-foreground/50">
-                      Kleur
-                    </span>
-                    <span className="text-sm text-foreground/80 font-medium">
-                      {color.label}
-                    </span>
+                    <span className="text-xs uppercase tracking-[0.25em] text-foreground/50">Kleur</span>
+                    <span className="text-sm text-foreground/80 font-medium">{color.label}</span>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    {COLOR_OPTIONS.map((c) => {
+                    {colors.map((c) => {
                       const active = c.id === color.id;
                       return (
                         <button
-                          key={c.id}
+                          key={c.id || c.label}
                           type="button"
                           onClick={() => setColor(c)}
                           aria-label={c.label}
                           aria-pressed={active}
-                          className={`relative size-11 rounded-full border-2 transition-all ${
-                            active
-                              ? "border-foreground scale-110"
-                              : "border-border hover:border-foreground/60"
-                          }`}
+                          className={`relative size-11 rounded-full border-2 transition-all ${active ? "border-foreground scale-110" : "border-border hover:border-foreground/60"}`}
                           style={{ backgroundColor: c.swatch }}
                         >
-                          {active && (
-                            <span className="absolute inset-0 rounded-full ring-2 ring-offset-2 ring-offset-background ring-brand" />
-                          )}
+                          {active && <span className="absolute inset-0 rounded-full ring-2 ring-offset-2 ring-offset-background ring-brand" />}
                         </button>
                       );
                     })}
                   </div>
                 </div>
               )}
-
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {soldOut ? (
@@ -229,10 +187,7 @@ function ProductDetail() {
                     >
                       {notify ? "Bedankt — we mailen je ✓" : "Houd mij op de hoogte"}
                     </button>
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium"
-                    >
+                    <Link to="/contact" className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium">
                       Vraag beschikbaarheid
                     </Link>
                   </>
@@ -244,16 +199,12 @@ function ProductDetail() {
                     >
                       In winkelwagen
                     </button>
-                    <Link
-                      to="/contact"
-                      className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium"
-                    >
+                    <Link to="/contact" className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium">
                       Plan proefrit
                     </Link>
                   </>
                 )}
               </div>
-
 
               <ul className="mt-8 space-y-3 text-sm">
                 {[
@@ -275,11 +226,20 @@ function ProductDetail() {
         </div>
       </section>
 
+      {product.longDescription && (
+        <section className="py-16 lg:py-20 bg-background border-b border-border">
+          <div className="mx-auto max-w-4xl px-6 lg:px-10">
+            <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-6">Over dit model</h2>
+            <div className="prose prose-invert max-w-none text-foreground/80 leading-relaxed whitespace-pre-line">
+              {product.longDescription}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="py-20 lg:py-24 bg-surface border-b border-border">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">
-            Specificaties
-          </h2>
+          <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">Specificaties</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
             {specs.map(([k, v]) => (
               <div key={k} className="bg-background p-6">
@@ -291,26 +251,19 @@ function ProductDetail() {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-            <h2 className="font-display text-2xl lg:text-3xl font-semibold">
-              Gerelateerde modellen
-            </h2>
-            <Link to="/e-crossers" className="text-sm text-foreground/70 hover:text-brand">
-              Alle modellen →
-            </Link>
+      {related.length > 0 && (
+        <section className="py-20 lg:py-24 bg-background">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+              <h2 className="font-display text-2xl lg:text-3xl font-semibold">Gerelateerde modellen</h2>
+              <Link to="/e-crossers" className="text-sm text-foreground/70 hover:text-brand">Alle modellen →</Link>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {related.map((p) => <ProductCard key={p.slug} product={p} />)}
+            </div>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {related.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
     </Layout>
   );
 }
-
-// Suppress unused import warning
-void Check;

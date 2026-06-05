@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
-import { brands, categories, products } from "@/lib/products";
+import { brands, categories, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
 
@@ -36,16 +36,20 @@ export const Route = createFileRoute("/")({
 const featured = ["79bike-falcon-pro-l1e", "e-ride-pro-sr", "altis-sigma"];
 
 function Home() {
+  const products = useDbProducts() ?? [];
   const featuredProducts = featured
     .map((s) => products.find((p) => p.slug === s)!)
     .filter(Boolean);
+  // Fallback: if none of the featured slugs are in DB yet, show the first 3 visible products
+  const showcase = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
 
   return (
     <Layout>
       <Hero />
       <BrandsSection />
-      <CategoriesSection />
-      <FeaturedSection products={featuredProducts} />
+      <CategoriesSection products={products} />
+      <FeaturedSection products={showcase} />
+
       <ShopSection />
       <ServiceSection />
       <AboutSection />
@@ -165,7 +169,7 @@ function BrandsSection() {
   );
 }
 
-function CategoriesSection() {
+function CategoriesSection({ products }: { products: import("@/lib/products").Product[] }) {
   return (
     <section className="py-24 lg:py-32 bg-surface">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -212,7 +216,7 @@ function CategoriesSection() {
   );
 }
 
-function FeaturedSection({ products }: { products: typeof import("@/lib/products").products }) {
+function FeaturedSection({ products }: { products: import("@/lib/products").Product[] }) {
   return (
     <section className="py-24 lg:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">

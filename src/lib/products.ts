@@ -2,16 +2,19 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
+export type SpecRow = { label: string; value: string };
+export type ColorVariant = { id: string; label: string; swatch: string; image: string };
+
 export type Product = {
   slug: string;
   name: string;
-  brand: Brand;
+  brand: Brand | string;
   price: number;
   oldPrice?: number;
   status: "available" | "sold-out" | "sale" | "deal";
   badge?: string;
   category: "instap" | "gevorderd" | "high-end";
-  street?: "L1e" | "L3e" | "offroad";
+  street?: "L1e" | "L3e" | "offroad" | string;
   power?: string;
   topSpeed?: string;
   range?: string;
@@ -20,6 +23,9 @@ export type Product = {
   shortDescription: string;
   longDescription?: string;
   imageUrl?: string;
+  gallery?: string[];
+  specs?: SpecRow[];
+  colors?: ColorVariant[];
   stock?: number;
 };
 
@@ -42,6 +48,9 @@ export function mapDbProduct(row: any): Product {
     shortDescription: row.short_description ?? "",
     longDescription: row.long_description ?? undefined,
     imageUrl: row.image_url ?? undefined,
+    gallery: Array.isArray(row.gallery) ? row.gallery : [],
+    specs: Array.isArray(row.specs) ? row.specs : [],
+    colors: Array.isArray(row.colors) ? row.colors : [],
     stock: row.stock ?? 0,
   };
 }

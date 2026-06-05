@@ -146,6 +146,7 @@ export type Database = {
           battery: string | null
           brand: string
           category: string
+          colors: Json
           created_at: string
           gallery: Json
           id: string
@@ -161,6 +162,7 @@ export type Database = {
           short_description: string | null
           slug: string
           sort_order: number
+          specs: Json
           status: string
           stock: number
           street: string | null
@@ -173,6 +175,7 @@ export type Database = {
           battery?: string | null
           brand: string
           category: string
+          colors?: Json
           created_at?: string
           gallery?: Json
           id?: string
@@ -188,6 +191,7 @@ export type Database = {
           short_description?: string | null
           slug: string
           sort_order?: number
+          specs?: Json
           status?: string
           stock?: number
           street?: string | null
@@ -200,6 +204,7 @@ export type Database = {
           battery?: string | null
           brand?: string
           category?: string
+          colors?: Json
           created_at?: string
           gallery?: Json
           id?: string
@@ -215,6 +220,7 @@ export type Database = {
           short_description?: string | null
           slug?: string
           sort_order?: number
+          specs?: Json
           status?: string
           stock?: number
           street?: string | null

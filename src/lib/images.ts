@@ -36,6 +36,6 @@ export const productImage: Record<string, string> = {
   "79bike-falcon-pro-l1e": falconPro.url,
 };
 
-export function getProductImage(slug: string, brand: Brand): string {
-  return productImage[slug] ?? brandImage[brand];
+export function getProductImage(slug: string, brand: Brand | string): string {
+  return productImage[slug] ?? brandImage[brand as Brand] ?? "";
 }
