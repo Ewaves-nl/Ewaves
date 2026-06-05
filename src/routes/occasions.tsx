@@ -20,7 +20,7 @@ export const Route = createFileRoute("/occasions")({
 function Occasions() {
   // Toon uitverkochte modellen als illustratief occasion-aanbod (placeholder)
   const all = useDbProducts() ?? [];
-  const items = all.filter((p) => p.product_type === "occasion" || p.status === "sold-out").slice(0, 12);
+  const items = all.filter((p) => p.status === "sold-out").slice(0, 12);
 
   return (
     <Layout>
