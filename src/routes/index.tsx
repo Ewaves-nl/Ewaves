@@ -169,7 +169,7 @@ function BrandsSection() {
   );
 }
 
-function CategoriesSection() {
+function CategoriesSection({ products }: { products: import("@/lib/products").Product[] }) {
   return (
     <section className="py-24 lg:py-32 bg-surface">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
