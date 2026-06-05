@@ -47,8 +47,9 @@ function Home() {
     <Layout>
       <Hero />
       <BrandsSection />
-      <CategoriesSection />
-      <FeaturedSection products={featuredProducts} />
+      <CategoriesSection products={products} />
+      <FeaturedSection products={showcase} />
+
       <ShopSection />
       <ServiceSection />
       <AboutSection />
