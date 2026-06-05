@@ -40,7 +40,7 @@ function ECrossersOverview() {
   const [brand, setBrand] = useState<string | undefined>(search.brand);
   const [query, setQuery] = useState("");
   const dbProducts = useDbProducts();
-  const products = dbProducts ?? staticProducts;
+  const products = dbProducts ?? [];
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
