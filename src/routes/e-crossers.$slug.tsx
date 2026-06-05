@@ -9,25 +9,27 @@ import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { Check, ShieldCheck, Truck, Wrench } from "lucide-react";
 
-// Color variants — recoloring is done via CSS hue-rotate so the original
-// product photo stays 100% intact (no AI re-generation).
+import falconPurpleBlack from "@/assets/falcon-purple-black.png.asset.json";
+import falconPurpleWhite from "@/assets/falcon-purple-white.png.asset.json";
+import falconRedBlack from "@/assets/falcon-red-black.png.asset.json";
+import falconYellowBlack from "@/assets/falcon-yellow-black.png.asset.json";
+
+// Color variants — real product photography per colorway (white background removed).
 type ColorOption = {
   id: string;
   label: string;
   swatch: string; // hex for UI dot
-  hueRotate: number; // degrees, 0 = original red
-  saturate?: number; // multiplier, default 1
+  image: string;
 };
 
 const COLOR_OPTIONS: ColorOption[] = [
-  { id: "red", label: "Rood", swatch: "#E63946", hueRotate: 0 },
-  { id: "yellow", label: "Geel", swatch: "#F1C40F", hueRotate: 55 },
-  { id: "green", label: "Groen", swatch: "#27AE60", hueRotate: 110 },
-  { id: "blue", label: "Blauw", swatch: "#2E86DE", hueRotate: 200 },
-  { id: "purple", label: "Paars", swatch: "#8E44AD", hueRotate: 260 },
+  { id: "red-black", label: "Rood / Zwart", swatch: "#E63946", image: falconRedBlack.url },
+  { id: "yellow-black", label: "Geel / Zwart", swatch: "#F1C40F", image: falconYellowBlack.url },
+  { id: "purple-black", label: "Paars / Zwart", swatch: "#7B3FA0", image: falconPurpleBlack.url },
+  { id: "purple-white", label: "Paars / Wit", swatch: "#B49CD8", image: falconPurpleWhite.url },
 ];
 
-// Slugs that ship with the recolor swatch picker
+// Slugs that ship with the per-color image picker
 const COLORIZABLE = new Set(["79bike-falcon-pro-l1e"]);
 
 
