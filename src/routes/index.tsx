@@ -216,7 +216,7 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
   );
 }
 
-function FeaturedSection({ products }: { products: typeof import("@/lib/products").products }) {
+function FeaturedSection({ products }: { products: import("@/lib/products").Product[] }) {
   return (
     <section className="py-24 lg:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
