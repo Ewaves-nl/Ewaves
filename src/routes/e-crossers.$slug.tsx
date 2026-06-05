@@ -143,7 +143,7 @@ function ProductDetail() {
                       alt={`${product.name} detail`}
                       loading="lazy"
                       decoding="async"
-                      style={filterStyle}
+
                       className={`absolute inset-0 size-full ${canColor ? "object-contain p-3" : "object-cover"} transition-[filter] duration-500`}
                     />
                   </div>
