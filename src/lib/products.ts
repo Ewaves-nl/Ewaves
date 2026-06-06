@@ -50,7 +50,7 @@ export function mapDbProduct(row: any): Product {
     imageUrl: row.image_url ?? undefined,
     gallery: Array.isArray(row.gallery) ? row.gallery : [],
     specs: Array.isArray(row.specs) ? row.specs : [],
-    colors: Array.isArray(row.colors) ? row.colors : [],
+    colors: Array.isArray(row.colors) ? row.colors.map((c: any) => ({ ...c, images: Array.isArray(c.images) ? c.images : (c.image ? [c.image] : []) })) : [],
     stock: row.stock ?? 0,
   };
 }
