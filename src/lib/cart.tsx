@@ -1,14 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { products, type Product } from "./products";
 
-export type CartItem = { slug: string; qty: number };
+export type CartOptions = {
+  colorId?: string;
+  colorLabel?: string;
+  withPlate?: boolean;
+  fulfillment?: "deliver" | "pickup";
+};
+export type CartItem = { slug: string; qty: number; options?: CartOptions };
 
 type CartCtx = {
   items: CartItem[];
   detailed: (CartItem & { product: Product })[];
   count: number;
   total: number;
-  add: (slug: string, qty?: number) => void;
+  add: (slug: string, qty?: number, options?: CartOptions) => void;
   remove: (slug: string) => void;
   setQty: (slug: string, qty: number) => void;
   clear: () => void;
@@ -31,11 +37,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch {/* ignore */}
   }, [items]);
 
-  const add = useCallback((slug: string, qty = 1) => {
+  const add = useCallback((slug: string, qty = 1, options?: CartOptions) => {
     setItems((prev) => {
       const ex = prev.find((i) => i.slug === slug);
-      if (ex) return prev.map((i) => i.slug === slug ? { ...i, qty: i.qty + qty } : i);
-      return [...prev, { slug, qty }];
+      if (ex) return prev.map((i) => i.slug === slug ? { ...i, qty: i.qty + qty, options: options ?? i.options } : i);
+      return [...prev, { slug, qty, options }];
     });
   }, []);
   const remove = useCallback((slug: string) => setItems((p) => p.filter((i) => i.slug !== slug)), []);
