@@ -109,6 +109,7 @@ export function Footer() {
                   <li key={l.to + l.label}>
                     <Link
                       to={l.to}
+                      search={l.search as never}
                       className="text-foreground/80 hover:text-brand transition-colors"
                     >
                       {l.label}
