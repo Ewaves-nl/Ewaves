@@ -4,6 +4,7 @@ import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
+import instapImg from "@/assets/instap-falcon.png.asset.json";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
@@ -169,7 +170,8 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
         <div className="grid md:grid-cols-3 gap-6">
           {categories.map((c, idx) => {
             const count = products.filter((p) => p.category === c.id).length;
-            const catImg = [brandImage["Sur-Ron"], brandImage["Talaria"], brandImage["Stark"]][idx];
+            const catImg = [instapImg.url, brandImage["Talaria"], brandImage["Stark"]][idx];
+            const isInstap = idx === 0;
             return (
               <Link
                 key={c.id}
@@ -177,7 +179,7 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
                 search={{ cat: c.id } as never}
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
               >
-                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} />
+                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} imageClassName={isInstap ? "object-contain p-4" : "object-cover"} />
                 <div className="p-7">
                   <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">
                     {c.power}
