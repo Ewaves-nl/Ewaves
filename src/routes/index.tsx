@@ -4,7 +4,14 @@ import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
+import { useSiteContent } from "@/lib/site-content";
+import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
+
+function Icon({ name, className }: { name: string; className?: string }) {
+  const C = (Icons as any)[name] ?? Icons.Star;
+  return <C className={className} />;
+}
 
 
 export const Route = createFileRoute("/")({
@@ -60,64 +67,42 @@ function Home() {
 
 
 function Hero() {
+  const { hero, usps } = useSiteContent();
   return (
     <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-background">
-      <img
-        src={images.hero}
-        alt="Premium elektrische crossmotor"
-        className="absolute inset-0 size-full object-cover"
-        fetchPriority="high"
-      />
+      <img src={images.hero} alt="Premium elektrische crossmotor" className="absolute inset-0 size-full object-cover" fetchPriority="high" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background/40" />
       <div className="absolute inset-0 grid-bg opacity-20 mask-fade-b" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
 
-
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-24 pt-40 w-full">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-3 py-1 text-xs uppercase tracking-[0.2em] text-foreground/70 mb-8 animate-fade-up">
           <span className="size-1.5 rounded-full bg-brand animate-pulse-glow" />
-          Elektrische crossmotoren · Heemstede
+          {hero.eyebrow}
         </div>
 
         <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl font-semibold leading-[0.95] tracking-tight text-balance max-w-5xl animate-fade-up">
-          Elektrisch crossen,{" "}
-          <span className="text-brand text-glow-brand">zonder concessies</span>.
+          {hero.title_main}{" "}
+          <span className="text-brand text-glow-brand">{hero.title_accent}</span>.
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg text-foreground/70 leading-relaxed animate-fade-up">
-          Sur-Ron, Talaria, E-Ride Pro en meer. Wij verkopen, leveren en
-          onderhouden — uit eigen voorraad, met garantie en eigen werkplaats.
-        </p>
+        <p className="mt-8 max-w-2xl text-lg text-foreground/70 leading-relaxed animate-fade-up">{hero.subtitle}</p>
 
         <div className="mt-10 flex flex-wrap gap-4 animate-fade-up">
-          <Link
-            to="/e-crossers"
-            className="group inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-          >
-            Bekijk motoren
+          <a href={hero.primary_cta_to} className="group inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+            {hero.primary_cta_label}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 h-14 px-8 rounded-full border border-border bg-surface/40 backdrop-blur hover:bg-surface/80 transition font-medium"
-          >
-            Contact opnemen
-          </Link>
+          </a>
+          <a href={hero.secondary_cta_to} className="inline-flex items-center gap-2 h-14 px-8 rounded-full border border-border bg-surface/40 backdrop-blur hover:bg-surface/80 transition font-medium">
+            {hero.secondary_cta_label}
+          </a>
         </div>
 
         <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl text-sm">
-          {[
-            { icon: Truck, label: "Bezorging NL · BE · DE" },
-            { icon: Shield, label: "Garantie op nieuwe modellen" },
-            { icon: Wrench, label: "Eigen werkplaats" },
-            { icon: MapPin, label: "Showroom op afspraak" },
-          ].map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-surface/40 backdrop-blur px-4 py-3"
-            >
-              <Icon className="size-4 text-brand shrink-0" />
-              <span className="text-foreground/80">{label}</span>
+          {usps.map((u) => (
+            <div key={u.label} className="flex items-center gap-3 rounded-2xl border border-border bg-surface/40 backdrop-blur px-4 py-3">
+              <Icon name={u.icon} className="size-4 text-brand shrink-0" />
+              <span className="text-foreground/80">{u.label}</span>
             </div>
           ))}
         </div>

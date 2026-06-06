@@ -27,8 +27,15 @@ import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
+import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
+import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
+import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
+import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authenticated/admin.kortingen'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
+import { Route as AuthenticatedAdminInhoudRouteImport } from './routes/_authenticated/admin.inhoud'
+import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
 import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
 import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
 import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
@@ -122,10 +129,38 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminReviewsRoute =
+  AuthenticatedAdminReviewsRouteImport.update({
+    id: '/reviews',
+    path: '/reviews',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminProductenRoute =
   AuthenticatedAdminProductenRouteImport.update({
     id: '/producten',
     path: '/producten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNavigatieRoute =
+  AuthenticatedAdminNavigatieRouteImport.update({
+    id: '/navigatie',
+    path: '/navigatie',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminKortingenRoute =
+  AuthenticatedAdminKortingenRouteImport.update({
+    id: '/kortingen',
+    path: '/kortingen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminInstellingenRoute =
@@ -134,6 +169,17 @@ const AuthenticatedAdminInstellingenRoute =
     path: '/instellingen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminInhoudRoute =
+  AuthenticatedAdminInhoudRouteImport.update({
+    id: '/inhoud',
+    path: '/inhoud',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFaqsRoute = AuthenticatedAdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
   id: '/blogs',
   path: '/blogs',
@@ -172,8 +218,15 @@ export interface FileRoutesByFullPath {
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
+  '/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -195,8 +248,15 @@ export interface FileRoutesByTo {
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
+  '/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
+  '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
+  '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -221,8 +281,15 @@ export interface FileRoutesById {
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/_authenticated/admin/faqs': typeof AuthenticatedAdminFaqsRoute
+  '/_authenticated/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
+  '/_authenticated/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
+  '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/_authenticated/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
+  '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
+  '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -247,8 +314,15 @@ export interface FileRouteTypes {
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
+    | '/admin/faqs'
+    | '/admin/inhoud'
     | '/admin/instellingen'
+    | '/admin/kortingen'
+    | '/admin/media'
+    | '/admin/navigatie'
     | '/admin/producten'
+    | '/admin/reviews'
+    | '/admin/seo'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -270,8 +344,15 @@ export interface FileRouteTypes {
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
+    | '/admin/faqs'
+    | '/admin/inhoud'
     | '/admin/instellingen'
+    | '/admin/kortingen'
+    | '/admin/media'
+    | '/admin/navigatie'
     | '/admin/producten'
+    | '/admin/reviews'
+    | '/admin/seo'
     | '/admin'
   id:
     | '__root__'
@@ -295,8 +376,15 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/berichten'
     | '/_authenticated/admin/bestellingen'
     | '/_authenticated/admin/blogs'
+    | '/_authenticated/admin/faqs'
+    | '/_authenticated/admin/inhoud'
     | '/_authenticated/admin/instellingen'
+    | '/_authenticated/admin/kortingen'
+    | '/_authenticated/admin/media'
+    | '/_authenticated/admin/navigatie'
     | '/_authenticated/admin/producten'
+    | '/_authenticated/admin/reviews'
+    | '/_authenticated/admin/seo'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -445,6 +533,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/seo': {
+      id: '/_authenticated/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/reviews': {
+      id: '/_authenticated/admin/reviews'
+      path: '/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/producten': {
       id: '/_authenticated/admin/producten'
       path: '/producten'
@@ -452,11 +554,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/navigatie': {
+      id: '/_authenticated/admin/navigatie'
+      path: '/navigatie'
+      fullPath: '/admin/navigatie'
+      preLoaderRoute: typeof AuthenticatedAdminNavigatieRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/media': {
+      id: '/_authenticated/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/kortingen': {
+      id: '/_authenticated/admin/kortingen'
+      path: '/kortingen'
+      fullPath: '/admin/kortingen'
+      preLoaderRoute: typeof AuthenticatedAdminKortingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/instellingen': {
       id: '/_authenticated/admin/instellingen'
       path: '/instellingen'
       fullPath: '/admin/instellingen'
       preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/inhoud': {
+      id: '/_authenticated/admin/inhoud'
+      path: '/inhoud'
+      fullPath: '/admin/inhoud'
+      preLoaderRoute: typeof AuthenticatedAdminInhoudRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/faqs': {
+      id: '/_authenticated/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AuthenticatedAdminFaqsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/blogs': {
@@ -487,8 +624,15 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminBerichtenRoute: typeof AuthenticatedAdminBerichtenRoute
   AuthenticatedAdminBestellingenRoute: typeof AuthenticatedAdminBestellingenRoute
   AuthenticatedAdminBlogsRoute: typeof AuthenticatedAdminBlogsRoute
+  AuthenticatedAdminFaqsRoute: typeof AuthenticatedAdminFaqsRoute
+  AuthenticatedAdminInhoudRoute: typeof AuthenticatedAdminInhoudRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
+  AuthenticatedAdminKortingenRoute: typeof AuthenticatedAdminKortingenRoute
+  AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
+  AuthenticatedAdminNavigatieRoute: typeof AuthenticatedAdminNavigatieRoute
   AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
+  AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
+  AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -496,8 +640,15 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminBerichtenRoute: AuthenticatedAdminBerichtenRoute,
   AuthenticatedAdminBestellingenRoute: AuthenticatedAdminBestellingenRoute,
   AuthenticatedAdminBlogsRoute: AuthenticatedAdminBlogsRoute,
+  AuthenticatedAdminFaqsRoute: AuthenticatedAdminFaqsRoute,
+  AuthenticatedAdminInhoudRoute: AuthenticatedAdminInhoudRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
+  AuthenticatedAdminKortingenRoute: AuthenticatedAdminKortingenRoute,
+  AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
+  AuthenticatedAdminNavigatieRoute: AuthenticatedAdminNavigatieRoute,
   AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
+  AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
+  AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 

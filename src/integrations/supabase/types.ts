@@ -83,6 +83,123 @@ export type Database = {
         }
         Relationships: []
       }
+      discount_codes: {
+        Row: {
+          code: string
+          created_at: string
+          description: string | null
+          discount_type: string
+          discount_value: number
+          id: string
+          is_active: boolean
+          max_uses: number | null
+          minimum_order: number
+          updated_at: string
+          uses: number
+          valid_from: string | null
+          valid_until: string | null
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          minimum_order?: number
+          updated_at?: string
+          uses?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          id?: string
+          is_active?: boolean
+          max_uses?: number | null
+          minimum_order?: number
+          updated_at?: string
+          uses?: number
+          valid_from?: string | null
+          valid_until?: string | null
+        }
+        Relationships: []
+      }
+      faqs: {
+        Row: {
+          answer: string
+          category: string
+          created_at: string
+          id: string
+          is_visible: boolean
+          question: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          answer: string
+          category?: string
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          question: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          answer?: string
+          category?: string
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          question?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      media_assets: {
+        Row: {
+          alt_text: string | null
+          created_at: string
+          folder: string
+          id: string
+          mime_type: string | null
+          name: string
+          size_bytes: number | null
+          storage_path: string | null
+          url: string
+        }
+        Insert: {
+          alt_text?: string | null
+          created_at?: string
+          folder?: string
+          id?: string
+          mime_type?: string | null
+          name: string
+          size_bytes?: number | null
+          storage_path?: string | null
+          url: string
+        }
+        Update: {
+          alt_text?: string | null
+          created_at?: string
+          folder?: string
+          id?: string
+          mime_type?: string | null
+          name?: string
+          size_bytes?: number | null
+          storage_path?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           billing_address: string
@@ -257,6 +374,7 @@ export type Database = {
           banner_enabled: boolean
           banner_link: string | null
           banner_text: string | null
+          content: Json
           id: number
           updated_at: string
         }
@@ -265,6 +383,7 @@ export type Database = {
           banner_enabled?: boolean
           banner_link?: string | null
           banner_text?: string | null
+          content?: Json
           id?: number
           updated_at?: string
         }
@@ -273,7 +392,50 @@ export type Database = {
           banner_enabled?: boolean
           banner_link?: string | null
           banner_text?: string | null
+          content?: Json
           id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      testimonials: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          id: string
+          is_visible: boolean
+          location: string | null
+          name: string
+          product_ref: string | null
+          quote: string
+          rating: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          location?: string | null
+          name: string
+          product_ref?: string | null
+          quote: string
+          rating?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          id?: string
+          is_visible?: boolean
+          location?: string | null
+          name?: string
+          product_ref?: string | null
+          quote?: string
+          rating?: number
+          sort_order?: number
           updated_at?: string
         }
         Relationships: []
@@ -310,6 +472,15 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      validate_discount_code: {
+        Args: { _code: string; _order_total: number }
+        Returns: {
+          discount_type: string
+          discount_value: number
+          message: string
+          valid: boolean
+        }[]
       }
     }
     Enums: {

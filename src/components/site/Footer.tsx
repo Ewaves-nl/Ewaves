@@ -1,45 +1,17 @@
 import { Link } from "@tanstack/react-router";
+import { useSiteContent } from "@/lib/site-content";
 
 export function Footer() {
-  const cols: Array<{
-    title: string;
-    links: Array<{ to: string; label: string; search?: Record<string, string> }>;
-  }> = [
-    {
-      title: "Motoren",
-      links: [
-        { to: "/e-crossers", label: "Alle modellen" },
-        { to: "/occasions", label: "Occasions" },
-        { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
-        { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
-        { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },
-      ],
-    },
-    {
-      title: "Shop",
-      links: [
-        { to: "/onderdelen", label: "Onderdelen" },
-        { to: "/accessoires", label: "Accessoires" },
-        { to: "/winkelwagen", label: "Winkelwagen" },
-      ],
-    },
-    {
-      title: "Service",
-      links: [
-        { to: "/werkplaats", label: "Werkplaats" },
-        { to: "/service", label: "Service & garantie" },
-        { to: "/contact", label: "Afspraak maken" },
-      ],
-    },
-    {
-      title: "Bedrijf",
-      links: [
-        { to: "/over-ons", label: "Over EWaves" },
-        { to: "/blog", label: "Blog & nieuws" },
-        { to: "/contact", label: "Contact" },
-      ],
-    },
-  ];
+  const c = useSiteContent();
+  const { company, socials, footer } = c;
+
+  const socialLinks = [
+    socials.instagram && { label: "Instagram", href: socials.instagram },
+    socials.tiktok && { label: "TikTok", href: socials.tiktok },
+    socials.youtube && { label: "YouTube", href: socials.youtube },
+    socials.facebook && { label: "Facebook", href: socials.facebook },
+    socials.linkedin && { label: "LinkedIn", href: socials.linkedin },
+  ].filter(Boolean) as { label: string; href: string }[];
 
   return (
     <footer className="relative bg-background border-t border-border">
@@ -49,73 +21,46 @@ export function Footer() {
             <Link to="/" className="flex items-center gap-2 mb-6">
               <span className="size-2 rounded-full bg-brand animate-pulse-glow" />
               <span className="font-display text-2xl font-semibold tracking-tight">
-                EWAVES
+                {company.name.toUpperCase()}
               </span>
             </Link>
-            <p className="text-foreground/60 leading-relaxed">
-              Dé Nederlandse specialist in elektrische crossmotoren. Verkoop,
-              onderdelen, accessoires en eigen werkplaats onder één dak.
-            </p>
+            <p className="text-foreground/60 leading-relaxed">{footer.description}</p>
             <div className="mt-8 space-y-1.5 text-sm text-foreground/70">
-              <div className="font-semibold text-foreground">EWaves Showroom</div>
-              <div>Cruquiusweg 114A-04</div>
-              <div>2103 LT Heemstede</div>
+              <div className="font-semibold text-foreground">{company.name} Showroom</div>
+              <div>{company.address_line1}</div>
+              {company.address_line2 && <div>{company.address_line2}</div>}
+              <div>{company.postal_code} {company.city}</div>
               <div className="pt-2">
-                <a href="mailto:info@ewaves.nl" className="hover:text-brand">
-                  info@ewaves.nl
-                </a>
+                <a href={`mailto:${company.email}`} className="hover:text-brand">{company.email}</a>
               </div>
               <div>
-                <a href="tel:+31639291034" className="hover:text-brand">
-                  +31 6 39291034
-                </a>
+                <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="hover:text-brand">{company.phone}</a>
               </div>
             </div>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              <a
-                href="https://instagram.com/ewaves.nl"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://tiktok.com/@ewaves.nl"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition"
-              >
-                TikTok
-              </a>
-              <a
-                href="https://youtube.com/@ewaves"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition"
-              >
-                YouTube
-              </a>
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-3 text-sm">
+                {socialLinks.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
+                     className="rounded-full border border-border px-4 py-1.5 hover:border-brand hover:text-brand transition">
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
-          {cols.map((c) => (
-            <div key={c.title}>
-              <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-5">
-                {c.title}
-              </div>
+          {footer.columns.map((col) => (
+            <div key={col.title}>
+              <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-5">{col.title}</div>
               <ul className="space-y-3 text-sm">
-                {c.links.map((l) => (
-                  <li key={l.to + l.label}>
-                    <Link
-                      to={l.to}
-                      search={l.search as never}
-                      className="text-foreground/80 hover:text-brand transition-colors"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
+                {col.links.map((l) => {
+                  const search = l.search ? "?" + new URLSearchParams(l.search).toString() : "";
+                  return (
+                    <li key={l.to + l.label}>
+                      <a href={l.to + search} className="text-foreground/80 hover:text-brand transition-colors">{l.label}</a>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -123,20 +68,19 @@ export function Footer() {
 
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <p className="text-xs text-foreground/40">
-            © {new Date().getFullYear()} EWaves. Bezorging in Nederland, België
-            en Duitsland.
+            © {new Date().getFullYear()} {company.name}. {footer.copyright_extra}
           </p>
           <div className="flex gap-6 text-xs text-foreground/40">
-            <Link to="/contact" className="hover:text-foreground/80">Contact</Link>
-            <Link to="/service" className="hover:text-foreground/80">Service & garantie</Link>
-            <Link to="/over-ons" className="hover:text-foreground/80">Over ons</Link>
+            {footer.bottom_links.map((l) => (
+              <a key={l.to + l.label} href={l.to} className="hover:text-foreground/80">{l.label}</a>
+            ))}
           </div>
         </div>
       </div>
 
       <div className="pointer-events-none select-none overflow-hidden">
         <div className="font-display text-[18vw] leading-none font-semibold text-foreground/[0.03] text-center -mb-[3vw]">
-          EWAVES
+          {company.name.toUpperCase()}
         </div>
       </div>
     </footer>
