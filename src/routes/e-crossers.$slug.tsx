@@ -98,7 +98,7 @@ function ProductDetail() {
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
             <div className="lg:col-span-3 space-y-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
-                <img
+                <SignedImg
                   src={heroImg}
                   alt={`${product.name}${hasColors && color ? ` — ${color.label.toLowerCase()}` : ""}`}
                   loading="eager"
