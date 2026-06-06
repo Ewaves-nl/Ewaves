@@ -4,6 +4,7 @@ import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
+import instapImg from "@/assets/instap-falcon.png.asset.json";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
