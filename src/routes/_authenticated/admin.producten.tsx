@@ -22,7 +22,7 @@ const PRODUCT_TYPES = ["e-crosser", "accessoire", "onderdeel", "occasion"];
 const STATUSES = ["available", "sold-out", "sale", "deal"];
 
 type SpecRow = { label: string; value: string };
-type ColorVariant = { id: string; label: string; swatch: string; image: string };
+type ColorVariant = { id: string; label: string; swatch: string; image: string; images?: string[] };
 type Product = any;
 
 const empty: Product = {
