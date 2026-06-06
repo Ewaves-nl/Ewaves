@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { Pencil, Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { formatPrice } from "@/lib/products";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/producten")({
   component: ProductsAdmin,
