@@ -53,6 +53,7 @@ export function mapDbProduct(row: any): Product {
     specs: Array.isArray(row.specs) ? row.specs : [],
     colors: Array.isArray(row.colors) ? row.colors.map((c: any) => ({ ...c, images: Array.isArray(c.images) ? c.images : (c.image ? [c.image] : []) })) : [],
     stock: row.stock ?? 0,
+    supportsPlate: row.supports_plate ?? false,
   };
 }
 
