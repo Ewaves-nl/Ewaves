@@ -53,7 +53,7 @@ async function uploadImage(file: File): Promise<string | null> {
 function normalizeColor(c: ColorVariant): ColorVariant {
   const images = [...(Array.isArray(c.images) ? c.images : []), ...(c.image ? [c.image] : [])]
     .filter((url, i, arr): url is string => Boolean(url) && arr.indexOf(url) === i);
-  return { ...c, image: images[0] ?? "", images };
+  return { ...c, id: c.id || crypto.randomUUID(), image: images[0] ?? "", images };
 }
 
 function ProductsAdmin() {
