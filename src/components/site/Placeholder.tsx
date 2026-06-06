@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import { useSignedSrc } from "@/lib/signed-image";
 
 type Props = {
   label?: string;
