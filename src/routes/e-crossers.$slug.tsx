@@ -283,7 +283,7 @@ function ProductDetail() {
                 ) : (
                   <>
                     <button
-                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate, fulfillment }); navigate({ to: "/winkelwagen" }); }}
+                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); }}
                       className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
                     >
                       In winkelwagen
