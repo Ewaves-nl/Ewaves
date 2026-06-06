@@ -103,7 +103,8 @@ function Winkelwagen() {
                   <Trash2 className="size-3.5" />
                 </button>
               </div>
-            ))}
+                );
+              })}
             <button onClick={clear} className="text-xs text-foreground/50 hover:text-brand uppercase tracking-wider">
               Winkelwagen leegmaken
             </button>
