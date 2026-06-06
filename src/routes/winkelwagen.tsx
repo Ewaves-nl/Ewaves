@@ -64,6 +64,19 @@ function Winkelwagen() {
                     {i.product.name}
                   </Link>
                   <div className="mt-1 text-sm text-foreground/60">{formatPrice(i.product.price)}</div>
+                  {i.options && (
+                    <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                      {i.options.colorLabel && (
+                        <span className="px-2 py-0.5 rounded-full border border-border text-foreground/70">Kleur: {i.options.colorLabel}</span>
+                      )}
+                      {typeof i.options.withPlate === "boolean" && (
+                        <span className="px-2 py-0.5 rounded-full border border-border text-foreground/70">{i.options.withPlate ? "Mét kenteken" : "Zonder kenteken"}</span>
+                      )}
+                      {i.options.fulfillment && (
+                        <span className="px-2 py-0.5 rounded-full border border-border text-foreground/70">{i.options.fulfillment === "deliver" ? "Bezorgen" : "Ophalen"}</span>
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setQty(i.slug, i.qty - 1)} className="size-8 rounded-full border border-border hover:border-brand flex items-center justify-center" aria-label="Minder">
