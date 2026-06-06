@@ -116,7 +116,7 @@ function ProductDetail() {
                 <div className="grid grid-cols-3 gap-4">
                   {gallery.slice(0, 3).map((src: string, i: number) => (
                     <div key={i} className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border">
-                      <img src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
+                      <SignedImg src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
                         className={`absolute inset-0 size-full ${hasColors ? "object-contain p-3" : "object-cover"}`} />
                     </div>
                   ))}
