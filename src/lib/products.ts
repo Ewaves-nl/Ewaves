@@ -27,6 +27,7 @@ export type Product = {
   specs?: SpecRow[];
   colors?: ColorVariant[];
   stock?: number;
+  supportsPlate?: boolean;
 };
 
 export function mapDbProduct(row: any): Product {
