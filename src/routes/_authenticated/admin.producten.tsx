@@ -144,7 +144,7 @@ function ProductsAdmin() {
               {items.map((p) => (
                 <tr key={p.id} className="border-t border-border">
                   <td className="px-4 py-3">
-                    {p.image_url ? <img src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
+                    {p.image_url ? <SignedImg src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
                   </td>
                   <td className="px-4 py-3">
                     <div className="font-medium">{p.name}</div>
