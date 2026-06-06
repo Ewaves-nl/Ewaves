@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+import { Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/berichten")({
   component: MessagesAdmin,
@@ -9,10 +12,20 @@ export const Route = createFileRoute("/_authenticated/admin/berichten")({
 function MessagesAdmin() {
   const [messages, setMessages] = useState<any[]>([]);
 
-  useEffect(() => {
-    supabase.from("contact_messages").select("*").order("created_at", { ascending: false })
-      .then(({ data }) => setMessages(data ?? []));
-  }, []);
+  async function load() {
+    const { data } = await supabase.from("contact_messages").select("*").order("created_at", { ascending: false });
+    setMessages(data ?? []);
+  }
+
+  useEffect(() => { load(); }, []);
+
+  async function remove(id: string) {
+    if (!confirm("Dit bericht definitief verwijderen?")) return;
+    const { error } = await supabase.from("contact_messages").delete().eq("id", id);
+    if (error) { toast.error(error.message); return; }
+    toast.success("Bericht verwijderd");
+    load();
+  }
 
   return (
     <div className="p-8">
@@ -30,7 +43,12 @@ function MessagesAdmin() {
               <div className="text-xs text-foreground/50">{new Date(m.created_at).toLocaleString("nl-NL")}</div>
             </div>
             <p className="text-sm whitespace-pre-wrap text-foreground/80">{m.message}</p>
-            <a href={`mailto:${m.email}`} className="inline-block mt-3 text-sm text-brand hover:underline">Antwoord →</a>
+            <div className="flex items-center gap-3 mt-3">
+              <a href={`mailto:${m.email}`} className="text-sm text-brand hover:underline">Antwoord →</a>
+              <Button size="sm" variant="ghost" onClick={() => remove(m.id)} className="text-red-500 hover:text-red-600 hover:bg-red-50">
+                <Trash2 className="size-4 mr-1" /> Verwijderen
+              </Button>
+            </div>
           </div>
         ))}
       </div>
