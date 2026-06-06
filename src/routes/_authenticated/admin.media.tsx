@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Upload, Trash2, Copy, Search } from "lucide-react";
 import { uploadToBucket } from "@/lib/upload";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/media")({
   component: MediaAdmin,
