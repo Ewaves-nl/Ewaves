@@ -402,24 +402,34 @@ function SpecsEditor({ value, onChange }: { value: SpecRow[]; onChange: (v: Spec
 
 function ColorsEditor({ value, onChange }: { value: ColorVariant[]; onChange: (v: ColorVariant[]) => void }) {
   return (
-    <div className="space-y-3">
-      {value.map((c, i) => (
-        <div key={i} className="rounded-lg border border-border p-3 grid grid-cols-1 md:grid-cols-[auto,1fr,1fr,2fr,auto] gap-3 items-center">
-          <input type="color" value={c.swatch || "#000000"} className="size-10 rounded cursor-pointer border border-border"
-            onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, swatch: e.target.value } : r))} />
-          <Input placeholder="Naam (Rood / Zwart)" value={c.label}
-            onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, label: e.target.value, id: r.id || slugify(e.target.value) } : r))} />
-          <Input placeholder="Hex bv. #E63946" value={c.swatch}
-            onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, swatch: e.target.value } : r))} />
-          <ImagePicker value={c.image} onChange={(url) => onChange(value.map((r, x) => x === i ? { ...r, image: url } : r))} />
-          <Button type="button" size="icon" variant="ghost" onClick={() => onChange(value.filter((_, x) => x !== i))}>
-            <Trash2 className="size-4 text-red-500" />
-          </Button>
-        </div>
-      ))}
-      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: "", label: "", swatch: "#000000", image: "" }])}>
+    <div className="space-y-4">
+      {value.map((c, i) => {
+        const imgs = c.images && c.images.length > 0 ? c.images : (c.image ? [c.image] : []);
+        const setImgs = (next: string[]) => onChange(value.map((r, x) => x === i ? { ...r, images: next, image: next[0] ?? "" } : r));
+        return (
+          <div key={i} className="rounded-lg border border-border p-4 bg-card/40 space-y-3">
+            <div className="flex flex-wrap gap-3 items-center">
+              <input type="color" value={c.swatch || "#000000"} className="size-10 rounded cursor-pointer border border-border"
+                onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, swatch: e.target.value } : r))} />
+              <Input className="flex-1 min-w-[160px]" placeholder="Naam (Rood / Zwart)" value={c.label}
+                onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, label: e.target.value, id: r.id || slugify(e.target.value) } : r))} />
+              <Input className="w-40" placeholder="Hex #E63946" value={c.swatch}
+                onChange={(e) => onChange(value.map((r, x) => x === i ? { ...r, swatch: e.target.value } : r))} />
+              <Button type="button" size="icon" variant="ghost" onClick={() => onChange(value.filter((_, x) => x !== i))}>
+                <Trash2 className="size-4 text-red-500" />
+              </Button>
+            </div>
+            <div>
+              <Label className="mb-2 block text-xs uppercase tracking-wide text-foreground/60">Afbeeldingen voor deze kleur (eerste = hoofdfoto)</Label>
+              <GalleryEditor value={imgs} onChange={setImgs} />
+            </div>
+          </div>
+        );
+      })}
+      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: "", label: "", swatch: "#000000", image: "", images: [] }])}>
         <Plus className="size-4 mr-2" /> Kleur toevoegen
       </Button>
     </div>
   );
 }
+
