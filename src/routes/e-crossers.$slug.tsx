@@ -217,31 +217,29 @@ function ProductDetail() {
               )}
 
               <div className="mt-8 space-y-5">
-                {supportsPlate && (
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
-                    <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { v: true, label: "Mét kenteken", sub: "Direct rijklaar" },
-                        { v: false, label: "Zonder kenteken", sub: "Zelf regelen" },
-                      ].map((o) => {
-                        const active = withPlate === o.v;
-                        return (
-                          <button
-                            key={String(o.v)}
-                            type="button"
-                            onClick={() => setWithPlate(o.v)}
-                            className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
-                            aria-pressed={active}
-                          >
-                            <div className="text-sm font-semibold">{o.label}</div>
-                            <div className="text-[11px] text-foreground/60">{o.sub}</div>
-                          </button>
-                        );
-                      })}
-                    </div>
+                <div>
+                  <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { v: true, label: "Mét kenteken", sub: supportsPlate ? "Direct rijklaar" : "Op aanvraag" },
+                      { v: false, label: "Zonder kenteken", sub: "Zelf regelen" },
+                    ].map((o) => {
+                      const active = withPlate === o.v;
+                      return (
+                        <button
+                          key={String(o.v)}
+                          type="button"
+                          onClick={() => setWithPlate(o.v)}
+                          className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
+                          aria-pressed={active}
+                        >
+                          <div className="text-sm font-semibold">{o.label}</div>
+                          <div className="text-[11px] text-foreground/60">{o.sub}</div>
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
+                </div>
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Aflevering</div>
                   <div className="grid grid-cols-2 gap-2">
