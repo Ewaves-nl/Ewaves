@@ -88,7 +88,11 @@ function ProductsAdmin() {
     payload.stock = Number(payload.stock) || 0;
     payload.sort_order = Number(payload.sort_order) || 0;
     payload.specs = (payload.specs ?? []).filter((s: SpecRow) => s.label && s.value);
-    payload.colors = (payload.colors ?? []).filter((c: ColorVariant) => c.label && c.image);
+    payload.colors = (payload.colors ?? []).filter((c: ColorVariant) => c.label && (c.image || (c.images && c.images.length > 0))).map((c: ColorVariant) => {
+      const imgs = (c.images ?? []).filter(Boolean);
+      const primary = c.image || imgs[0] || "";
+      return { ...c, image: primary, images: imgs.length > 0 ? imgs : (primary ? [primary] : []) };
+    });
     payload.gallery = (payload.gallery ?? []).filter(Boolean);
     if (!payload.slug || !payload.name || !payload.brand) {
       toast.error("Naam en merk zijn verplicht"); return;
