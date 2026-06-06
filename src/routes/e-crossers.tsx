@@ -101,7 +101,7 @@ function ECrossersOverview() {
               className="bg-surface border border-border rounded-full px-5 h-12 text-sm focus:border-brand outline-none w-full sm:max-w-sm"
             />
             <div className="flex items-center gap-4 text-sm text-foreground/60">
-              <span>{filtered.length} resultaten</span>
+              {products.length > 0 && <span>{filtered.length} resultaten</span>}
               {hasFilters && (
                 <button
                   onClick={resetAll}
