@@ -101,7 +101,7 @@ function ECrossersOverview() {
               className="bg-surface border border-border rounded-full px-5 h-12 text-sm focus:border-brand outline-none w-full sm:max-w-sm"
             />
             <div className="flex items-center gap-4 text-sm text-foreground/60">
-              <span>{filtered.length} resultaten</span>
+              {products.length > 0 && <span>{filtered.length} resultaten</span>}
               {hasFilters && (
                 <button
                   onClick={resetAll}
@@ -113,12 +113,21 @@ function ECrossersOverview() {
             </div>
           </div>
 
-          {filtered.length === 0 ? (
+          {dbProducts === null ? (
+            <div className="text-center py-20 text-foreground/60">Modellen laden…</div>
+          ) : filtered.length === 0 ? (
             <div className="text-center py-20 text-foreground/60">
-              Geen modellen gevonden.{" "}
-              <button onClick={resetAll} className="text-brand">
-                Reset filters
-              </button>
+              {products.length === 0 ? (
+                <>
+                  Onze modellen worden binnenkort online gezet.{" "}
+                  <Link to="/contact" className="text-brand">Neem contact op</Link> voor actuele beschikbaarheid.
+                </>
+              ) : (
+                <>
+                  Geen modellen gevonden.{" "}
+                  <button onClick={resetAll} className="text-brand">Reset filters</button>
+                </>
+              )}
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

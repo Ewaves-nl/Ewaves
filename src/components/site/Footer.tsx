@@ -1,15 +1,18 @@
 import { Link } from "@tanstack/react-router";
 
 export function Footer() {
-  const cols = [
+  const cols: Array<{
+    title: string;
+    links: Array<{ to: string; label: string; search?: Record<string, string> }>;
+  }> = [
     {
       title: "Motoren",
       links: [
         { to: "/e-crossers", label: "Alle modellen" },
         { to: "/occasions", label: "Occasions" },
-        { to: "/e-crossers?cat=instap", label: "Instap modellen" },
-        { to: "/e-crossers?cat=gevorderd", label: "Gevorderde modellen" },
-        { to: "/e-crossers?cat=high-end", label: "High-end modellen" },
+        { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
+        { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
+        { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },
       ],
     },
     {
@@ -106,6 +109,7 @@ export function Footer() {
                   <li key={l.to + l.label}>
                     <Link
                       to={l.to}
+                      search={l.search as never}
                       className="text-foreground/80 hover:text-brand transition-colors"
                     >
                       {l.label}
@@ -124,8 +128,8 @@ export function Footer() {
           </p>
           <div className="flex gap-6 text-xs text-foreground/40">
             <Link to="/contact" className="hover:text-foreground/80">Contact</Link>
-            <a href="#" className="hover:text-foreground/80">Privacy</a>
-            <a href="#" className="hover:text-foreground/80">Voorwaarden</a>
+            <Link to="/service" className="hover:text-foreground/80">Service & garantie</Link>
+            <Link to="/over-ons" className="hover:text-foreground/80">Over ons</Link>
           </div>
         </div>
       </div>
