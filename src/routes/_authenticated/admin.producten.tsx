@@ -316,7 +316,7 @@ function ImagePicker({ value, onChange }: { value: string; onChange: (url: strin
   return (
     <div className="flex gap-3 items-start">
       <div className="size-24 rounded-lg border border-border bg-muted/30 overflow-hidden shrink-0">
-        {value ? <img src={value} alt="" className="size-full object-cover" /> : <div className="size-full grid place-items-center text-xs text-foreground/40">geen</div>}
+        {value ? <SignedImg src={value} alt="" className="size-full object-cover" /> : <div className="size-full grid place-items-center text-xs text-foreground/40">geen</div>}
       </div>
       <div className="flex-1 space-y-2">
         <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://… of upload hieronder" />
