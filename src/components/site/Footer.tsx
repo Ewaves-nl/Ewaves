@@ -1,15 +1,18 @@
 import { Link } from "@tanstack/react-router";
 
 export function Footer() {
-  const cols = [
+  const cols: Array<{
+    title: string;
+    links: Array<{ to: string; label: string; search?: Record<string, string> }>;
+  }> = [
     {
       title: "Motoren",
       links: [
         { to: "/e-crossers", label: "Alle modellen" },
         { to: "/occasions", label: "Occasions" },
-        { to: "/e-crossers?cat=instap", label: "Instap modellen" },
-        { to: "/e-crossers?cat=gevorderd", label: "Gevorderde modellen" },
-        { to: "/e-crossers?cat=high-end", label: "High-end modellen" },
+        { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
+        { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
+        { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },
       ],
     },
     {
