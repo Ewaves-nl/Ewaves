@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Star, Upload } from "lucide-react";
 import { uploadToBucket } from "@/lib/upload";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/reviews")({
   component: ReviewsAdmin,
