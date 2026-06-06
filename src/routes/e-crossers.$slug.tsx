@@ -61,7 +61,7 @@ function ProductDetail() {
   const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const supportsPlate = product.street === "L1e" || product.street === "L3e";
+  const supportsPlate = product.supportsPlate ?? (product.street === "L1e" || product.street === "L3e");
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
   useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug]);
