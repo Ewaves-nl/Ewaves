@@ -71,8 +71,6 @@ function Hero() {
       <div className="absolute inset-0 grid-bg opacity-20 mask-fade-b" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
 
-      <div className="absolute inset-0 grid-bg opacity-30 mask-fade-b" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-20 bg-brand" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-24 pt-40 w-full">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-3 py-1 text-xs uppercase tracking-[0.2em] text-foreground/70 mb-8 animate-fade-up">
