@@ -430,7 +430,7 @@ function ColorsEditor({ value, onChange }: { value: ColorVariant[]; onChange: (v
           </div>
         );
       })}
-      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: "", label: "", swatch: "#000000", image: "", images: [] }])}>
+      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: crypto.randomUUID(), label: "", swatch: "#000000", image: "", images: [] }])}>
         <Plus className="size-4 mr-2" /> Kleur toevoegen
       </Button>
     </div>
