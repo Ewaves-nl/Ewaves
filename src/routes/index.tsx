@@ -48,7 +48,7 @@ function Home() {
       <Hero />
       <BrandsSection />
       <CategoriesSection products={products} />
-      <FeaturedSection products={showcase} />
+      {showcase.length > 0 && <FeaturedSection products={showcase} />}
 
       <ShopSection />
       <ServiceSection />
@@ -57,6 +57,7 @@ function Home() {
     </Layout>
   );
 }
+
 
 function Hero() {
   return (
