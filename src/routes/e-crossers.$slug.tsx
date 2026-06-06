@@ -72,16 +72,16 @@ function ProductDetail() {
   const fallbackImg = getProductImage(product.slug, product.brand);
   const hasColors = colors.length > 0;
 
-  const colorHasOwnGallery = !!(color?.images && color.images.length > 1);
+  const colorImages = [
+    ...(Array.isArray(color?.images) ? color.images : []),
+    ...(color?.image ? [color.image] : []),
+  ].filter((u, i, arr): u is string => Boolean(u) && arr.indexOf(u) === i);
   const baseImages = product.gallery && product.gallery.length > 0
     ? product.gallery
     : (product.imageUrl ? [product.imageUrl] : []);
   let images: string[];
-  if (colorHasOwnGallery) {
-    images = (color!.images as string[]).filter(Boolean);
-  } else if (hasColors && color?.image) {
-    // Hero = kleurfoto, daaronder de algemene galerij als extra
-    images = [color.image, ...baseImages.filter((u: string) => u !== color.image)];
+  if (hasColors && colorImages.length > 0) {
+    images = colorImages;
   } else {
     images = baseImages.length > 0 ? baseImages : (fallbackImg ? [fallbackImg] : []);
   }
