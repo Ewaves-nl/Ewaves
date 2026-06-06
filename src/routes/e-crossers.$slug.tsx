@@ -294,6 +294,56 @@ function ProductDetail() {
           </div>
         </section>
       )}
+
+      {lightbox !== null && images.length > 0 && (
+        <div
+          className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setLightbox(null); }}
+            className="absolute top-4 right-4 size-10 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-foreground"
+            aria-label="Sluit"
+          >
+            ✕
+          </button>
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) - 1 + images.length) % images.length); }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 size-12 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-2xl"
+                aria-label="Vorige"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) + 1) % images.length); }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 size-12 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-2xl"
+                aria-label="Volgende"
+              >
+                ›
+              </button>
+            </>
+          )}
+          <SignedImg
+            src={images[lightbox]}
+            alt={product.name}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-full max-w-full object-contain"
+          />
+          {images.length > 1 && (
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs text-foreground/60">
+              {lightbox + 1} / {images.length}
+            </div>
+          )}
+        </div>
+      )}
     </Layout>
   );
 }
+
