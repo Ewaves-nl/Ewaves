@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Star, Upload } from "lucide-react";
 import { uploadToBucket } from "@/lib/upload";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/reviews")({
   component: ReviewsAdmin,
@@ -70,7 +71,7 @@ function ReviewsAdmin() {
           {items.map((t) => (
             <div key={t.id} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-start gap-3 mb-3">
-                {t.avatar_url ? <img src={t.avatar_url} className="size-12 rounded-full object-cover" /> : <div className="size-12 rounded-full bg-muted" />}
+                {t.avatar_url ? <SignedImg src={t.avatar_url} className="size-12 rounded-full object-cover" /> : <div className="size-12 rounded-full bg-muted" />}
                 <div className="flex-1">
                   <div className="font-semibold">{t.name}</div>
                   <div className="text-xs text-foreground/60">{t.location}</div>
@@ -105,7 +106,7 @@ function ReviewsAdmin() {
               <Field label="Quote"><Textarea rows={4} value={editing.quote} onChange={(e) => setEditing({ ...editing, quote: e.target.value })} /></Field>
               <Field label="Avatar (optioneel)">
                 <div className="flex gap-3 items-center">
-                  {editing.avatar_url && <img src={editing.avatar_url} className="size-12 rounded-full object-cover" />}
+                  {editing.avatar_url && <SignedImg src={editing.avatar_url} className="size-12 rounded-full object-cover" />}
                   <Input value={editing.avatar_url ?? ""} onChange={(e) => setEditing({ ...editing, avatar_url: e.target.value })} placeholder="https://… of upload" />
                   <label className="cursor-pointer text-brand text-sm flex items-center gap-1"><Upload className="size-4" />
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadAvatar(f); }} />

@@ -1,4 +1,5 @@
 import { ImageIcon } from "lucide-react";
+import { useSignedSrc } from "@/lib/signed-image";
 
 type Props = {
   label?: string;
@@ -24,16 +25,19 @@ export function Placeholder({
   alt,
   priority,
 }: Props) {
+  const signedSrc = useSignedSrc(src);
   if (src) {
     return (
       <div className={`relative ${aspect} ${className} overflow-hidden rounded-2xl bg-surface border border-border`}>
-        <img
-          src={src}
-          alt={alt ?? label}
-          loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
-          className={`absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`}
-        />
+        {signedSrc && (
+          <img
+            src={signedSrc}
+            alt={alt ?? label}
+            loading={priority ? "eager" : "lazy"}
+            decoding={priority ? "sync" : "async"}
+            className={`absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`}
+          />
+        )}
       </div>
     );
   }

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Upload, Trash2, Copy, Search } from "lucide-react";
 import { uploadToBucket } from "@/lib/upload";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/media")({
   component: MediaAdmin,
@@ -72,7 +73,7 @@ function MediaAdmin() {
           {filtered.map((m) => (
             <div key={m.id} className="group rounded-lg border border-border overflow-hidden bg-card">
               <div className="aspect-square bg-muted/30">
-                <img src={m.url} alt={m.alt_text ?? m.name} className="size-full object-cover" loading="lazy" />
+                <SignedImg src={m.url} alt={m.alt_text ?? m.name} className="size-full object-cover" loading="lazy" />
               </div>
               <div className="p-2">
                 <div className="text-xs truncate" title={m.name}>{m.name}</div>

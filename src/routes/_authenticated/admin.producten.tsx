@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "sonner";
 import { Pencil, Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
 import { formatPrice } from "@/lib/products";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/_authenticated/admin/producten")({
   component: ProductsAdmin,
@@ -143,7 +144,7 @@ function ProductsAdmin() {
               {items.map((p) => (
                 <tr key={p.id} className="border-t border-border">
                   <td className="px-4 py-3">
-                    {p.image_url ? <img src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
+                    {p.image_url ? <SignedImg src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
                   </td>
                   <td className="px-4 py-3">
                     <div className="font-medium">{p.name}</div>
@@ -315,7 +316,7 @@ function ImagePicker({ value, onChange }: { value: string; onChange: (url: strin
   return (
     <div className="flex gap-3 items-start">
       <div className="size-24 rounded-lg border border-border bg-muted/30 overflow-hidden shrink-0">
-        {value ? <img src={value} alt="" className="size-full object-cover" /> : <div className="size-full grid place-items-center text-xs text-foreground/40">geen</div>}
+        {value ? <SignedImg src={value} alt="" className="size-full object-cover" /> : <div className="size-full grid place-items-center text-xs text-foreground/40">geen</div>}
       </div>
       <div className="flex-1 space-y-2">
         <Input value={value} onChange={(e) => onChange(e.target.value)} placeholder="https://… of upload hieronder" />
@@ -342,7 +343,7 @@ function GalleryEditor({ value, onChange }: { value: string[]; onChange: (v: str
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
         {value.map((url, i) => (
           <div key={i} className="relative group aspect-square rounded-lg border border-border overflow-hidden bg-muted/30">
-            <img src={url} alt="" className="size-full object-cover" />
+            <SignedImg src={url} alt="" className="size-full object-cover" />
             <button type="button" onClick={() => onChange(value.filter((_, x) => x !== i))}
               className="absolute top-1 right-1 size-6 rounded-full bg-background/90 border border-border grid place-items-center opacity-0 group-hover:opacity-100 transition">
               <X className="size-3" />

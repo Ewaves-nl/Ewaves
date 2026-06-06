@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   loader: async ({ params }) => {
@@ -98,7 +99,7 @@ function ProductDetail() {
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
             <div className="lg:col-span-3 space-y-4">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
-                <img
+                <SignedImg
                   src={heroImg}
                   alt={`${product.name}${hasColors && color ? ` — ${color.label.toLowerCase()}` : ""}`}
                   loading="eager"
@@ -115,7 +116,7 @@ function ProductDetail() {
                 <div className="grid grid-cols-3 gap-4">
                   {gallery.slice(0, 3).map((src: string, i: number) => (
                     <div key={i} className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border">
-                      <img src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
+                      <SignedImg src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
                         className={`absolute inset-0 size-full ${hasColors ? "object-contain p-3" : "object-cover"}`} />
                     </div>
                   ))}
