@@ -343,7 +343,7 @@ function GalleryEditor({ value, onChange }: { value: string[]; onChange: (v: str
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
         {value.map((url, i) => (
           <div key={i} className="relative group aspect-square rounded-lg border border-border overflow-hidden bg-muted/30">
-            <img src={url} alt="" className="size-full object-cover" />
+            <SignedImg src={url} alt="" className="size-full object-cover" />
             <button type="button" onClick={() => onChange(value.filter((_, x) => x !== i))}
               className="absolute top-1 right-1 size-6 rounded-full bg-background/90 border border-border grid place-items-center opacity-0 group-hover:opacity-100 transition">
               <X className="size-3" />
