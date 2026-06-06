@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
+import { SignedImg } from "@/components/SignedImg";
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   loader: async ({ params }) => {
