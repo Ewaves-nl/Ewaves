@@ -1,0 +1,1 @@
+ALTER TABLE public.products ADD COLUMN IF NOT EXISTS supports_plate boolean NOT NULL DEFAULT true;

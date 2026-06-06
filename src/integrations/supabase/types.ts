@@ -283,6 +283,7 @@ export type Database = {
           status: string
           stock: number
           street: string | null
+          supports_plate: boolean
           top_speed: string | null
           updated_at: string
           weight: string | null
@@ -312,6 +313,7 @@ export type Database = {
           status?: string
           stock?: number
           street?: string | null
+          supports_plate?: boolean
           top_speed?: string | null
           updated_at?: string
           weight?: string | null
@@ -341,6 +343,7 @@ export type Database = {
           status?: string
           stock?: number
           street?: string | null
+          supports_plate?: boolean
           top_speed?: string | null
           updated_at?: string
           weight?: string | null

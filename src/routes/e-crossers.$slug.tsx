@@ -61,7 +61,7 @@ function ProductDetail() {
   const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const supportsPlate = product.street === "L1e" || product.street === "L3e";
+  const supportsPlate = product.supportsPlate ?? (product.street === "L1e" || product.street === "L3e");
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
   useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug]);
@@ -217,11 +217,12 @@ function ProductDetail() {
               )}
 
               <div className="mt-8 space-y-5">
+                {supportsPlate && (
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { v: true, label: "Mét kenteken", sub: supportsPlate ? "Direct rijklaar" : "Op aanvraag" },
+                      { v: true, label: "Mét kenteken", sub: "Direct rijklaar" },
                       { v: false, label: "Zonder kenteken", sub: "Zelfstandig regelen" },
                     ].map((o) => {
                       const active = withPlate === o.v;
@@ -240,6 +241,7 @@ function ProductDetail() {
                     })}
                   </div>
                 </div>
+                )}
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Aflevering</div>
                   <div className="grid grid-cols-2 gap-2">
@@ -281,7 +283,7 @@ function ProductDetail() {
                 ) : (
                   <>
                     <button
-                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate, fulfillment }); navigate({ to: "/winkelwagen" }); }}
+                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); }}
                       className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
                     >
                       In winkelwagen
