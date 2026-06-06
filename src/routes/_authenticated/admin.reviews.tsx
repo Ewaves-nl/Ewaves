@@ -71,7 +71,7 @@ function ReviewsAdmin() {
           {items.map((t) => (
             <div key={t.id} className="rounded-lg border border-border bg-card p-5">
               <div className="flex items-start gap-3 mb-3">
-                {t.avatar_url ? <img src={t.avatar_url} className="size-12 rounded-full object-cover" /> : <div className="size-12 rounded-full bg-muted" />}
+                {t.avatar_url ? <SignedImg src={t.avatar_url} className="size-12 rounded-full object-cover" /> : <div className="size-12 rounded-full bg-muted" />}
                 <div className="flex-1">
                   <div className="font-semibold">{t.name}</div>
                   <div className="text-xs text-foreground/60">{t.location}</div>
