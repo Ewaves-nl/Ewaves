@@ -201,7 +201,9 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
                     {c.label}
                   </h3>
                   <div className="mt-4 flex items-center justify-between text-sm">
-                    <span className="text-foreground/60">{count} modellen</span>
+                    <span className="text-foreground/60">
+                      {count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}` : "Binnenkort beschikbaar"}
+                    </span>
                     <span className="text-brand font-semibold">Bekijk →</span>
                   </div>
                 </div>
