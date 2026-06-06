@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export type SpecRow = { label: string; value: string };
-export type ColorVariant = { id: string; label: string; swatch: string; image: string };
+export type ColorVariant = { id: string; label: string; swatch: string; image: string; images?: string[] };
 
 export type Product = {
   slug: string;
