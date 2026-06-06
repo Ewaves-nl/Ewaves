@@ -57,11 +57,15 @@ function ProductDetail() {
   const [notify, setNotify] = useState(false);
 
   const colors: ColorVariant[] = product.colors ?? [];
-  const [color, setColor] = useState<ColorVariant | null>(colors[0] ?? null);
+  const [colorIdx, setColorIdx] = useState(0);
+  const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  useEffect(() => { setColor(colors[0] ?? null); setActiveIdx(0); }, [product.slug]);
-  useEffect(() => { setActiveIdx(0); }, [color?.id]);
+  const supportsPlate = product.street === "L1e" || product.street === "L3e";
+  const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
+  const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
+  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug]);
+  useEffect(() => { setActiveIdx(0); }, [colorIdx]);
 
   const productsList = dbList ?? [];
   const related = productsList
@@ -192,13 +196,13 @@ function ProductDetail() {
                     <span className="text-sm text-foreground/80 font-medium">{color.label}</span>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    {colors.map((c) => {
-                      const active = c.id === color.id;
+                    {colors.map((c, idx) => {
+                      const active = idx === colorIdx;
                       return (
                         <button
-                          key={c.id || c.label}
+                          key={idx}
                           type="button"
-                          onClick={() => setColor(c)}
+                          onClick={() => setColorIdx(idx)}
                           aria-label={c.label}
                           aria-pressed={active}
                           className={`relative size-11 rounded-full border-2 transition-all ${active ? "border-foreground scale-110" : "border-border hover:border-foreground/60"}`}
@@ -211,6 +215,57 @@ function ProductDetail() {
                   </div>
                 </div>
               )}
+
+              <div className="mt-8 space-y-5">
+                {supportsPlate && (
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { v: true, label: "Mét kenteken", sub: "Direct rijklaar" },
+                        { v: false, label: "Zonder kenteken", sub: "Zelf regelen" },
+                      ].map((o) => {
+                        const active = withPlate === o.v;
+                        return (
+                          <button
+                            key={String(o.v)}
+                            type="button"
+                            onClick={() => setWithPlate(o.v)}
+                            className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
+                            aria-pressed={active}
+                          >
+                            <div className="text-sm font-semibold">{o.label}</div>
+                            <div className="text-[11px] text-foreground/60">{o.sub}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+                <div>
+                  <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Aflevering</div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {([
+                      { v: "deliver" as const, label: "Bezorgen", sub: "NL · BE · DE" },
+                      { v: "pickup" as const, label: "Ophalen", sub: "In onze showroom" },
+                    ]).map((o) => {
+                      const active = fulfillment === o.v;
+                      return (
+                        <button
+                          key={o.v}
+                          type="button"
+                          onClick={() => setFulfillment(o.v)}
+                          className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
+                          aria-pressed={active}
+                        >
+                          <div className="text-sm font-semibold">{o.label}</div>
+                          <div className="text-[11px] text-foreground/60">{o.sub}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {soldOut ? (
@@ -228,7 +283,7 @@ function ProductDetail() {
                 ) : (
                   <>
                     <button
-                      onClick={() => { add(product.slug, 1); navigate({ to: "/winkelwagen" }); }}
+                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); }}
                       className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
                     >
                       In winkelwagen

@@ -53,7 +53,7 @@ async function uploadImage(file: File): Promise<string | null> {
 function normalizeColor(c: ColorVariant): ColorVariant {
   const images = [...(Array.isArray(c.images) ? c.images : []), ...(c.image ? [c.image] : [])]
     .filter((url, i, arr): url is string => Boolean(url) && arr.indexOf(url) === i);
-  return { ...c, image: images[0] ?? "", images };
+  return { ...c, id: c.id || crypto.randomUUID(), image: images[0] ?? "", images };
 }
 
 function ProductsAdmin() {
@@ -430,7 +430,7 @@ function ColorsEditor({ value, onChange }: { value: ColorVariant[]; onChange: (v
           </div>
         );
       })}
-      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: "", label: "", swatch: "#000000", image: "", images: [] }])}>
+      <Button type="button" variant="outline" size="sm" onClick={() => onChange([...value, { id: crypto.randomUUID(), label: "", swatch: "#000000", image: "", images: [] }])}>
         <Plus className="size-4 mr-2" /> Kleur toevoegen
       </Button>
     </div>
