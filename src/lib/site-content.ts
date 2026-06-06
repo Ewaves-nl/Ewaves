@@ -199,11 +199,14 @@ export function useSiteContent(): SiteContent {
 }
 
 export async function saveSiteContent(content: SiteContent) {
-  // Upsert (site_settings.id = 1 guaranteed)
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("site_settings")
-    .update({ content: content as any })
-    .eq("id", 1);
+    .update({ content: content as any, updated_at: new Date().toISOString() })
+    .eq("id", 1)
+    .select("id");
   if (error) throw error;
+  if (!data || data.length === 0) {
+    throw new Error("Geen rechten om instellingen op te slaan. Log opnieuw in als admin.");
+  }
   await fetchContent();
 }
