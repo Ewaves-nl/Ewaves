@@ -233,6 +233,12 @@ function ProductForm({ editing, setEditing }: { editing: Product; setEditing: (p
               <Label>Zichtbaar op website</Label>
             </div>
           </div>
+          <div className="flex items-end gap-3">
+            <div className="flex items-center gap-3 h-10">
+              <Switch checked={!!editing.supports_plate} onCheckedChange={(v) => update({ supports_plate: v })} />
+              <Label>Kan met kenteken geleverd worden</Label>
+            </div>
+          </div>
         </div>
       </Section>
 
