@@ -48,14 +48,23 @@ function Winkelwagen() {
       <section className="py-16 lg:py-20 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-4">
-            {detailed.map((i) => (
+              {detailed.map((i) => {
+                const colorImg = i.options?.colorId
+                  ? i.product.colors?.find((c) => c.id === i.options?.colorId)?.image
+                  : undefined;
+                const img =
+                  colorImg ||
+                  i.product.imageUrl ||
+                  i.product.gallery?.[0] ||
+                  getProductImage(i.product.slug, i.product.brand);
+                return (
               <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-4 items-center">
                 <div className="w-28 shrink-0">
                   <Placeholder
                     aspect="aspect-square"
-                    src={getProductImage(i.product.slug, i.product.brand)}
+                    src={img}
                     alt={i.product.name}
-                    imageClassName={productImage[i.product.slug] ? "object-contain p-2" : "object-cover"}
+                    imageClassName={img ? "object-cover" : "object-cover"}
                   />
                 </div>
                 <div className="flex-1 min-w-0">
