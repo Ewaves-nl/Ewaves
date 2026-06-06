@@ -106,7 +106,7 @@ function ReviewsAdmin() {
               <Field label="Quote"><Textarea rows={4} value={editing.quote} onChange={(e) => setEditing({ ...editing, quote: e.target.value })} /></Field>
               <Field label="Avatar (optioneel)">
                 <div className="flex gap-3 items-center">
-                  {editing.avatar_url && <img src={editing.avatar_url} className="size-12 rounded-full object-cover" />}
+                  {editing.avatar_url && <SignedImg src={editing.avatar_url} className="size-12 rounded-full object-cover" />}
                   <Input value={editing.avatar_url ?? ""} onChange={(e) => setEditing({ ...editing, avatar_url: e.target.value })} placeholder="https://… of upload" />
                   <label className="cursor-pointer text-brand text-sm flex items-center gap-1"><Upload className="size-4" />
                     <input type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadAvatar(f); }} />
