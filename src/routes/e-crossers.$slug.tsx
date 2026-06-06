@@ -222,7 +222,7 @@ function ProductDetail() {
                   <div className="grid grid-cols-2 gap-2">
                     {[
                       { v: true, label: "Mét kenteken", sub: supportsPlate ? "Direct rijklaar" : "Op aanvraag" },
-                      { v: false, label: "Zonder kenteken", sub: "Zelf regelen" },
+                      { v: false, label: "Zonder kenteken", sub: "Zelfstandig regelen" },
                     ].map((o) => {
                       const active = withPlate === o.v;
                       return (
