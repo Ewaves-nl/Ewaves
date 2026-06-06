@@ -50,6 +50,12 @@ async function uploadImage(file: File): Promise<string | null> {
   return data.publicUrl;
 }
 
+function normalizeColor(c: ColorVariant): ColorVariant {
+  const images = [...(Array.isArray(c.images) ? c.images : []), ...(c.image ? [c.image] : [])]
+    .filter((url, i, arr): url is string => Boolean(url) && arr.indexOf(url) === i);
+  return { ...c, image: images[0] ?? "", images };
+}
+
 function ProductsAdmin() {
   const [items, setItems] = useState<Product[]>([]);
   const [editing, setEditing] = useState<Product | null>(null);
@@ -73,7 +79,7 @@ function ProductsAdmin() {
       ...p,
       gallery: Array.isArray(p.gallery) ? p.gallery : [],
       specs: Array.isArray(p.specs) ? p.specs : [],
-      colors: Array.isArray(p.colors) ? p.colors : [],
+      colors: Array.isArray(p.colors) ? p.colors.map(normalizeColor) : [],
     });
     setOpen(true);
   }
@@ -88,11 +94,9 @@ function ProductsAdmin() {
     payload.stock = Number(payload.stock) || 0;
     payload.sort_order = Number(payload.sort_order) || 0;
     payload.specs = (payload.specs ?? []).filter((s: SpecRow) => s.label && s.value);
-    payload.colors = (payload.colors ?? []).filter((c: ColorVariant) => c.label && (c.image || (c.images && c.images.length > 0))).map((c: ColorVariant) => {
-      const imgs = (c.images ?? []).filter(Boolean);
-      const primary = c.image || imgs[0] || "";
-      return { ...c, image: primary, images: imgs.length > 0 ? imgs : (primary ? [primary] : []) };
-    });
+    payload.colors = (payload.colors ?? [])
+      .map(normalizeColor)
+      .filter((c: ColorVariant) => c.label && c.images && c.images.length > 0);
     payload.gallery = (payload.gallery ?? []).filter(Boolean);
     if (!payload.slug || !payload.name || !payload.brand) {
       toast.error("Naam en merk zijn verplicht"); return;
@@ -369,7 +373,7 @@ function GalleryEditor({ value, onChange }: { value: string[]; onChange: (v: str
               if (url) urls.push(url);
             }
             setUploading(false);
-            onChange([...value, ...urls]);
+            if (urls.length > 0) onChange([...value, ...urls]);
             e.target.value = "";
           }} />
         </label>
