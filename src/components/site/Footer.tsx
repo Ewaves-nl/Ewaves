@@ -128,8 +128,8 @@ export function Footer() {
           </p>
           <div className="flex gap-6 text-xs text-foreground/40">
             <Link to="/contact" className="hover:text-foreground/80">Contact</Link>
-            <a href="#" className="hover:text-foreground/80">Privacy</a>
-            <a href="#" className="hover:text-foreground/80">Voorwaarden</a>
+            <Link to="/service" className="hover:text-foreground/80">Service & garantie</Link>
+            <Link to="/over-ons" className="hover:text-foreground/80">Over ons</Link>
           </div>
         </div>
       </div>
