@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { products, type Product } from "./products";
+import { products as staticProducts, mapDbProduct, type Product } from "./products";
+import { supabase } from "@/integrations/supabase/client";
 
 export type CartOptions = {
   colorId?: string;
@@ -25,12 +26,25 @@ const KEY = "ewaves_cart_v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
+  const [dbProducts, setDbProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     try {
       const raw = typeof window !== "undefined" ? localStorage.getItem(KEY) : null;
       if (raw) setItems(JSON.parse(raw));
     } catch {/* ignore */}
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    supabase
+      .from("products")
+      .select("*")
+      .eq("is_visible", true)
+      .then(({ data }) => {
+        if (alive) setDbProducts((data ?? []).map(mapDbProduct));
+      });
+    return () => { alive = false; };
   }, []);
 
   useEffect(() => {
@@ -50,9 +64,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
   const clear = useCallback(() => setItems([]), []);
 
+  const allProducts = useMemo(() => {
+    const map = new Map<string, Product>();
+    for (const p of staticProducts) map.set(p.slug, p);
+    for (const p of dbProducts) map.set(p.slug, p);
+    return map;
+  }, [dbProducts]);
+
   const detailed = useMemo(
-    () => items.map((i) => ({ ...i, product: products.find((p) => p.slug === i.slug)! })).filter((i) => i.product),
-    [items],
+    () => items.map((i) => ({ ...i, product: allProducts.get(i.slug)! })).filter((i) => i.product),
+    [items, allProducts],
   );
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items]);
   const total = useMemo(() => detailed.reduce((s, i) => s + i.product.price * i.qty, 0), [detailed]);

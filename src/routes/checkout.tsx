@@ -112,6 +112,7 @@ function Checkout() {
           brand: i.product.brand,
           qty: i.qty,
           price: i.product.price,
+          options: i.options ?? null,
         })),
         subtotal: total,
         total,
