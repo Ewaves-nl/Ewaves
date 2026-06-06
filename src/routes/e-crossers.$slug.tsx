@@ -58,7 +58,10 @@ function ProductDetail() {
 
   const colors: ColorVariant[] = product.colors ?? [];
   const [color, setColor] = useState<ColorVariant | null>(colors[0] ?? null);
-  useEffect(() => { setColor(colors[0] ?? null); }, [product.slug]);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  useEffect(() => { setColor(colors[0] ?? null); setActiveIdx(0); }, [product.slug]);
+  useEffect(() => { setActiveIdx(0); }, [color?.id]);
 
   const productsList = dbList ?? [];
   const related = productsList
@@ -68,8 +71,18 @@ function ProductDetail() {
   const soldOut = product.status === "sold-out";
   const fallbackImg = getProductImage(product.slug, product.brand);
   const hasColors = colors.length > 0;
-  const heroImg = (hasColors && color?.image) || product.imageUrl || fallbackImg;
-  const gallery = product.gallery && product.gallery.length > 0 ? product.gallery : [heroImg, heroImg, heroImg].slice(0, 3);
+
+  const colorImages = (color?.images && color.images.length > 0)
+    ? color.images.filter(Boolean)
+    : (color?.image ? [color.image] : []);
+  const baseImages = product.gallery && product.gallery.length > 0
+    ? product.gallery
+    : (product.imageUrl ? [product.imageUrl] : []);
+  const images: string[] = (hasColors && colorImages.length > 0 ? colorImages : baseImages).length > 0
+    ? (hasColors && colorImages.length > 0 ? colorImages : baseImages)
+    : (fallbackImg ? [fallbackImg] : []);
+  const heroImg = images[activeIdx] ?? images[0] ?? fallbackImg;
+  const thumbs = images.slice(0, 6);
 
   const baseSpecs: [string, string][] = [
     ["Merk", String(product.brand)],
@@ -98,31 +111,47 @@ function ProductDetail() {
 
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
             <div className="lg:col-span-3 space-y-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-surface border border-border">
+              <button
+                type="button"
+                onClick={() => setLightbox(activeIdx)}
+                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface border border-border cursor-zoom-in group"
+                aria-label="Bekijk afbeelding op groot formaat"
+              >
                 <SignedImg
                   src={heroImg}
                   alt={`${product.name}${hasColors && color ? ` — ${color.label.toLowerCase()}` : ""}`}
                   loading="eager"
                   decoding="sync"
-                  className={`absolute inset-0 size-full ${hasColors ? "object-contain p-6" : "object-cover"} transition-[filter,transform] duration-500 ease-out hover:scale-[1.02]`}
+                  className={`absolute inset-0 size-full ${hasColors ? "object-contain p-6" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
                 />
                 {hasColors && color && (
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
                     Kleur: <span className="text-foreground font-semibold">{color.label}</span>
                   </div>
                 )}
-              </div>
-              {gallery.length > 0 && (
-                <div className="grid grid-cols-3 gap-4">
-                  {gallery.slice(0, 3).map((src: string, i: number) => (
-                    <div key={i} className="relative aspect-square overflow-hidden rounded-2xl bg-surface border border-border">
-                      <SignedImg src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
-                        className={`absolute inset-0 size-full ${hasColors ? "object-contain p-3" : "object-cover"}`} />
-                    </div>
-                  ))}
+              </button>
+              {thumbs.length > 1 && (
+                <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
+                  {thumbs.map((src: string, i: number) => {
+                    const active = i === activeIdx;
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => setActiveIdx(i)}
+                        className={`relative aspect-square overflow-hidden rounded-xl bg-surface border-2 transition-all ${active ? "border-brand" : "border-border hover:border-foreground/40"}`}
+                        aria-label={`Toon afbeelding ${i + 1}`}
+                        aria-pressed={active}
+                      >
+                        <SignedImg src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
+                          className={`absolute inset-0 size-full ${hasColors ? "object-contain p-2" : "object-cover"}`} />
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
+
 
             <div className="lg:col-span-2">
               <div className="text-xs uppercase tracking-[0.2em] text-brand mb-3">
