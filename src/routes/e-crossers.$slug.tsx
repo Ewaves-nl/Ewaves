@@ -217,11 +217,12 @@ function ProductDetail() {
               )}
 
               <div className="mt-8 space-y-5">
+                {supportsPlate && (
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { v: true, label: "Mét kenteken", sub: supportsPlate ? "Direct rijklaar" : "Op aanvraag" },
+                      { v: true, label: "Mét kenteken", sub: "Direct rijklaar" },
                       { v: false, label: "Zonder kenteken", sub: "Zelfstandig regelen" },
                     ].map((o) => {
                       const active = withPlate === o.v;
@@ -240,6 +241,7 @@ function ProductDetail() {
                     })}
                   </div>
                 </div>
+                )}
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Aflevering</div>
                   <div className="grid grid-cols-2 gap-2">
