@@ -57,11 +57,15 @@ function ProductDetail() {
   const [notify, setNotify] = useState(false);
 
   const colors: ColorVariant[] = product.colors ?? [];
-  const [color, setColor] = useState<ColorVariant | null>(colors[0] ?? null);
+  const [colorIdx, setColorIdx] = useState(0);
+  const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
-  useEffect(() => { setColor(colors[0] ?? null); setActiveIdx(0); }, [product.slug]);
-  useEffect(() => { setActiveIdx(0); }, [color?.id]);
+  const supportsPlate = product.street === "L1e" || product.street === "L3e";
+  const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
+  const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
+  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug]);
+  useEffect(() => { setActiveIdx(0); }, [colorIdx]);
 
   const productsList = dbList ?? [];
   const related = productsList
