@@ -81,7 +81,7 @@ function ProductDetail() {
     images = (color!.images as string[]).filter(Boolean);
   } else if (hasColors && color?.image) {
     // Hero = kleurfoto, daaronder de algemene galerij als extra
-    images = [color.image, ...baseImages.filter((u) => u !== color.image)];
+    images = [color.image, ...baseImages.filter((u: string) => u !== color.image)];
   } else {
     images = baseImages.length > 0 ? baseImages : (fallbackImg ? [fallbackImg] : []);
   }
