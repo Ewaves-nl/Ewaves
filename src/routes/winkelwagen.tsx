@@ -2,10 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
 import { useCart } from "@/lib/cart";
-import { formatPrice, products as staticProducts, useDbProducts, type Product } from "@/lib/products";
+import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
-import { useMemo } from "react";
 
 export const Route = createFileRoute("/winkelwagen")({
   head: () => ({
@@ -18,19 +17,7 @@ export const Route = createFileRoute("/winkelwagen")({
 });
 
 function Winkelwagen() {
-  const { items, setQty, remove, clear, count } = useCart();
-  const db = useDbProducts();
-  const all: Product[] = useMemo(() => {
-    const map = new Map<string, Product>();
-    for (const p of staticProducts) map.set(p.slug, p);
-    for (const p of (db ?? [])) map.set(p.slug, p);
-    return Array.from(map.values());
-  }, [db]);
-  const detailed = useMemo(
-    () => items.map((i) => ({ ...i, product: all.find((p) => p.slug === i.slug)! })).filter((i) => i.product),
-    [items, all],
-  );
-  const total = useMemo(() => detailed.reduce((s, i) => s + i.product.price * i.qty, 0), [detailed]);
+  const { detailed, total, setQty, remove, clear, count } = useCart();
 
   if (count === 0) {
     return (
