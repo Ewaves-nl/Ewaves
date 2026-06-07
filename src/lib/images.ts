@@ -1,4 +1,5 @@
 import falconPro from "@/assets/79bike-falcon-pro.png.asset.json";
+import onderdelenCover from "@/assets/onderdelen-cover.png.asset.json";
 import type { Brand } from "./products";
 
 // Geen AI-gegenereerde stockfoto's meer — alleen echte productfoto's blijven.
@@ -7,7 +8,7 @@ export const images: Record<string, string | undefined> = {
   workshop: undefined,
   showroom: undefined,
   accessoires: undefined,
-  onderdelen: undefined,
+  onderdelen: onderdelenCover.url,
 };
 
 export const brandImage: Record<Brand, string | undefined> = {
