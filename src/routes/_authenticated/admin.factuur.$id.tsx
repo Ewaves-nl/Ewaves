@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/admin/factuur/$id")({
 
 function InvoicePage() {
   const { id } = Route.useParams();
+  const navigate = useNavigate();
   const content = useSiteContent();
   const [order, setOrder] = useState<any | null>(null);
 
