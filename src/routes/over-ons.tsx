@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import showroomImg from "@/assets/showroom.jpg";
+
 
 export const Route = createFileRoute("/over-ons")({
   head: () => ({
