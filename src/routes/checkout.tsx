@@ -289,7 +289,22 @@ function Checkout() {
                     {form.postal} {form.city}<br />
                     {form.country}
                   </Summary>
-                  <Summary title="Betaling">{paymentLabel(form.payment)}</Summary>
+                  <Summary title="Betaling">
+                    {hasEcrosser ? (
+                      form.plan === "deposit" ? (
+                        <>
+                          50% aanbetaling nu via {paymentLabel(form.payment)}<br />
+                          <span className="text-foreground/60">
+                            Nu: {formatPrice(deposit)} — Bij levering: {formatPrice(remainder)}
+                          </span>
+                        </>
+                      ) : (
+                        <>Volledige betaling bij levering ({formatPrice(total)})</>
+                      )
+                    ) : (
+                      paymentLabel(form.payment)
+                    )}
+                  </Summary>
                   {form.notes && <Summary title="Opmerking">{form.notes}</Summary>}
                   {error && <p className="text-sm text-red-500">{error}</p>}
                 </div>
