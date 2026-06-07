@@ -1,0 +1,85 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type {} from "@tanstack/react-start";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+
+const BASE_URL = "https://ewaves.lovable.app";
+
+interface SitemapEntry {
+  path: string;
+  lastmod?: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+}
+
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const entries: SitemapEntry[] = [
+          { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/e-crossers", changefreq: "weekly", priority: "0.9" },
+          { path: "/occasions", changefreq: "weekly", priority: "0.8" },
+          { path: "/onderdelen", changefreq: "weekly", priority: "0.7" },
+          { path: "/accessoires", changefreq: "weekly", priority: "0.7" },
+          { path: "/werkplaats", changefreq: "monthly", priority: "0.6" },
+          { path: "/service", changefreq: "monthly", priority: "0.6" },
+          { path: "/over-ons", changefreq: "monthly", priority: "0.5" },
+          { path: "/blog", changefreq: "weekly", priority: "0.7" },
+          { path: "/contact", changefreq: "monthly", priority: "0.6" },
+        ];
+
+        try {
+          const { data: products } = await supabaseAdmin
+            .from("products")
+            .select("slug, updated_at")
+            .eq("is_visible", true);
+          for (const p of products ?? []) {
+            if (p.slug) entries.push({
+              path: `/e-crossers/${p.slug}`,
+              lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
+              changefreq: "weekly",
+              priority: "0.8",
+            });
+          }
+        } catch {}
+
+        try {
+          const { data: posts } = await supabaseAdmin
+            .from("blog_posts")
+            .select("slug, updated_at")
+            .eq("is_published", true);
+          for (const p of posts ?? []) {
+            if (p.slug) entries.push({
+              path: `/blog/${p.slug}`,
+              lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
+              changefreq: "monthly",
+              priority: "0.6",
+            });
+          }
+        } catch {}
+
+        const urls = entries.map((e) =>
+          [
+            `  <url>`,
+            `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
+            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+            e.priority ? `    <priority>${e.priority}</priority>` : null,
+            `  </url>`,
+          ].filter(Boolean).join("\n"),
+        );
+
+        const xml = [
+          `<?xml version="1.0" encoding="UTF-8"?>`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          ...urls,
+          `</urlset>`,
+        ].join("\n");
+
+        return new Response(xml, {
+          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
+        });
+      },
+    },
+  },
+});

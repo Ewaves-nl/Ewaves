@@ -1,0 +1,16 @@
+# EWaves
+
+> Nederlandse specialist in elektrische crossmotoren. Verkoop, onderdelen, accessoires en eigen werkplaats — Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Stark en meer.
+
+## Pages
+
+- [Home](/): Overzicht van EWaves, hero en uitgelichte modellen.
+- [E-Crossers](/e-crossers): Alle elektrische crossmotoren met filters (instap, gevorderd, high-end).
+- [Occasions](/occasions): Tweedehands elektrische crossmotoren.
+- [Onderdelen](/onderdelen): Reserveonderdelen voor e-crossers.
+- [Accessoires](/accessoires): Helmen, kleding en accessoires.
+- [Werkplaats](/werkplaats): Onderhoud, reparatie en service.
+- [Service & garantie](/service): Garantievoorwaarden en serviceaanbod.
+- [Over ons](/over-ons): Verhaal en achtergrond van EWaves.
+- [Blog](/blog): Nieuws, reviews en gidsen over elektrische crossmotoren.
+- [Contact](/contact): Adres in Heemstede, openingstijden en contactgegevens.
