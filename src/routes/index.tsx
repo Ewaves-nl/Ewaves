@@ -172,8 +172,8 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
         <div className="grid md:grid-cols-3 gap-6">
           {categories.map((c, idx) => {
             const count = products.filter((p) => p.category === c.id).length;
-            const catImg = [instapImg.url, gevorderdImg.url, brandImage["Stark"]][idx];
-            const isContain = idx === 0 || idx === 1;
+            const catImg = [instapImg.url, gevorderdImg.url, highendImg.url][idx];
+            const isContain = idx === 0 || idx === 1 || idx === 2;
             return (
               <Link
                 key={c.id}
