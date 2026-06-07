@@ -14,6 +14,7 @@ import talariaKomodoVideo from "@/assets/talaria-komodo.mp4.asset.json";
 import altisSigmaVideo from "@/assets/altis-sigma.mp4.asset.json";
 import werkplaats1Video from "@/assets/werkplaats-1.mp4.asset.json";
 import werkplaats2Video from "@/assets/werkplaats-2.mp4.asset.json";
+import altisSigmaSrtVideo from "@/assets/altis-sigma-srt.mp4.asset.json";
 import { useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
@@ -404,7 +405,7 @@ function WerkplaatsVideo() {
 }
 
 function AboutVideo() {
-  const playlist = [talariaStingVideo.url, talariaKomodoVideo.url, altisSigmaVideo.url];
+  const playlist = [talariaStingVideo.url, talariaKomodoVideo.url, altisSigmaVideo.url, altisSigmaSrtVideo.url];
   const [idx, setIdx] = useState(0);
   return (
     <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
