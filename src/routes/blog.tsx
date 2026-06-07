@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import blogImg from "@/assets/workshop.jpg";
+
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog")({
