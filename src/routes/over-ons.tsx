@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import showroomImg from "@/assets/showroom.jpg";
+
 
 export const Route = createFileRoute("/over-ons")({
   head: () => ({
@@ -27,7 +27,7 @@ function OverOns() {
       />
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-          <Placeholder aspect="aspect-[4/5]" src={showroomImg} alt="Showroom" />
+          <Placeholder aspect="aspect-[4/5]" label="Foto showroom" alt="Showroom" />
           <div className="space-y-6 text-foreground/80 leading-relaxed">
             <p>
               EWaves is volledig gericht op elektrische crossmotoren en offroad

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import workshopImg from "@/assets/workshop.jpg";
+
 
 export const Route = createFileRoute("/werkplaats")({
   head: () => ({
@@ -33,7 +33,7 @@ function Werkplaats() {
       />
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-          <Placeholder aspect="aspect-[4/5]" src={workshopImg} alt="Werkplaats" />
+          <Placeholder aspect="aspect-[4/5]" label="Foto werkplaats" alt="Werkplaats" />
           <div>
             <h2 className="font-display text-3xl lg:text-4xl font-semibold leading-tight">
               Service zoals het hoort.
