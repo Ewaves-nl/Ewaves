@@ -357,6 +357,15 @@ function Checkout() {
             <dl className="mt-6 space-y-2 text-sm border-t border-border pt-5">
               <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
               <div className="flex justify-between"><dt className="text-foreground/60">Bezorging</dt><dd className="text-brand">Op afspraak</dd></div>
+              {hasEcrosser && form.plan === "deposit" && (
+                <>
+                  <div className="flex justify-between pt-2 border-t border-border"><dt className="text-foreground/60">Aanbetaling nu (50%)</dt><dd className="font-semibold">{formatPrice(deposit)}</dd></div>
+                  <div className="flex justify-between"><dt className="text-foreground/60">Restant bij levering</dt><dd>{formatPrice(remainder)}</dd></div>
+                </>
+              )}
+              {hasEcrosser && form.plan === "on-delivery" && (
+                <div className="flex justify-between pt-2 border-t border-border"><dt className="text-foreground/60">Betaling</dt><dd className="font-semibold">Bij levering</dd></div>
+              )}
             </dl>
             <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
               <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
