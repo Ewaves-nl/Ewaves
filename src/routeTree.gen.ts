@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as OnderdelenRouteImport } from './routes/onderdelen'
@@ -49,6 +50,11 @@ const WinkelwagenRoute = WinkelwagenRouteImport.update({
 const WerkplaatsRoute = WerkplaatsRouteImport.update({
   id: '/werkplaats',
   path: '/werkplaats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceRoute = ServiceRouteImport.update({
@@ -217,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/service': typeof ServiceRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -249,6 +256,7 @@ export interface FileRoutesByTo {
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/service': typeof ServiceRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -282,6 +290,7 @@ export interface FileRoutesById {
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/service': typeof ServiceRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/onderdelen'
     | '/over-ons'
     | '/service'
+    | '/sitemap.xml'
     | '/werkplaats'
     | '/winkelwagen'
     | '/admin'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/onderdelen'
     | '/over-ons'
     | '/service'
+    | '/sitemap.xml'
     | '/werkplaats'
     | '/winkelwagen'
     | '/blog/$slug'
@@ -380,6 +391,7 @@ export interface FileRouteTypes {
     | '/onderdelen'
     | '/over-ons'
     | '/service'
+    | '/sitemap.xml'
     | '/werkplaats'
     | '/winkelwagen'
     | '/_authenticated/admin'
@@ -414,6 +426,7 @@ export interface RootRouteChildren {
   OnderdelenRoute: typeof OnderdelenRoute
   OverOnsRoute: typeof OverOnsRoute
   ServiceRoute: typeof ServiceRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
 }
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/werkplaats'
       fullPath: '/werkplaats'
       preLoaderRoute: typeof WerkplaatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service': {
@@ -723,6 +743,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnderdelenRoute: OnderdelenRoute,
   OverOnsRoute: OverOnsRoute,
   ServiceRoute: ServiceRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
 }
