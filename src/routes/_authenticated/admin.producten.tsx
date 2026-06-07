@@ -239,6 +239,12 @@ function ProductForm({ editing, setEditing }: { editing: Product; setEditing: (p
               <Label>Kan met kenteken geleverd worden</Label>
             </div>
           </div>
+          <div className="flex items-end gap-3">
+            <div className="flex items-center gap-3 h-10">
+              <Switch checked={!!editing.is_occasion} onCheckedChange={(v) => update({ is_occasion: v })} />
+              <Label>Tonen als occasion</Label>
+            </div>
+          </div>
         </div>
       </Section>
 
