@@ -9,6 +9,7 @@ import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroVarg from "@/assets/hero-varg.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
+import ewavesIntroVideo from "@/assets/ewaves-intro.mp4.asset.json";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
@@ -377,11 +378,18 @@ function AboutSection() {
             Lees ons verhaal <ArrowRight className="size-4" />
           </Link>
         </div>
-        <Placeholder
-          aspect="aspect-[5/4]"
-          src={images.showroom}
-          alt="EWaves showroom"
-        />
+        <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
+          <video
+            src={ewavesIntroVideo.url}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            style={{ playbackRate: 0.5 } as any}
+            ref={(el) => { if (el) el.playbackRate = 0.5; }}
+          />
+        </div>
       </div>
     </section>
   );
