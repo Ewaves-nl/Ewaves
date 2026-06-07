@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import workshopImg from "@/assets/workshop.jpg";
+
 
 export const Route = createFileRoute("/werkplaats")({
   head: () => ({
