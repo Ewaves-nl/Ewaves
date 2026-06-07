@@ -388,7 +388,7 @@ function AboutSection() {
 }
 
 function AboutVideo() {
-  const playlist = [ewavesIntroVideo.url, talariaStingVideo.url];
+  const playlist = [ewavesIntroVideo.url, talariaStingVideo.url, talariaKomodoVideo.url];
   const [idx, setIdx] = useState(0);
   return (
     <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
