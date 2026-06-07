@@ -62,7 +62,7 @@ function Blog() {
                 {p.cover_image ? (
                   <img src={p.cover_image} alt={p.title} className="aspect-[16/10] w-full object-cover" />
                 ) : (
-                  <Placeholder aspect="aspect-[16/10]" src={blogImg} alt="Artikel" />
+                  <Placeholder aspect="aspect-[16/10]" label="Artikel" alt="Artikel" />
                 )}
                 <div className="p-7 flex-1 flex flex-col">
                   <h2 className="font-display text-xl font-semibold group-hover:text-brand transition">
