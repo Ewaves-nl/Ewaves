@@ -13,6 +13,7 @@ import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServiceRouteImport } from './routes/service'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as OnderdelenRouteImport } from './routes/onderdelen'
 import { Route as OccasionsRouteImport } from './routes/occasions'
@@ -62,6 +63,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ServiceRoute = ServiceRouteImport.update({
   id: '/service',
   path: '/service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OverOnsRoute = OverOnsRouteImport.update({
@@ -235,6 +241,7 @@ export interface FileRoutesByFullPath {
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
@@ -306,6 +314,7 @@ export interface FileRoutesById {
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/werkplaats': typeof WerkplaatsRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
+    | '/reset-password'
     | '/service'
     | '/sitemap.xml'
     | '/werkplaats'
@@ -378,6 +388,7 @@ export interface FileRouteTypes {
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
+    | '/reset-password'
     | '/service'
     | '/sitemap.xml'
     | '/werkplaats'
@@ -413,6 +424,7 @@ export interface FileRouteTypes {
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
+    | '/reset-password'
     | '/service'
     | '/sitemap.xml'
     | '/werkplaats'
@@ -450,6 +462,7 @@ export interface RootRouteChildren {
   OccasionsRoute: typeof OccasionsRoute
   OnderdelenRoute: typeof OnderdelenRoute
   OverOnsRoute: typeof OverOnsRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServiceRoute: typeof ServiceRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
@@ -485,6 +498,13 @@ declare module '@tanstack/react-router' {
       path: '/service'
       fullPath: '/service'
       preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/over-ons': {
@@ -784,6 +804,7 @@ const rootRouteChildren: RootRouteChildren = {
   OccasionsRoute: OccasionsRoute,
   OnderdelenRoute: OnderdelenRoute,
   OverOnsRoute: OverOnsRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServiceRoute: ServiceRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WerkplaatsRoute: WerkplaatsRoute,
