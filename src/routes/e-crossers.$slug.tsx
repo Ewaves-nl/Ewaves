@@ -20,17 +20,47 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     if (!data) throw notFound();
     return { product: mapDbProduct(data) };
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.product.name} — EWaves` },
-          { name: "description", content: loaderData.product.shortDescription },
-          { property: "og:title", content: `${loaderData.product.name} — EWaves` },
-          { property: "og:description", content: loaderData.product.shortDescription },
-          ...(loaderData.product.imageUrl ? [{ property: "og:image", content: loaderData.product.imageUrl }] : []),
-        ]
-      : [],
-  }),
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [] };
+    const p = loaderData.product;
+    const url = `https://ewaves.lovable.app/e-crossers/${params.slug}`;
+    return {
+      meta: [
+        { title: `${p.name} — EWaves` },
+        { name: "description", content: p.shortDescription },
+        { property: "og:title", content: `${p.name} — EWaves` },
+        { property: "og:description", content: p.shortDescription },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        ...(p.imageUrl ? [{ property: "og:image", content: p.imageUrl }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: p.name,
+            description: p.shortDescription,
+            ...(p.imageUrl ? { image: p.imageUrl } : {}),
+            ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+            sku: p.slug,
+            offers: {
+              "@type": "Offer",
+              url,
+              priceCurrency: "EUR",
+              price: typeof p.price === "number" ? p.price : undefined,
+              availability:
+                p.status === "sold-out"
+                  ? "https://schema.org/OutOfStock"
+                  : "https://schema.org/InStock",
+            },
+          }),
+        },
+      ],
+    };
+  },
   notFoundComponent: () => (
     <Layout>
       <div className="py-40 text-center">

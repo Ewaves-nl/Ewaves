@@ -73,30 +73,50 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "EWaves — Specialist in elektrische crossmotoren" },
-      { name: "description", content: "EWaves verkoopt premium elektrische crossmotoren en offroad voertuigen van topmerken." },
-      { name: "author", content: "EWaves" },
-      { property: "og:site_name", content: "EWaves" },
-      { property: "og:title", content: "EWaves — Specialist in elektrische crossmotoren" },
-      { property: "og:description", content: "EWaves verkoopt premium elektrische crossmotoren en offroad voertuigen van topmerken." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "EWaves — Specialist in elektrische crossmotoren" },
-      { name: "twitter:description", content: "EWaves verkoopt premium elektrische crossmotoren en offroad voertuigen van topmerken." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/550e16da-3ef4-4107-b938-66d878ba32f8/id-preview-ea386b60--eabea3a5-04ca-423e-a0d5-4a1826f32871.lovable.app-1780613265199.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/550e16da-3ef4-4107-b938-66d878ba32f8/id-preview-ea386b60--eabea3a5-04ca-423e-a0d5-4a1826f32871.lovable.app-1780613265199.png" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-    ],
-  }),
+  head: () => {
+    const SITE_URL = "https://ewaves.lovable.app";
+    const TITLE = "EWaves — Elektrische crossmotoren & offroad";
+    const DESC = "Premium elektrische crossmotoren en offroad voertuigen van topmerken. Expert advies, service en levering in Nederland.";
+    const OG_IMAGE = `${SITE_URL}/og-default.jpg`;
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { name: "author", content: "EWaves" },
+        { property: "og:site_name", content: "EWaves" },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: TITLE },
+        { name: "twitter:description", content: DESC },
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "EWaves",
+            description: DESC,
+            url: SITE_URL,
+            image: OG_IMAGE,
+            priceRange: "€€€",
+            areaServed: "NL",
+            address: {
+              "@type": "PostalAddress",
+              addressCountry: "NL",
+            },
+          }),
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
