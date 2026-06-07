@@ -9,9 +9,9 @@ import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroVarg from "@/assets/hero-varg.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
-import ewavesIntroVideo from "@/assets/ewaves-intro.mp4.asset.json";
 import talariaStingVideo from "@/assets/talaria-sting.mp4.asset.json";
 import talariaKomodoVideo from "@/assets/talaria-komodo.mp4.asset.json";
+import altisSigmaVideo from "@/assets/altis-sigma.mp4.asset.json";
 import { useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
@@ -388,7 +388,7 @@ function AboutSection() {
 }
 
 function AboutVideo() {
-  const playlist = [ewavesIntroVideo.url, talariaStingVideo.url, talariaKomodoVideo.url];
+  const playlist = [talariaStingVideo.url, talariaKomodoVideo.url, altisSigmaVideo.url];
   const [idx, setIdx] = useState(0);
   return (
     <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
@@ -400,7 +400,6 @@ function AboutVideo() {
         playsInline
         onEnded={() => setIdx((idx + 1) % playlist.length)}
         className="w-full h-full object-cover"
-        ref={(el) => { if (el) el.playbackRate = 0.5; }}
       />
     </div>
   );
