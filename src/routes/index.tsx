@@ -378,18 +378,33 @@ function AboutSection() {
             Lees ons verhaal <ArrowRight className="size-4" />
           </Link>
         </div>
-        <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
-          <video
-            src={ewavesIntroVideo.url}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-            style={{ playbackRate: 0.5 } as any}
-            ref={(el) => { if (el) el.playbackRate = 0.5; }}
-          />
-        </div>
+        <AboutVideo />
+      </div>
+    </section>
+  );
+}
+
+function AboutVideo() {
+  const playlist = [ewavesIntroVideo.url, talariaStingVideo.url];
+  const [idx, setIdx] = (require("react") as typeof import("react")).useState(0);
+  return (
+    <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
+      <video
+        key={idx}
+        src={playlist[idx]}
+        autoPlay
+        muted
+        playsInline
+        onEnded={() => setIdx((idx + 1) % playlist.length)}
+        className="w-full h-full object-cover"
+        ref={(el) => { if (el) el.playbackRate = 0.5; }}
+      />
+    </div>
+  );
+}
+
+function _AboutSectionEnd() {
+  return null;
       </div>
     </section>
   );
