@@ -160,6 +160,8 @@ function InvoicePage() {
         @media print {
           @page { size: A4; margin: 0; }
           body { background: white !important; }
+          aside, nav { display: none !important; }
+          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: visible; }
         }
       `}</style>
     </div>
