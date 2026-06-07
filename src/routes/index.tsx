@@ -7,6 +7,7 @@ import { images, brandImage } from "@/lib/images";
 import instapImg from "@/assets/instap-falcon.png.asset.json";
 import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
+import heroVarg from "@/assets/hero-varg.png.asset.json";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
