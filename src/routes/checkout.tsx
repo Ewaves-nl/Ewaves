@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
-import { supabase } from "@/integrations/supabase/client";
+import { placeOrder } from "@/lib/orders.functions";
 import { Check, ChevronRight, CreditCard, Loader2, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
@@ -23,6 +24,7 @@ type Payment = "ideal" | "bancontact" | "overboeking" | "afspraak";
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
   const navigate = useNavigate();
+  const submitOrder = useServerFn(placeOrder);
   const [step, setStep] = useState<Step>(1);
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
@@ -95,38 +97,34 @@ function Checkout() {
   async function submit() {
     setSubmitting(true);
     setError(null);
-    const { data, error } = await supabase
-      .from("orders")
-      .insert({
-        customer_name: form.name,
-        customer_email: form.email,
-        customer_phone: form.phone,
-        billing_address: form.address,
-        billing_postal_code: form.postal,
-        billing_city: form.city,
-        billing_country: form.country,
-        payment_method: form.payment,
-        items: detailed.map((i) => ({
-          slug: i.slug,
-          name: i.product.name,
-          brand: i.product.brand,
-          qty: i.qty,
-          price: i.product.price,
-          options: i.options ?? null,
-        })),
-        subtotal: total,
-        total,
-        notes: form.notes || null,
-      })
-      .select("order_number")
-      .single();
-    setSubmitting(false);
-    if (error || !data) {
+    const paymentMap: Record<Payment, "ideal" | "bancontact" | "banktransfer"> = {
+      ideal: "ideal",
+      bancontact: "bancontact",
+      overboeking: "banktransfer",
+      afspraak: "banktransfer",
+    };
+    try {
+      const result = await submitOrder({
+        data: {
+          customer: { name: form.name, email: form.email, phone: form.phone },
+          billing: {
+            address: form.address,
+            postal: form.postal,
+            city: form.city,
+            country: form.country,
+          },
+          payment_method: paymentMap[form.payment],
+          items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
+          notes: form.notes || null,
+        },
+      });
+      setOrderNumber(result.order_number);
+      clear();
+    } catch {
       setError("Bestelling kon niet worden opgeslagen. Probeer het opnieuw.");
-      return;
+    } finally {
+      setSubmitting(false);
     }
-    setOrderNumber(data.order_number);
-    clear();
   }
 
   return (
