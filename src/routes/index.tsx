@@ -377,11 +377,18 @@ function AboutSection() {
             Lees ons verhaal <ArrowRight className="size-4" />
           </Link>
         </div>
-        <Placeholder
-          aspect="aspect-[5/4]"
-          src={images.showroom}
-          alt="EWaves showroom"
-        />
+        <div className="aspect-[5/4] overflow-hidden rounded-2xl border border-border bg-black">
+          <video
+            src={ewavesIntroVideo.url}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            style={{ playbackRate: 0.5 } as any}
+            ref={(el) => { if (el) el.playbackRate = 0.5; }}
+          />
+        </div>
       </div>
     </section>
   );
