@@ -1,6 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
+import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
+import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
+import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
+import bike79Falcon from "@/assets/79bike-falcon.mp4.asset.json";
+
+const showroomVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, bike79Falcon.url];
+
+function VideoGrid() {
+  return (
+    <div className="grid grid-cols-2 gap-3">
+      {showroomVideos.map((src) => (
+        <video
+          key={src}
+          src={src}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full aspect-[9/16] rounded-2xl object-cover bg-surface border border-border"
+        />
+      ))}
+    </div>
+  );
+}
 
 
 export const Route = createFileRoute("/over-ons")({
@@ -27,7 +50,7 @@ function OverOns() {
       />
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-          <Placeholder aspect="aspect-[4/5]" label="Foto showroom" alt="Showroom" />
+          <VideoGrid />
           <div className="space-y-6 text-foreground/80 leading-relaxed">
             <p>
               EWaves is volledig gericht op elektrische crossmotoren en offroad
