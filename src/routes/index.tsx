@@ -273,7 +273,7 @@ function ShopSection() {
       to: "/occasions" as const,
       title: "Occasions",
       desc: "Inruil-, demo- en testmodellen tegen aantrekkelijke prijzen.",
-      img: brandImage["E-Ride Pro"],
+      img: images.occasions,
     },
   ];
 
