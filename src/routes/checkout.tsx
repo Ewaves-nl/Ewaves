@@ -191,37 +191,79 @@ function Checkout() {
 
               {step === 3 && (
                 <div className="space-y-5">
-                  <h2 className="font-display text-2xl font-semibold">Betaalmethode</h2>
-                  <p className="text-sm text-foreground/60">
-                    Kies hoe je wilt betalen. We bevestigen de betaling persoonlijk bij de afspraak of via overboeking.
-                  </p>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {[
-                      { id: "ideal", label: "iDEAL", sub: "Via je bank" },
-                      { id: "bancontact", label: "Bancontact", sub: "Voor BE-klanten" },
-                      { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
-                      { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
-                    ].map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => set("payment", p.id as Payment)}
-                        className={`text-left rounded-2xl border p-4 transition ${
-                          form.payment === p.id
-                            ? "border-brand bg-brand/5 glow-brand"
-                            : "border-border bg-background hover:border-brand/60"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <CreditCard className="size-5 text-brand" />
-                          <div>
+                  <h2 className="font-display text-2xl font-semibold">Betaling</h2>
+
+                  {hasEcrosser && (
+                    <div className="space-y-3">
+                      <p className="text-sm text-foreground/60">
+                        Bij elke aankoop van een e-crosser kies je hoe je wilt betalen:
+                      </p>
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        {[
+                          {
+                            id: "deposit" as Plan,
+                            label: "50% aanbetaling nu",
+                            sub: `${formatPrice(deposit)} nu, ${formatPrice(remainder)} bij levering`,
+                          },
+                          {
+                            id: "on-delivery" as Plan,
+                            label: "Volledige betaling bij levering",
+                            sub: `${formatPrice(total)} bij ophalen of bezorging`,
+                          },
+                        ].map((p) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => set("plan", p.id)}
+                            className={`text-left rounded-2xl border p-4 transition ${
+                              form.plan === p.id
+                                ? "border-brand bg-brand/5 glow-brand"
+                                : "border-border bg-background hover:border-brand/60"
+                            }`}
+                          >
                             <div className="font-semibold">{p.label}</div>
-                            <div className="text-xs text-foreground/60">{p.sub}</div>
-                          </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
+                            <div className="text-xs text-foreground/60 mt-1">{p.sub}</div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {(!hasEcrosser || form.plan === "deposit") && (
+                    <div className="space-y-3">
+                      <h3 className="font-display text-lg font-semibold mt-2">
+                        {hasEcrosser ? "Hoe wil je de aanbetaling voldoen?" : "Betaalmethode"}
+                      </h3>
+                      <div className="grid sm:grid-cols-2 gap-3">
+                        {[
+                          { id: "ideal", label: "iDEAL", sub: "Via je bank" },
+                          { id: "bancontact", label: "Bancontact", sub: "Voor BE-klanten" },
+                          { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
+                          { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
+                        ].map((p) => (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => set("payment", p.id as Payment)}
+                            className={`text-left rounded-2xl border p-4 transition ${
+                              form.payment === p.id
+                                ? "border-brand bg-brand/5 glow-brand"
+                                : "border-border bg-background hover:border-brand/60"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <CreditCard className="size-5 text-brand" />
+                              <div>
+                                <div className="font-semibold">{p.label}</div>
+                                <div className="text-xs text-foreground/60">{p.sub}</div>
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   <Field label="Opmerkingen (optioneel)">
                     <textarea
                       value={form.notes}
