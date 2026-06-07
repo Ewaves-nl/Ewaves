@@ -1,30 +1,73 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import DOMPurify from "dompurify";
+import DOMPurify from "isomorphic-dompurify";
 import { Layout } from "@/components/site/Layout";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog/$slug")({
-  ssr: false,
+  loader: async ({ params }) => {
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", params.slug)
+      .eq("is_published", true)
+      .maybeSingle();
+    if (!data) throw notFound();
+    return { post: data };
+  },
+  head: ({ loaderData, params }) => {
+    if (!loaderData) return { meta: [] };
+    const p = loaderData.post;
+    const url = `https://ewaves.lovable.app/blog/${params.slug}`;
+    const desc = p.excerpt ?? p.title;
+    return {
+      meta: [
+        { title: `${p.title} — EWaves Blog` },
+        { name: "description", content: desc },
+        { property: "og:title", content: p.title },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
+        ...(p.cover_image ? [{ property: "og:image", content: p.cover_image }] : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: p.title,
+            description: desc,
+            ...(p.cover_image ? { image: p.cover_image } : {}),
+            datePublished: p.published_at ?? p.created_at,
+            dateModified: p.updated_at ?? p.published_at ?? p.created_at,
+            author: { "@type": "Organization", name: "EWaves" },
+            publisher: {
+              "@type": "Organization",
+              name: "EWaves",
+              logo: { "@type": "ImageObject", url: "https://ewaves.lovable.app/og-default.jpg" },
+            },
+            mainEntityOfPage: url,
+          }),
+        },
+      ],
+    };
+  },
   component: BlogPost,
   notFoundComponent: () => (
     <Layout>
       <div className="py-40 text-center text-foreground/60">Artikel niet gevonden.</div>
     </Layout>
   ),
+  errorComponent: () => (
+    <Layout>
+      <div className="py-40 text-center text-foreground/60">Er ging iets mis.</div>
+    </Layout>
+  ),
 });
 
 function BlogPost() {
-  const { slug } = Route.useParams();
-  const [post, setPost] = useState<any | null | undefined>(undefined);
-
-  useEffect(() => {
-    supabase.from("blog_posts").select("*").eq("slug", slug).eq("is_published", true).maybeSingle()
-      .then(({ data }) => setPost(data));
-  }, [slug]);
-
-  if (post === undefined) return <Layout><div className="py-40 text-center text-foreground/60">Laden...</div></Layout>;
-  if (!post) return <Layout><div className="py-40 text-center text-foreground/60">Artikel niet gevonden. <Link to="/blog" className="text-brand">Naar blog</Link></div></Layout>;
+  const { post } = Route.useLoaderData();
 
   return (
     <Layout>
