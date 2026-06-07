@@ -29,11 +29,11 @@ function InvoicePage() {
   const c = content.company;
 
   return (
-    <div className="min-h-screen bg-muted/20 print:bg-white">
+    <div className="min-h-screen bg-muted/20 print:bg-white invoice-print-root">
       <div className="mx-auto max-w-[210mm] px-4 py-6 print:p-0">
         <div className="flex items-center justify-between mb-4 print:hidden">
-          <Button variant="ghost" size="sm" onClick={() => window.history.back()}>
-            <ArrowLeft className="w-4 h-4" /> Terug
+          <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/admin/bestellingen" })}>
+            <ArrowLeft className="w-4 h-4" /> Terug naar bestellingen
           </Button>
           <Button onClick={() => window.print()} className="gap-2">
             <Printer className="w-4 h-4" /> Print / Opslaan als PDF
