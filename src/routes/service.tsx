@@ -1,17 +1,42 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 
+const SERVICE_FAQS = [
+  { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
+  { q: "Hoe lang is de garantie op de accu?", a: "De accu-garantie verschilt per merk en model, maar bedraagt doorgaans 12 tot 24 maanden. Wij informeren je vooraf over de exacte voorwaarden van het gekozen model." },
+  { q: "Verzorgt EWaves ook bezorging?", a: "Ja, EWaves bezorgt persoonlijk door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland — geen anonieme pakketdienst." },
+  { q: "Kan ik proefrijden voordat ik koop?", a: "Bij serieuze interesse is proefrijden mogelijk op afspraak in Heemstede." },
+  { q: "Hoe vraag ik advies aan over een model?", a: "Bel, mail of WhatsApp ons direct. We adviseren persoonlijk op basis van je rijniveau, gebruik en budget." },
+];
+
 export const Route = createFileRoute("/service")({
-  head: () => ({
-    meta: [
-      { title: "Service, garantie & advies — EWaves" },
-      {
-        name: "description",
-        content:
-          "Service en garantie staan bij EWaves voorop. Alle nieuwe e-crossers worden geleverd met garantie. Vraag advies over modellen via WhatsApp, telefoon of e-mail.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/service";
+    const TITLE = "Service, garantie & advies e-crosser | EWaves Nederland";
+    const DESC = "Service en garantie staan bij EWaves voorop. Alle nieuwe elektrische crossmotoren met garantie, eigen werkplaats voor reparatie en onderhoud, persoonlijk advies via WhatsApp, telefoon of e-mail.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: SERVICE_FAQS.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }),
+      }],
+    };
+  },
   component: Service,
 });
 

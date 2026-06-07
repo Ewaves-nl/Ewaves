@@ -6,16 +6,32 @@ import { Placeholder } from "@/components/site/Placeholder";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "EWaves Blog & Nieuws" },
-      {
-        name: "description",
-        content:
-          "Tests, reviews en ervaringen van het EWaves team met de nieuwste elektrische crossmotoren.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/blog";
+    const TITLE = "Blog EWaves — reviews & tests elektrische crossmotoren";
+    const DESC = "Eerlijke tests, reviews en updates over Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis. Praktijkervaring van het EWaves-team met de nieuwste elektrische crossmotoren.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          name: "EWaves Blog",
+          url,
+          description: DESC,
+          publisher: { "@id": "https://ewaves.nl/#organization" },
+        }),
+      }],
+    };
+  },
   component: Blog,
 });
 

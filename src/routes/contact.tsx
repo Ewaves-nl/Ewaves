@@ -22,16 +22,44 @@ const WHATSAPP = "31639291034";
 const EMAIL = "info@ewaves.nl";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — EWaves | Bel, app of plan een proefrit" },
-      {
-        name: "description",
-        content:
-          "Direct contact met EWaves. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede. Persoonlijk advies van echte specialisten in elektrische crossmotoren.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/contact";
+    const TITLE = "Contact EWaves — bel, app of plan een proefrit | E-crosser specialist";
+    const DESC = "Direct contact met dé #1 e-crosser dealer van Nederland. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede. Persoonlijk advies van echte specialisten in elektrische crossmotoren.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact EWaves",
+          url,
+          mainEntity: {
+            "@type": "Organization",
+            name: "EWaves",
+            email: EMAIL,
+            telephone: PHONE_TEL,
+            address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
+            contactPoint: [{
+              "@type": "ContactPoint",
+              telephone: PHONE_TEL,
+              contactType: "customer service",
+              areaServed: ["NL", "BE", "DE"],
+              availableLanguage: ["Dutch", "English"],
+            }],
+          },
+        }),
+      }],
+    };
+  },
   component: Contact,
 });
 
