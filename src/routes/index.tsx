@@ -385,6 +385,24 @@ function AboutSection() {
   );
 }
 
+function WerkplaatsVideo() {
+  const playlist = [werkplaats1Video.url, werkplaats2Video.url];
+  const [idx, setIdx] = useState(0);
+  return (
+    <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-black">
+      <video
+        key={idx}
+        src={playlist[idx]}
+        autoPlay
+        muted
+        playsInline
+        onEnded={() => setIdx((idx + 1) % playlist.length)}
+        className="w-full h-full object-cover"
+      />
+    </div>
+  );
+}
+
 function AboutVideo() {
   const playlist = [talariaStingVideo.url, talariaKomodoVideo.url, altisSigmaVideo.url];
   const [idx, setIdx] = useState(0);
