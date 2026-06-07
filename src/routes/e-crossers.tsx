@@ -141,7 +141,7 @@ function ECrossersOverview() {
           <div className="mt-16 rounded-3xl border border-border bg-surface p-8 lg:p-12 text-center">
             <h2 className="font-display text-2xl lg:text-3xl font-semibold">
               Twijfel je tussen modellen?
-            </h3>
+            </h2>
             <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
               Wij hebben elk model uitgebreid getest. Vraag advies via WhatsApp, mail
               of telefoon — wij helpen je graag verder.
