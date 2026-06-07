@@ -139,7 +139,7 @@ function ECrossersOverview() {
           )}
 
           <div className="mt-16 rounded-3xl border border-border bg-surface p-8 lg:p-12 text-center">
-            <h3 className="font-display text-2xl lg:text-3xl font-semibold">
+            <h2 className="font-display text-2xl lg:text-3xl font-semibold">
               Twijfel je tussen modellen?
             </h3>
             <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
