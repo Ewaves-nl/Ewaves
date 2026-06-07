@@ -10,6 +10,8 @@ import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroVarg from "@/assets/hero-varg.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import ewavesIntroVideo from "@/assets/ewaves-intro.mp4.asset.json";
+import talariaStingVideo from "@/assets/talaria-sting.mp4.asset.json";
+import { useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
@@ -403,12 +405,6 @@ function AboutVideo() {
   );
 }
 
-function _AboutSectionEnd() {
-  return null;
-      </div>
-    </section>
-  );
-}
 
 function ContactCTA() {
   return (
