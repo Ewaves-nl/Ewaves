@@ -113,6 +113,12 @@ function Checkout() {
       overboeking: "banktransfer",
       afspraak: "banktransfer",
     };
+    const planNote = hasEcrosser
+      ? form.plan === "deposit"
+        ? `[Betaalplan: 50% aanbetaling nu (${formatPrice(deposit)}) — restant bij levering (${formatPrice(remainder)})]`
+        : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
+      : "";
+    const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
     try {
       const result = await submitOrder({
         data: {
@@ -123,9 +129,9 @@ function Checkout() {
             city: form.city,
             country: form.country,
           },
-          payment_method: paymentMap[form.payment],
+          payment_method: form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[form.payment],
           items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
-          notes: form.notes || null,
+          notes: combinedNotes || null,
         },
       });
       setOrderNumber(result.order_number);
