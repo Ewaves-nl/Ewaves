@@ -29,6 +29,7 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
+import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
@@ -142,6 +143,12 @@ const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
   path: '/api/public/track',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminStatistiekenRoute =
+  AuthenticatedAdminStatistiekenRouteImport.update({
+    id: '/statistieken',
+    path: '/statistieken',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
   id: '/seo',
   path: '/seo',
@@ -247,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
@@ -280,6 +288,7 @@ export interface FileRoutesByTo {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
@@ -316,6 +325,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/_authenticated/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
@@ -352,6 +362,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/admin/statistieken'
     | '/api/public/track'
     | '/admin/'
     | '/admin/factuur/$id'
@@ -385,6 +396,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/admin/statistieken'
     | '/api/public/track'
     | '/admin'
     | '/admin/factuur/$id'
@@ -420,6 +432,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/producten'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
+    | '/_authenticated/admin/statistieken'
     | '/api/public/track'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
@@ -586,6 +599,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/statistieken': {
+      id: '/_authenticated/admin/statistieken'
+      path: '/statistieken'
+      fullPath: '/admin/statistieken'
+      preLoaderRoute: typeof AuthenticatedAdminStatistiekenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/seo': {
       id: '/_authenticated/admin/seo'
       path: '/seo'
@@ -693,6 +713,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
+  AuthenticatedAdminStatistiekenRoute: typeof AuthenticatedAdminStatistiekenRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminFactuurIdRoute: typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -710,6 +731,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
   AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
   AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
+  AuthenticatedAdminStatistiekenRoute: AuthenticatedAdminStatistiekenRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminFactuurIdRoute: AuthenticatedAdminFactuurIdRoute,
 }
