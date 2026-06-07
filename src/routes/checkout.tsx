@@ -20,6 +20,7 @@ export const Route = createFileRoute("/checkout")({
 
 type Step = 1 | 2 | 3 | 4;
 type Payment = "ideal" | "bancontact" | "overboeking" | "afspraak";
+type Plan = "deposit" | "on-delivery";
 
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
@@ -30,6 +31,14 @@ function Checkout() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const hasEcrosser = detailed.some(
+    (i) =>
+      ["instap", "gevorderd", "high-end"].includes(i.product.category) &&
+      i.product.price >= 1000,
+  );
+  const deposit = Math.round(total * 0.5);
+  const remainder = total - deposit;
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -38,6 +47,7 @@ function Checkout() {
     postal: "",
     city: "",
     country: "Nederland",
+    plan: "deposit" as Plan,
     payment: "ideal" as Payment,
     notes: "",
   });
