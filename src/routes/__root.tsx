@@ -103,6 +103,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
+        { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/9c9e1762-d587-46cb-9f2c-f718eb00cd43/ewaves-logo.png" },
+        { rel: "apple-touch-icon", href: "/__l5e/assets-v1/9c9e1762-d587-46cb-9f2c-f718eb00cd43/ewaves-logo.png" },
       ],
       scripts: [
         {
