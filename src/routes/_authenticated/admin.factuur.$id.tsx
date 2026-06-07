@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/products";
@@ -12,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/admin/factuur/$id")({
 
 function InvoicePage() {
   const { id } = Route.useParams();
+  const navigate = useNavigate();
   const content = useSiteContent();
   const [order, setOrder] = useState<any | null>(null);
 
@@ -28,11 +29,11 @@ function InvoicePage() {
   const c = content.company;
 
   return (
-    <div className="min-h-screen bg-muted/20 print:bg-white">
+    <div className="min-h-screen bg-muted/20 print:bg-white invoice-print-root">
       <div className="mx-auto max-w-[210mm] px-4 py-6 print:p-0">
         <div className="flex items-center justify-between mb-4 print:hidden">
-          <Button variant="ghost" size="sm" onClick={() => window.history.back()}>
-            <ArrowLeft className="w-4 h-4" /> Terug
+          <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/admin/bestellingen" })}>
+            <ArrowLeft className="w-4 h-4" /> Terug naar bestellingen
           </Button>
           <Button onClick={() => window.print()} className="gap-2">
             <Printer className="w-4 h-4" /> Print / Opslaan als PDF
@@ -159,6 +160,8 @@ function InvoicePage() {
         @media print {
           @page { size: A4; margin: 0; }
           body { background: white !important; }
+          aside, nav { display: none !important; }
+          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: visible; }
         }
       `}</style>
     </div>
