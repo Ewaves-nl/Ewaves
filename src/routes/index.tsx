@@ -318,7 +318,7 @@ function ServiceSection() {
               Werkplaats
             </p>
             <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-              Onderhoud en reparatie in eigen huis.
+              Onderhoud en reparatie in eigen werkplaats.
             </h2>
             <p className="mt-6 text-foreground/70 leading-relaxed max-w-lg">
               Elke nieuwe e-crosser wordt geleverd met garantie. Voor onderhoud,
