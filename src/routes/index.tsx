@@ -26,29 +26,48 @@ function Icon({ name, className }: { name: string; className?: string }) {
 }
 
 
+const SITE_URL = "https://ewaves.nl";
+const HOME_FAQS = [
+  { q: "Wat is een e-crosser?", a: "Een e-crosser is een elektrische crossmotor aangedreven door een accu en elektromotor. E-crossers bieden direct vermogen, vrijwel geen onderhoud en emissievrij offroad rijplezier." },
+  { q: "Wat kost een elektrische crossmotor?", a: "Een nieuwe e-crosser kost gemiddeld tussen € 2.500 en € 12.000, afhankelijk van merk, vermogen (kW), accucapaciteit en homologatie. Bij EWaves vind je modellen in elk segment, van instap tot high-end." },
+  { q: "Welke e-crosser is het beste?", a: "De beste e-crosser hangt af van je rijstijl en doel. Voor recreatief rijden zijn Sur-Ron Light Bee en Talaria Sting populair; voor sportief gebruik adviseren wij Sur-Ron Ultra Bee of Talaria XXX. EWaves geeft persoonlijk advies op basis van jouw situatie." },
+  { q: "Wat is het verschil tussen Talaria en Sur-Ron?", a: "Sur-Ron is de bekendste e-crosser en bekend om zijn balans tussen vermogen en bedienbaarheid. Talaria biedt vergelijkbare prestaties met meer koppel en grotere accu, en is iets zwaarder. Beide merken worden door EWaves geleverd met garantie." },
+  { q: "Heb je een rijbewijs nodig voor een e-crosser?", a: "Voor openbare weg is een typegoedkeuring (L1e of L3e) en bijpassend rijbewijs (AM of A) plus kentekenplaat verplicht. Niet-gehomologeerde e-crossers mogen uitsluitend op privéterrein of crosscircuit gebruikt worden." },
+  { q: "Hoe snel gaat een elektrische crossmotor?", a: "De topsnelheid varieert van circa 45 km/u (gehomologeerde L1e-modellen) tot 110+ km/u voor high-end e-crossers zoals de Sur-Ron Ultra Bee of Talaria XXX." },
+  { q: "Hoe ver kun je rijden met een e-crosser?", a: "Het bereik ligt tussen 40 en 120 km per acculading, afhankelijk van model, accugrootte, rijstijl en terrein. Een grotere accu of reserve-accu verlengt de actieradius." },
+  { q: "Wat zijn de voordelen van elektrisch crossen?", a: "Elektrisch crossen biedt direct koppel, een stil geluidsniveau, minimaal onderhoud (geen olie, geen versnellingsbak), geen uitstoot en lagere gebruikskosten dan een benzine-crossmotor." },
+];
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "EWaves — Specialist in elektrische crossmotoren | Sur-Ron, Talaria, E-Ride Pro",
-      },
-      {
-        name: "description",
-        content:
-          "EWaves is dé Nederlandse specialist in elektrische crossmotoren. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en meer. Eigen werkplaats, garantie en snelle bezorging.",
-      },
-      {
-        property: "og:title",
-        content: "EWaves — Specialist in elektrische crossmotoren",
-      },
-      {
-        property: "og:description",
-        content:
-          "Nieuwste e-crossers direct uit voorraad. Sur-Ron · Talaria · E-Ride Pro · 79Bike · Altis · Ventus · Stark.",
-      },
-    ],
-  }),
+  head: () => {
+    const TITLE = "EWaves — #1 E-Crosser dealer Nederland | Sur-Ron, Talaria, E-Ride Pro";
+    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren. Koop je e-crosser, elektrische dirt bike of offroad motor van Sur-Ron, Talaria, E-Ride Pro, 79Bike of Altis. Eigen werkplaats, garantie en snelle bezorging in NL, BE en DE.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: SITE_URL },
+        { property: "og:type", content: "website" },
+      ],
+      links: [{ rel: "canonical", href: SITE_URL }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: HOME_FAQS.map(({ q, a }) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
+          }),
+        },
+      ],
+    };
+  },
   component: Home,
 });
 

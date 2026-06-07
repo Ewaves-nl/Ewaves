@@ -23,16 +23,24 @@ export const Route = createFileRoute("/e-crossers/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
     const p = loaderData.product;
-    const url = `https://ewaves.lovable.app/e-crossers/${params.slug}`;
+    const SITE_URL = "https://ewaves.nl";
+    const url = `${SITE_URL}/e-crossers/${params.slug}`;
+    const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
+    const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
     return {
       meta: [
-        { title: `${p.name} — EWaves` },
-        { name: "description", content: p.shortDescription },
-        { property: "og:title", content: `${p.name} — EWaves` },
-        { property: "og:description", content: p.shortDescription },
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
-        ...(p.imageUrl ? [{ property: "og:image", content: p.imageUrl }] : []),
+        ...(p.imageUrl ? [{ property: "og:image", content: p.imageUrl }, { name: "twitter:image", content: p.imageUrl }] : []),
+        { property: "product:brand", content: p.brand ?? "" },
+        { property: "product:availability", content: p.status === "sold-out" ? "out of stock" : "in stock" },
+        { property: "product:condition", content: "new" },
+        { property: "product:price:amount", content: typeof p.price === "number" ? String(p.price) : "" },
+        { property: "product:price:currency", content: "EUR" },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -40,22 +48,37 @@ export const Route = createFileRoute("/e-crossers/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Product",
-            name: p.name,
-            description: p.shortDescription,
-            ...(p.imageUrl ? { image: p.imageUrl } : {}),
-            ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
-            sku: p.slug,
-            offers: {
-              "@type": "Offer",
-              url,
-              priceCurrency: "EUR",
-              price: typeof p.price === "number" ? p.price : undefined,
-              availability:
-                p.status === "sold-out"
-                  ? "https://schema.org/OutOfStock"
-                  : "https://schema.org/InStock",
-            },
+            "@graph": [
+              {
+                "@type": "Product",
+                name: p.name,
+                description: desc,
+                ...(p.imageUrl ? { image: p.imageUrl } : {}),
+                ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+                category: "Elektrische crossmotor",
+                sku: p.slug,
+                offers: {
+                  "@type": "Offer",
+                  url,
+                  priceCurrency: "EUR",
+                  price: typeof p.price === "number" ? p.price : undefined,
+                  itemCondition: "https://schema.org/NewCondition",
+                  availability:
+                    p.status === "sold-out"
+                      ? "https://schema.org/OutOfStock"
+                      : "https://schema.org/InStock",
+                  seller: { "@type": "Organization", name: "EWaves", url: SITE_URL },
+                },
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                  { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE_URL}/e-crossers` },
+                  { "@type": "ListItem", position: 3, name: p.name, item: url },
+                ],
+              },
+            ],
           }),
         },
       ],
