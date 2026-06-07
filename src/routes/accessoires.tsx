@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
-
+import { ProductCard } from "@/components/site/ProductCard";
+import { useDbProducts } from "@/lib/products";
 
 export const Route = createFileRoute("/accessoires")({
   head: () => ({
@@ -18,16 +18,7 @@ export const Route = createFileRoute("/accessoires")({
 });
 
 function Accessoires() {
-  const cats = [
-    "Helmen",
-    "Beschermers",
-    "Kleding",
-    "Handschoenen",
-    "Opladers",
-    "Upgrades",
-    "Sloten & beveiliging",
-    "Onderhoud & tools",
-  ];
+  const items = useDbProducts("accessoire");
   return (
     <Layout>
       <PageHeader
@@ -37,22 +28,20 @@ function Accessoires() {
       />
       <section className="py-16 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {cats.map((c) => (
-              <Link
-                key={c}
-                to="/contact"
-                className="group rounded-2xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition"
-              >
-                <Placeholder aspect="aspect-square" label={c} alt={c} />
-                <div className="p-5">
-                  <div className="font-display text-lg font-semibold group-hover:text-brand transition">
-                    {c}
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+          {items === null ? (
+            <div className="text-center py-20 text-foreground/60">Accessoires laden…</div>
+          ) : items.length === 0 ? (
+            <div className="text-center py-20 text-foreground/60">
+              Geen accessoires gevonden.{" "}
+              <Link to="/contact" className="text-brand">Neem contact op</Link>.
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {items.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </Layout>

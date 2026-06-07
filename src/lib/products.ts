@@ -57,16 +57,17 @@ export function mapDbProduct(row: any): Product {
   };
 }
 
-export function useDbProducts() {
+export function useDbProducts(productType: string = "e-crosser") {
   const [items, setItems] = useState<Product[] | null>(null);
   useEffect(() => {
     supabase
       .from("products")
       .select("*")
       .eq("is_visible", true)
+      .eq("product_type", productType)
       .order("sort_order")
       .then(({ data }) => setItems((data ?? []).map(mapDbProduct)));
-  }, []);
+  }, [productType]);
   return items;
 }
 
