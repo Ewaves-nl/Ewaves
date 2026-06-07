@@ -28,6 +28,7 @@ export type Product = {
   colors?: ColorVariant[];
   stock?: number;
   supportsPlate?: boolean;
+  isOccasion?: boolean;
 };
 
 export function mapDbProduct(row: any): Product {
