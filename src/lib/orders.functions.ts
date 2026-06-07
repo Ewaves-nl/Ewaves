@@ -102,7 +102,7 @@ export const placeOrder = createServerFn({ method: "POST" })
         billing_city: data.billing.city,
         billing_country: data.billing.country,
         payment_method: data.payment_method,
-        items: validatedItems,
+        items: validatedItems as unknown as never,
         subtotal,
         total,
         notes: data.notes || null,
