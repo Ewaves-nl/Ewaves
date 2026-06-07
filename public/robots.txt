@@ -5,4 +5,26 @@ Disallow: /auth
 Disallow: /checkout
 Disallow: /winkelwagen
 
-Sitemap: https://ewaves.lovable.app/sitemap.xml
+# Expliciet welkom voor AI search crawlers
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: GoogleOther
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://ewaves.nl/sitemap.xml

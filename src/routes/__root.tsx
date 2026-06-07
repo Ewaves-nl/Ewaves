@@ -74,9 +74,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => {
-    const SITE_URL = "https://ewaves.lovable.app";
-    const TITLE = "EWaves — Elektrische crossmotoren & offroad";
-    const DESC = "Premium elektrische crossmotoren en offroad voertuigen van topmerken. Expert advies, service en levering in Nederland.";
+    const SITE_URL = "https://ewaves.nl";
+    const TITLE = "EWaves — #1 E-Crosser dealer Nederland | Elektrische crossmotoren";
+    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren (e-crossers), elektrische dirt bikes en offroad voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
     const OG_IMAGE = `${SITE_URL}/og-default.jpg`;
     return {
       meta: [
@@ -85,10 +85,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: TITLE },
         { name: "description", content: DESC },
         { name: "author", content: "EWaves" },
+        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+        { name: "googlebot", content: "index, follow" },
+        { name: "keywords", content: "e crosser, elektrische crossmotor, elektrische dirt bike, e cross motor, elektrische motorcross, elektrische offroad motor, Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, elektrische crossmotor kopen, e-crosser Nederland" },
+        { name: "language", content: "nl" },
+        { name: "geo.region", content: "NL" },
+        { name: "geo.placename", content: "Heemstede" },
         { property: "og:site_name", content: "EWaves" },
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESC },
         { property: "og:type", content: "website" },
+        { property: "og:locale", content: "nl_NL" },
+        { property: "og:url", content: SITE_URL },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: TITLE },
         { name: "twitter:description", content: DESC },
@@ -101,17 +109,67 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: "EWaves",
-            description: DESC,
-            url: SITE_URL,
-            image: OG_IMAGE,
-            priceRange: "€€€",
-            areaServed: "NL",
-            address: {
-              "@type": "PostalAddress",
-              addressCountry: "NL",
-            },
+            "@graph": [
+              {
+                "@type": "Organization",
+                "@id": `${SITE_URL}/#organization`,
+                name: "EWaves",
+                alternateName: "eWaves",
+                url: SITE_URL,
+                logo: OG_IMAGE,
+                image: OG_IMAGE,
+                description: DESC,
+                email: "info@ewaves.nl",
+                telephone: "+31639291034",
+                areaServed: ["NL", "BE", "DE"],
+                slogan: "Dé #1 e-crosser dealer van Nederland",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Heemstede",
+                  addressCountry: "NL",
+                },
+                sameAs: [
+                  "https://www.instagram.com/ewaves.nl",
+                ],
+              },
+              {
+                "@type": "LocalBusiness",
+                "@id": `${SITE_URL}/#localbusiness`,
+                name: "EWaves",
+                url: SITE_URL,
+                image: OG_IMAGE,
+                telephone: "+31639291034",
+                email: "info@ewaves.nl",
+                priceRange: "€€€",
+                areaServed: ["NL", "BE", "DE"],
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Heemstede",
+                  addressCountry: "NL",
+                },
+                openingHoursSpecification: [
+                  {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+                    description: "Op afspraak",
+                  },
+                ],
+              },
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: "EWaves",
+                inLanguage: "nl-NL",
+                description: DESC,
+                publisher: { "@id": `${SITE_URL}/#organization` },
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: `${SITE_URL}/e-crossers?q={search_term_string}`,
+                  "query-input": "required name=search_term_string",
+                },
+              },
+            ],
           }),
         },
       ],
