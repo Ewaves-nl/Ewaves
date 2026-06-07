@@ -7,6 +7,7 @@ import { images, brandImage } from "@/lib/images";
 import instapImg from "@/assets/instap-falcon.png.asset.json";
 import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
+import heroVarg from "@/assets/hero-varg.png.asset.json";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
 import { ArrowRight, Wrench, Shield, Truck, MapPin } from "lucide-react";
@@ -78,7 +79,14 @@ function Hero() {
       <div className="pointer-events-none absolute -left-40 top-1/3 h-[40rem] w-[40rem] rounded-full blur-[160px] opacity-30 bg-brand" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[32rem] w-[32rem] rounded-full blur-[140px] opacity-20 bg-brand" />
 
+      <img
+        src={heroVarg.url}
+        alt="Elektrische crossmotor"
+        className="pointer-events-none select-none absolute right-[-6%] bottom-[6%] w-[58%] max-w-[820px] opacity-95 drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)] hidden md:block animate-fade-up"
+      />
+
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-24 pt-40 w-full">
+
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-3 py-1 text-xs uppercase tracking-[0.2em] text-foreground/70 mb-8 animate-fade-up">
           <span className="size-1.5 rounded-full bg-brand animate-pulse-glow" />
           {hero.eyebrow}
