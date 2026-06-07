@@ -12,6 +12,7 @@ import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import talariaStingVideo from "@/assets/talaria-sting.mp4.asset.json";
 import talariaKomodoVideo from "@/assets/talaria-komodo.mp4.asset.json";
 import altisSigmaVideo from "@/assets/altis-sigma.mp4.asset.json";
+import werkplaats1Video from "@/assets/werkplaats-1.mp4.asset.json";
 import { useState } from "react";
 import { useSiteContent } from "@/lib/site-content";
 import * as Icons from "lucide-react";
@@ -309,11 +310,16 @@ function ServiceSection() {
     <section className="py-24 lg:py-32 bg-background">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <Placeholder
-            aspect="aspect-[4/5]"
-            src={images.workshop}
-            alt="EWaves werkplaats"
-          />
+          <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-black">
+            <video
+              src={werkplaats1Video.url}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
               Werkplaats
