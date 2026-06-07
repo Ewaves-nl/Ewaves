@@ -98,6 +98,7 @@ function ECrossersOverview() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Zoek een model..."
+              aria-label="Zoek een model"
               className="bg-surface border border-border rounded-full px-5 h-12 text-sm focus:border-brand outline-none w-full sm:max-w-sm"
             />
             <div className="flex items-center gap-4 text-sm text-foreground/60">
