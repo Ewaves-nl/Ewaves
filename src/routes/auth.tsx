@@ -14,10 +14,9 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "forgot">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -30,17 +29,13 @@ function AuthPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            emailRedirectTo: `${window.location.origin}/admin`,
-            data: { full_name: fullName },
-          },
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
-        toast.success("Account aangemaakt. Controleer je e-mail om te bevestigen.");
+        toast.success("Als dit account bestaat is er een herstel-e-mail verstuurd.");
+        setMode("signin");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -58,38 +53,38 @@ function AuthPage() {
     <Layout>
       <div className="mx-auto max-w-md px-6 py-16">
         <h1 className="font-display text-3xl font-semibold mb-2">
-          {mode === "signin" ? "Inloggen" : "Account aanmaken"}
+          {mode === "signin" ? "Inloggen" : "Wachtwoord vergeten"}
         </h1>
         <p className="text-sm text-foreground/60 mb-8">
           {mode === "signin"
             ? "Toegang tot het beheerpaneel."
-            : "Maak een account aan. Vraag een beheerder om je toegang te geven."}
+            : "Vul je e-mail in, dan sturen we een herstellink."}
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === "signup" && (
-            <div>
-              <Label htmlFor="name">Volledige naam</Label>
-              <Input id="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required />
-            </div>
-          )}
           <div>
             <Label htmlFor="email">E-mail</Label>
             <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
-          <div>
-            <Label htmlFor="password">Wachtwoord</Label>
-            <Input id="password" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
-          </div>
+          {mode === "signin" && (
+            <div>
+              <Label htmlFor="password">Wachtwoord</Label>
+              <Input id="password" type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+            </div>
+          )}
           <Button type="submit" disabled={loading} className="w-full">
-            {loading ? "Even geduld..." : mode === "signin" ? "Inloggen" : "Account aanmaken"}
+            {loading
+              ? "Even geduld..."
+              : mode === "signin"
+                ? "Inloggen"
+                : "Verstuur herstellink"}
           </Button>
         </form>
         <button
           type="button"
-          onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+          onClick={() => setMode(mode === "signin" ? "forgot" : "signin")}
           className="mt-6 text-sm text-foreground/60 hover:text-foreground underline"
         >
-          {mode === "signin" ? "Nog geen account? Maak er een aan" : "Heb je al een account? Log in"}
+          {mode === "signin" ? "Wachtwoord vergeten?" : "← Terug naar inloggen"}
         </button>
         <div className="mt-8">
           <Link to="/" className="text-sm text-foreground/50 hover:text-foreground">
