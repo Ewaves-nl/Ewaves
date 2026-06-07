@@ -150,14 +150,16 @@ function BrandsSection() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-px bg-border rounded-2xl overflow-hidden">
           {brands.map((b) => (
-            <div
+            <Link
               key={b.name}
-              className="bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px]"
+              to="/e-crossers"
+              search={{ brand: b.name }}
+              className="bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px] group"
             >
-              <span className="font-display text-lg font-semibold text-foreground/80 hover:text-brand transition">
+              <span className="font-display text-lg font-semibold text-foreground/80 group-hover:text-brand transition">
                 {b.name}
               </span>
-            </div>
+            </Link>
           ))}
         </div>
       </div>
