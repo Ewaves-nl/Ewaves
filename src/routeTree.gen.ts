@@ -28,6 +28,7 @@ import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
@@ -136,6 +137,11 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
+  id: '/api/public/track',
+  path: '/api/public/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
   id: '/seo',
   path: '/seo',
@@ -241,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/api/public/track': typeof ApiPublicTrackRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/api/public/track': typeof ApiPublicTrackRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -308,6 +316,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/api/public/track': typeof ApiPublicTrackRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/api/public/track'
     | '/admin/'
     | '/admin/factuur/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/api/public/track'
     | '/admin'
     | '/admin/factuur/$id'
   id:
@@ -409,6 +420,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/producten'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
+    | '/api/public/track'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
   fileRoutesById: FileRoutesById
@@ -429,6 +441,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
+  ApiPublicTrackRoute: typeof ApiPublicTrackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -565,6 +578,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/api/public/track': {
+      id: '/api/public/track'
+      path: '/api/public/track'
+      fullPath: '/api/public/track'
+      preLoaderRoute: typeof ApiPublicTrackRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/seo': {
       id: '/_authenticated/admin/seo'
@@ -746,6 +766,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
+  ApiPublicTrackRoute: ApiPublicTrackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
