@@ -98,6 +98,7 @@ function ECrossersOverview() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Zoek een model..."
+              aria-label="Zoek een model"
               className="bg-surface border border-border rounded-full px-5 h-12 text-sm focus:border-brand outline-none w-full sm:max-w-sm"
             />
             <div className="flex items-center gap-4 text-sm text-foreground/60">
@@ -138,9 +139,9 @@ function ECrossersOverview() {
           )}
 
           <div className="mt-16 rounded-3xl border border-border bg-surface p-8 lg:p-12 text-center">
-            <h3 className="font-display text-2xl lg:text-3xl font-semibold">
+            <h2 className="font-display text-2xl lg:text-3xl font-semibold">
               Twijfel je tussen modellen?
-            </h3>
+            </h2>
             <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
               Wij hebben elk model uitgebreid getest. Vraag advies via WhatsApp, mail
               of telefoon — wij helpen je graag verder.
