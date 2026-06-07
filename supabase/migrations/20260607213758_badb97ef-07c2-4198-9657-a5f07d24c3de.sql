@@ -1,0 +1,1 @@
+GRANT ALL ON public.orders TO service_role; GRANT SELECT, INSERT ON public.orders TO anon, authenticated;
