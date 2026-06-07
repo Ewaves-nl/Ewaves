@@ -28,6 +28,7 @@ export type Product = {
   colors?: ColorVariant[];
   stock?: number;
   supportsPlate?: boolean;
+  isOccasion?: boolean;
 };
 
 export function mapDbProduct(row: any): Product {
@@ -54,6 +55,7 @@ export function mapDbProduct(row: any): Product {
     colors: Array.isArray(row.colors) ? row.colors.map((c: any) => ({ ...c, images: Array.isArray(c.images) ? c.images : (c.image ? [c.image] : []) })) : [],
     stock: row.stock ?? 0,
     supportsPlate: row.supports_plate ?? false,
+    isOccasion: row.is_occasion ?? false,
   };
 }
 

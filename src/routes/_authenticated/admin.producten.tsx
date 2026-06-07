@@ -31,7 +31,7 @@ const empty: Product = {
   stock: 0, power: "", top_speed: "", range_km: "", weight: "", battery: "",
   short_description: "", long_description: "", image_url: "",
   gallery: [] as string[], specs: [] as SpecRow[], colors: [] as ColorVariant[],
-  is_visible: true, sort_order: 0, supports_plate: false,
+  is_visible: true, sort_order: 0, supports_plate: false, is_occasion: false,
 };
 
 function slugify(s: string) {
@@ -237,6 +237,12 @@ function ProductForm({ editing, setEditing }: { editing: Product; setEditing: (p
             <div className="flex items-center gap-3 h-10">
               <Switch checked={!!editing.supports_plate} onCheckedChange={(v) => update({ supports_plate: v })} />
               <Label>Kan met kenteken geleverd worden</Label>
+            </div>
+          </div>
+          <div className="flex items-end gap-3">
+            <div className="flex items-center gap-3 h-10">
+              <Switch checked={!!editing.is_occasion} onCheckedChange={(v) => update({ is_occasion: v })} />
+              <Label>Tonen als occasion</Label>
             </div>
           </div>
         </div>
