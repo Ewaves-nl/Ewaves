@@ -27,16 +27,32 @@ function VideoGrid() {
 
 
 export const Route = createFileRoute("/over-ons")({
-  head: () => ({
-    meta: [
-      { title: "Over EWaves — specialist in elektrische crossmotoren" },
-      {
-        name: "description",
-        content:
-          "EWaves is dé Nederlandse specialist in elektrische crossmotoren en offroad voertuigen. Eigen showroom, werkplaats en service in Heemstede.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/over-ons";
+    const TITLE = "Over EWaves — #1 dealer in elektrische crossmotoren Nederland";
+    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren en offroad voertuigen. Eigen showroom, werkplaats en service in Heemstede. Sur-Ron, Talaria, E-Ride Pro en meer.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "Over EWaves",
+          url,
+          description: DESC,
+          mainEntity: { "@id": "https://ewaves.nl/#organization" },
+        }),
+      }],
+    };
+  },
   component: OverOns,
 });
 

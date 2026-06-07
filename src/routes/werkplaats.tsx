@@ -27,16 +27,34 @@ function VideoGrid() {
 
 
 export const Route = createFileRoute("/werkplaats")({
-  head: () => ({
-    meta: [
-      { title: "Werkplaats — EWaves" },
-      {
-        name: "description",
-        content:
-          "EWaves heeft een eigen werkplaats voor onderhoud, reparatie en tuning van elektrische crossmotoren.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/werkplaats";
+    const TITLE = "Werkplaats elektrische crossmotor — onderhoud, reparatie & tuning | EWaves";
+    const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantieafhandeling van Sur-Ron, Talaria, E-Ride Pro en andere e-crossers. Specialisten met jarenlange ervaring.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AutoRepair",
+          name: "EWaves Werkplaats",
+          url,
+          telephone: "+31639291034",
+          areaServed: ["NL", "BE", "DE"],
+          address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
+          serviceType: ["Onderhoud e-crosser", "Reparatie elektrische crossmotor", "Tuning", "Garantieafhandeling"],
+        }),
+      }],
+    };
+  },
   component: Werkplaats,
 });
 

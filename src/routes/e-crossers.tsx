@@ -6,21 +6,71 @@ import { brands, categories, useDbProducts } from "@/lib/products";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
 
+const SITE_URL = "https://ewaves.nl";
+const ECROSSERS_FAQS = [
+  { q: "Wat is een elektrische crossmotor?", a: "Een elektrische crossmotor (e-crosser) is een offroad motorfiets met elektromotor en accu in plaats van een verbrandingsmotor. Hij is geschikt voor crosscircuits, bospaden en — indien gehomologeerd — de openbare weg." },
+  { q: "Welke merken e-crossers verkoopt EWaves?", a: "EWaves levert Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Ventus en Stark. Alle modellen worden vóór levering volledig gecontroleerd in onze werkplaats in Heemstede." },
+  { q: "Wat is de beste e-crosser voor beginners?", a: "Voor beginners adviseren wij modellen uit het instapsegment zoals de Sur-Ron Light Bee, Talaria Sting of 79Bike Falcon. Lichter gewicht, bedienbaar vermogen en betaalbaar in onderhoud." },
+  { q: "Wat is de beste e-crosser voor gevorderden?", a: "Gevorderden kiezen meestal Sur-Ron Ultra Bee, Talaria XXX of Altis Sigma — meer vermogen (12–23 kW), grotere accu en sportievere geometrie." },
+  { q: "Is een e-crosser geschikt voor kinderen?", a: "Ja, er zijn jeugdmodellen met instelbaar vermogen (kindstand). EWaves adviseert altijd onder begeleiding van een volwassene en met de juiste beschermende kleding." },
+  { q: "Hoeveel onderhoud heeft een elektrische crossmotor?", a: "Veel minder dan een benzine-crossmotor: geen olie verversen, geen versnellingsbak, geen luchtfilter. Periodieke controle op remmen, banden, ketting en accu volstaat meestal." },
+  { q: "Kan ik een e-crosser proefrijden bij EWaves?", a: "Ja, op afspraak in Heemstede. Bij serieuze interesse kun je verschillende modellen testen vóór aankoop." },
+  { q: "Levert EWaves ook in België en Duitsland?", a: "Ja, EWaves bezorgt persoonlijk in Nederland, België en Duitsland. Bestellingen worden in overleg ingepland." },
+  { q: "Krijg ik garantie op een nieuwe e-crosser?", a: "Ja, alle nieuw verkochte e-crossers worden geleverd met fabrieksgarantie en garantieafhandeling via onze eigen werkplaats." },
+  { q: "Kan ik mijn huidige motor inruilen bij EWaves?", a: "Inruil is bespreekbaar. Stuur foto's en kilometerstand via WhatsApp of contactformulier voor een vrijblijvende taxatie." },
+];
+
 export const Route = createFileRoute("/e-crossers")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     cat: (["instap", "gevorderd", "high-end"] as const).find((c) => c === s.cat),
     brand: typeof s.brand === "string" ? s.brand : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "Alle e-crossers — EWaves" },
-      {
-        name: "description",
-        content:
-          "Bekijk alle nieuwe e-crossers van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Ventus en Stark. Direct uit voorraad, met garantie.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = `${SITE_URL}/e-crossers`;
+    const TITLE = "Alle e-crossers kopen — Sur-Ron, Talaria, E-Ride Pro | EWaves";
+    const DESC = "Bekijk en koop online alle nieuwe elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Ventus en Stark. Direct uit voorraad, met garantie en eigen werkplaats.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "CollectionPage",
+                name: "E-crossers",
+                url,
+                description: DESC,
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                  { "@type": "ListItem", position: 2, name: "E-crossers", item: url },
+                ],
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: ECROSSERS_FAQS.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              },
+            ],
+          }),
+        },
+      ],
+    };
+  },
   component: ECrossers,
 });
 

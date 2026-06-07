@@ -4,16 +4,32 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { useDbProducts } from "@/lib/products";
 
 export const Route = createFileRoute("/occasions")({
-  head: () => ({
-    meta: [
-      { title: "Occasions — EWaves" },
-      {
-        name: "description",
-        content:
-          "Occasions uit inruil, demo en testmodellen. Direct beschikbaar en gecontroleerd. Voor meer informatie of foto's neem contact op met onze klantenservice.",
-      },
-    ],
-  }),
+  head: () => {
+    const url = "https://ewaves.nl/occasions";
+    const TITLE = "Occasions e-crossers — gebruikte elektrische crossmotoren | EWaves";
+    const DESC = "Gecontroleerde occasions, inruil- en demomodellen van Sur-Ron, Talaria en meer. Elke gebruikte e-crosser bij EWaves is technisch nagekeken in onze werkplaats in Heemstede.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+            { "@type": "ListItem", position: 2, name: "Occasions", item: url },
+          ],
+        }),
+      }],
+    };
+  },
   component: Occasions,
 });
 

@@ -17,7 +17,8 @@ export const Route = createFileRoute("/blog/$slug")({
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
     const p = loaderData.post;
-    const url = `https://ewaves.lovable.app/blog/${params.slug}`;
+    const SITE_URL = "https://ewaves.nl";
+    const url = `${SITE_URL}/blog/${params.slug}`;
     const desc = p.excerpt ?? p.title;
     return {
       meta: [
@@ -27,7 +28,9 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(p.cover_image ? [{ property: "og:image", content: p.cover_image }] : []),
+        ...(p.cover_image ? [{ property: "og:image", content: p.cover_image }, { name: "twitter:image", content: p.cover_image }] : []),
+        { property: "article:publisher", content: SITE_URL },
+        ...(p.published_at ? [{ property: "article:published_time", content: new Date(p.published_at).toISOString() }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -35,19 +38,32 @@ export const Route = createFileRoute("/blog/$slug")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Article",
-            headline: p.title,
-            description: desc,
-            ...(p.cover_image ? { image: p.cover_image } : {}),
-            datePublished: p.published_at ?? p.created_at,
-            dateModified: p.updated_at ?? p.published_at ?? p.created_at,
-            author: { "@type": "Organization", name: "EWaves" },
-            publisher: {
-              "@type": "Organization",
-              name: "EWaves",
-              logo: { "@type": "ImageObject", url: "https://ewaves.lovable.app/og-default.jpg" },
-            },
-            mainEntityOfPage: url,
+            "@graph": [
+              {
+                "@type": "Article",
+                headline: p.title,
+                description: desc,
+                ...(p.cover_image ? { image: p.cover_image } : {}),
+                datePublished: p.published_at ?? p.created_at,
+                dateModified: p.updated_at ?? p.published_at ?? p.created_at,
+                author: { "@type": "Organization", name: "EWaves" },
+                publisher: {
+                  "@type": "Organization",
+                  name: "EWaves",
+                  logo: { "@type": "ImageObject", url: `${SITE_URL}/og-default.jpg` },
+                },
+                mainEntityOfPage: url,
+                inLanguage: "nl-NL",
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                  { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                  { "@type": "ListItem", position: 3, name: p.title, item: url },
+                ],
+              },
+            ],
           }),
         },
       ],
