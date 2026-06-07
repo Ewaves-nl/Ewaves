@@ -138,9 +138,16 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 import { CartProvider } from "@/lib/cart";
+import { useRouterState } from "@tanstack/react-router";
+import { trackPageview } from "@/lib/track";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    trackPageview(pathname);
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
