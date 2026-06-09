@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
+import { trackEvent } from "@/lib/track";
 import { Check, ChevronRight, CreditCard, Loader2, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
@@ -30,6 +31,9 @@ function Checkout() {
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (count > 0) trackEvent("checkout_start", { value: total }); }, []);
 
   const hasEcrosser = detailed.some(
     (i) =>
@@ -135,6 +139,7 @@ function Checkout() {
         },
       });
       setOrderNumber(result.order_number);
+      trackEvent("checkout_complete", { value: total, meta: { order_number: result.order_number } });
       clear();
     } catch {
       setError("Bestelling kon niet worden opgeslagen. Probeer het opnieuw.");

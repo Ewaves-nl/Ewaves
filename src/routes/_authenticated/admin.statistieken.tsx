@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Activity, Users, Globe, FileText, Smartphone, Compass, ShoppingBag, RefreshCw,
+  Bot, ShieldCheck, MousePointerClick, TrendingDown, Repeat, Clock, Layers, AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -11,6 +12,7 @@ export const Route = createFileRoute("/_authenticated/admin/statistieken")({
 });
 
 type Range = "today" | "7d" | "30d" | "90d";
+type Quality = "human" | "suspicious" | "bot";
 type PV = {
   visitor_id: string;
   session_id: string;
@@ -20,9 +22,21 @@ type PV = {
   device: string | null;
   browser: string | null;
   os: string | null;
+  referrer: string | null;
+  quality: Quality;
+  quality_reason: string | null;
   created_at: string;
 };
 type Order = { id: string; total: number; created_at: string; status: string };
+type Ev = {
+  visitor_id: string;
+  session_id: string;
+  event_type: string;
+  product_slug: string | null;
+  value: number | null;
+  quality: Quality;
+  created_at: string;
+};
 
 const RANGES: { id: Range; label: string; days: number }[] = [
   { id: "today", label: "Vandaag", days: 1 },
@@ -36,7 +50,8 @@ const COUNTRY_NAMES: Record<string, string> = {
   GB: "Verenigd Koninkrijk", US: "Verenigde Staten", ES: "Spanje", IT: "Italië",
   PL: "Polen", TR: "Turkije", MA: "Marokko", PT: "Portugal", IE: "Ierland",
   SE: "Zweden", NO: "Noorwegen", DK: "Denemarken", FI: "Finland", AT: "Oostenrijk",
-  CH: "Zwitserland", CZ: "Tsjechië",
+  CH: "Zwitserland", CZ: "Tsjechië", JP: "Japan", BR: "Brazilië", AU: "Australië",
+  IN: "India", CN: "China", RU: "Rusland", UA: "Oekraïne",
 };
 const countryName = (c: string) => COUNTRY_NAMES[c] ?? c;
 const flag = (c: string) =>
@@ -44,9 +59,13 @@ const flag = (c: string) =>
     ? String.fromCodePoint(...[...c.toUpperCase()].map((x) => 0x1f1a5 + x.charCodeAt(0)))
     : "🌐";
 
+const NL_TARGET = new Set(["NL", "BE", "DE", "LU"]);
+
 function Statistieken() {
   const [range, setRange] = useState<Range>("30d");
-  const [pvs, setPvs] = useState<PV[] | null>(null);
+  const [showBots, setShowBots] = useState(false);
+  const [pvsAll, setPvsAll] = useState<PV[] | null>(null);
+  const [eventsAll, setEventsAll] = useState<Ev[] | null>(null);
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [liveCount, setLiveCount] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -58,26 +77,31 @@ function Statistieken() {
     const days = RANGES.find((r) => r.id === range)!.days;
     const since = new Date(Date.now() - days * 86400_000).toISOString();
     Promise.all([
-      supabase.from("page_views").select("visitor_id,session_id,path,source,country,device,browser,os,created_at")
-        .gte("created_at", since).order("created_at", { ascending: false }).limit(50000),
+      supabase.from("page_views")
+        .select("visitor_id,session_id,path,source,country,device,browser,os,referrer,quality,quality_reason,created_at")
+        .gte("created_at", since).order("created_at", { ascending: true }).limit(50000),
+      supabase.from("analytics_events")
+        .select("visitor_id,session_id,event_type,product_slug,value,quality,created_at")
+        .gte("created_at", since).order("created_at", { ascending: true }).limit(50000),
       supabase.from("orders").select("id,total,created_at,status").gte("created_at", since),
-    ]).then(([pv, ord]) => {
+    ]).then(([pv, ev, ord]) => {
       if (!alive) return;
-      setPvs((pv.data ?? []) as PV[]);
-      setOrders((ord.data ?? []).map((o: any) => ({ ...o, total: Number(o.total) })) as Order[]);
+      setPvsAll((pv.data ?? []) as PV[]);
+      setEventsAll((ev.data ?? []) as Ev[]);
+      setOrders((ord.data ?? []).map((o) => ({ ...(o as Order), total: Number((o as Order).total) })));
       setLoading(false);
     });
     return () => { alive = false; };
   }, [range, refreshTick]);
 
-  // live count: visitors active in last 5 minutes
   useEffect(() => {
     let alive = true;
     async function load() {
       const since = new Date(Date.now() - 5 * 60_000).toISOString();
-      const { data } = await supabase.from("page_views").select("visitor_id").gte("created_at", since);
+      const { data } = await supabase.from("page_views")
+        .select("visitor_id").eq("quality", "human").gte("created_at", since);
       if (!alive) return;
-      const unique = new Set((data ?? []).map((d: any) => d.visitor_id));
+      const unique = new Set((data ?? []).map((d: { visitor_id: string }) => d.visitor_id));
       setLiveCount(unique.size);
     }
     load();
@@ -85,7 +109,25 @@ function Statistieken() {
     return () => { alive = false; clearInterval(t); };
   }, []);
 
-  const stats = useMemo(() => computeStats(pvs ?? [], orders ?? []), [pvs, orders]);
+  const pvs = useMemo(
+    () => (pvsAll ?? []).filter((p) => showBots ? true : p.quality === "human"),
+    [pvsAll, showBots],
+  );
+  const events = useMemo(
+    () => (eventsAll ?? []).filter((e) => showBots ? true : e.quality === "human"),
+    [eventsAll, showBots],
+  );
+
+  const qualityBreakdown = useMemo(() => {
+    const all = pvsAll ?? [];
+    const b = { human: 0, suspicious: 0, bot: 0 };
+    for (const p of all) b[p.quality]++;
+    return b;
+  }, [pvsAll]);
+
+  const stats = useMemo(() => computeStats(pvs, orders ?? [], events), [pvs, orders, events]);
+  const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
+  const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
 
   return (
     <div className="p-6 lg:p-10 max-w-7xl">
@@ -93,7 +135,7 @@ function Statistieken() {
         <div>
           <h1 className="font-display text-3xl font-semibold">Statistieken</h1>
           <p className="text-sm text-foreground/60 mt-1">
-            Cookieloze, privacy-vriendelijke webstatistieken — bezoekers, herkomst, pagina's en meer.
+            Cookieloze, privacy-vriendelijke webstatistieken — met automatische bot- en kwaliteitsdetectie.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -110,6 +152,31 @@ function Statistieken() {
           </Button>
         </div>
       </header>
+
+      {/* Quality banner */}
+      <div className="rounded-xl border border-border bg-card p-4 mb-6 flex flex-wrap items-center gap-4">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="size-4 text-emerald-500" />
+          <span className="text-sm"><b>{qualityBreakdown.human.toLocaleString("nl-NL")}</b> menselijk</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <AlertTriangle className="size-4 text-amber-500" />
+          <span className="text-sm"><b>{qualityBreakdown.suspicious.toLocaleString("nl-NL")}</b> verdacht</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Bot className="size-4 text-foreground/50" />
+          <span className="text-sm"><b>{qualityBreakdown.bot.toLocaleString("nl-NL")}</b> bots/crawlers</span>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <label className="text-xs text-foreground/60">Toon ook bots & verdacht verkeer</label>
+          <button
+            onClick={() => setShowBots(!showBots)}
+            className={`relative inline-flex h-5 w-9 items-center rounded-full transition ${showBots ? "bg-brand" : "bg-border"}`}
+          >
+            <span className={`inline-block size-4 rounded-full bg-white transition ${showBots ? "translate-x-4" : "translate-x-0.5"}`} />
+          </button>
+        </div>
+      </div>
 
       <div className="flex flex-wrap gap-2 mb-6">
         {RANGES.map((r) => (
@@ -129,12 +196,32 @@ function Statistieken() {
         <div className="text-foreground/60">Laden…</div>
       ) : (
         <>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {/* KPIs */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
             <Kpi icon={Users} label="Unieke bezoekers" value={stats.uniqueVisitors.toLocaleString("nl-NL")} />
             <Kpi icon={Activity} label="Sessies" value={stats.sessions.toLocaleString("nl-NL")} />
             <Kpi icon={FileText} label="Paginaweergaven" value={stats.pageviews.toLocaleString("nl-NL")} />
             <Kpi icon={ShoppingBag} label="Bestellingen" value={stats.orderCount.toLocaleString("nl-NL")} sub={`€ ${stats.revenue.toLocaleString("nl-NL")}`} />
           </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <Kpi icon={MousePointerClick} label="Conversieratio" value={`${stats.conversionRate.toFixed(2)}%`} sub={`${stats.orderCount}/${stats.uniqueVisitors || 0} bezoekers`} />
+            <Kpi icon={TrendingDown} label="Bounce rate" value={`${stats.bounceRate.toFixed(1)}%`} sub="Sessies met 1 pagina" />
+            <Kpi icon={Clock} label="Gem. sessieduur" value={formatDuration(stats.avgSessionDuration)} />
+            <Kpi icon={Layers} label="Pagina's per sessie" value={stats.pagesPerSession.toFixed(2)} />
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <Kpi icon={Repeat} label="Terugkerende bezoekers" value={`${stats.returningPct.toFixed(0)}%`} sub={`${stats.returning} van ${stats.uniqueVisitors}`} />
+            <Kpi icon={Users} label="Nieuwe bezoekers" value={`${(100 - stats.returningPct).toFixed(0)}%`} sub={`${stats.uniqueVisitors - stats.returning} nieuw`} />
+            <Kpi icon={ShoppingBag} label="Add-to-cart events" value={funnel.addToCart.toLocaleString("nl-NL")} />
+            <Kpi icon={MousePointerClick} label="Checkout gestart" value={funnel.checkoutStart.toLocaleString("nl-NL")} />
+          </div>
+
+          {/* Funnel */}
+          <Section title="Conversiefunnel" icon={MousePointerClick}>
+            <FunnelView funnel={funnel} />
+          </Section>
 
           <Section title="Bezoekers per dag" icon={Activity}>
             <DailyChart data={stats.daily} />
@@ -150,6 +237,9 @@ function Statistieken() {
             <Section title="Geografische herkomst" icon={Globe}>
               <BarList rows={stats.countries.map((c) => ({ ...c, label: `${flag(c.label)} ${countryName(c.label)}` }))} unit="bezoekers" />
             </Section>
+            <Section title="Geografische verkeerskwaliteit" icon={ShieldCheck}>
+              <GeoQualityList rows={geoQuality} />
+            </Section>
             <Section title="Apparaten" icon={Smartphone}>
               <BarList rows={stats.devices} unit="bezoekers" />
             </Section>
@@ -159,11 +249,8 @@ function Statistieken() {
             <Section title="Besturingssystemen" icon={Smartphone}>
               <BarList rows={stats.systems} unit="bezoekers" />
             </Section>
-            <Section title="Bestellingen per verkeersbron" icon={ShoppingBag}>
-              <BarList rows={stats.ordersBySource} unit="bestellingen" />
-            </Section>
             <Section title="Verwijzende sites" icon={Globe}>
-              <BarList rows={stats.referrers} unit="bezoekers" empty="Nog geen verwijzers gezien." />
+              <BarList rows={stats.referrers} unit="bezoekers" empty="Nog geen externe verwijzers gezien." />
             </Section>
           </div>
         </>
@@ -172,7 +259,7 @@ function Statistieken() {
   );
 }
 
-function Kpi({ icon: Icon, label, value, sub }: { icon: any; label: string; value: string; sub?: string }) {
+function Kpi({ icon: Icon, label, value, sub }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string; sub?: string }) {
   return (
     <div className="rounded-xl border border-border bg-card p-5">
       <div className="flex items-center justify-between">
@@ -185,7 +272,7 @@ function Kpi({ icon: Icon, label, value, sub }: { icon: any; label: string; valu
   );
 }
 
-function Section({ title, icon: Icon, children }: { title: string; icon: any; children: React.ReactNode }) {
+function Section({ title, icon: Icon, children }: { title: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode }) {
   return (
     <section className="rounded-xl border border-border bg-card p-5 mb-6">
       <h2 className="flex items-center gap-2 font-display text-lg font-semibold mb-4">
@@ -224,6 +311,77 @@ function BarList({ rows, unit, empty }: { rows: Row[]; unit: string; empty?: str
   );
 }
 
+function GeoQualityList({ rows }: { rows: { country: string; human: number; bot: number; suspicious: number }[] }) {
+  if (!rows.length) return <p className="text-sm text-foreground/50">Geen data.</p>;
+  return (
+    <ul className="space-y-2">
+      {rows.slice(0, 12).map((r) => {
+        const tot = r.human + r.bot + r.suspicious;
+        const humanPct = (r.human / tot) * 100;
+        const target = NL_TARGET.has(r.country);
+        return (
+          <li key={r.country} className="flex items-center justify-between text-sm">
+            <span className="flex items-center gap-2">
+              {flag(r.country)} {countryName(r.country)}
+              {!target && r.human === 0 && tot > 5 && (
+                <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-600">vermoedelijk bot</span>
+              )}
+            </span>
+            <span className="flex items-center gap-2 tabular-nums text-xs">
+              <span className="text-emerald-500">{r.human}m</span>
+              <span className="text-amber-500">{r.suspicious}v</span>
+              <span className="text-foreground/50">{r.bot}b</span>
+              <span className="text-foreground/40 ml-1">({humanPct.toFixed(0)}% mens)</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function FunnelView({ funnel }: { funnel: ReturnType<typeof computeFunnel> }) {
+  const steps = [
+    { label: "Bezoekers", count: funnel.visitors, color: "bg-brand/30" },
+    { label: "Product bekeken", count: funnel.productView, color: "bg-brand/40" },
+    { label: "Toegevoegd aan winkelwagen", count: funnel.addToCart, color: "bg-brand/55" },
+    { label: "Checkout gestart", count: funnel.checkoutStart, color: "bg-brand/70" },
+    { label: "Bestelling geplaatst", count: funnel.checkoutComplete, color: "bg-brand" },
+  ];
+  const max = Math.max(1, ...steps.map((s) => s.count));
+  return (
+    <div className="space-y-3">
+      {steps.map((s, i) => {
+        const pct = (s.count / max) * 100;
+        const prev = i > 0 ? steps[i - 1].count : null;
+        const drop = prev && prev > 0 ? ((1 - s.count / prev) * 100) : null;
+        const conv = prev && prev > 0 ? ((s.count / prev) * 100) : null;
+        return (
+          <div key={s.label}>
+            <div className="flex items-center justify-between text-sm mb-1">
+              <span className="font-medium">{s.label}</span>
+              <span className="tabular-nums">
+                {s.count.toLocaleString("nl-NL")}
+                {conv !== null && (
+                  <span className={`ml-2 text-xs ${drop! > 70 ? "text-rose-500" : "text-foreground/50"}`}>
+                    {conv.toFixed(1)}% conversie
+                  </span>
+                )}
+              </span>
+            </div>
+            <div className="h-8 rounded-md bg-border/30 overflow-hidden">
+              <div className={`h-full ${s.color} transition-all`} style={{ width: `${Math.max(pct, 2)}%` }} />
+            </div>
+          </div>
+        );
+      })}
+      <p className="text-xs text-foreground/50 pt-2">
+        Totale conversie (bezoeker → bestelling): <b>{funnel.visitors ? ((funnel.checkoutComplete / funnel.visitors) * 100).toFixed(2) : "0.00"}%</b>
+      </p>
+    </div>
+  );
+}
+
 function DailyChart({ data }: { data: { date: string; visitors: number; pageviews: number }[] }) {
   if (!data.length) return <p className="text-sm text-foreground/50">Geen data.</p>;
   const max = Math.max(1, ...data.map((d) => d.pageviews));
@@ -247,9 +405,17 @@ function DailyChart({ data }: { data: { date: string; visitors: number; pageview
   );
 }
 
-function computeStats(pvs: PV[], orders: Order[]) {
+function formatDuration(seconds: number) {
+  if (!seconds || !isFinite(seconds)) return "0s";
+  if (seconds < 60) return `${Math.round(seconds)}s`;
+  const m = Math.floor(seconds / 60);
+  const s = Math.round(seconds % 60);
+  return `${m}m ${s}s`;
+}
+
+function computeStats(pvs: PV[], orders: Order[], _events: Ev[]) {
   const visitors = new Set<string>();
-  const sessions = new Set<string>();
+  const sessions = new Map<string, { count: number; firstTs: number; lastTs: number }>();
   const pageMap = new Map<string, number>();
   const sourceMap = new Map<string, Set<string>>();
   const countryMap = new Map<string, Set<string>>();
@@ -258,15 +424,19 @@ function computeStats(pvs: PV[], orders: Order[]) {
   const osMap = new Map<string, Set<string>>();
   const refMap = new Map<string, Set<string>>();
   const dailyMap = new Map<string, { v: Set<string>; pv: number }>();
+  const visitorFirstSeen = new Map<string, string>();
 
-  // visitor -> source (first-seen)
-  const visitorSource = new Map<string, string>();
-
-  // iterate oldest first so visitorSource captures first touch
   const sorted = [...pvs].sort((a, b) => a.created_at.localeCompare(b.created_at));
   for (const p of sorted) {
     visitors.add(p.visitor_id);
-    sessions.add(p.session_id);
+    const ts = new Date(p.created_at).getTime();
+    const sess = sessions.get(p.session_id);
+    if (sess) {
+      sess.count++;
+      sess.lastTs = ts;
+    } else {
+      sessions.set(p.session_id, { count: 1, firstTs: ts, lastTs: ts });
+    }
     pageMap.set(p.path, (pageMap.get(p.path) ?? 0) + 1);
 
     const day = p.created_at.slice(0, 10);
@@ -285,19 +455,36 @@ function computeStats(pvs: PV[], orders: Order[]) {
     addUniq(browserMap, p.browser ?? "Onbekend");
     addUniq(osMap, p.os ?? "Onbekend");
 
-    if (!visitorSource.has(p.visitor_id)) visitorSource.set(p.visitor_id, p.source ?? "Onbekend");
+    // Referrer hostname tracking (excl. self)
+    if (p.referrer) {
+      try {
+        const host = new URL(p.referrer).hostname.toLowerCase();
+        if (!host.endsWith("ewaves.nl") && !host.endsWith("lovable.app")) {
+          addUniq(refMap, host);
+        }
+      } catch { /* ignore */ }
+    }
+
+    if (!visitorFirstSeen.has(p.visitor_id)) visitorFirstSeen.set(p.visitor_id, p.created_at);
   }
 
-  // referrers: pull from raw referrer hostnames via "Verwijzende sites" source rows
-  // We didn't load referrer column to save bytes — compute from path-less. Skip for now.
+  // Returning visitors: more than one session
+  const visitorSessions = new Map<string, Set<string>>();
+  for (const p of sorted) {
+    if (!visitorSessions.has(p.visitor_id)) visitorSessions.set(p.visitor_id, new Set());
+    visitorSessions.get(p.visitor_id)!.add(p.session_id);
+  }
+  let returning = 0;
+  for (const s of visitorSessions.values()) if (s.size > 1) returning++;
 
-  const ordersBySourceMap = new Map<string, number>();
-  // approximate: count orders by date matching the source distribution of that day
-  // simpler: distribute orders proportionally to visitor source share
-  const sourceTotals = Array.from(sourceMap.entries()).map(([k, v]) => [k, v.size] as const);
-  const totalVisitors = visitors.size || 1;
-  for (const [src, n] of sourceTotals) {
-    ordersBySourceMap.set(src, Math.round((orders.length * n) / totalVisitors));
+  // Bounce: sessions with only 1 pageview
+  let bouncedSessions = 0;
+  let totalDuration = 0;
+  let durationSamples = 0;
+  for (const s of sessions.values()) {
+    if (s.count === 1) bouncedSessions++;
+    const d = (s.lastTs - s.firstTs) / 1000;
+    if (d > 0 && d < 3600) { totalDuration += d; durationSamples++; }
   }
 
   const toRows = (m: Map<string, Set<string>>): Row[] =>
@@ -307,7 +494,6 @@ function computeStats(pvs: PV[], orders: Order[]) {
     .map(([label, count]) => ({ label, count }))
     .sort((a, b) => b.count - a.count);
 
-  // fill missing days
   const days: { date: string; visitors: number; pageviews: number }[] = [];
   if (sorted.length) {
     const start = new Date(sorted[0].created_at);
@@ -319,12 +505,20 @@ function computeStats(pvs: PV[], orders: Order[]) {
     }
   }
 
+  const uniqueVisitors = visitors.size;
+  const sessionCount = sessions.size;
   return {
-    uniqueVisitors: visitors.size,
-    sessions: sessions.size,
+    uniqueVisitors,
+    sessions: sessionCount,
     pageviews: pvs.length,
     orderCount: orders.length,
     revenue: orders.reduce((s, o) => s + o.total, 0),
+    conversionRate: uniqueVisitors ? (orders.length / uniqueVisitors) * 100 : 0,
+    bounceRate: sessionCount ? (bouncedSessions / sessionCount) * 100 : 0,
+    avgSessionDuration: durationSamples ? totalDuration / durationSamples : 0,
+    pagesPerSession: sessionCount ? pvs.length / sessionCount : 0,
+    returning,
+    returningPct: uniqueVisitors ? (returning / uniqueVisitors) * 100 : 0,
     daily: days,
     sources: toRows(sourceMap),
     pages,
@@ -333,8 +527,46 @@ function computeStats(pvs: PV[], orders: Order[]) {
     browsers: toRows(browserMap),
     systems: toRows(osMap),
     referrers: toRows(refMap),
-    ordersBySource: Array.from(ordersBySourceMap.entries())
-      .map(([label, count]) => ({ label, count }))
-      .sort((a, b) => b.count - a.count),
   };
+}
+
+function computeFunnel(pvs: PV[], events: Ev[], orders: Order[]) {
+  const visitors = new Set(pvs.map((p) => p.visitor_id));
+  const productViewers = new Set<string>();
+  const cartAdders = new Set<string>();
+  const checkoutStarters = new Set<string>();
+  const checkoutCompleters = new Set<string>();
+  for (const e of events) {
+    if (e.event_type === "product_view") productViewers.add(e.visitor_id);
+    else if (e.event_type === "add_to_cart") cartAdders.add(e.visitor_id);
+    else if (e.event_type === "checkout_start") checkoutStarters.add(e.visitor_id);
+    else if (e.event_type === "checkout_complete") checkoutCompleters.add(e.visitor_id);
+  }
+  // Fallback for product views derived from path
+  for (const p of pvs) {
+    if (p.path.startsWith("/e-crossers/") && p.path.length > "/e-crossers/".length) productViewers.add(p.visitor_id);
+  }
+  return {
+    visitors: visitors.size,
+    productView: productViewers.size,
+    addToCart: cartAdders.size,
+    checkoutStart: checkoutStarters.size,
+    // Orders trump explicit tracking events
+    checkoutComplete: Math.max(checkoutCompleters.size, orders.length),
+  };
+}
+
+function computeGeoQuality(pvsAll: PV[]) {
+  const m = new Map<string, { country: string; human: Set<string>; bot: Set<string>; suspicious: Set<string> }>();
+  for (const p of pvsAll) {
+    if (!p.country) continue;
+    if (!m.has(p.country)) m.set(p.country, { country: p.country, human: new Set(), bot: new Set(), suspicious: new Set() });
+    const e = m.get(p.country)!;
+    if (p.quality === "human") e.human.add(p.visitor_id);
+    else if (p.quality === "bot") e.bot.add(p.visitor_id);
+    else e.suspicious.add(p.visitor_id);
+  }
+  return Array.from(m.values())
+    .map((e) => ({ country: e.country, human: e.human.size, bot: e.bot.size, suspicious: e.suspicious.size }))
+    .sort((a, b) => (b.human + b.bot + b.suspicious) - (a.human + a.bot + a.suspicious));
 }

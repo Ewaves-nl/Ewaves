@@ -29,26 +29,7 @@ function getSessionId(): string {
 
 let lastPath: string | null = null;
 
-export function trackPageview(path: string) {
-  if (typeof window === "undefined") return;
-  // skip admin & auth from public analytics
-  if (path.startsWith("/admin") || path.startsWith("/auth")) return;
-  if (path === lastPath) return;
-  lastPath = path;
-
-  const params = new URLSearchParams(window.location.search);
-  const body = {
-    visitor_id: getVisitorId(),
-    session_id: getSessionId(),
-    path,
-    referrer: document.referrer || null,
-    utm_source: params.get("utm_source"),
-    utm_medium: params.get("utm_medium"),
-    utm_campaign: params.get("utm_campaign"),
-    screen_w: window.innerWidth,
-  };
-
-  const url = "/api/public/track";
+function send(url: string, body: unknown) {
   try {
     const blob = new Blob([JSON.stringify(body)], { type: "application/json" });
     if (navigator.sendBeacon && navigator.sendBeacon(url, blob)) return;
@@ -59,4 +40,47 @@ export function trackPageview(path: string) {
     body: JSON.stringify(body),
     keepalive: true,
   }).catch(() => {});
+}
+
+export function trackPageview(path: string) {
+  if (typeof window === "undefined") return;
+  if (path.startsWith("/admin") || path.startsWith("/auth")) return;
+  if (path === lastPath) return;
+  lastPath = path;
+
+  const params = new URLSearchParams(window.location.search);
+  send("/api/public/track", {
+    visitor_id: getVisitorId(),
+    session_id: getSessionId(),
+    path,
+    referrer: document.referrer || null,
+    utm_source: params.get("utm_source"),
+    utm_medium: params.get("utm_medium"),
+    utm_campaign: params.get("utm_campaign"),
+    screen_w: window.innerWidth,
+  });
+}
+
+export type TrackEventType =
+  | "product_view"
+  | "add_to_cart"
+  | "checkout_start"
+  | "checkout_complete";
+
+export function trackEvent(
+  event_type: TrackEventType,
+  opts?: { path?: string; product_slug?: string; value?: number; meta?: Record<string, unknown> },
+) {
+  if (typeof window === "undefined") return;
+  const path = opts?.path ?? window.location.pathname;
+  if (path.startsWith("/admin") || path.startsWith("/auth")) return;
+  send("/api/public/track-event", {
+    visitor_id: getVisitorId(),
+    session_id: getSessionId(),
+    event_type,
+    path,
+    product_slug: opts?.product_slug ?? null,
+    value: opts?.value ?? null,
+    meta: opts?.meta ?? null,
+  });
 }

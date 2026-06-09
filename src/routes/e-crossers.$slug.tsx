@@ -8,6 +8,7 @@ import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
+import { trackEvent } from "@/lib/track";
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   loader: async ({ params }) => {
@@ -117,8 +118,9 @@ function ProductDetail() {
   const supportsPlate = product.supportsPlate ?? (product.street === "L1e" || product.street === "L3e");
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
-  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug]);
+  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug, supportsPlate]);
   useEffect(() => { setActiveIdx(0); }, [colorIdx]);
+  useEffect(() => { trackEvent("product_view", { product_slug: product.slug, value: product.price }); }, [product.slug, product.price]);
 
   const productsList = dbList ?? [];
   const related = productsList
