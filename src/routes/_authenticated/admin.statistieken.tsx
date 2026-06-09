@@ -6,6 +6,8 @@ import {
   Bot, ShieldCheck, MousePointerClick, TrendingDown, Repeat, Clock, Layers, AlertTriangle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 export const Route = createFileRoute("/_authenticated/admin/statistieken")({
   component: Statistieken,
