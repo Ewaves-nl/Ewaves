@@ -29,6 +29,7 @@ import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VergelijkenIndexRouteImport } from './routes/vergelijken.index'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -147,6 +148,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VergelijkenIndexRoute = VergelijkenIndexRouteImport.update({
+  id: '/vergelijken/',
+  path: '/vergelijken/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
@@ -283,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/vergelijken/': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/winkelwagen': typeof WinkelwagenRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/vergelijken': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
@@ -366,6 +374,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/vergelijken/': typeof VergelijkenIndexRoute
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRoute
@@ -409,6 +418,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/vergelijken/'
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
@@ -449,6 +459,7 @@ export interface FileRouteTypes {
     | '/winkelwagen'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/vergelijken'
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
@@ -491,6 +502,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/vergelijken/'
     | '/_authenticated/admin/berichten'
     | '/_authenticated/admin/bestellingen'
     | '/_authenticated/admin/blogs'
@@ -531,6 +543,7 @@ export interface RootRouteChildren {
   TalariaRoute: typeof TalariaRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
+  VergelijkenIndexRoute: typeof VergelijkenIndexRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
 }
@@ -675,6 +688,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vergelijken/': {
+      id: '/vergelijken/'
+      path: '/vergelijken'
+      fullPath: '/vergelijken/'
+      preLoaderRoute: typeof VergelijkenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/e-crossers/$slug': {
@@ -913,6 +933,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalariaRoute: TalariaRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
+  VergelijkenIndexRoute: VergelijkenIndexRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
 }

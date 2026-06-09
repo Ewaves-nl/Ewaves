@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ArrowRight } from "lucide-react";
 
@@ -115,13 +115,13 @@ function Page() {
           <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">Directe vergelijkingen</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COMPARES.map((c) => (
-              <Link key={c.slug} to="/vergelijken/$slug" params={{ slug: c.slug } as never} href={`/vergelijken/${c.slug}`} className="group rounded-2xl border border-border bg-surface p-6 hover:border-brand/50 transition">
+              <a key={c.slug} href={`/vergelijken/${c.slug}`} className="group rounded-2xl border border-border bg-surface p-6 hover:border-brand/50 transition">
                 <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{c.title}</h3>
                 <p className="mt-2 text-sm text-foreground/60 leading-relaxed">{c.desc}</p>
                 <div className="mt-4 inline-flex items-center gap-2 text-sm text-brand font-semibold">
                   Vergelijk <ArrowRight className="size-4" />
                 </div>
-              </Link>
+              </a>
             ))}
           </div>
         </div>
