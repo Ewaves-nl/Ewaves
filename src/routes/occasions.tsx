@@ -34,7 +34,7 @@ export const Route = createFileRoute("/occasions")({
 });
 
 function Occasions() {
-  const all = useDbProducts();
+  const all = useDbProducts(["e-crosser", "occasion"]);
   const items = (all ?? []).filter((p) => p.isOccasion).slice(0, 12);
 
   return (
