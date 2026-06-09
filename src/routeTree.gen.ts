@@ -11,18 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
+import { Route as TalariaRouteImport } from './routes/talaria'
+import { Route as SurRonRouteImport } from './routes/sur-ron'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as OnderdelenRouteImport } from './routes/onderdelen'
 import { Route as OccasionsRouteImport } from './routes/occasions'
+import { Route as ERideProRouteImport } from './routes/e-ride-pro'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
+import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
@@ -56,6 +60,16 @@ const WerkplaatsRoute = WerkplaatsRouteImport.update({
   path: '/werkplaats',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TalariaRoute = TalariaRouteImport.update({
+  id: '/talaria',
+  path: '/talaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurRonRoute = SurRonRouteImport.update({
+  id: '/sur-ron',
+  path: '/sur-ron',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -86,6 +100,11 @@ const OccasionsRoute = OccasionsRouteImport.update({
   path: '/occasions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ERideProRoute = ERideProRouteImport.update({
+  id: '/e-ride-pro',
+  path: '/e-ride-pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ECrossersRoute = ECrossersRouteImport.update({
   id: '/e-crossers',
   path: '/e-crossers',
@@ -114,6 +133,11 @@ const AuthRoute = AuthRouteImport.update({
 const AccessoiresRoute = AccessoiresRouteImport.update({
   id: '/accessoires',
   path: '/accessoires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R79bikeRoute = R79bikeRouteImport.update({
+  id: '/79bike',
+  path: '/79bike',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
@@ -238,18 +262,22 @@ const AuthenticatedAdminFactuurIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
+  '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-ron': typeof SurRonRoute
+  '/talaria': typeof TalariaRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -275,18 +303,22 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
+  '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-ron': typeof SurRonRoute
+  '/talaria': typeof TalariaRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -313,18 +345,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
+  '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRoute
   '/over-ons': typeof OverOnsRoute
   '/reset-password': typeof ResetPasswordRoute
   '/service': typeof ServiceRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sur-ron': typeof SurRonRoute
+  '/talaria': typeof TalariaRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -352,18 +388,22 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/79bike'
     | '/accessoires'
     | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
+    | '/e-ride-pro'
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
     | '/reset-password'
     | '/service'
     | '/sitemap.xml'
+    | '/sur-ron'
+    | '/talaria'
     | '/werkplaats'
     | '/winkelwagen'
     | '/admin'
@@ -389,18 +429,22 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/79bike'
     | '/accessoires'
     | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
+    | '/e-ride-pro'
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
     | '/reset-password'
     | '/service'
     | '/sitemap.xml'
+    | '/sur-ron'
+    | '/talaria'
     | '/werkplaats'
     | '/winkelwagen'
     | '/blog/$slug'
@@ -426,18 +470,22 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/79bike'
     | '/accessoires'
     | '/auth'
     | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
+    | '/e-ride-pro'
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
     | '/reset-password'
     | '/service'
     | '/sitemap.xml'
+    | '/sur-ron'
+    | '/talaria'
     | '/werkplaats'
     | '/winkelwagen'
     | '/_authenticated/admin'
@@ -465,18 +513,22 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  R79bikeRoute: typeof R79bikeRoute
   AccessoiresRoute: typeof AccessoiresRoute
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
+  ERideProRoute: typeof ERideProRoute
   OccasionsRoute: typeof OccasionsRoute
   OnderdelenRoute: typeof OnderdelenRoute
   OverOnsRoute: typeof OverOnsRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServiceRoute: typeof ServiceRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SurRonRoute: typeof SurRonRoute
+  TalariaRoute: typeof TalariaRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
@@ -497,6 +549,20 @@ declare module '@tanstack/react-router' {
       path: '/werkplaats'
       fullPath: '/werkplaats'
       preLoaderRoute: typeof WerkplaatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talaria': {
+      id: '/talaria'
+      path: '/talaria'
+      fullPath: '/talaria'
+      preLoaderRoute: typeof TalariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sur-ron': {
+      id: '/sur-ron'
+      path: '/sur-ron'
+      fullPath: '/sur-ron'
+      preLoaderRoute: typeof SurRonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -541,6 +607,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OccasionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/e-ride-pro': {
+      id: '/e-ride-pro'
+      path: '/e-ride-pro'
+      fullPath: '/e-ride-pro'
+      preLoaderRoute: typeof ERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/e-crossers': {
       id: '/e-crossers'
       path: '/e-crossers'
@@ -581,6 +654,13 @@ declare module '@tanstack/react-router' {
       path: '/accessoires'
       fullPath: '/accessoires'
       preLoaderRoute: typeof AccessoiresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/79bike': {
+      id: '/79bike'
+      path: '/79bike'
+      fullPath: '/79bike'
+      preLoaderRoute: typeof R79bikeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -815,18 +895,22 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  R79bikeRoute: R79bikeRoute,
   AccessoiresRoute: AccessoiresRoute,
   AuthRoute: AuthRoute,
   BlogRoute: BlogRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
+  ERideProRoute: ERideProRoute,
   OccasionsRoute: OccasionsRoute,
   OnderdelenRoute: OnderdelenRoute,
   OverOnsRoute: OverOnsRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServiceRoute: ServiceRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SurRonRoute: SurRonRoute,
+  TalariaRoute: TalariaRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
