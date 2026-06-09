@@ -73,11 +73,24 @@ function Statistieken() {
   const [loading, setLoading] = useState(true);
   const [refreshTick, setRefreshTick] = useState(0);
 
+  const sinceDate = useMemo(() => {
+    const days = RANGES.find((r) => r.id === range)!.days;
+    if (range === "today") {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+    // Start at midnight `days-1` days ago so a 7-day window shows 7 full day buckets
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - (days - 1));
+    return d;
+  }, [range]);
+
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    const days = RANGES.find((r) => r.id === range)!.days;
-    const since = new Date(Date.now() - days * 86400_000).toISOString();
+    const since = sinceDate.toISOString();
     Promise.all([
       supabase.from("page_views")
         .select("visitor_id,session_id,path,source,country,device,browser,os,referrer,quality,quality_reason,created_at")
@@ -94,7 +107,7 @@ function Statistieken() {
       setLoading(false);
     });
     return () => { alive = false; };
-  }, [range, refreshTick]);
+  }, [sinceDate, refreshTick]);
 
   useEffect(() => {
     let alive = true;
@@ -127,7 +140,7 @@ function Statistieken() {
     return b;
   }, [pvsAll]);
 
-  const stats = useMemo(() => computeStats(pvs, orders ?? [], events), [pvs, orders, events]);
+  const stats = useMemo(() => computeStats(pvs, orders ?? [], events, sinceDate), [pvs, orders, events, sinceDate]);
   const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
   const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
 
@@ -418,7 +431,7 @@ function formatDuration(seconds: number) {
   return `${m}m ${s}s`;
 }
 
-function computeStats(pvs: PV[], orders: Order[], _events: Ev[]) {
+function computeStats(pvs: PV[], orders: Order[], _events: Ev[], sinceDate?: Date) {
   const visitors = new Set<string>();
   const sessions = new Map<string, { count: number; firstTs: number; lastTs: number }>();
   const pageMap = new Map<string, number>();
@@ -500,9 +513,11 @@ function computeStats(pvs: PV[], orders: Order[], _events: Ev[]) {
     .sort((a, b) => b.count - a.count);
 
   const days: { date: string; visitors: number; pageviews: number }[] = [];
-  if (sorted.length) {
-    const start = new Date(sorted[0].created_at);
+  const start = sinceDate ? new Date(sinceDate) : (sorted.length ? new Date(sorted[0].created_at) : null);
+  if (start) {
+    start.setHours(0, 0, 0, 0);
     const end = new Date();
+    end.setHours(0, 0, 0, 0);
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const key = d.toISOString().slice(0, 10);
       const v = dailyMap.get(key);
