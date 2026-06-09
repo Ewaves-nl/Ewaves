@@ -12,6 +12,21 @@ const Schema = z.object({
   screen_w: z.number().int().min(0).max(20000).optional(),
 });
 
+// Comprehensive bot/crawler/AI/monitor pattern.
+const BOT_RE = /bot|crawl|spider|slurp|bingpreview|lighthouse|headless|googlebot|bingbot|ahrefs|semrush|gptbot|claudebot|ccbot|petalbot|yandex|baidu|duckduckbot|facebookexternalhit|facebot|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|applebot|chatgpt|perplexity|amazonbot|bytespider|cohere|anthropic|mj12bot|dotbot|seznambot|datadog|pingdom|uptimerobot|statuscake|newrelic|gtmetrix|pagespeed|monitor|scanner|curl|wget|python-requests|axios|node-fetch|java\/|go-http-client|okhttp/i;
+
+function classify(ua: string): { quality: "human" | "suspicious" | "bot"; reason: string | null } {
+  if (!ua) return { quality: "suspicious", reason: "no-ua" };
+  if (BOT_RE.test(ua)) return { quality: "bot", reason: "known-crawler-ua" };
+  // very short / generic UAs
+  if (ua.length < 30) return { quality: "suspicious", reason: "short-ua" };
+  // Missing typical browser markers
+  if (!/Mozilla|Opera|AppleWebKit|Gecko|Chrome|Safari|Firefox|Edge/i.test(ua)) {
+    return { quality: "suspicious", reason: "non-browser-ua" };
+  }
+  return { quality: "human", reason: null };
+}
+
 function parseUA(ua: string) {
   const u = ua.toLowerCase();
   let device = "desktop";
@@ -32,23 +47,26 @@ function parseUA(ua: string) {
   else if (/iphone|ipad|ipod/.test(u)) os = "iOS";
   else if (/linux/.test(u)) os = "Linux";
 
-  const isBot = /bot|crawl|spider|slurp|bingpreview|preview|lighthouse|headless/.test(u);
-  return { device, browser, os, isBot };
+  return { device, browser, os };
 }
 
 function detectSource(referrer: string | null | undefined, utm_source?: string | null, utm_medium?: string | null): string {
-  if (utm_medium === "cpc" || utm_medium === "paid") return "Betaald verkeer";
+  if (utm_medium === "cpc" || utm_medium === "paid" || utm_medium === "ppc") return "Betaald verkeer";
+  if (utm_medium === "email" || utm_medium === "newsletter") return "Nieuwsbrief";
   if (utm_source) {
     const s = utm_source.toLowerCase();
-    if (/facebook|instagram|tiktok|twitter|x\.com|linkedin|pinterest|youtube/.test(s)) return "Social Media";
-    if (/google|bing|duck|yahoo/.test(s)) return "Zoekmachines";
+    if (/facebook|fb|instagram|ig|tiktok|twitter|x\.com|linkedin|pinterest|youtube|yt|reddit|snapchat/.test(s)) return "Social Media";
+    if (/google|bing|duck|yahoo|ecosia|brave/.test(s)) return "Zoekmachines";
+    if (/mail|newsletter|email/.test(s)) return "Nieuwsbrief";
   }
   if (!referrer) return "Direct verkeer";
   try {
     const host = new URL(referrer).hostname.toLowerCase();
-    if (/google\.|bing\.|duckduckgo\.|yahoo\.|ecosia\./.test(host)) return "Zoekmachines";
-    if (/facebook\.|instagram\.|t\.co|twitter\.|x\.com|tiktok\.|linkedin\.|pinterest\.|youtube\.|reddit\./.test(host)) return "Social Media";
-    if (host === "ewaves.lovable.app" || host.endsWith(".ewaves.lovable.app")) return "Direct verkeer";
+    if (/google\.|bing\.|duckduckgo\.|yahoo\.|ecosia\.|brave\.|qwant\.|startpage\./.test(host)) return "Zoekmachines";
+    if (/facebook\.|fb\.|instagram\.|t\.co|twitter\.|x\.com|tiktok\.|linkedin\.|pinterest\.|youtube\.|youtu\.be|reddit\.|snapchat\.|whatsapp\.|telegram\./.test(host)) return "Social Media";
+    if (/mail\.|outlook\.|gmail\.|yahoo\.com\/mail/.test(host)) return "Nieuwsbrief";
+    // Same-domain referrer = internal navigation, treat as direct
+    if (host === "ewaves.nl" || host.endsWith(".ewaves.nl") || host === "ewaves.lovable.app" || host.endsWith(".lovable.app")) return "Direct verkeer";
     return "Verwijzende sites";
   } catch {
     return "Direct verkeer";
@@ -70,10 +88,9 @@ export const Route = createFileRoute("/api/public/track")({
             request.headers.get("x-country") ||
             null;
 
-          const { device, browser, os, isBot } = parseUA(ua);
+          const { device, browser, os } = parseUA(ua);
+          const { quality, reason } = classify(ua);
           const source = detectSource(data.referrer, data.utm_source, data.utm_medium);
-
-          if (isBot) return new Response("ok");
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
           await supabaseAdmin.from("page_views").insert({
@@ -90,7 +107,9 @@ export const Route = createFileRoute("/api/public/track")({
             browser,
             os,
             user_agent: ua.slice(0, 500),
-            is_bot: false,
+            is_bot: quality === "bot",
+            quality,
+            quality_reason: reason,
           });
 
           return new Response("ok", {
