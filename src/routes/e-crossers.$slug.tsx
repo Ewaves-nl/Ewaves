@@ -10,6 +10,28 @@ import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { trackEvent } from "@/lib/track";
 
+type Faq = { q: string; a: string };
+
+function buildProductFaqs(p: Product): Faq[] {
+  const brand = p.brand ?? "deze e-crosser";
+  const priceTxt = typeof p.price === "number" && p.price > 0 ? formatPrice(p.price) : "neem contact op voor de actuele prijs";
+  const homolog = p.street === "L1e"
+    ? "Ja — dit model is als L1e (45 km/u) gehomologeerd en mag met kentekenplaat en AM-rijbewijs op de openbare weg."
+    : p.street === "L3e"
+      ? "Ja — dit model is in L3e uitvoering leverbaar voor de openbare weg, met motorrijbewijs en kenteken."
+      : "Dit model is in basis offroad-only. Vraag EWaves of een L1e of L3e uitvoering beschikbaar is.";
+  return [
+    { q: `Wat kost de ${p.name}?`, a: `De ${p.name} kost bij EWaves ${priceTxt}. Levering rijklaar in NL, BE en DE.` },
+    { q: `Mag de ${p.name} op de openbare weg?`, a: homolog },
+    { q: `Wat is de actieradius van de ${p.name}?`, a: p.range ? `De opgegeven actieradius is ${p.range}. In de praktijk haal je 50–80% van die opgave afhankelijk van rijstijl en terrein.` : `De actieradius hangt af van rijstijl, terrein en accu-conditie. Neem contact op voor exacte cijfers per uitvoering.` },
+    { q: `Wat is het vermogen van de ${p.name}?`, a: p.power ? `De ${p.name} heeft een vermogen van ${p.power}.` : `Vraag onze showroom naar de exacte vermogensspecificaties — deze verschillen per uitvoering.` },
+    { q: `Krijg ik garantie op de ${p.name}?`, a: `Ja. EWaves levert fabrieksgarantie en regelt service en reparatie vanuit onze eigen werkplaats in Heemstede — geen gedoe met buitenlandse importeurs.` },
+    { q: `Voor wie is de ${p.name} geschikt?`, a: p.category === "instap" ? `De ${p.name} is een instapmodel — geschikt voor beginnende riders en recreatief offroad gebruik.` : p.category === "high-end" ? `De ${p.name} is een high-end model voor ervaren riders die maximaal vermogen en prestaties zoeken.` : `De ${p.name} richt zich op gevorderde riders die meer willen dan een instapmodel maar geen pure race-machine zoeken.` },
+    { q: `Kan ik de ${p.name} proefrijden?`, a: `Ja, op afspraak in onze showroom in Heemstede. Plan een testrit via ons contactformulier of WhatsApp.` },
+    { q: `Levert EWaves ${brand} ook in België of Duitsland?`, a: `Ja. We bezorgen ${brand} modellen persoonlijk in heel Nederland, België en Duitsland. Levering wordt in overleg ingepland.` },
+  ];
+}
+
 export const Route = createFileRoute("/e-crossers/$slug")({
   loader: async ({ params }) => {
     const { data } = await supabase
@@ -28,6 +50,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const url = `${SITE_URL}/e-crossers/${params.slug}`;
     const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
+    const faqs = buildProductFaqs(p);
     return {
       meta: [
         { title },
@@ -78,6 +101,14 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                   { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE_URL}/e-crossers` },
                   { "@type": "ListItem", position: 3, name: p.name, item: url },
                 ],
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: faqs.map((f: Faq) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
               },
             ],
           }),
@@ -395,6 +426,10 @@ function ProductDetail() {
         </div>
       </section>
 
+      <ProductFaqSection product={product} />
+
+
+
       {related.length > 0 && (
         <section className="py-20 lg:py-24 bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -458,6 +493,29 @@ function ProductDetail() {
         </div>
       )}
     </Layout>
+  );
+}
+
+function ProductFaqSection({ product }: { product: Product }) {
+  const faqs = useMemo(() => buildProductFaqs(product), [product]);
+  return (
+    <section className="py-20 lg:py-24 bg-background border-b border-border">
+      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
+        <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">Veelgestelde vragen over de {product.name}</h2>
+        <div className="divide-y divide-border border-y border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5">
+              <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
+                <span className="font-semibold text-foreground/90">{f.q}</span>
+                <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

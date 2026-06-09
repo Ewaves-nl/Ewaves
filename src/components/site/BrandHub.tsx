@@ -1,0 +1,180 @@
+import { Link } from "@tanstack/react-router";
+import { Layout, PageHeader } from "@/components/site/Layout";
+import { ProductCard } from "@/components/site/ProductCard";
+import { useDbProducts, type Brand } from "@/lib/products";
+import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
+import type { ReactNode } from "react";
+
+export type BrandFaq = { q: string; a: string };
+
+export type BrandHubProps = {
+  brand: Brand;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  about: ReactNode;
+  highlights: { icon: "battery" | "gauge" | "shield" | "wrench" | "truck" | "map"; label: string; value: string }[];
+  bullets: string[];
+  faqs: BrandFaq[];
+  relatedLinks: { label: string; to: string }[];
+};
+
+const ICONS = {
+  battery: BatteryCharging,
+  gauge: Gauge,
+  shield: ShieldCheck,
+  wrench: Wrench,
+  truck: Truck,
+  map: MapPin,
+};
+
+export function BrandHub({ brand, eyebrow, title, intro, about, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
+  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
+  const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
+
+  return (
+    <Layout>
+      <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+
+      <section className="py-16 lg:py-20 bg-background border-b border-border">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {highlights.map((h) => {
+              const Icon = ICONS[h.icon];
+              return (
+                <div key={h.label} className="rounded-2xl border border-border bg-surface p-5">
+                  <Icon className="size-5 text-brand mb-3" />
+                  <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{h.label}</div>
+                  <div className="mt-1 font-display text-lg font-semibold">{h.value}</div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="prose prose-invert mt-12 max-w-none text-foreground/80 leading-relaxed">
+            {about}
+          </div>
+
+          <ul className="mt-10 grid sm:grid-cols-2 gap-3">
+            {bullets.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-sm text-foreground/80">
+                <CheckCircle2 className="size-4 text-brand mt-1 shrink-0" />
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {brandProducts.length > 0 && (
+        <section className="py-16 lg:py-20 bg-surface border-b border-border">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+              <h2 className="font-display text-3xl lg:text-4xl font-semibold">
+                {brand} modellen bij EWaves
+              </h2>
+              <Link to="/e-crossers" search={{ brand }} className="text-sm text-foreground/70 hover:text-brand">
+                Alle {brand} modellen →
+              </Link>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {brandProducts.map((p) => <ProductCard key={p.slug} product={p} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="py-16 lg:py-20 bg-background border-b border-border">
+        <div className="mx-auto max-w-4xl px-6 lg:px-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
+          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">
+            Veelgestelde vragen over {brand}
+          </h2>
+          <div className="divide-y divide-border border-y border-border">
+            {faqs.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
+                  <span className="font-semibold text-foreground/90">{f.q}</span>
+                  <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 lg:py-20 bg-surface">
+        <div className="mx-auto max-w-5xl px-6 lg:px-10">
+          <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-6">Verder lezen</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {relatedLinks.map((l) => (
+              <a key={l.to} href={l.to} className="rounded-2xl border border-border bg-background p-5 hover:border-brand/50 transition group flex items-center justify-between">
+                <span className="font-medium">{l.label}</span>
+                <ArrowRight className="size-4 text-foreground/40 group-hover:text-brand group-hover:translate-x-1 transition" />
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-12 rounded-3xl border border-border bg-background p-8 text-center">
+            <h3 className="font-display text-2xl font-semibold">Twijfel je tussen modellen?</h3>
+            <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
+              We rijden elk {brand} model zelf. Bel, mail of WhatsApp voor eerlijk advies.
+            </p>
+            <Link to="/contact" className="mt-6 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+              Persoonlijk advies
+            </Link>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
+
+export function brandHubHead({
+  slug, title, desc, faqs, breadcrumbName,
+}: { slug: string; title: string; desc: string; faqs: BrandFaq[]; breadcrumbName: string }) {
+  const SITE = "https://ewaves.nl";
+  const url = `${SITE}/${slug}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: desc },
+      { property: "og:title", content: title },
+      { property: "og:description", content: desc },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            name: title,
+            url,
+            description: desc,
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+              { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE}/e-crossers` },
+              { "@type": "ListItem", position: 3, name: breadcrumbName, item: url },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          },
+        ],
+      }),
+    }],
+  };
+}
