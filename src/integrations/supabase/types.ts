@@ -376,6 +376,7 @@ export type Database = {
           gallery: Json
           id: string
           image_url: string | null
+          is_featured: boolean
           is_occasion: boolean
           is_visible: boolean
           long_description: string | null
@@ -407,6 +408,7 @@ export type Database = {
           gallery?: Json
           id?: string
           image_url?: string | null
+          is_featured?: boolean
           is_occasion?: boolean
           is_visible?: boolean
           long_description?: string | null
@@ -438,6 +440,7 @@ export type Database = {
           gallery?: Json
           id?: string
           image_url?: string | null
+          is_featured?: boolean
           is_occasion?: boolean
           is_visible?: boolean
           long_description?: string | null
