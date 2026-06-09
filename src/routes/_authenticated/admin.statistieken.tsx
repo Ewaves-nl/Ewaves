@@ -93,13 +93,13 @@ function Statistieken() {
     const since = sinceDate.toISOString();
 
     async function fetchAll<T>(
-      build: (from: number, to: number) => PromiseLike<{ data: T[] | null }>,
+      build: (from: number, to: number) => PromiseLike<{ data: unknown[] | null }>,
     ): Promise<T[]> {
       const PAGE = 1000;
       const out: T[] = [];
       for (let from = 0; from < 200000; from += PAGE) {
         const { data } = await build(from, from + PAGE - 1);
-        const rows = data ?? [];
+        const rows = (data ?? []) as T[];
         out.push(...rows);
         if (rows.length < PAGE) break;
       }
@@ -110,12 +110,12 @@ function Statistieken() {
       fetchAll<PV>((from, to) =>
         supabase.from("page_views")
           .select("visitor_id,session_id,path,source,country,device,browser,os,referrer,quality,quality_reason,created_at")
-          .gte("created_at", since).order("created_at", { ascending: true }).range(from, to),
+          .gte("created_at", since).order("created_at", { ascending: true }).range(from, to) as unknown as PromiseLike<{ data: unknown[] | null }>,
       ),
       fetchAll<Ev>((from, to) =>
         supabase.from("analytics_events")
           .select("visitor_id,session_id,event_type,product_slug,value,quality,created_at")
-          .gte("created_at", since).order("created_at", { ascending: true }).range(from, to),
+          .gte("created_at", since).order("created_at", { ascending: true }).range(from, to) as unknown as PromiseLike<{ data: unknown[] | null }>,
       ),
       supabase.from("orders").select("id,total,created_at,status").gte("created_at", since),
     ]).then(([pv, ev, ord]) => {
