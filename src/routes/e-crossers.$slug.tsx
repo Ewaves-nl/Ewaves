@@ -426,6 +426,10 @@ function ProductDetail() {
         </div>
       </section>
 
+      <ProductFaqSection product={product} />
+
+
+
       {related.length > 0 && (
         <section className="py-20 lg:py-24 bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
