@@ -29,6 +29,7 @@ import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as ApiPublicTrackEventRouteImport } from './routes/api/public/track-event'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
@@ -143,6 +144,11 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const ApiPublicTrackEventRoute = ApiPublicTrackEventRouteImport.update({
+  id: '/api/public/track-event',
+  path: '/api/public/track-event',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
   id: '/api/public/track',
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -336,6 +344,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/_authenticated/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/track': typeof ApiPublicTrackRoute
+  '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
 }
@@ -374,6 +383,7 @@ export interface FileRouteTypes {
     | '/admin/seo'
     | '/admin/statistieken'
     | '/api/public/track'
+    | '/api/public/track-event'
     | '/admin/'
     | '/admin/factuur/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/admin/seo'
     | '/admin/statistieken'
     | '/api/public/track'
+    | '/api/public/track-event'
     | '/admin'
     | '/admin/factuur/$id'
   id:
@@ -446,6 +457,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/seo'
     | '/_authenticated/admin/statistieken'
     | '/api/public/track'
+    | '/api/public/track-event'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
   fileRoutesById: FileRoutesById
@@ -468,6 +480,7 @@ export interface RootRouteChildren {
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
+  ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -611,6 +624,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/api/public/track-event': {
+      id: '/api/public/track-event'
+      path: '/api/public/track-event'
+      fullPath: '/api/public/track-event'
+      preLoaderRoute: typeof ApiPublicTrackEventRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/track': {
       id: '/api/public/track'
@@ -810,6 +830,7 @@ const rootRouteChildren: RootRouteChildren = {
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
+  ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
