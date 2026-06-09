@@ -513,9 +513,11 @@ function computeStats(pvs: PV[], orders: Order[], _events: Ev[], sinceDate?: Dat
     .sort((a, b) => b.count - a.count);
 
   const days: { date: string; visitors: number; pageviews: number }[] = [];
-  if (sorted.length) {
-    const start = new Date(sorted[0].created_at);
+  const start = sinceDate ? new Date(sinceDate) : (sorted.length ? new Date(sorted[0].created_at) : null);
+  if (start) {
+    start.setHours(0, 0, 0, 0);
     const end = new Date();
+    end.setHours(0, 0, 0, 0);
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const key = d.toISOString().slice(0, 10);
       const v = dailyMap.get(key);
