@@ -8,6 +8,7 @@ import { getProductImage } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
+import { trackEvent } from "@/lib/track";
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   loader: async ({ params }) => {
