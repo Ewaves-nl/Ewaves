@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { products as staticProducts, mapDbProduct, type Product } from "./products";
 import { supabase } from "@/integrations/supabase/client";
+import { trackEvent } from "./track";
 
 export type CartOptions = {
   colorId?: string;
