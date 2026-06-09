@@ -431,7 +431,7 @@ function formatDuration(seconds: number) {
   return `${m}m ${s}s`;
 }
 
-function computeStats(pvs: PV[], orders: Order[], _events: Ev[]) {
+function computeStats(pvs: PV[], orders: Order[], _events: Ev[], sinceDate?: Date) {
   const visitors = new Set<string>();
   const sessions = new Map<string, { count: number; firstTs: number; lastTs: number }>();
   const pageMap = new Map<string, number>();
