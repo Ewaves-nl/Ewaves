@@ -58,6 +58,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (ex) return prev.map((i) => i.slug === slug ? { ...i, qty: i.qty + qty, options: options ?? i.options } : i);
       return [...prev, { slug, qty, options }];
     });
+    trackEvent("add_to_cart", { product_slug: slug, value: qty });
   }, []);
   const remove = useCallback((slug: string) => setItems((p) => p.filter((i) => i.slug !== slug)), []);
   const setQty = useCallback((slug: string, qty: number) => {
