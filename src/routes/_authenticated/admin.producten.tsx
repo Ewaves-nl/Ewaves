@@ -31,7 +31,7 @@ const empty: Product = {
   stock: 0, power: "", top_speed: "", range_km: "", weight: "", battery: "",
   short_description: "", long_description: "", image_url: "",
   gallery: [] as string[], specs: [] as SpecRow[], colors: [] as ColorVariant[],
-  is_visible: true, sort_order: 0, supports_plate: false, is_occasion: false,
+  is_visible: true, sort_order: 0, supports_plate: false, is_occasion: false, is_featured: false,
 };
 
 function slugify(s: string) {
