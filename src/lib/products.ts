@@ -59,17 +59,19 @@ export function mapDbProduct(row: any): Product {
   };
 }
 
-export function useDbProducts(productType: string = "e-crosser") {
+export function useDbProducts(productType: string | string[] = "e-crosser") {
   const [items, setItems] = useState<Product[] | null>(null);
+  const key = Array.isArray(productType) ? productType.join(",") : productType;
   useEffect(() => {
+    const types = Array.isArray(productType) ? productType : [productType];
     supabase
       .from("products")
       .select("*")
       .eq("is_visible", true)
-      .eq("product_type", productType)
+      .in("product_type", types)
       .order("sort_order")
       .then(({ data }) => setItems((data ?? []).map(mapDbProduct)));
-  }, [productType]);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   return items;
 }
 
