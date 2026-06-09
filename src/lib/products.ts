@@ -29,6 +29,7 @@ export type Product = {
   stock?: number;
   supportsPlate?: boolean;
   isOccasion?: boolean;
+  isFeatured?: boolean;
 };
 
 export function mapDbProduct(row: any): Product {
