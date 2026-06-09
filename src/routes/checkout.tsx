@@ -139,6 +139,7 @@ function Checkout() {
         },
       });
       setOrderNumber(result.order_number);
+      trackEvent("checkout_complete", { value: total, meta: { order_number: result.order_number } });
       clear();
     } catch {
       setError("Bestelling kon niet worden opgeslagen. Probeer het opnieuw.");
