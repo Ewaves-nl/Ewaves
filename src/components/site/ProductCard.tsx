@@ -34,8 +34,8 @@ export function ProductCard({ product }: { product: Product }) {
           </span>
         )}
         {soldOut && (
-          <span className="absolute top-4 left-4 z-10 rounded-full border border-border bg-background/80 backdrop-blur text-foreground/70 text-[10px] font-semibold uppercase tracking-wider px-3 py-1">
-            Uitverkocht
+          <span className="absolute top-4 left-4 z-10 rounded-full bg-foreground text-background text-[10px] font-semibold uppercase tracking-wider px-3 py-1">
+            Verkocht
           </span>
         )}
       </div>
@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
               soldOut ? "text-foreground/40" : "text-brand"
             } font-semibold uppercase tracking-wider`}
           >
-            {soldOut ? "Notify mij →" : "Bekijk →"}
+            {soldOut ? "Bekijk →" : "Bekijk →"}
           </span>
         </div>
       </div>
