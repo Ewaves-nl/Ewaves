@@ -67,7 +67,7 @@ export function ProductCard({ product }: { product: Product }) {
               soldOut ? "text-foreground/40" : "text-brand"
             } font-semibold uppercase tracking-wider`}
           >
-            {soldOut ? "Notify mij →" : "Bekijk →"}
+            {soldOut ? "Bekijk →" : "Bekijk →"}
           </span>
         </div>
       </div>
