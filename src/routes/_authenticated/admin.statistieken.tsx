@@ -384,24 +384,27 @@ function FunnelView({ funnel }: { funnel: ReturnType<typeof computeFunnel> }) {
 
 function DailyChart({ data }: { data: { date: string; visitors: number; pageviews: number }[] }) {
   if (!data.length) return <p className="text-sm text-foreground/50">Geen data.</p>;
-  const max = Math.max(1, ...data.map((d) => d.pageviews));
+  const chartData = data.map((d) => ({
+    ...d,
+    label: new Date(d.date).toLocaleDateString("nl-NL", { day: "numeric", month: "short" }),
+  }));
   return (
-    <div className="flex items-end gap-1.5 h-40">
-      {data.map((d) => {
-        const pvH = (d.pageviews / max) * 100;
-        const vH = (d.visitors / max) * 100;
-        return (
-          <div key={d.date} className="group flex-1 flex flex-col items-center justify-end gap-0.5 relative">
-            <div className="w-full bg-brand/30 rounded-t-sm" style={{ height: `${pvH}%` }} />
-            <div className="absolute bottom-0 w-full bg-brand rounded-t-sm" style={{ height: `${vH}%` }} />
-            <div className="opacity-0 group-hover:opacity-100 transition absolute -top-12 px-2 py-1 rounded bg-foreground text-background text-[10px] whitespace-nowrap z-10">
-              {new Date(d.date).toLocaleDateString("nl-NL", { day: "numeric", month: "short" })}<br />
-              {d.visitors} bezoekers · {d.pageviews} weergaven
-            </div>
-          </div>
-        );
-      })}
-    </div>
+    <ChartContainer
+      config={{
+        visitors: { label: "Bezoekers", color: "hsl(var(--brand))" },
+        pageviews: { label: "Paginaweergaven", color: "hsl(var(--brand) / 0.4)" },
+      }}
+      className="h-64 w-full aspect-auto"
+    >
+      <BarChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+        <CartesianGrid strokeDasharray="3 3" vertical={false} className="stroke-border/40" />
+        <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11 }} interval="preserveStartEnd" />
+        <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11 }} allowDecimals={false} width={32} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Bar dataKey="pageviews" fill="var(--color-pageviews)" radius={[3, 3, 0, 0]} />
+        <Bar dataKey="visitors" fill="var(--color-visitors)" radius={[3, 3, 0, 0]} />
+      </BarChart>
+    </ChartContainer>
   );
 }
 
