@@ -28,6 +28,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const url = `${SITE_URL}/e-crossers/${params.slug}`;
     const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
+    const faqs = buildProductFaqs(p);
     return {
       meta: [
         { title },
@@ -78,6 +79,14 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                   { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE_URL}/e-crossers` },
                   { "@type": "ListItem", position: 3, name: p.name, item: url },
                 ],
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: faqs.map((f) => ({
+                  "@type": "Question",
+                  name: f.q,
+                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                })),
               },
             ],
           }),
