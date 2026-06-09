@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
+import { trackEvent } from "@/lib/track";
 import { Check, ChevronRight, CreditCard, Loader2, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/checkout")({
