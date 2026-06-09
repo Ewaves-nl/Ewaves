@@ -496,3 +496,26 @@ function ProductDetail() {
   );
 }
 
+function ProductFaqSection({ product }: { product: Product }) {
+  const faqs = useMemo(() => buildProductFaqs(product), [product]);
+  return (
+    <section className="py-20 lg:py-24 bg-background border-b border-border">
+      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
+        <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">Veelgestelde vragen over de {product.name}</h2>
+        <div className="divide-y divide-border border-y border-border">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5">
+              <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
+                <span className="font-semibold text-foreground/90">{f.q}</span>
+                <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
