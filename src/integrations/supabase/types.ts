@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      analytics_events: {
+        Row: {
+          country: string | null
+          created_at: string
+          event_type: string
+          id: number
+          meta: Json | null
+          path: string | null
+          product_slug: string | null
+          quality: string
+          session_id: string
+          source: string | null
+          value: number | null
+          visitor_id: string
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          event_type: string
+          id?: number
+          meta?: Json | null
+          path?: string | null
+          product_slug?: string | null
+          quality?: string
+          session_id: string
+          source?: string | null
+          value?: number | null
+          visitor_id: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          event_type?: string
+          id?: number
+          meta?: Json | null
+          path?: string | null
+          product_slug?: string | null
+          quality?: string
+          session_id?: string
+          source?: string | null
+          value?: number | null
+          visitor_id?: string
+        }
+        Relationships: []
+      }
       blog_posts: {
         Row: {
           content: string
@@ -267,6 +312,8 @@ export type Database = {
           is_bot: boolean
           os: string | null
           path: string
+          quality: string
+          quality_reason: string | null
           referrer: string | null
           session_id: string
           source: string | null
@@ -285,6 +332,8 @@ export type Database = {
           is_bot?: boolean
           os?: string | null
           path: string
+          quality?: string
+          quality_reason?: string | null
           referrer?: string | null
           session_id: string
           source?: string | null
@@ -303,6 +352,8 @@ export type Database = {
           is_bot?: boolean
           os?: string | null
           path?: string
+          quality?: string
+          quality_reason?: string | null
           referrer?: string | null
           session_id?: string
           source?: string | null
