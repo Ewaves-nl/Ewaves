@@ -29,7 +29,7 @@ const ICONS = {
 };
 
 export function BrandHub({ brand, eyebrow, title, intro, about, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
-  const products = useDbProducts() ?? [];
+  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
   return (
