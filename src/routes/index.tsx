@@ -71,14 +71,10 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const featured = ["79bike-falcon-pro-l1e", "e-ride-pro-sr", "altis-sigma"];
-
 function Home() {
-  const products = useDbProducts() ?? [];
-  const featuredProducts = featured
-    .map((s) => products.find((p) => p.slug === s)!)
-    .filter(Boolean);
-  // Fallback: if none of the featured slugs are in DB yet, show the first 3 visible products
+  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
+  const featuredProducts = products.filter((p) => p.isFeatured);
+  // Fallback: if no products are marked as featured, show the first 3 visible products
   const showcase = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
 
   return (
