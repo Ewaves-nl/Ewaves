@@ -245,6 +245,12 @@ function ProductForm({ editing, setEditing }: { editing: Product; setEditing: (p
               <Label>Tonen als occasion</Label>
             </div>
           </div>
+          <div className="flex items-end gap-3">
+            <div className="flex items-center gap-3 h-10">
+              <Switch checked={!!editing.is_featured} onCheckedChange={(v) => update({ is_featured: v })} />
+              <Label>Populair in de showroom (homepage)</Label>
+            </div>
+          </div>
         </div>
       </Section>
 
