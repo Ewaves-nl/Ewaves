@@ -32,6 +32,9 @@ function Checkout() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (count > 0) trackEvent("checkout_start", { value: total }); }, []);
+
   const hasEcrosser = detailed.some(
     (i) =>
       ["instap", "gevorderd", "high-end"].includes(i.product.category) &&
