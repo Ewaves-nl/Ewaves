@@ -73,11 +73,24 @@ function Statistieken() {
   const [loading, setLoading] = useState(true);
   const [refreshTick, setRefreshTick] = useState(0);
 
+  const sinceDate = useMemo(() => {
+    const days = RANGES.find((r) => r.id === range)!.days;
+    if (range === "today") {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+    // Start at midnight `days-1` days ago so a 7-day window shows 7 full day buckets
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - (days - 1));
+    return d;
+  }, [range]);
+
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    const days = RANGES.find((r) => r.id === range)!.days;
-    const since = new Date(Date.now() - days * 86400_000).toISOString();
+    const since = sinceDate.toISOString();
     Promise.all([
       supabase.from("page_views")
         .select("visitor_id,session_id,path,source,country,device,browser,os,referrer,quality,quality_reason,created_at")
@@ -94,7 +107,7 @@ function Statistieken() {
       setLoading(false);
     });
     return () => { alive = false; };
-  }, [range, refreshTick]);
+  }, [sinceDate, refreshTick]);
 
   useEffect(() => {
     let alive = true;
