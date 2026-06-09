@@ -140,7 +140,7 @@ function Statistieken() {
     return b;
   }, [pvsAll]);
 
-  const stats = useMemo(() => computeStats(pvs, orders ?? [], events), [pvs, orders, events]);
+  const stats = useMemo(() => computeStats(pvs, orders ?? [], events, sinceDate), [pvs, orders, events, sinceDate]);
   const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
   const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
 
