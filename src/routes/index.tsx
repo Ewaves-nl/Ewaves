@@ -40,8 +40,8 @@ const HOME_FAQS = [
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const TITLE = "EWaves — #1 E-Crosser dealer Nederland | Sur-Ron, Talaria, E-Ride Pro";
-    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren. Koop je e-crosser, elektrische dirt bike of offroad motor van Sur-Ron, Talaria, E-Ride Pro, 79Bike of Altis. Eigen werkplaats, garantie en snelle bezorging in NL, BE en DE.";
+    const TITLE = "EWaves — E-Crosser dealer Nederland | Sur-Ron & Talaria";
+    const DESC = "Dé Nederlandse e-crosser dealer. Sur-Ron, Talaria, E-Ride Pro & 79Bike met garantie, eigen werkplaats en snelle bezorging.";
     return {
       meta: [
         { title: TITLE },
@@ -80,6 +80,7 @@ function Home() {
   return (
     <Layout>
       <Hero />
+      <IntroSection />
       <BrandsSection />
       <CategoriesSection products={products} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
@@ -89,6 +90,45 @@ function Home() {
       <AboutSection />
       <ContactCTA />
     </Layout>
+  );
+}
+
+function IntroSection() {
+  return (
+    <section className="py-16 lg:py-20 bg-background border-b border-border">
+      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Elektrisch crossen</p>
+        <h2 className="font-display text-3xl lg:text-4xl font-semibold leading-tight text-balance mb-6">
+          Elektrisch crossen — zonder concessies aan vermogen of rijplezier.
+        </h2>
+        <div className="space-y-4 text-foreground/70 leading-relaxed">
+          <p>
+            Bij EWaves draait alles om elektrisch crossen op het hoogste niveau. Een moderne e-crosser
+            levert direct koppel, vrijwel geen onderhoud en stille kracht — zonder concessies aan
+            prestaties of betrouwbaarheid. Van Sur-Ron Light Bee voor beginners tot Talaria Sting,
+            E-Ride Pro SR en 79Bike Falcon Pro voor ervaren rijders: wij leveren elke serieuze
+            elektrische crossmotor uit voorraad.
+          </p>
+          <p>
+            Elk model wordt door onze eigen monteurs gecontroleerd, voorzien van Europese garantie en
+            waar gewenst voorzien van L1e- of L3e-kenteken voor gebruik op de openbare weg. Onze
+            werkplaats in Heemstede regelt onderhoud, reparatie en tuning voor alle merken die wij
+            verkopen — zodat jij zonder zorgen kan blijven rijden.
+          </p>
+          <p>
+            Twijfel je tussen merken of modellen? Bekijk onze{" "}
+            <a href="/vergelijken" className="text-brand hover:underline font-semibold">
+              vergelijkingsgids
+            </a>{" "}
+            of lees onze{" "}
+            <a href="/blog" className="text-brand hover:underline font-semibold">
+              blog over elektrisch crossen
+            </a>{" "}
+            voor uitgebreide reviews, wetgeving en onderhoudstips.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -171,18 +211,40 @@ function BrandsSection() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-px bg-border rounded-2xl overflow-hidden">
-          {brands.map((b) => (
-            <Link
-              key={b.name}
-              to="/e-crossers"
-              search={{ brand: b.name }}
-              className="bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px] group"
-            >
+          {brands.map((b) => {
+            const hubMap: Record<string, string> = {
+              "Sur-Ron": "/sur-ron",
+              "Talaria": "/talaria",
+              "E-Ride Pro": "/e-ride-pro",
+              "79Bike": "/79bike",
+            };
+            const hubHref = hubMap[b.name];
+            const className =
+              "bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px] group";
+            const label = (
               <span className="font-display text-lg font-semibold text-foreground/80 group-hover:text-brand transition">
                 {b.name}
               </span>
-            </Link>
-          ))}
+            );
+            if (hubHref) {
+              return (
+                <a key={b.name} href={hubHref} className={className} aria-label={`Bekijk ${b.name} e-crossers`}>
+                  {label}
+                </a>
+              );
+            }
+            return (
+              <a
+                key={b.name}
+                href="/e-crossers"
+                rel="nofollow"
+                className={className}
+                aria-label={`Bekijk ${b.name} e-crossers`}
+              >
+                {label}
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -211,8 +273,9 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
               <Link
                 key={c.id}
                 to="/e-crossers"
-                search={{ cat: c.id } as never}
+                hash={c.id}
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
+                aria-label={`Bekijk ${c.label} e-crossers`}
               >
                 <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} imageClassName={isContain ? "object-contain p-4" : "object-cover"} />
                 <div className="p-7">
