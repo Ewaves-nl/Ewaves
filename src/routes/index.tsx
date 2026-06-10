@@ -233,8 +233,9 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
               <Link
                 key={c.id}
                 to="/e-crossers"
-                search={{ cat: c.id } as never}
+                hash={c.id}
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
+                aria-label={`Bekijk ${c.label} e-crossers`}
               >
                 <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} imageClassName={isContain ? "object-contain p-4" : "object-cover"} />
                 <div className="p-7">
