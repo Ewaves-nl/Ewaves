@@ -40,8 +40,8 @@ const HOME_FAQS = [
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const TITLE = "EWaves — #1 E-Crosser dealer Nederland | Sur-Ron, Talaria, E-Ride Pro";
-    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren. Koop je e-crosser, elektrische dirt bike of offroad motor van Sur-Ron, Talaria, E-Ride Pro, 79Bike of Altis. Eigen werkplaats, garantie en snelle bezorging in NL, BE en DE.";
+    const TITLE = "EWaves — E-Crosser dealer Nederland | Sur-Ron & Talaria";
+    const DESC = "Dé Nederlandse e-crosser dealer. Sur-Ron, Talaria, E-Ride Pro & 79Bike met garantie, eigen werkplaats en snelle bezorging.";
     return {
       meta: [
         { title: TITLE },
