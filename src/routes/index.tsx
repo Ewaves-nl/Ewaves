@@ -171,18 +171,40 @@ function BrandsSection() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-px bg-border rounded-2xl overflow-hidden">
-          {brands.map((b) => (
-            <Link
-              key={b.name}
-              to="/e-crossers"
-              search={{ brand: b.name }}
-              className="bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px] group"
-            >
+          {brands.map((b) => {
+            const hubMap: Record<string, string> = {
+              "Sur-Ron": "/sur-ron",
+              "Talaria": "/talaria",
+              "E-Ride Pro": "/e-ride-pro",
+              "79Bike": "/79bike",
+            };
+            const hubHref = hubMap[b.name];
+            const className =
+              "bg-background hover:bg-surface transition-colors p-6 flex items-center justify-center min-h-[100px] group";
+            const label = (
               <span className="font-display text-lg font-semibold text-foreground/80 group-hover:text-brand transition">
                 {b.name}
               </span>
-            </Link>
-          ))}
+            );
+            if (hubHref) {
+              return (
+                <a key={b.name} href={hubHref} className={className} aria-label={`Bekijk ${b.name} e-crossers`}>
+                  {label}
+                </a>
+              );
+            }
+            return (
+              <a
+                key={b.name}
+                href="/e-crossers"
+                rel="nofollow"
+                className={className}
+                aria-label={`Bekijk ${b.name} e-crossers`}
+              >
+                {label}
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
