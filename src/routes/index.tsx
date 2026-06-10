@@ -99,15 +99,16 @@ function IntroSection() {
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
         <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Elektrisch crossen</p>
         <h2 className="font-display text-3xl lg:text-4xl font-semibold leading-tight text-balance mb-6">
-          Elektrisch crossen — zonder concessies aan vermogen of rijplezier.
+          Elektrisch crossen met kenteken — legaal de weg op met je e-crosser.
         </h2>
         <div className="space-y-4 text-foreground/70 leading-relaxed">
           <p>
-            Bij EWaves draait alles om elektrisch crossen op het hoogste niveau. Een moderne e-crosser
-            levert direct koppel, vrijwel geen onderhoud en stille kracht — zonder concessies aan
-            prestaties of betrouwbaarheid. Van Sur-Ron Light Bee voor beginners tot Talaria Sting,
-            E-Ride Pro SR en 79Bike Falcon Pro voor ervaren rijders: wij leveren elke serieuze
-            elektrische crossmotor uit voorraad.
+            Bij EWaves draait alles om elektrisch crossen op het hoogste niveau, mét kenteken voor
+            gebruik op de openbare weg. Een moderne e-crosser levert direct koppel, vrijwel geen
+            onderhoud en stille kracht — en is met L1e- of L3e-typegoedkeuring volledig legaal te
+            rijden. Van Sur-Ron Light Bee voor beginners tot Talaria Sting, E-Ride Pro SR en 79Bike
+            Falcon Pro voor ervaren rijders: wij leveren elke serieuze elektrische crossmotor uit
+            voorraad.
           </p>
           <p>
             Elk model wordt door onze eigen monteurs gecontroleerd, voorzien van Europese garantie en
