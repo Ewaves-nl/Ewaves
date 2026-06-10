@@ -81,7 +81,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   hero: {
     eyebrow: "Elektrische crossmotoren · Heemstede",
     title_main: "Elektrisch crossen,",
-    title_accent: "zonder concessies",
+    title_accent: "met kenteken",
     subtitle:
       "Sur-Ron, Talaria, E-Ride Pro en meer. Wij verkopen, leveren en onderhouden — uit eigen voorraad, met garantie en eigen werkplaats.",
     primary_cta_label: "Bekijk motoren",
