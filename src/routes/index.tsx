@@ -97,35 +97,48 @@ function IntroSection() {
   return (
     <section className="py-16 lg:py-20 bg-background border-b border-border">
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Elektrisch crossen</p>
+        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">EWaves — E-Crosser dealer Nederland</p>
         <h2 className="font-display text-3xl lg:text-4xl font-semibold leading-tight text-balance mb-6">
-          Elektrisch crossen met kenteken — legaal de weg op met je e-crosser.
+          Elektrisch crossen met kenteken — legaal de weg op met je Sur-Ron of Talaria e-crosser.
         </h2>
         <div className="space-y-4 text-foreground/70 leading-relaxed">
           <p>
-            Bij EWaves draait alles om elektrisch crossen op het hoogste niveau, mét kenteken voor
-            gebruik op de openbare weg. Een moderne e-crosser levert direct koppel, vrijwel geen
-            onderhoud en stille kracht — en is met L1e- of L3e-typegoedkeuring volledig legaal te
-            rijden. Van Sur-Ron Light Bee voor beginners tot Talaria Sting, E-Ride Pro SR en 79Bike
-            Falcon Pro voor ervaren rijders: wij leveren elke serieuze elektrische crossmotor uit
-            voorraad.
+            EWaves is dé E-Crosser dealer van Nederland, gespecialiseerd in Sur-Ron, Talaria,
+            E-Ride Pro en 79Bike. Bij ons draait alles om elektrisch crossen op het hoogste niveau,
+            mét kenteken voor gebruik op de openbare weg. Een moderne e-crosser levert direct
+            koppel, vrijwel geen onderhoud en stille kracht — en is met L1e- of L3e-typegoedkeuring
+            volledig legaal te rijden in Nederland. Van Sur-Ron Light Bee voor beginners tot
+            Talaria Sting, E-Ride Pro SR en 79Bike Falcon Pro voor ervaren rijders: als E-Crosser
+            dealer leveren wij elke serieuze elektrische crossmotor uit voorraad.
           </p>
           <p>
-            Elk model wordt door onze eigen monteurs gecontroleerd, voorzien van Europese garantie en
-            waar gewenst voorzien van L1e- of L3e-kenteken voor gebruik op de openbare weg. Onze
-            werkplaats in Heemstede regelt onderhoud, reparatie en tuning voor alle merken die wij
-            verkopen — zodat jij zonder zorgen kan blijven rijden.
+            Als gespecialiseerde Sur-Ron en Talaria dealer in Nederland kennen wij elk model van
+            binnen en buiten. Elke e-crosser wordt door onze eigen monteurs in Heemstede
+            gecontroleerd, voorzien van Europese garantie en waar gewenst voorzien van L1e- of
+            L3e-kenteken voor gebruik op de openbare weg. Onze werkplaats regelt onderhoud,
+            reparatie en tuning voor Sur-Ron, Talaria, E-Ride Pro en 79Bike — zodat jij zonder
+            zorgen kan blijven rijden, of je nu woont in Amsterdam, Rotterdam, Utrecht of elders
+            in Nederland.
           </p>
           <p>
-            Twijfel je tussen merken of modellen? Bekijk onze{" "}
+            Sur-Ron is wereldwijd hét referentiemerk onder e-crossers en bekend om de befaamde
+            Light Bee en Ultra Bee. Talaria heeft zich in Nederland snel ontwikkeld tot favoriet
+            dankzij modellen als de Sting en XXX, met meer koppel en grotere accu. E-Ride Pro en
+            79Bike completeren ons assortiment met scherp geprijsde, krachtige alternatieven.
+            Als onafhankelijke E-Crosser dealer adviseren wij eerlijk welk merk en model past bij
+            jouw rijstijl, ervaring en budget.
+          </p>
+          <p>
+            Twijfel je tussen Sur-Ron en Talaria, of tussen modellen binnen één merk? Bekijk onze{" "}
             <a href="/vergelijken" className="text-brand hover:underline font-semibold">
               vergelijkingsgids
             </a>{" "}
             of lees onze{" "}
             <a href="/blog" className="text-brand hover:underline font-semibold">
-              blog over elektrisch crossen
+              blog over elektrisch crossen in Nederland
             </a>{" "}
-            voor uitgebreide reviews, wetgeving en onderhoudstips.
+            voor uitgebreide reviews, wetgeving rondom kenteken en rijbewijs, en onderhoudstips
+            van onze EWaves-monteurs.
           </p>
         </div>
       </div>
