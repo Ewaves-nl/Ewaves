@@ -65,7 +65,8 @@ export type TrackEventType =
   | "product_view"
   | "add_to_cart"
   | "checkout_start"
-  | "checkout_complete";
+  | "checkout_complete"
+  | "checkout_fallback";
 
 export function trackEvent(
   event_type: TrackEventType,
