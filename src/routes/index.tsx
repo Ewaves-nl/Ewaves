@@ -81,7 +81,6 @@ function Home() {
     <Layout>
       <Hero />
       <ServiceSection />
-      <BrandsSection />
       <CategoriesSection products={products} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
 
