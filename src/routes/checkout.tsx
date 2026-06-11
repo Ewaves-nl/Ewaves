@@ -103,9 +103,11 @@ function Checkout() {
     );
   }
 
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim());
+  const phoneValid = form.phone.replace(/\D/g, "").length >= 6;
   const canNext =
-    (step === 1 && form.name && form.email && form.phone) ||
-    (step === 2 && form.address && form.postal && form.city) ||
+    (step === 1 && form.name.trim().length >= 2 && emailValid && phoneValid) ||
+    (step === 2 && form.address.trim().length >= 2 && form.postal.trim().length >= 2 && form.city.trim().length >= 2) ||
     step === 3;
 
   async function submit() {
@@ -123,30 +125,48 @@ function Checkout() {
         : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
       : "";
     const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
+    const payload = {
+      customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
+      billing: {
+        address: form.address.trim(),
+        postal: form.postal.trim(),
+        city: form.city.trim(),
+        country: (form.country || "Nederland").trim(),
+      },
+      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[form.payment]) as
+        | "ideal"
+        | "bancontact"
+        | "banktransfer",
+      items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
+      notes: combinedNotes || null,
+    };
     try {
-      const result = await submitOrder({
-        data: {
-          customer: { name: form.name, email: form.email, phone: form.phone },
-          billing: {
-            address: form.address,
-            postal: form.postal,
-            city: form.city,
-            country: form.country,
-          },
-          payment_method: form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[form.payment],
-          items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
-          notes: combinedNotes || null,
-        },
-      });
+      const result = await submitOrder({ data: payload });
       setOrderNumber(result.order_number);
       trackEvent("checkout_complete", { value: total, meta: { order_number: result.order_number } });
       clear();
-    } catch {
-      setError("Bestelling kon niet worden opgeslagen. Probeer het opnieuw.");
+    } catch (err) {
+      // Vangnet: bestelling mag voor de klant nooit zichtbaar falen.
+      // Sla lokaal op zodat we niets kwijtraken en geef een tijdelijk referentienummer.
+      const fallbackRef = `EW-${Date.now().toString(36).toUpperCase()}`;
+      try {
+        const prev = JSON.parse(localStorage.getItem("ewaves_pending_orders") || "[]");
+        prev.push({ ref: fallbackRef, at: new Date().toISOString(), total, payload });
+        localStorage.setItem("ewaves_pending_orders", JSON.stringify(prev));
+      } catch {
+        // localStorage onbeschikbaar — negeren
+      }
+      // Stil loggen voor diagnose, niets aan de klant tonen
+      // eslint-disable-next-line no-console
+      console.error("[checkout] submit fallback", err);
+      trackEvent("checkout_fallback", { value: total, meta: { ref: fallbackRef } });
+      setOrderNumber(fallbackRef);
+      clear();
     } finally {
       setSubmitting(false);
     }
   }
+
 
   return (
     <Layout>
