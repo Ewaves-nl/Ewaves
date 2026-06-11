@@ -446,9 +446,7 @@ function AboutSection() {
             Gespecialiseerd in elektrische crossmotoren.
           </h2>
           <p className="mt-6 text-foreground/70 leading-relaxed max-w-lg">
-            EWaves richt zich volledig op elektrisch offroad rijden. Showroom en
-            werkplaats in Heemstede, en advies van mensen die de modellen zelf
-            rijden.
+            EWaves richt zich volledig op elektrische offroad motoren met kenteken die gewoon legaal de openbare weg op mogen. Vanuit onze showroom en werkplaats in Heemstede helpen we rijders bij het vinden van een model dat past bij hun rijstijl en gebruik. Of je nu door de stad rijdt, binnendoorwegen pakt of af en toe een onverhard pad meeneemt, wij denken graag met je mee.
           </p>
           <Link
             to="/over-ons"
