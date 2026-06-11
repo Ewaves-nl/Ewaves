@@ -428,14 +428,6 @@ function ServiceSection() {
                 </li>
               ))}
             </ul>
-            <div className="mt-8">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center h-12 px-6 rounded-full border border-border hover:border-brand transition font-medium"
-              >
-                Afspraak
-              </Link>
-            </div>
           </div>
         </div>
       </div>
