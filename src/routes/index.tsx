@@ -80,13 +80,13 @@ function Home() {
   return (
     <Layout>
       <Hero />
-      <IntroSection />
+      <ServiceSection />
       <BrandsSection />
       <CategoriesSection products={products} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
 
       <ShopSection />
-      <ServiceSection />
+      <IntroSection />
       <AboutSection />
       <ContactCTA />
     </Layout>
