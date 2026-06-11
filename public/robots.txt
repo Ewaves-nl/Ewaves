@@ -4,6 +4,7 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /checkout
 Disallow: /winkelwagen
+Disallow: /reset-password
 
 # Expliciet welkom voor AI search crawlers
 User-agent: GPTBot
