@@ -73,7 +73,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
+  const dbProducts = useDbProducts(["e-crosser", "occasion"]);
+  const products = dbProducts ?? [];
+  const loading = dbProducts === null;
   const featuredProducts = products.filter((p) => p.isFeatured);
   // Fallback: if no products are marked as featured, show the first 3 visible products
   const showcase = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
@@ -81,9 +83,11 @@ function Home() {
   return (
     <Layout>
       <Hero />
+      <DealerStrip />
       <ServiceSection />
-      <CategoriesSection products={products} />
+      <CategoriesSection products={products} loading={loading} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
+      <HomeFAQ />
 
       <ShopSection />
       <IntroSection />
