@@ -97,13 +97,10 @@ export function Nav() {
           <div className="flex items-center gap-1.5">
             <a
               href={`tel:${content.company.phone.replace(/\s/g, "")}`}
-              className="hidden md:inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-border/80 bg-background/30 hover:border-brand/40 hover:text-brand hover:bg-brand/5 transition-all text-sm font-medium"
+              className="hidden md:inline-flex size-10 rounded-full border border-border/80 bg-background/30 items-center justify-center hover:border-brand/40 hover:text-brand hover:bg-brand/5 transition-all"
               aria-label="Bel ons"
             >
               <Phone className="size-[15px]" />
-              <span className="hidden xl:inline font-mono text-[12px] tracking-tight">
-                {content.company.phone}
-              </span>
             </a>
             <a
               href={`whatsapp://send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
