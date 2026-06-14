@@ -150,7 +150,7 @@ function IntroSection() {
 function Hero() {
   const { hero, usps } = useSiteContent();
   return (
-    <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-background">
+    <section className="relative min-h-[78vh] lg:min-h-[92vh] flex items-end overflow-hidden bg-background">
       <div
         className="absolute inset-0 bg-no-repeat bg-center bg-cover opacity-60"
         style={{ backgroundImage: `url(${heroBgBike.url})` }}
@@ -162,7 +162,7 @@ function Hero() {
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[32rem] w-[32rem] rounded-full blur-[140px] opacity-20 bg-brand" />
 
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-24 pt-40 w-full">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-14 pt-24 lg:pb-24 lg:pt-40 w-full">
 
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 backdrop-blur px-3 py-1 text-xs uppercase tracking-[0.2em] text-foreground/70 mb-8 animate-fade-up">
           <span className="size-1.5 rounded-full bg-brand animate-pulse-glow" />
