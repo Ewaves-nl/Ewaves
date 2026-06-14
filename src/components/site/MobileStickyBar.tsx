@@ -54,9 +54,7 @@ export function MobileStickyBar() {
             Bellen
           </a>
           <a
-            href={`https://web.whatsapp.com/send?phone=${wa}`}
-            target="_blank"
-            rel="noreferrer"
+            href={`whatsapp://send?phone=${wa}`}
             className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-surface hover:bg-surface/70 transition text-[11px] font-semibold leading-tight"
             aria-label="WhatsApp ons"
           >

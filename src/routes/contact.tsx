@@ -110,10 +110,9 @@ function Contact() {
             label="WhatsApp"
             value="Stuur een appje"
             sub="Antwoord binnen 30 min"
-            href={`https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(
+            href={`whatsapp://send?phone=${WHATSAPP}&text=${encodeURIComponent(
               "Hi EWaves, ik heb een vraag over"
             )}`}
-            external
           />
           <QuickCard
             icon={Calendar}
@@ -159,9 +158,7 @@ function Contact() {
               </Info>
               <Info icon={MessageCircle} title="WhatsApp">
                 <a
-                  href={`https://web.whatsapp.com/send?phone=${WHATSAPP}`}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={`whatsapp://send?phone=${WHATSAPP}`}
                   className="hover:text-brand font-semibold text-foreground"
                 >
                   Chat met een specialist

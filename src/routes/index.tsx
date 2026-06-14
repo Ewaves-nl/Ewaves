@@ -525,9 +525,7 @@ function ContactCTA() {
             Plan afspraak
           </Link>
           <a
-            href="https://web.whatsapp.com/send?phone=31687280550"
-            target="_blank"
-            rel="noreferrer"
+            href="whatsapp://send?phone=31687280550"
             className="inline-flex items-center h-14 px-8 rounded-full border border-border hover:border-brand transition font-medium"
           >
             WhatsApp
