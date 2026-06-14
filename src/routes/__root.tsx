@@ -122,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 image: OG_IMAGE,
                 description: DESC,
                 email: "info@ewaves.nl",
-                telephone: "+31639291034",
+                telephone: "+31687280550",
                 areaServed: ["NL", "BE", "DE"],
                 slogan: "Dé #1 e-crosser dealer van Nederland",
                 address: {
@@ -140,7 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 name: "EWaves",
                 url: SITE_URL,
                 image: OG_IMAGE,
-                telephone: "+31639291034",
+                telephone: "+31687280550",
                 email: "info@ewaves.nl",
                 priceRange: "€€€",
                 areaServed: ["NL", "BE", "DE"],
