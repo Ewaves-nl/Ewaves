@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { TrustStrip } from "@/components/site/TrustStrip";
+import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
@@ -87,6 +88,7 @@ function Home() {
       <ServiceSection />
       <CategoriesSection products={products} loading={loading} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
+      <ReviewsSection />
       <HomeFAQ />
 
       <ShopSection />
