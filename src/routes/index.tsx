@@ -73,7 +73,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
+  const dbProducts = useDbProducts(["e-crosser", "occasion"]);
+  const products = dbProducts ?? [];
+  const loading = dbProducts === null;
   const featuredProducts = products.filter((p) => p.isFeatured);
   // Fallback: if no products are marked as featured, show the first 3 visible products
   const showcase = featuredProducts.length > 0 ? featuredProducts : products.slice(0, 3);
@@ -81,9 +83,11 @@ function Home() {
   return (
     <Layout>
       <Hero />
+      <DealerStrip />
       <ServiceSection />
-      <CategoriesSection products={products} />
+      <CategoriesSection products={products} loading={loading} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
+      <HomeFAQ />
 
       <ShopSection />
       <IntroSection />
@@ -269,7 +273,9 @@ function BrandsSection() {
   );
 }
 
-function CategoriesSection({ products }: { products: import("@/lib/products").Product[] }) {
+function CategoriesSection({ products, loading }: { products: import("@/lib/products").Product[]; loading?: boolean }) {
+  const fmt = (n: number) =>
+    new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
   return (
     <section className="py-24 lg:py-32 bg-surface">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
@@ -284,7 +290,9 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
 
         <div className="grid md:grid-cols-3 gap-6">
           {categories.map((c, idx) => {
-            const count = products.filter((p) => p.category === c.id).length;
+            const inCat = products.filter((p) => p.category === c.id);
+            const count = inCat.length;
+            const fromPrice = inCat.length ? Math.min(...inCat.map((p) => p.price)) : 0;
             const catImg = [instapImg.url, gevorderdImg.url, highendImg.url][idx];
             const isContain = idx === 0 || idx === 1 || idx === 2;
             return (
@@ -305,7 +313,11 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
                   </h3>
                   <div className="mt-4 flex items-center justify-between text-sm">
                     <span className="text-foreground/60">
-                      {count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}` : "Binnenkort beschikbaar"}
+                      {loading
+                        ? "Laden…"
+                        : count > 0
+                          ? `${count} ${count === 1 ? "model" : "modellen"} · vanaf ${fmt(fromPrice)}`
+                          : "Op aanvraag"}
                     </span>
                     <span className="text-brand font-semibold">Bekijk →</span>
                   </div>
@@ -319,6 +331,51 @@ function CategoriesSection({ products }: { products: import("@/lib/products").Pr
     </section>
   );
 }
+
+function DealerStrip() {
+  const brands = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Altis", "Ventus", "Stark"];
+  return (
+    <section className="py-10 border-y border-border bg-background">
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+        <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
+          Officieel dealer
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+          {brands.map((b) => (
+            <span key={b} className="font-display text-lg font-semibold text-foreground/70 hover:text-brand transition">
+              {b}
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomeFAQ() {
+  return (
+    <section className="py-24 lg:py-32 bg-surface border-y border-border">
+      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Veelgestelde vragen</p>
+        <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance mb-10">
+          Antwoord op de vragen die elke nieuwe rijder heeft.
+        </h2>
+        <div className="divide-y divide-border rounded-3xl border border-border bg-background overflow-hidden">
+          {HOME_FAQS.map(({ q, a }) => (
+            <details key={q} className="group">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none px-6 py-5 hover:bg-surface/60 transition">
+                <span className="font-medium text-foreground/90">{q}</span>
+                <span className="size-6 grid place-items-center rounded-full border border-border text-brand transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="px-6 pb-6 -mt-1 text-foreground/70 leading-relaxed text-sm">{a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 function FeaturedSection({ products }: { products: import("@/lib/products").Product[] }) {
   return (
