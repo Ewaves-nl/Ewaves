@@ -110,7 +110,7 @@ function Contact() {
             label="WhatsApp"
             value="Stuur een appje"
             sub="Antwoord binnen 30 min"
-            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
+            href={`https://web.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(
               "Hi EWaves, ik heb een vraag over"
             )}`}
             external
@@ -159,7 +159,7 @@ function Contact() {
               </Info>
               <Info icon={MessageCircle} title="WhatsApp">
                 <a
-                  href={`https://wa.me/${WHATSAPP}`}
+                  href={`https://web.whatsapp.com/send?phone=${WHATSAPP}`}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:text-brand font-semibold text-foreground"
