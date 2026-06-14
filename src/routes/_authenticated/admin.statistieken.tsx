@@ -162,6 +162,21 @@ function Statistieken() {
   const stats = useMemo(() => computeStats(pvs, orders ?? [], events, sinceDate), [pvs, orders, events, sinceDate]);
   const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
   const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
+  const cartAdds = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const e of events) {
+      if (e.event_type !== "add_to_cart" || !e.product_slug) continue;
+      counts.set(e.product_slug, (counts.get(e.product_slug) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([slug, count]) => ({
+        label: slug
+          .replace(/-/g, " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase()),
+        count,
+      }))
+      .sort((a, b) => b.count - a.count);
+  }, [events]);
 
   return (
     <div className="p-6 lg:p-10 max-w-7xl">
@@ -262,6 +277,9 @@ function Statistieken() {
           </Section>
 
           <div className="grid lg:grid-cols-2 gap-6">
+            <Section title="Toegevoegd aan winkelwagen" icon={ShoppingBag}>
+              <BarList rows={cartAdds} unit="toevoegingen" empty="Nog niemand heeft iets in de winkelwagen gelegd in deze periode." />
+            </Section>
             <Section title="Verkeersbronnen" icon={Compass}>
               <BarList rows={stats.sources} unit="bezoekers" />
             </Section>
