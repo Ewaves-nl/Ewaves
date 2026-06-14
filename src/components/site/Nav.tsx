@@ -158,7 +158,7 @@ export function Nav() {
                 <a
                   key={l.to + l.label}
                   href={l.to}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] font-medium transition-all ${
+                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-all ${
                     active
                       ? "bg-brand text-brand-foreground shadow-[0_4px_14px_-4px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
                       : "text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
