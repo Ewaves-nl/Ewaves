@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
 import { trackEvent } from "@/lib/track";
 import { Check, ChevronRight, CreditCard, Loader2, ShieldCheck } from "lucide-react";
+import { CallbackButton } from "@/components/site/CallbackButton";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -398,6 +399,12 @@ function Checkout() {
             </div>
             <div className="mt-6 flex items-center gap-2 text-xs text-foreground/50">
               <ShieldCheck className="size-3.5" /> Veilig afrekenen — gegevens versleuteld.
+            </div>
+            <div className="mt-6 pt-6 border-t border-border">
+              <p className="text-xs text-foreground/60 mb-3">
+                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+              </p>
+              <CallbackButton source="checkout" variant="outline" className="w-full" />
             </div>
           </aside>
         </div>
