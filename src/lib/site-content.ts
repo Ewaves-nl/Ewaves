@@ -102,7 +102,6 @@ export const DEFAULT_CONTENT: SiteContent = {
       { to: "/onderdelen", label: "Onderdelen" },
       { to: "/accessoires", label: "Accessoires" },
       { to: "/werkplaats", label: "Werkplaats" },
-      { to: "/over-ons", label: "Over ons" },
       { to: "/blog", label: "Blog" },
       { to: "/contact", label: "Contact" },
     ],
