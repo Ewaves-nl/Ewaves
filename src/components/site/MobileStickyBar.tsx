@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Phone, MessageCircle, ShoppingBag } from "lucide-react";
+import { Phone, MessageCircle, ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 
 /**
  * Mobiele sticky onderbalk met Bellen / WhatsApp / Bekijk motoren.
  * Verschijnt alleen op mobiel, niet in admin/checkout flow,
  * en pas nadat je een stukje gescrold hebt zodat de hero rust krijgt.
+ *
+ * Visueel: alle drie de knoppen hebben dezelfde surface-styling zodat
+ * geen enkele knop een "geselecteerde tab"-indruk wekt. De primaire
+ * actie ("Motoren") krijgt alleen een subtiel brand-accent via
+ * icoonkleur en een pijl, niet via een gevulde achtergrond.
  */
 export function MobileStickyBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -60,10 +65,10 @@ export function MobileStickyBar() {
           </a>
           <a
             href="/e-crossers"
-            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-brand text-brand-foreground hover:opacity-90 transition text-xs font-semibold"
+            className="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-surface border border-brand/40 hover:border-brand hover:bg-surface/70 transition text-xs font-semibold text-brand"
             aria-label="Bekijk motoren"
           >
-            <ShoppingBag className="size-4" />
+            <ArrowRight className="size-4 text-brand" />
             Motoren
           </a>
         </div>
