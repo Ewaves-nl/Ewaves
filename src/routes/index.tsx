@@ -87,6 +87,7 @@ function Home() {
       <ServiceSection />
       <CategoriesSection products={products} loading={loading} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
+      <ReviewsSection />
       <HomeFAQ />
 
       <ShopSection />
