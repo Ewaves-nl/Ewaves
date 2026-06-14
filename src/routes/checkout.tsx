@@ -311,6 +311,13 @@ function Checkout() {
               </div>
             )}
 
+            <div className="rounded-2xl border border-border bg-surface/60 p-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/70">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-brand" /> Veilig betalen via iDEAL</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 14 dagen bedenktijd</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> Fabrieksgarantie</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 4.8/5 klanten</span>
+            </div>
+
             <button
               type="button"
               disabled={submitting}

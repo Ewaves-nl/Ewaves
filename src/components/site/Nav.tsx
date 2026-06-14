@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X, ShoppingBag, Phone, MessageCircle } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
 
@@ -49,6 +49,23 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={`tel:${content.company.phone.replace(/\s/g, "")}`}
+            className="hidden md:inline-flex items-center gap-2 h-10 px-4 rounded-full border border-border hover:border-brand hover:text-brand transition-colors text-sm font-medium"
+            aria-label="Bel ons"
+          >
+            <Phone className="size-3.5" />
+            <span className="hidden xl:inline">{content.company.phone}</span>
+          </a>
+          <a
+            href={`https://wa.me/${content.company.whatsapp.replace(/\D/g, "")}`}
+            target="_blank"
+            rel="noreferrer"
+            className="hidden md:inline-flex size-10 rounded-full border border-border items-center justify-center hover:border-brand hover:text-brand transition-colors"
+            aria-label="WhatsApp ons"
+          >
+            <MessageCircle className="size-4" />
+          </a>
           <Link to="/winkelwagen" className="relative size-10 rounded-full border border-border flex items-center justify-center hover:border-brand hover:text-brand transition-colors" aria-label="Winkelwagen">
             <ShoppingBag className="size-4" />
             {count > 0 && (

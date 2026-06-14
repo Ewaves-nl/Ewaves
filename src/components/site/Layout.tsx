@@ -2,14 +2,16 @@ import { type ReactNode } from "react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { SiteBanner } from "./SiteBanner";
+import { MobileStickyBar } from "./MobileStickyBar";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="bg-background text-foreground antialiased min-h-screen flex flex-col">
       <SiteBanner />
       <Nav />
-      <main className="flex-1 pt-16">{children}</main>
+      <main className="flex-1 pt-16 pb-24 lg:pb-0">{children}</main>
       <Footer />
+      <MobileStickyBar />
     </div>
   );
 }

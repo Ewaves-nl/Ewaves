@@ -79,14 +79,14 @@ export const DEFAULT_CONTENT: SiteContent = {
     youtube: "https://youtube.com/@ewaves",
   },
   hero: {
-    eyebrow: "Elektrische crossmotoren · Heemstede",
+    eyebrow: "E-Crosser dealer · Heemstede",
     title_main: "Elektrisch crossen,",
     title_accent: "met kenteken",
     subtitle:
-      "Sur-Ron, Talaria, E-Ride Pro en meer. Wij verkopen, leveren en onderhouden — uit eigen voorraad, met garantie en eigen werkplaats.",
+      "De grootste voorraad Sur-Ron, Talaria, E-Ride Pro en 79Bike van Nederland. Mét kenteken, mét fabrieksgarantie, mét eigen werkplaats — vandaag te bekijken in Heemstede.",
     primary_cta_label: "Bekijk motoren",
     primary_cta_to: "/e-crossers",
-    secondary_cta_label: "Contact opnemen",
+    secondary_cta_label: "Plan proefrit",
     secondary_cta_to: "/contact",
   },
   usps: [
