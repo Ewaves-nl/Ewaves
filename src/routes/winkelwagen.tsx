@@ -5,6 +5,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { CallbackButton } from "@/components/site/CallbackButton";
 
 export const Route = createFileRoute("/winkelwagen")({
   head: () => ({
@@ -126,6 +127,10 @@ function Winkelwagen() {
             >
               Doorgaan naar checkout
             </Link>
+            <CallbackButton source="winkelwagen" variant="outline" className="mt-3 w-full" />
+            <p className="mt-3 text-[11px] text-foreground/50 text-center">
+              Liever even sparren? We bellen je terug — geen aanbetaling, geen verplichting.
+            </p>
             <p className="mt-3 text-[11px] text-foreground/50 text-center">
               Veilig afrekenen — we nemen contact op om bezorging af te stemmen.
             </p>
