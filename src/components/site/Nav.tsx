@@ -81,7 +81,7 @@ export function Nav() {
                 <a
                   key={l.to + l.label}
                   href={l.to}
-                  className={`relative px-4 py-2 text-[13px] font-medium rounded-full transition-all duration-200 ${
+                  className={`relative px-4 py-2 text-[13px] font-medium rounded-full whitespace-nowrap transition-all duration-200 ${
                     active
                       ? "text-brand-foreground bg-brand shadow-[0_4px_14px_-4px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
                       : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
