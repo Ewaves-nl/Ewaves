@@ -520,7 +520,7 @@ function ContactCTA() {
             Plan afspraak
           </Link>
           <a
-            href="https://wa.me/31639291034"
+            href="https://wa.me/31687280550"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center h-14 px-8 rounded-full border border-border hover:border-brand transition font-medium"
