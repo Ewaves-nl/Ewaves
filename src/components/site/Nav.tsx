@@ -58,9 +58,7 @@ export function Nav() {
             <span className="hidden xl:inline">{content.company.phone}</span>
           </a>
           <a
-            href={`https://web.whatsapp.com/send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
-            target="_blank"
-            rel="noreferrer"
+            href={`whatsapp://send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
             className="hidden md:inline-flex size-10 rounded-full border border-border items-center justify-center hover:border-brand hover:text-brand transition-colors"
             aria-label="WhatsApp ons"
           >
