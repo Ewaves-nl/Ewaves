@@ -271,6 +271,13 @@ function ProductDetail() {
                 )}
               </div>
 
+              {!soldOut && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400">
+                  <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Op voorraad in Heemstede · Vandaag te bekijken
+                </div>
+              )}
+
               <p className="mt-6 text-foreground/70 leading-relaxed">
                 {product.shortDescription}
               </p>
@@ -383,9 +390,9 @@ function ProductDetail() {
 
               <ul className="mt-8 space-y-3 text-sm">
                 {[
-                  { icon: ShieldCheck, label: "Garantie op nieuwe modellen" },
-                  { icon: Wrench, label: "Service via eigen werkplaats" },
-                  { icon: Truck, label: "Persoonlijke bezorging NL · BE · DE" },
+                  { icon: ShieldCheck, label: "Fabrieksgarantie — geregeld via EWaves" },
+                  { icon: Wrench, label: "Service & onderhoud in eigen werkplaats Heemstede" },
+                  { icon: Truck, label: "Persoonlijke bezorging in NL · BE · DE" },
                 ].map(({ icon: Icon, label }) => (
                   <li key={label} className="flex items-center gap-3 text-foreground/80">
                     <Icon className="size-4 text-brand" /> {label}
@@ -393,9 +400,12 @@ function ProductDetail() {
                 ))}
               </ul>
 
-              <p className="mt-8 text-xs text-foreground/40">
-                Neem vóór het bestellen contact op voor actuele voorraad en persoonlijk advies.
-              </p>
+              <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-4 text-xs text-foreground/70 space-y-1.5">
+                <div className="font-semibold text-foreground/90 text-sm mb-1">Geen risico bij EWaves</div>
+                <div>✓ 14 dagen bedenktijd — niet goed, geld terug</div>
+                <div>✓ 4.8/5 klantenoordeel · 100+ tevreden riders</div>
+                <div>✓ Vragen? Bel of WhatsApp direct met een monteur</div>
+              </div>
             </div>
           </div>
         </div>

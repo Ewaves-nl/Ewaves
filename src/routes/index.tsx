@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
+import { TrustStrip } from "@/components/site/TrustStrip";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
@@ -192,6 +193,10 @@ function Hero() {
               <span className="text-foreground/80">{u.label}</span>
             </div>
           ))}
+        </div>
+
+        <div className="mt-6 max-w-4xl">
+          <TrustStrip variant="compact" />
         </div>
       </div>
     </section>
