@@ -19,25 +19,25 @@ const FALLBACK: Testimonial[] = [
     location: "Sur-Ron Ultra Bee",
     rating: 5,
     quote:
-      "Top advies in de showroom in Heemstede. Mijn Ultra Bee was binnen een week geleverd, mét kenteken. Werkplaats is echt next-level.",
+      "Werd goed geholpen in de winkel in Heemstede. Had mijn Ultra Bee na een week thuis, kenteken was al geregeld. Werkt prima tot nu toe.",
     product_ref: "Sur-Ron Ultra Bee",
   },
   {
     id: "fb-2",
     name: "Joost — Utrecht",
     location: "Talaria Sting",
-    rating: 5,
+    rating: 4,
     quote:
-      "Eerlijk advies, geen verkoperspraat. Ze raadden me juist een goedkoper model aan dat beter bij mijn rijstijl past. Tof.",
+      "Goede uitleg gekregen, geen gedoe. Wilden me eerst een duurder model verkopen maar na wat vragen hadden we de Sting uitgezocht. Levering duurde iets langer dan gezegd maar verder prima.",
     product_ref: "Talaria Sting",
   },
   {
     id: "fb-3",
     name: "Sven — Rotterdam",
     location: "E-Ride Pro SR",
-    rating: 5,
+    rating: 4,
     quote:
-      "Service na verkoop is het verschil. Klein probleempje met de controller — binnen een dag opgelost in hun eigen werkplaats.",
+      "Fijn dat ze zelf een werkplaats hebben. Had een raar geluid uit de motor, volgende dag kon ik langs en was het gefixed. Wel duurder dan bij sommige webshops maar je betaalt voor de service denk ik.",
     product_ref: "E-Ride Pro SR",
   },
 ];
