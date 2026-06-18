@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import {
   LayoutDashboard, Package, ShoppingBag, Mail, FileText, Settings, LogOut, ArrowLeft,
-  LayoutTemplate, Menu, HelpCircle, Star, Tag, Image as ImageIcon, Search, BarChart3,
+  LayoutTemplate, Menu, HelpCircle, Star, Tag, Image as ImageIcon, Search, BarChart3, Receipt,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -27,6 +27,7 @@ const GROUPS: NavGroup[] = [
     title: "Verkoop",
     items: [
       { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
+      { to: "/admin/facturen", label: "Facturen", icon: Receipt },
       { to: "/admin/producten", label: "Producten", icon: Package },
       { to: "/admin/kortingen", label: "Kortingscodes", icon: Tag },
     ],
