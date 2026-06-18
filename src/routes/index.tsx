@@ -584,7 +584,7 @@ function ContactCTA() {
             Plan afspraak
           </Link>
           <a
-            href="whatsapp://send?phone=31687280550"
+            href="whatsapp://send?phone=31613793079"
             className="inline-flex items-center h-14 px-8 rounded-full border border-border hover:border-brand transition font-medium"
           >
             WhatsApp

@@ -16,9 +16,9 @@ import {
 } from "lucide-react";
 
 
-const PHONE_DISPLAY = "+31 6 87280550";
-const PHONE_TEL = "+31687280550";
-const WHATSAPP = "31687280550";
+const PHONE_DISPLAY = "+31 6 13793079";
+const PHONE_TEL = "+31613793079";
+const WHATSAPP = "31613793079";
 const EMAIL = "info@ewaves.nl";
 
 export const Route = createFileRoute("/contact")({

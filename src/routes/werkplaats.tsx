@@ -47,7 +47,7 @@ export const Route = createFileRoute("/werkplaats")({
           "@type": "AutoRepair",
           name: "EWaves Werkplaats",
           url,
-          telephone: "+31687280550",
+          telephone: "+31613793079",
           areaServed: ["NL", "BE", "DE"],
           address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
           serviceType: ["Onderhoud e-crosser", "Reparatie elektrische crossmotor", "Tuning", "Garantieafhandeling"],

@@ -85,7 +85,7 @@ function SettingsAdmin() {
               <Field label="Tagline"><Input value={company.tagline} onChange={(e) => patchCompany({ tagline: e.target.value })} /></Field>
               <Field label="E-mail"><Input value={company.email} onChange={(e) => patchCompany({ email: e.target.value })} /></Field>
               <Field label="Telefoon"><Input value={company.phone} onChange={(e) => patchCompany({ phone: e.target.value })} /></Field>
-              <Field label="WhatsApp nummer (bv. 31687280550)"><Input value={company.whatsapp} onChange={(e) => patchCompany({ whatsapp: e.target.value })} /></Field>
+              <Field label="WhatsApp nummer (bv. 31613793079)"><Input value={company.whatsapp} onChange={(e) => patchCompany({ whatsapp: e.target.value })} /></Field>
               <Field label="KvK (optioneel)"><Input value={company.kvk ?? ""} onChange={(e) => patchCompany({ kvk: e.target.value })} /></Field>
               <Field label="BTW (optioneel)"><Input value={company.btw ?? ""} onChange={(e) => patchCompany({ btw: e.target.value })} /></Field>
             </Grid>
