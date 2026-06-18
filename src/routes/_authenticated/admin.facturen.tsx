@@ -402,7 +402,7 @@ function InvoiceEditor({
   initial, onClose, onSaved, saveFn,
 }: {
   initial: any; onClose: () => void; onSaved: () => void;
-  saveFn: ReturnType<typeof useServerFn<typeof saveInvoice>>;
+  saveFn: (args: { data: any }) => Promise<any>;
 }) {
   const [f, setF] = useState<any>(initial);
   const [saving, setSaving] = useState(false);
