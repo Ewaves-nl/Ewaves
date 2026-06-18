@@ -1,0 +1,196 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { formatPrice } from "@/lib/products";
+import { Button } from "@/components/ui/button";
+import { Printer, ArrowLeft } from "lucide-react";
+
+export const Route = createFileRoute("/_authenticated/admin/facturen/$id/print")({
+  component: InvoicePrintPage,
+});
+
+function InvoicePrintPage() {
+  const { id } = Route.useParams();
+  const navigate = useNavigate();
+  const [inv, setInv] = useState<any | null>(null);
+  const [items, setItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const { data } = await supabase.from("invoices").select("*").eq("id", id).maybeSingle();
+      setInv(data);
+      const { data: its } = await supabase.from("invoice_items").select("*").eq("invoice_id", id).order("position");
+      setItems(its ?? []);
+    })();
+  }, [id]);
+
+  if (!inv) return <div className="p-10 text-foreground/60">Factuur laden…</div>;
+
+  const subtotal = Number(inv.subtotal);
+  const vatTotal = Number(inv.vat_total);
+  const total = Number(inv.total);
+
+  // VAT groups
+  const groups = new Map<number, { base: number; vat: number }>();
+  for (const it of items) {
+    const rate = Number(it.vat_rate);
+    const net = Number(it.quantity) * Number(it.unit_price);
+    const entry = groups.get(rate) ?? { base: 0, vat: 0 };
+    entry.base += net;
+    entry.vat += net * (rate / 100);
+    groups.set(rate, entry);
+  }
+  const vatRows = Array.from(groups.entries()).sort((a, b) => a[0] - b[0]);
+
+  return (
+    <div className="min-h-screen bg-muted/20 print:bg-white invoice-print-root">
+      <div className="mx-auto max-w-[210mm] px-4 py-6 print:p-0">
+        <div className="flex items-center justify-between mb-4 print:hidden">
+          <Button variant="ghost" size="sm" onClick={() => navigate({ to: "/admin/facturen" })}>
+            <ArrowLeft className="w-4 h-4" /> Terug
+          </Button>
+          <Button onClick={() => window.print()} className="gap-2">
+            <Printer className="w-4 h-4" /> Print / Opslaan als PDF
+          </Button>
+        </div>
+
+        <div className="bg-white text-black shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
+          <div className="h-2 bg-gradient-to-r from-[#FF6B00] to-[#FF9B3D]" />
+          <div className="p-10 print:p-12">
+            {/* Header */}
+            <div className="flex justify-between items-start mb-10 gap-6">
+              <div className="flex items-start gap-4">
+                {inv.company_logo_url ? (
+                  <img src={inv.company_logo_url} alt="Logo" className="max-h-16 max-w-[160px] object-contain" />
+                ) : (
+                  <div className="font-display text-3xl font-bold tracking-tight">
+                    {inv.company_name ?? "Bedrijf"}
+                  </div>
+                )}
+                <div>
+                  {inv.company_logo_url && (
+                    <div className="font-semibold text-lg">{inv.company_name}</div>
+                  )}
+                  <div className="text-sm text-neutral-600 leading-relaxed mt-1">
+                    {inv.company_address}<br />
+                    {inv.company_postal_code} {inv.company_city}<br />
+                    {inv.company_country}
+                  </div>
+                  <div className="text-xs text-neutral-600 mt-1">
+                    {inv.company_email} · {inv.company_phone}
+                  </div>
+                  {(inv.company_kvk || inv.company_btw) && (
+                    <div className="text-xs text-neutral-500 mt-1 space-x-3">
+                      {inv.company_kvk && <span>KvK: {inv.company_kvk}</span>}
+                      {inv.company_btw && <span>BTW: {inv.company_btw}</span>}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-2xl font-bold tracking-tight">FACTUUR</div>
+                <div className="font-mono text-base font-semibold mt-2">{inv.invoice_number}</div>
+                <div className="text-sm text-neutral-700 mt-3 space-y-0.5">
+                  <div><span className="text-neutral-500">Datum:</span> {formatDate(inv.issue_date)}</div>
+                  {inv.due_date && <div><span className="text-neutral-500">Vervalt:</span> {formatDate(inv.due_date)}</div>}
+                  <div><span className="text-neutral-500">Status:</span> <span className="capitalize font-medium">{inv.status}</span></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Customer */}
+            <div className="mb-8">
+              <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Factuur aan</div>
+              <div className="font-semibold">{inv.customer_name}</div>
+              <div className="text-sm text-neutral-700 leading-relaxed">
+                {inv.customer_address && <>{inv.customer_address}<br /></>}
+                {(inv.customer_postal_code || inv.customer_city) && <>{inv.customer_postal_code} {inv.customer_city}<br /></>}
+                {inv.customer_country}
+              </div>
+              <div className="text-xs text-neutral-600 mt-1">
+                {inv.customer_email}{inv.customer_email && inv.customer_phone ? " · " : ""}{inv.customer_phone}
+              </div>
+            </div>
+
+            {/* Items */}
+            <table className="w-full text-sm mb-8">
+              <thead>
+                <tr className="border-b-2 border-neutral-900">
+                  <th className="text-left py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500">Omschrijving</th>
+                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-16">Aantal</th>
+                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-28">Prijs</th>
+                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-16">BTW</th>
+                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-28">Totaal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {items.map((it, i) => (
+                  <tr key={i} className="border-b border-neutral-200">
+                    <td className="py-3">{it.product_name}</td>
+                    <td className="py-3 text-right">{Number(it.quantity)}</td>
+                    <td className="py-3 text-right">{formatPrice(Number(it.unit_price))}</td>
+                    <td className="py-3 text-right">{Number(it.vat_rate)}%</td>
+                    <td className="py-3 text-right">{formatPrice(Number(it.line_total))}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Totals */}
+            <div className="flex justify-end">
+              <div className="w-80 text-sm">
+                <div className="flex justify-between py-1">
+                  <span className="text-neutral-600">Subtotaal (excl. BTW)</span>
+                  <span>{formatPrice(subtotal)}</span>
+                </div>
+                {vatRows.map(([rate, v]) => (
+                  <div key={rate} className="flex justify-between py-1 text-neutral-600">
+                    <span>BTW {rate}%</span>
+                    <span>{formatPrice(Math.round(v.vat * 100) / 100)}</span>
+                  </div>
+                ))}
+                {vatRows.length > 1 && (
+                  <div className="flex justify-between py-1">
+                    <span className="text-neutral-600">BTW totaal</span>
+                    <span>{formatPrice(vatTotal)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between py-3 border-t-2 border-neutral-900 mt-2 font-semibold text-base">
+                  <span>Te betalen</span>
+                  <span>{formatPrice(total)}</span>
+                </div>
+              </div>
+            </div>
+
+            {inv.payment_instructions && (
+              <div className="mt-10 pt-6 border-t border-neutral-200">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Betaalinstructies</div>
+                <div className="text-sm text-neutral-700 whitespace-pre-line">{inv.payment_instructions}</div>
+              </div>
+            )}
+
+            <div className="mt-10 pt-6 border-t border-neutral-200 text-xs text-neutral-500 flex justify-between">
+              <div>Bedankt voor uw vertrouwen.</div>
+              <div>{inv.company_email} · {inv.company_phone}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @media print {
+          @page { size: A4; margin: 0; }
+          body { background: white !important; }
+          aside, nav { display: none !important; }
+          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: visible; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function formatDate(iso: string) {
+  try {
+    return new Date(iso).toLocaleDateString("nl-NL", { day: "2-digit", month: "long", year: "numeric" });
+  } catch { return iso; }
+}
