@@ -151,6 +151,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { to: "/contact", label: "Contact" },
       { to: "/service", label: "Service & garantie" },
       { to: "/over-ons", label: "Over ons" },
+      { to: "/privacy", label: "Privacy & beveiliging" },
     ],
     copyright_extra: "Bezorging in Nederland, België en Duitsland.",
   },
