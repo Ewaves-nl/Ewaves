@@ -52,10 +52,12 @@ import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
 import { Route as AuthenticatedAdminInhoudRouteImport } from './routes/_authenticated/admin.inhoud'
 import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
+import { Route as AuthenticatedAdminFacturenRouteImport } from './routes/_authenticated/admin.facturen'
 import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
 import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
 import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
 import { Route as AuthenticatedAdminFactuurIdRouteImport } from './routes/_authenticated/admin.factuur.$id'
+import { Route as AuthenticatedAdminFacturenIdPrintRouteImport } from './routes/_authenticated/admin.facturen.$id.print'
 
 const WinkelwagenRoute = WinkelwagenRouteImport.update({
   id: '/winkelwagen',
@@ -284,6 +286,12 @@ const AuthenticatedAdminFaqsRoute = AuthenticatedAdminFaqsRouteImport.update({
   path: '/faqs',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminFacturenRoute =
+  AuthenticatedAdminFacturenRouteImport.update({
+    id: '/facturen',
+    path: '/facturen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
   id: '/blogs',
   path: '/blogs',
@@ -306,6 +314,12 @@ const AuthenticatedAdminFactuurIdRoute =
     id: '/factuur/$id',
     path: '/factuur/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFacturenIdPrintRoute =
+  AuthenticatedAdminFacturenIdPrintRouteImport.update({
+    id: '/$id/print',
+    path: '/$id/print',
+    getParentRoute: () => AuthenticatedAdminFacturenRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -341,6 +355,7 @@ export interface FileRoutesByFullPath {
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/facturen': typeof AuthenticatedAdminFacturenRouteWithChildren
   '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
@@ -355,6 +370,7 @@ export interface FileRoutesByFullPath {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -388,6 +404,7 @@ export interface FileRoutesByTo {
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/admin/facturen': typeof AuthenticatedAdminFacturenRouteWithChildren
   '/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
@@ -402,6 +419,7 @@ export interface FileRoutesByTo {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -438,6 +456,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
   '/_authenticated/admin/blogs': typeof AuthenticatedAdminBlogsRoute
+  '/_authenticated/admin/facturen': typeof AuthenticatedAdminFacturenRouteWithChildren
   '/_authenticated/admin/faqs': typeof AuthenticatedAdminFaqsRoute
   '/_authenticated/admin/inhoud': typeof AuthenticatedAdminInhoudRoute
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
@@ -452,6 +471,7 @@ export interface FileRoutesById {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/_authenticated/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -488,6 +508,7 @@ export interface FileRouteTypes {
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
+    | '/admin/facturen'
     | '/admin/faqs'
     | '/admin/inhoud'
     | '/admin/instellingen'
@@ -502,6 +523,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/admin/'
     | '/admin/factuur/$id'
+    | '/admin/facturen/$id/print'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -535,6 +557,7 @@ export interface FileRouteTypes {
     | '/admin/berichten'
     | '/admin/bestellingen'
     | '/admin/blogs'
+    | '/admin/facturen'
     | '/admin/faqs'
     | '/admin/inhoud'
     | '/admin/instellingen'
@@ -549,6 +572,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/admin'
     | '/admin/factuur/$id'
+    | '/admin/facturen/$id/print'
   id:
     | '__root__'
     | '/'
@@ -584,6 +608,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/berichten'
     | '/_authenticated/admin/bestellingen'
     | '/_authenticated/admin/blogs'
+    | '/_authenticated/admin/facturen'
     | '/_authenticated/admin/faqs'
     | '/_authenticated/admin/inhoud'
     | '/_authenticated/admin/instellingen'
@@ -598,6 +623,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
+    | '/_authenticated/admin/facturen/$id/print'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -935,6 +961,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFaqsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/facturen': {
+      id: '/_authenticated/admin/facturen'
+      path: '/facturen'
+      fullPath: '/admin/facturen'
+      preLoaderRoute: typeof AuthenticatedAdminFacturenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/blogs': {
       id: '/_authenticated/admin/blogs'
       path: '/blogs'
@@ -963,13 +996,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFactuurIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/facturen/$id/print': {
+      id: '/_authenticated/admin/facturen/$id/print'
+      path: '/$id/print'
+      fullPath: '/admin/facturen/$id/print'
+      preLoaderRoute: typeof AuthenticatedAdminFacturenIdPrintRouteImport
+      parentRoute: typeof AuthenticatedAdminFacturenRoute
+    }
   }
 }
+
+interface AuthenticatedAdminFacturenRouteChildren {
+  AuthenticatedAdminFacturenIdPrintRoute: typeof AuthenticatedAdminFacturenIdPrintRoute
+}
+
+const AuthenticatedAdminFacturenRouteChildren: AuthenticatedAdminFacturenRouteChildren =
+  {
+    AuthenticatedAdminFacturenIdPrintRoute:
+      AuthenticatedAdminFacturenIdPrintRoute,
+  }
+
+const AuthenticatedAdminFacturenRouteWithChildren =
+  AuthenticatedAdminFacturenRoute._addFileChildren(
+    AuthenticatedAdminFacturenRouteChildren,
+  )
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminBerichtenRoute: typeof AuthenticatedAdminBerichtenRoute
   AuthenticatedAdminBestellingenRoute: typeof AuthenticatedAdminBestellingenRoute
   AuthenticatedAdminBlogsRoute: typeof AuthenticatedAdminBlogsRoute
+  AuthenticatedAdminFacturenRoute: typeof AuthenticatedAdminFacturenRouteWithChildren
   AuthenticatedAdminFaqsRoute: typeof AuthenticatedAdminFaqsRoute
   AuthenticatedAdminInhoudRoute: typeof AuthenticatedAdminInhoudRoute
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
@@ -988,6 +1044,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminBerichtenRoute: AuthenticatedAdminBerichtenRoute,
   AuthenticatedAdminBestellingenRoute: AuthenticatedAdminBestellingenRoute,
   AuthenticatedAdminBlogsRoute: AuthenticatedAdminBlogsRoute,
+  AuthenticatedAdminFacturenRoute: AuthenticatedAdminFacturenRouteWithChildren,
   AuthenticatedAdminFaqsRoute: AuthenticatedAdminFaqsRoute,
   AuthenticatedAdminInhoudRoute: AuthenticatedAdminInhoudRoute,
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
