@@ -101,7 +101,7 @@ function Winkelwagen() {
                   </button>
                 </div>
                 <div className="hidden sm:block w-28 text-right font-display font-semibold">
-                  {formatPrice(i.product.price * i.qty)}
+                  {formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}
                 </div>
                 <button onClick={() => remove(i.slug)} className="size-9 rounded-full border border-border hover:border-brand hover:text-brand flex items-center justify-center" aria-label="Verwijder">
                   <Trash2 className="size-3.5" />
