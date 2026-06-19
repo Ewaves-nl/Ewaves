@@ -2,6 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/products";
+import { useSignedSrc } from "@/lib/signed-image";
+import ewavesLogoAsset from "@/assets/ewaves-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Printer, ArrowLeft } from "lucide-react";
 
@@ -40,6 +42,7 @@ function InvoicePrintPage() {
   const total = Number(inv.total);
   const discountTotal = Number(inv.discount_total || 0);
   const reverseCharge = !!inv.reverse_charge;
+  const logoSrc = useSignedSrc(inv.company_logo_url || ewavesLogoAsset.url);
 
   // VAT groups from final line amounts (after all discounts)
   const groups = new Map<number, { base: number; vat: number }>();
@@ -75,15 +78,15 @@ function InvoicePrintPage() {
             {/* Header */}
             <div className="flex justify-between items-start mb-10 gap-6">
               <div className="flex items-start gap-4">
-                {inv.company_logo_url ? (
-                  <img src={inv.company_logo_url} alt="Logo" className="max-h-16 max-w-[160px] object-contain" />
+                {logoSrc ? (
+                  <img src={logoSrc} alt="Logo" className="max-h-16 max-w-[160px] object-contain" />
                 ) : (
                   <div className="font-display text-3xl font-bold tracking-tight">
                     {inv.company_name ?? "Bedrijf"}
                   </div>
                 )}
                 <div>
-                  {inv.company_logo_url && (
+                  {logoSrc && (
                     <div className="font-semibold text-lg">{inv.company_name}</div>
                   )}
                   <div className="text-sm text-neutral-600 leading-relaxed mt-1">
