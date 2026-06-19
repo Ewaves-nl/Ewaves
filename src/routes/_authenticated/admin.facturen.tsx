@@ -321,10 +321,8 @@ ${content.company.name}`);
                   <td className="px-4 py-3 text-right font-semibold">{formatPrice(Number(r.total))}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center justify-end gap-0.5">
-                      <Button asChild size="icon" variant="ghost" title="PDF / Print">
-                        <Link to="/admin/facturen/$id/print" params={{ id: r.id }} target="_blank">
-                          <Printer className="w-4 h-4" />
-                        </Link>
+                      <Button size="icon" variant="ghost" title="PDF / Print" onClick={() => window.open(`/admin/facturen/${r.id}/print`, "_blank")}>
+                        <Printer className="w-4 h-4" />
                       </Button>
                       <Button size="icon" variant="ghost" title="E-mailen" onClick={() => emailInvoice(r)}>
                         <Mail className="w-4 h-4" />
