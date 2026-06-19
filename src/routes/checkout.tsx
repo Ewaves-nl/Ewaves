@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { useCart } from "@/lib/cart";
+import { useCart, lineUnitPrice } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
 import { trackEvent } from "@/lib/track";
@@ -339,9 +339,9 @@ function Checkout() {
               {detailed.map((i) => (
                 <li key={i.slug} className="flex justify-between gap-3">
                   <span className="text-foreground/70 truncate">
-                    {i.qty}× {i.product.name}
+                    {i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}
                   </span>
-                  <span className="font-semibold shrink-0">{formatPrice(i.product.price * i.qty)}</span>
+                  <span className="font-semibold shrink-0">{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
                 </li>
               ))}
             </ul>

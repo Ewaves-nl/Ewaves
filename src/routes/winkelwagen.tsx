@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import { useCart } from "@/lib/cart";
+import { useCart, lineUnitPrice, PLATE_FEE } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
@@ -73,7 +73,10 @@ function Winkelwagen() {
                   <Link to="/e-crossers/$slug" params={{ slug: i.slug }} className="font-display text-lg font-semibold hover:text-brand transition">
                     {i.product.name}
                   </Link>
-                  <div className="mt-1 text-sm text-foreground/60">{formatPrice(i.product.price)}</div>
+                  <div className="mt-1 text-sm text-foreground/60">
+                    {formatPrice(i.product.price)}
+                    {i.options?.withPlate && <span className="ml-2 text-foreground/50">+ {formatPrice(PLATE_FEE)} kenteken</span>}
+                  </div>
                   {i.options && (
                     <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                       {i.options.colorLabel && (
@@ -98,7 +101,7 @@ function Winkelwagen() {
                   </button>
                 </div>
                 <div className="hidden sm:block w-28 text-right font-display font-semibold">
-                  {formatPrice(i.product.price * i.qty)}
+                  {formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}
                 </div>
                 <button onClick={() => remove(i.slug)} className="size-9 rounded-full border border-border hover:border-brand hover:text-brand flex items-center justify-center" aria-label="Verwijder">
                   <Trash2 className="size-3.5" />
