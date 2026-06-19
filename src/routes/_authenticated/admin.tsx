@@ -100,6 +100,12 @@ function AdminLayout() {
     );
   }
 
+  const isInvoicePrintView = /^\/admin\/facturen\/[^/]+\/print$/.test(pathname);
+
+  if (isInvoicePrintView) {
+    return <Outlet />;
+  }
+
   return (
     <div className="min-h-screen bg-background flex">
       <aside className="w-64 border-r border-border bg-card/30 flex flex-col">
