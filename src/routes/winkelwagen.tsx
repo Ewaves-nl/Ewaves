@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
-import { useCart } from "@/lib/cart";
+import { useCart, lineUnitPrice, PLATE_FEE } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
