@@ -743,8 +743,7 @@ function InvoiceEditor({
                   <th className="text-left px-3 py-2">Product / Dienst</th>
                   <th className="text-right px-3 py-2 w-20">Aantal</th>
                   <th className="text-right px-3 py-2 w-28">Prijs excl.</th>
-                  <th className="text-right px-3 py-2 w-20">Korting %</th>
-                  <th className="text-right px-3 py-2 w-24">Korting €</th>
+                  <th className="text-right px-3 py-2 w-32">Korting</th>
                   <th className="text-right px-3 py-2 w-20">BTW %</th>
                   <th className="text-right px-3 py-2 w-28">Regelbedrag</th>
                   <th className="w-10"></th>
@@ -767,8 +766,30 @@ function InvoiceEditor({
                         </td>
                         <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.quantity} onChange={(e) => setItem(i, { quantity: Number(e.target.value) })} className="text-right" /></td>
                         <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.unit_price} onChange={(e) => setItem(i, { unit_price: Number(e.target.value) })} className="text-right" /></td>
-                        <td className="px-2 py-1"><Input type="number" step="1" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} className="text-right" /></td>
-                        <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1">
+                          <div className="flex gap-1">
+                            <Input type="number" step="0.01" min={0}
+                              value={(Number(it.discount_amount) || 0) > 0 ? (it.discount_amount ?? 0) : (it.discount_percent ?? 0)}
+                              onChange={(e) => {
+                                const v = Number(e.target.value);
+                                const isAmt = (Number(it.discount_amount) || 0) > 0;
+                                setItem(i, isAmt ? { discount_amount: v, discount_percent: 0 } : { discount_percent: v, discount_amount: 0 });
+                              }}
+                              className="text-right" />
+                            <Select
+                              value={(Number(it.discount_amount) || 0) > 0 ? "amount" : "percent"}
+                              onValueChange={(v) => {
+                                if (v === "amount") setItem(i, { discount_amount: Number(it.discount_percent) || 0, discount_percent: 0 });
+                                else setItem(i, { discount_percent: Number(it.discount_amount) || 0, discount_amount: 0 });
+                              }}>
+                              <SelectTrigger className="h-9 w-14 px-2"><SelectValue /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="percent">%</SelectItem>
+                                <SelectItem value="amount">€</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </td>
                         <td className="px-2 py-1">
                           <Select value={String(it.vat_rate)} onValueChange={(v) => setItem(i, { vat_rate: Number(v) })}>
                             <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
@@ -781,7 +802,7 @@ function InvoiceEditor({
                         <td className="px-1"><Button size="icon" variant="ghost" onClick={() => removeItem(i)} className="text-destructive"><X className="w-4 h-4" /></Button></td>
                       </tr>
                       <tr className="bg-muted/10">
-                        <td colSpan={8} className="px-3 pb-2">
+                        <td colSpan={7} className="px-3 pb-2">
                           <Input className="h-8 text-xs" value={it.description ?? ""}
                             onChange={(e) => setItem(i, { description: e.target.value })}
                             placeholder="Omschrijving (optioneel) — zichtbaar op factuur" />
@@ -817,9 +838,30 @@ function InvoiceEditor({
                       </Select>
                     </F>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <F label="Korting %"><Input type="number" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} /></F>
-                    <F label="Korting €"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} /></F>
+                  <div className="grid grid-cols-2 gap-2">
+                    <F label="Korting">
+                      <div className="flex gap-1">
+                        <Input type="number" step="0.01" min={0}
+                          value={(Number(it.discount_amount) || 0) > 0 ? (it.discount_amount ?? 0) : (it.discount_percent ?? 0)}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            const isAmt = (Number(it.discount_amount) || 0) > 0;
+                            setItem(i, isAmt ? { discount_amount: v, discount_percent: 0 } : { discount_percent: v, discount_amount: 0 });
+                          }} />
+                        <Select
+                          value={(Number(it.discount_amount) || 0) > 0 ? "amount" : "percent"}
+                          onValueChange={(v) => {
+                            if (v === "amount") setItem(i, { discount_amount: Number(it.discount_percent) || 0, discount_percent: 0 });
+                            else setItem(i, { discount_percent: Number(it.discount_amount) || 0, discount_amount: 0 });
+                          }}>
+                          <SelectTrigger className="w-14 px-2"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="percent">%</SelectItem>
+                            <SelectItem value="amount">€</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </F>
                     <F label="Regelbedrag">
                       <div className="h-9 flex items-center justify-end px-3 rounded-md border border-border bg-muted/30 font-medium text-sm">
                         {formatPrice(r2(lineGross))}
