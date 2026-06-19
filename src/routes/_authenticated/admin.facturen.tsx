@@ -802,7 +802,7 @@ function InvoiceEditor({
                         <td className="px-1"><Button size="icon" variant="ghost" onClick={() => removeItem(i)} className="text-destructive"><X className="w-4 h-4" /></Button></td>
                       </tr>
                       <tr className="bg-muted/10">
-                        <td colSpan={8} className="px-3 pb-2">
+                        <td colSpan={7} className="px-3 pb-2">
                           <Input className="h-8 text-xs" value={it.description ?? ""}
                             onChange={(e) => setItem(i, { description: e.target.value })}
                             placeholder="Omschrijving (optioneel) — zichtbaar op factuur" />
