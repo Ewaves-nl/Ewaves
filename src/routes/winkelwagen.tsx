@@ -73,7 +73,10 @@ function Winkelwagen() {
                   <Link to="/e-crossers/$slug" params={{ slug: i.slug }} className="font-display text-lg font-semibold hover:text-brand transition">
                     {i.product.name}
                   </Link>
-                  <div className="mt-1 text-sm text-foreground/60">{formatPrice(i.product.price)}</div>
+                  <div className="mt-1 text-sm text-foreground/60">
+                    {formatPrice(i.product.price)}
+                    {i.options?.withPlate && <span className="ml-2 text-foreground/50">+ {formatPrice(PLATE_FEE)} kenteken</span>}
+                  </div>
                   {i.options && (
                     <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
                       {i.options.colorLabel && (
