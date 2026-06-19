@@ -172,8 +172,18 @@ function InvoicesAdmin() {
   async function openEditor(row: any) {
     const { data: items } = await supabase
       .from("invoice_items").select("*").eq("invoice_id", row.id).order("position");
+    const c = content.company;
     setEditing({
       ...row,
+      company_name: row.company_name || c.name,
+      company_kvk: row.company_kvk || c.kvk || "",
+      company_btw: row.company_btw || c.btw || "",
+      company_address: row.company_address || c.address_line1,
+      company_postal_code: row.company_postal_code || c.postal_code,
+      company_city: row.company_city || c.city,
+      company_country: row.company_country || c.country,
+      company_email: row.company_email || c.email,
+      company_phone: row.company_phone || c.phone,
       items: (items ?? []).map((i: any) => ({
         product_id: i.product_id ?? null,
         product_name: i.product_name,
