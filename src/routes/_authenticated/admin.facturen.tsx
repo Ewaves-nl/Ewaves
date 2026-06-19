@@ -747,8 +747,8 @@ function InvoiceEditor({
                   const { net } = lineNet(it);
                   const lineGross = net * (1 + (Number(it.vat_rate) || 0) / 100);
                   return (
-                    <>
-                      <tr key={i} className="border-t border-border align-top">
+                    <Fragment key={i}>
+                      <tr className="border-t border-border align-top">
                         <td className="px-2 py-1">
                           <div className="flex gap-1 items-center">
                             <Input value={it.product_name}
@@ -779,7 +779,7 @@ function InvoiceEditor({
                             placeholder="Omschrijving (optioneel) — zichtbaar op factuur" />
                         </td>
                       </tr>
-                    </>
+                    </Fragment>
                   );
                 })}
               </tbody>
