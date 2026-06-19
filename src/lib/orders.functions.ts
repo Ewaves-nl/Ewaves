@@ -75,17 +75,20 @@ export const placeOrder = createServerFn({ method: "POST" })
       price: number;
       options: unknown;
     }> = [];
+    const PLATE_FEE = 109;
     let subtotal = 0;
     for (const item of data.items) {
       const p = productMap.get(item.slug);
       if (!p) throw new Error(`Onbekend product: ${item.slug}`);
-      subtotal += p.price * item.qty;
+      const withPlate = item.options?.withPlate === true;
+      const unit = p.price + (withPlate ? PLATE_FEE : 0);
+      subtotal += unit * item.qty;
       validatedItems.push({
         slug: item.slug,
         name: p.name,
         brand: p.brand,
         qty: item.qty,
-        price: p.price,
+        price: unit,
         options: item.options ?? null,
       });
     }
