@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/products";
 import { useSiteContent } from "@/lib/site-content";
 import { uploadToBucket } from "@/lib/upload";
+import { useSignedSrc } from "@/lib/signed-image";
+import ewavesLogoAsset from "@/assets/ewaves-logo.png.asset.json";
 import {
   saveInvoice, deleteInvoice, duplicateInvoice, createInvoiceFromOrder,
 } from "@/lib/invoices.functions";
@@ -147,7 +149,7 @@ function InvoicesAdmin() {
       company_country: company.country,
       company_email: company.email,
       company_phone: company.phone,
-      company_logo_url: "",
+      company_logo_url: ewavesLogoAsset.url,
       header_description: "",
       reverse_charge: false,
       invoice_discount_type: "percent",
@@ -189,6 +191,7 @@ function InvoicesAdmin() {
       company_country: row.company_country || c.country,
       company_email: row.company_email || c.email,
       company_phone: row.company_phone || c.phone,
+      company_logo_url: row.company_logo_url || ewavesLogoAsset.url,
       items: (items ?? []).map((i: any) => ({
         product_id: i.product_id ?? null,
         product_name: i.product_name,
@@ -488,6 +491,7 @@ function InvoiceEditor({
   const dirtyRef = useRef(false);
   const fRef = useRef(f);
   fRef.current = f;
+  const logoSrc = useSignedSrc(f.company_logo_url || ewavesLogoAsset.url);
 
   // Stage 1: per-line nets after line discount
   const stage = useMemo(() => {
@@ -669,7 +673,7 @@ function InvoiceEditor({
             <div className="flex items-start gap-3">
               <div className="w-20 h-20 rounded-md border border-border bg-muted/30 flex items-center justify-center overflow-hidden">
                 {f.company_logo_url
-                  ? <img src={f.company_logo_url} alt="Logo" className="object-contain w-full h-full" />
+                  ? <img src={logoSrc} alt="Logo" className="object-contain w-full h-full" />
                   : <ImageIcon className="w-6 h-6 text-foreground/30" />}
               </div>
               <label className="text-sm text-brand cursor-pointer hover:underline">
