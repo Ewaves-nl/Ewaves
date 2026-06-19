@@ -743,8 +743,7 @@ function InvoiceEditor({
                   <th className="text-left px-3 py-2">Product / Dienst</th>
                   <th className="text-right px-3 py-2 w-20">Aantal</th>
                   <th className="text-right px-3 py-2 w-28">Prijs excl.</th>
-                  <th className="text-right px-3 py-2 w-20">Korting %</th>
-                  <th className="text-right px-3 py-2 w-24">Korting €</th>
+                  <th className="text-right px-3 py-2 w-32">Korting</th>
                   <th className="text-right px-3 py-2 w-20">BTW %</th>
                   <th className="text-right px-3 py-2 w-28">Regelbedrag</th>
                   <th className="w-10"></th>
