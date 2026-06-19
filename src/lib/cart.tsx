@@ -83,7 +83,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [items, allProducts],
   );
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items]);
-  const total = useMemo(() => detailed.reduce((s, i) => s + i.product.price * i.qty, 0), [detailed]);
+  const total = useMemo(() => detailed.reduce((s, i) => s + lineUnitPrice(i.product.price, i.options) * i.qty, 0), [detailed]);
 
   return <Ctx.Provider value={{ items, detailed, count, total, add, remove, setQty, clear }}>{children}</Ctx.Provider>;
 }
