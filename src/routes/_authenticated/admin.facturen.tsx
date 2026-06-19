@@ -838,9 +838,30 @@ function InvoiceEditor({
                       </Select>
                     </F>
                   </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    <F label="Korting %"><Input type="number" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} /></F>
-                    <F label="Korting €"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} /></F>
+                  <div className="grid grid-cols-2 gap-2">
+                    <F label="Korting">
+                      <div className="flex gap-1">
+                        <Input type="number" step="0.01" min={0}
+                          value={(Number(it.discount_amount) || 0) > 0 ? (it.discount_amount ?? 0) : (it.discount_percent ?? 0)}
+                          onChange={(e) => {
+                            const v = Number(e.target.value);
+                            const isAmt = (Number(it.discount_amount) || 0) > 0;
+                            setItem(i, isAmt ? { discount_amount: v, discount_percent: 0 } : { discount_percent: v, discount_amount: 0 });
+                          }} />
+                        <Select
+                          value={(Number(it.discount_amount) || 0) > 0 ? "amount" : "percent"}
+                          onValueChange={(v) => {
+                            if (v === "amount") setItem(i, { discount_amount: Number(it.discount_percent) || 0, discount_percent: 0 });
+                            else setItem(i, { discount_percent: Number(it.discount_amount) || 0, discount_amount: 0 });
+                          }}>
+                          <SelectTrigger className="w-14 px-2"><SelectValue /></SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="percent">%</SelectItem>
+                            <SelectItem value="amount">€</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </F>
                     <F label="Regelbedrag">
                       <div className="h-9 flex items-center justify-end px-3 rounded-md border border-border bg-muted/30 font-medium text-sm">
                         {formatPrice(r2(lineGross))}
