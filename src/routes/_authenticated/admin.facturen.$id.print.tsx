@@ -25,6 +25,7 @@ function InvoicePrintPage() {
   const navigate = useNavigate();
   const [inv, setInv] = useState<any | null>(null);
   const [items, setItems] = useState<any[]>([]);
+  const logoSrc = useSignedSrc(inv?.company_logo_url || ewavesLogoAsset.url);
 
   useEffect(() => {
     (async () => {
@@ -42,7 +43,6 @@ function InvoicePrintPage() {
   const total = Number(inv.total);
   const discountTotal = Number(inv.discount_total || 0);
   const reverseCharge = !!inv.reverse_charge;
-  const logoSrc = useSignedSrc(inv.company_logo_url || ewavesLogoAsset.url);
 
   // VAT groups from final line amounts (after all discounts)
   const groups = new Map<number, { base: number; vat: number }>();
