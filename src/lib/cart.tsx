@@ -11,6 +11,11 @@ export type CartOptions = {
 };
 export type CartItem = { slug: string; qty: number; options?: CartOptions };
 
+export const PLATE_FEE = 109;
+export function lineUnitPrice(basePrice: number, options?: CartOptions) {
+  return basePrice + (options?.withPlate ? PLATE_FEE : 0);
+}
+
 type CartCtx = {
   items: CartItem[];
   detailed: (CartItem & { product: Product })[];
