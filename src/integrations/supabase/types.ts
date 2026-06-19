@@ -212,10 +212,15 @@ export type Database = {
       invoice_items: {
         Row: {
           created_at: string
+          description: string | null
+          discount_amount: number
+          discount_percent: number
           id: string
           invoice_id: string
+          line_discount_total: number
           line_total: number
           position: number
+          product_id: string | null
           product_name: string
           quantity: number
           unit_price: number
@@ -223,10 +228,15 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
           id?: string
           invoice_id: string
+          line_discount_total?: number
           line_total?: number
           position?: number
+          product_id?: string | null
           product_name: string
           quantity?: number
           unit_price?: number
@@ -234,10 +244,15 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          description?: string | null
+          discount_amount?: number
+          discount_percent?: number
           id?: string
           invoice_id?: string
+          line_discount_total?: number
           line_total?: number
           position?: number
+          product_id?: string | null
           product_name?: string
           quantity?: number
           unit_price?: number
@@ -249,6 +264,13 @@ export type Database = {
             columns: ["invoice_id"]
             isOneToOne: false
             referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoice_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
         ]
@@ -273,13 +295,18 @@ export type Database = {
           customer_name: string
           customer_phone: string | null
           customer_postal_code: string | null
+          discount_total: number
           due_date: string | null
+          header_description: string | null
           id: string
+          invoice_discount_type: string
+          invoice_discount_value: number
           invoice_number: string
           issue_date: string
           notes: string | null
           order_id: string | null
           payment_instructions: string | null
+          reverse_charge: boolean
           status: string
           subtotal: number
           total: number
@@ -305,13 +332,18 @@ export type Database = {
           customer_name: string
           customer_phone?: string | null
           customer_postal_code?: string | null
+          discount_total?: number
           due_date?: string | null
+          header_description?: string | null
           id?: string
+          invoice_discount_type?: string
+          invoice_discount_value?: number
           invoice_number: string
           issue_date?: string
           notes?: string | null
           order_id?: string | null
           payment_instructions?: string | null
+          reverse_charge?: boolean
           status?: string
           subtotal?: number
           total?: number
@@ -337,13 +369,18 @@ export type Database = {
           customer_name?: string
           customer_phone?: string | null
           customer_postal_code?: string | null
+          discount_total?: number
           due_date?: string | null
+          header_description?: string | null
           id?: string
+          invoice_discount_type?: string
+          invoice_discount_value?: number
           invoice_number?: string
           issue_date?: string
           notes?: string | null
           order_id?: string | null
           payment_instructions?: string | null
+          reverse_charge?: boolean
           status?: string
           subtotal?: number
           total?: number

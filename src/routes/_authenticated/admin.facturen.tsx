@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { formatPrice } from "@/lib/products";
@@ -22,9 +22,14 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Switch } from "@/components/ui/switch";
+import {
+  Popover, PopoverContent, PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Plus, Pencil, Trash2, Copy, Printer, Mail, Search, X, FileText,
-  CheckCircle2, Clock, Send, XCircle, ImageIcon, Loader2,
+  CheckCircle2, Clock, Send, XCircle, ImageIcon, Loader2, Package,
+  AlertTriangle, CircleSlash, Save,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -36,19 +41,35 @@ const STATUSES = [
   { v: "concept", label: "Concept", icon: Clock, color: "bg-muted text-foreground/70" },
   { v: "verzonden", label: "Verzonden", icon: Send, color: "bg-blue-500/15 text-blue-600 dark:text-blue-400" },
   { v: "betaald", label: "Betaald", icon: CheckCircle2, color: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" },
+  { v: "gedeeltelijk_betaald", label: "Deels betaald", icon: CircleSlash, color: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
+  { v: "vervallen", label: "Vervallen", icon: AlertTriangle, color: "bg-orange-500/15 text-orange-600 dark:text-orange-400" },
   { v: "geannuleerd", label: "Geannuleerd", icon: XCircle, color: "bg-destructive/15 text-destructive" },
 ] as const;
 
+const VAT_OPTIONS = [0, 9, 21];
+
 type Item = {
+  product_id?: string | null;
   product_name: string;
+  description?: string | null;
   quantity: number;
   unit_price: number;
   vat_rate: number;
+  discount_percent: number;
+  discount_amount: number;
 };
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
 function todayIso() { return new Date().toISOString().slice(0, 10); }
 function plusDays(iso: string, days: number) {
   const d = new Date(iso); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10);
+}
+
+function lineNet(it: Item) {
+  const gross = (Number(it.quantity) || 0) * (Number(it.unit_price) || 0);
+  const afterPct = gross * (1 - (Number(it.discount_percent) || 0) / 100);
+  return { gross, net: Math.max(0, afterPct - (Number(it.discount_amount) || 0)) };
 }
 
 function InvoicesAdmin() {
@@ -92,11 +113,9 @@ function InvoicesAdmin() {
 
   const stats = useMemo(() => {
     const total = rows.length;
-    const openCount = rows.filter((r) => r.status === "verzonden" || r.status === "concept").length;
+    const openCount = rows.filter((r) => ["verzonden", "concept", "gedeeltelijk_betaald", "vervallen"].includes(r.status)).length;
     const paidCount = rows.filter((r) => r.status === "betaald").length;
-    const revenue = rows
-      .filter((r) => r.status === "betaald")
-      .reduce((s, r) => s + Number(r.total || 0), 0);
+    const revenue = rows.filter((r) => r.status === "betaald").reduce((s, r) => s + Number(r.total || 0), 0);
     return { total, openCount, paidCount, revenue };
   }, [rows]);
 
@@ -124,9 +143,15 @@ function InvoicesAdmin() {
       company_email: company.email,
       company_phone: company.phone,
       company_logo_url: "",
-      payment_instructions: "Gelieve binnen 14 dagen te voldoen op IBAN NL00 XXXX 0000 0000 00 t.n.v. " + company.name + " o.v.v. het factuurnummer.",
+      header_description: "",
+      reverse_charge: false,
+      invoice_discount_type: "percent",
+      invoice_discount_value: 0,
+      payment_instructions:
+        "Gelieve binnen 14 dagen te voldoen op IBAN NL00 XXXX 0000 0000 00 t.n.v. " +
+        company.name + " o.v.v. het factuurnummer.",
       notes: "",
-      items: [{ product_name: "", quantity: 1, unit_price: 0, vat_rate: 21 }] as Item[],
+      items: [{ product_name: "", description: "", quantity: 1, unit_price: 0, vat_rate: 21, discount_percent: 0, discount_amount: 0 }] as Item[],
     });
   }
 
@@ -136,7 +161,6 @@ function InvoicesAdmin() {
       toast.success(`Factuur ${res.invoice_number} aangemaakt`);
       setOrderPickerOpen(false);
       await load();
-      // open editor for refinement
       const { data: inv } = await supabase
         .from("invoices").select("*, invoice_items(*)").eq("id", res.id).maybeSingle();
       if (inv) openEditor(inv);
@@ -150,11 +174,15 @@ function InvoicesAdmin() {
       .from("invoice_items").select("*").eq("invoice_id", row.id).order("position");
     setEditing({
       ...row,
-      items: (items ?? []).map((i) => ({
+      items: (items ?? []).map((i: any) => ({
+        product_id: i.product_id ?? null,
         product_name: i.product_name,
+        description: i.description ?? "",
         quantity: Number(i.quantity),
         unit_price: Number(i.unit_price),
         vat_rate: Number(i.vat_rate),
+        discount_percent: Number(i.discount_percent ?? 0),
+        discount_amount: Number(i.discount_amount ?? 0),
       })),
     });
   }
@@ -165,11 +193,8 @@ function InvoicesAdmin() {
       await fnDelete({ data: { id: deletingId } });
       toast.success("Factuur verwijderd");
       load();
-    } catch (e: any) {
-      toast.error(e.message);
-    } finally {
-      setDeletingId(null);
-    }
+    } catch (e: any) { toast.error(e.message); }
+    finally { setDeletingId(null); }
   }
 
   async function duplicate(id: string) {
@@ -177,9 +202,7 @@ function InvoicesAdmin() {
       const r = await fnDup({ data: { id } });
       toast.success(`Gekopieerd als ${r.invoice_number}`);
       load();
-    } catch (e: any) {
-      toast.error(e.message);
-    }
+    } catch (e: any) { toast.error(e.message); }
   }
 
   async function updateStatus(row: any, status: string) {
@@ -203,7 +226,7 @@ ${content.company.name}`);
   }
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 md:p-8 space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="font-display text-3xl font-semibold">Facturen</h1>
@@ -217,7 +240,6 @@ ${content.company.name}`);
         </div>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <StatCard label="Totaal" value={stats.total.toString()} />
         <StatCard label="Openstaand" value={stats.openCount.toString()} tone="warn" />
@@ -225,7 +247,6 @@ ${content.company.name}`);
         <StatCard label="Omzet (betaald)" value={formatPrice(stats.revenue)} tone="good" />
       </div>
 
-      {/* Filters */}
       <div className="rounded-lg border border-border bg-card p-3 flex flex-wrap gap-2 items-center">
         <div className="relative flex-1 min-w-[200px]">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
@@ -247,9 +268,8 @@ ${content.company.name}`);
         )}
       </div>
 
-      {/* Table */}
-      <div className="rounded-lg border border-border bg-card overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="rounded-lg border border-border bg-card overflow-x-auto">
+        <table className="w-full text-sm min-w-[820px]">
           <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-foreground/60">
             <tr>
               <th className="px-4 py-3">Nummer</th>
@@ -280,7 +300,7 @@ ${content.company.name}`);
                   <td className="px-4 py-3 text-foreground/70">{r.due_date ?? "—"}</td>
                   <td className="px-4 py-3">
                     <Select value={r.status} onValueChange={(s) => updateStatus(r, s)}>
-                      <SelectTrigger className={`w-36 h-8 text-xs ${st.color} border-0`}>
+                      <SelectTrigger className={`w-40 h-8 text-xs ${st.color} border-0`}>
                         <span className="flex items-center gap-1.5"><Icon className="w-3 h-3" /><SelectValue /></span>
                       </SelectTrigger>
                       <SelectContent>
@@ -398,6 +418,49 @@ function OrderPicker({ onPick, onClose }: { onPick: (o: any) => void; onClose: (
   );
 }
 
+function ProductPicker({ onPick }: { onPick: (p: any) => void }) {
+  const [open, setOpen] = useState(false);
+  const [products, setProducts] = useState<any[]>([]);
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    if (!open || products.length) return;
+    supabase.from("products").select("id,name,brand,price,short_description")
+      .order("name").limit(500).then(({ data }) => setProducts(data ?? []));
+  }, [open]);
+  const filtered = products.filter((p) => {
+    if (!q) return true;
+    const s = q.toLowerCase();
+    return [p.name, p.brand].some((x: any) => (x ?? "").toLowerCase().includes(s));
+  });
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button type="button" size="icon" variant="ghost" title="Product invoegen" className="h-8 w-8 shrink-0">
+          <Package className="w-4 h-4" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-80 p-0" align="start">
+        <div className="p-2 border-b border-border">
+          <Input autoFocus placeholder="Zoek product…" value={q} onChange={(e) => setQ(e.target.value)} className="h-8" />
+        </div>
+        <div className="max-h-72 overflow-y-auto">
+          {filtered.length === 0 && <div className="p-3 text-xs text-foreground/60">Geen producten.</div>}
+          {filtered.map((p) => (
+            <button key={p.id} onClick={() => { onPick(p); setOpen(false); setQ(""); }}
+              className="w-full text-left px-3 py-2 hover:bg-accent/40 text-sm flex items-center justify-between gap-2">
+              <span className="truncate">
+                <span className="text-[10px] uppercase text-foreground/40 mr-1">{p.brand}</span>
+                {p.name}
+              </span>
+              <span className="font-mono text-xs text-foreground/70 shrink-0">{formatPrice(Number(p.price))}</span>
+            </button>
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function InvoiceEditor({
   initial, onClose, onSaved, saveFn,
 }: {
@@ -406,101 +469,183 @@ function InvoiceEditor({
 }) {
   const [f, setF] = useState<any>(initial);
   const [saving, setSaving] = useState(false);
+  const [autoSaving, setAutoSaving] = useState(false);
+  const [lastSaved, setLastSaved] = useState<number | null>(null);
   const [uploadingLogo, setUploadingLogo] = useState(false);
+  const dirtyRef = useRef(false);
+  const fRef = useRef(f);
+  fRef.current = f;
+
+  // Stage 1: per-line nets after line discount
+  const stage = useMemo(() => {
+    const lines = (f.items ?? []).map((it: Item) => {
+      const { gross, net } = lineNet(it);
+      return { it, gross, net, lineDiscount: gross - net };
+    });
+    const netSum = lines.reduce((s: number, l: any) => s + l.net, 0);
+    return { lines, netSum };
+  }, [f.items]);
 
   const totals = useMemo(() => {
-    let sub = 0; let vat = 0;
-    for (const it of f.items ?? []) {
-      const net = Number(it.quantity || 0) * Number(it.unit_price || 0);
-      sub += net;
-      vat += net * (Number(it.vat_rate || 0) / 100);
+    const value = Number(f.invoice_discount_value || 0);
+    let invDiscount = 0;
+    if (value > 0 && stage.netSum > 0) {
+      invDiscount = f.invoice_discount_type === "percent"
+        ? stage.netSum * (value / 100)
+        : Math.min(stage.netSum, value);
     }
-    return { sub: Math.round(sub * 100) / 100, vat: Math.round(vat * 100) / 100, total: Math.round((sub + vat) * 100) / 100 };
-  }, [f.items]);
-
-  // Group VAT
-  const vatGroups = useMemo(() => {
-    const g = new Map<number, { base: number; vat: number }>();
-    for (const it of f.items ?? []) {
-      const rate = Number(it.vat_rate || 0);
-      const net = Number(it.quantity || 0) * Number(it.unit_price || 0);
-      const entry = g.get(rate) ?? { base: 0, vat: 0 };
-      entry.base += net; entry.vat += net * (rate / 100);
-      g.set(rate, entry);
+    const factor = stage.netSum > 0 ? (stage.netSum - invDiscount) / stage.netSum : 1;
+    let sub = 0; let vat = 0; let lineDisc = 0;
+    const groups = new Map<number, { base: number; vat: number }>();
+    for (const l of stage.lines) {
+      const finalNet = l.net * factor;
+      const v = f.reverse_charge ? 0 : finalNet * (Number(l.it.vat_rate || 0) / 100);
+      sub += finalNet; vat += v;
+      lineDisc += l.lineDiscount;
+      const key = Number(l.it.vat_rate || 0);
+      const g = groups.get(key) ?? { base: 0, vat: 0 };
+      g.base += finalNet; g.vat += v;
+      groups.set(key, g);
     }
-    return Array.from(g.entries())
-      .sort((a, b) => a[0] - b[0])
-      .map(([rate, v]) => ({ rate, base: Math.round(v.base * 100) / 100, vat: Math.round(v.vat * 100) / 100 }));
-  }, [f.items]);
+    return {
+      sub: r2(sub),
+      vat: r2(vat),
+      total: r2(sub + vat),
+      discountTotal: r2(lineDisc + (stage.netSum - sub - lineDisc)), // total korting (regel + factuur)
+      invoiceDiscount: r2(invDiscount),
+      lineDiscount: r2(lineDisc),
+      groups: Array.from(groups.entries()).sort((a, b) => a[0] - b[0])
+        .map(([rate, v]) => ({ rate, base: r2(v.base), vat: r2(v.vat) })),
+    };
+  }, [stage, f.invoice_discount_type, f.invoice_discount_value, f.reverse_charge]);
 
   function setItem(i: number, patch: Partial<Item>) {
-    setF({ ...f, items: f.items.map((it: Item, idx: number) => idx === i ? { ...it, ...patch } : it) });
+    setF((prev: any) => ({
+      ...prev,
+      items: prev.items.map((it: Item, idx: number) => idx === i ? { ...it, ...patch } : it),
+    }));
+    dirtyRef.current = true;
   }
   function addItem() {
-    setF({ ...f, items: [...(f.items ?? []), { product_name: "", quantity: 1, unit_price: 0, vat_rate: 21 }] });
+    setF((prev: any) => ({
+      ...prev,
+      items: [...(prev.items ?? []), { product_name: "", description: "", quantity: 1, unit_price: 0, vat_rate: 21, discount_percent: 0, discount_amount: 0 }],
+    }));
+    dirtyRef.current = true;
   }
   function removeItem(i: number) {
-    setF({ ...f, items: f.items.filter((_: any, idx: number) => idx !== i) });
+    setF((prev: any) => ({ ...prev, items: prev.items.filter((_: any, idx: number) => idx !== i) }));
+    dirtyRef.current = true;
+  }
+
+  function pickProduct(i: number, p: any) {
+    const grossPrice = Number(p.price || 0);
+    // products zijn ingericht als bedragen incl. BTW (zoals in storefront)
+    const VAT = 21;
+    const unit = r2(grossPrice / (1 + VAT / 100));
+    setItem(i, {
+      product_id: p.id,
+      product_name: p.name,
+      description: p.short_description ?? "",
+      unit_price: unit,
+      vat_rate: VAT,
+    });
   }
 
   async function uploadLogo(file: File) {
     setUploadingLogo(true);
     const url = await uploadToBucket(file, "product-images");
     setUploadingLogo(false);
-    if (url) setF({ ...f, company_logo_url: url });
+    if (url) {
+      setF((prev: any) => ({ ...prev, company_logo_url: url }));
+      dirtyRef.current = true;
+    }
   }
 
-  async function save() {
-    if (!f.customer_name?.trim()) { toast.error("Klantnaam is verplicht"); return; }
-    if (!f.items?.length) { toast.error("Voeg minstens één regel toe"); return; }
-    setSaving(true);
-    try {
-      const payload = {
-        id: f.isNew ? null : f.id,
-        order_id: f.order_id ?? null,
-        customer_name: f.customer_name,
-        customer_email: f.customer_email || null,
-        customer_phone: f.customer_phone || null,
-        customer_address: f.customer_address || null,
-        customer_postal_code: f.customer_postal_code || null,
-        customer_city: f.customer_city || null,
-        customer_country: f.customer_country || null,
-        company_name: f.company_name || null,
-        company_kvk: f.company_kvk || null,
-        company_btw: f.company_btw || null,
-        company_address: f.company_address || null,
-        company_postal_code: f.company_postal_code || null,
-        company_city: f.company_city || null,
-        company_country: f.company_country || null,
-        company_email: f.company_email || null,
-        company_phone: f.company_phone || null,
-        company_logo_url: f.company_logo_url || null,
-        status: f.status,
-        issue_date: f.issue_date,
-        due_date: f.due_date || null,
-        payment_instructions: f.payment_instructions || null,
-        notes: f.notes || null,
-        items: (f.items as Item[]).map((it) => ({
-          product_name: it.product_name,
-          quantity: Number(it.quantity),
-          unit_price: Number(it.unit_price),
-          vat_rate: Number(it.vat_rate),
-        })),
-      };
-      const res = await saveFn({ data: payload as any });
-      toast.success(`Opgeslagen (${res.invoice_number})`);
-      onSaved();
-    } catch (e: any) {
-      toast.error(e.message ?? "Opslaan mislukt");
-    } finally { setSaving(false); }
+  function buildPayload() {
+    const cur = fRef.current;
+    return {
+      id: cur.isNew ? null : cur.id,
+      order_id: cur.order_id ?? null,
+      customer_name: cur.customer_name,
+      customer_email: cur.customer_email || null,
+      customer_phone: cur.customer_phone || null,
+      customer_address: cur.customer_address || null,
+      customer_postal_code: cur.customer_postal_code || null,
+      customer_city: cur.customer_city || null,
+      customer_country: cur.customer_country || null,
+      company_name: cur.company_name || null,
+      company_kvk: cur.company_kvk || null,
+      company_btw: cur.company_btw || null,
+      company_address: cur.company_address || null,
+      company_postal_code: cur.company_postal_code || null,
+      company_city: cur.company_city || null,
+      company_country: cur.company_country || null,
+      company_email: cur.company_email || null,
+      company_phone: cur.company_phone || null,
+      company_logo_url: cur.company_logo_url || null,
+      status: cur.status,
+      issue_date: cur.issue_date,
+      due_date: cur.due_date || null,
+      header_description: cur.header_description || null,
+      payment_instructions: cur.payment_instructions || null,
+      notes: cur.notes || null,
+      reverse_charge: !!cur.reverse_charge,
+      invoice_discount_type: cur.invoice_discount_type || "percent",
+      invoice_discount_value: Number(cur.invoice_discount_value || 0),
+      items: (cur.items as Item[]).map((it) => ({
+        product_id: it.product_id ?? null,
+        product_name: it.product_name,
+        description: it.description ?? null,
+        quantity: Number(it.quantity),
+        unit_price: Number(it.unit_price),
+        vat_rate: Number(it.vat_rate),
+        discount_percent: Number(it.discount_percent || 0),
+        discount_amount: Number(it.discount_amount || 0),
+      })),
+    };
   }
+
+  async function save({ silent = false }: { silent?: boolean } = {}) {
+    const cur = fRef.current;
+    if (!cur.customer_name?.trim()) { if (!silent) toast.error("Klantnaam is verplicht"); return; }
+    if (!cur.items?.length) { if (!silent) toast.error("Voeg minstens één regel toe"); return; }
+    if (cur.items.some((it: Item) => !it.product_name?.trim())) {
+      if (!silent) toast.error("Alle regels moeten een omschrijving hebben"); return;
+    }
+    silent ? setAutoSaving(true) : setSaving(true);
+    try {
+      const res = await saveFn({ data: buildPayload() as any });
+      dirtyRef.current = false;
+      setLastSaved(Date.now());
+      if (cur.isNew) {
+        setF((prev: any) => ({ ...prev, isNew: false, id: res.id, invoice_number: res.invoice_number }));
+      }
+      if (!silent) { toast.success(`Opgeslagen (${res.invoice_number})`); onSaved(); }
+    } catch (e: any) {
+      if (!silent) toast.error(e.message ?? "Opslaan mislukt");
+      else console.warn("Auto-save mislukt:", e?.message);
+    } finally {
+      silent ? setAutoSaving(false) : setSaving(false);
+    }
+  }
+
+  // Auto-save: alleen voor bestaande facturen, debounce 2s
+  useEffect(() => {
+    if (f.isNew) return;
+    if (!dirtyRef.current) return;
+    const t = setTimeout(() => { if (dirtyRef.current) save({ silent: true }); }, 2000);
+    return () => clearTimeout(t);
+  }, [f]);
 
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto">
+      <DialogContent className="max-w-6xl max-h-[94vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>
+          <DialogTitle className="flex items-center gap-3">
             {f.isNew ? "Nieuwe factuur" : `Factuur ${f.invoice_number} bewerken`}
+            {autoSaving && <span className="text-xs font-normal text-foreground/50 flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin" /> opslaan…</span>}
+            {!autoSaving && lastSaved && <span className="text-xs font-normal text-emerald-600 dark:text-emerald-400 flex items-center gap-1"><Save className="w-3 h-3" /> opgeslagen</span>}
           </DialogTitle>
         </DialogHeader>
 
@@ -520,49 +665,58 @@ function InvoiceEditor({
                   onChange={(e) => e.target.files?.[0] && uploadLogo(e.target.files[0])} />
               </label>
             </div>
-            <F label="Bedrijfsnaam"><Input value={f.company_name ?? ""} onChange={(e) => setF({ ...f, company_name: e.target.value })} /></F>
+            <F label="Bedrijfsnaam"><Input value={f.company_name ?? ""} onChange={(e) => { setF({ ...f, company_name: e.target.value }); dirtyRef.current = true; }} /></F>
             <div className="grid grid-cols-2 gap-2">
-              <F label="KvK"><Input value={f.company_kvk ?? ""} onChange={(e) => setF({ ...f, company_kvk: e.target.value })} /></F>
-              <F label="BTW"><Input value={f.company_btw ?? ""} onChange={(e) => setF({ ...f, company_btw: e.target.value })} /></F>
+              <F label="KvK"><Input value={f.company_kvk ?? ""} onChange={(e) => { setF({ ...f, company_kvk: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="BTW"><Input value={f.company_btw ?? ""} onChange={(e) => { setF({ ...f, company_btw: e.target.value }); dirtyRef.current = true; }} /></F>
             </div>
-            <F label="Adres"><Input value={f.company_address ?? ""} onChange={(e) => setF({ ...f, company_address: e.target.value })} /></F>
+            <F label="Adres"><Input value={f.company_address ?? ""} onChange={(e) => { setF({ ...f, company_address: e.target.value }); dirtyRef.current = true; }} /></F>
             <div className="grid grid-cols-3 gap-2">
-              <F label="Postcode"><Input value={f.company_postal_code ?? ""} onChange={(e) => setF({ ...f, company_postal_code: e.target.value })} /></F>
-              <F label="Plaats"><Input value={f.company_city ?? ""} onChange={(e) => setF({ ...f, company_city: e.target.value })} /></F>
-              <F label="Land"><Input value={f.company_country ?? ""} onChange={(e) => setF({ ...f, company_country: e.target.value })} /></F>
+              <F label="Postcode"><Input value={f.company_postal_code ?? ""} onChange={(e) => { setF({ ...f, company_postal_code: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Plaats"><Input value={f.company_city ?? ""} onChange={(e) => { setF({ ...f, company_city: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Land"><Input value={f.company_country ?? ""} onChange={(e) => { setF({ ...f, company_country: e.target.value }); dirtyRef.current = true; }} /></F>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <F label="E-mail"><Input value={f.company_email ?? ""} onChange={(e) => setF({ ...f, company_email: e.target.value })} /></F>
-              <F label="Telefoon"><Input value={f.company_phone ?? ""} onChange={(e) => setF({ ...f, company_phone: e.target.value })} /></F>
+              <F label="E-mail"><Input value={f.company_email ?? ""} onChange={(e) => { setF({ ...f, company_email: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Telefoon"><Input value={f.company_phone ?? ""} onChange={(e) => { setF({ ...f, company_phone: e.target.value }); dirtyRef.current = true; }} /></F>
             </div>
           </section>
 
           {/* Customer + Meta */}
           <section className="space-y-3">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-foreground/60">Klantgegevens</h3>
-            <F label="Klantnaam"><Input value={f.customer_name ?? ""} onChange={(e) => setF({ ...f, customer_name: e.target.value })} /></F>
+            <F label="Klantnaam"><Input value={f.customer_name ?? ""} onChange={(e) => { setF({ ...f, customer_name: e.target.value }); dirtyRef.current = true; }} /></F>
             <div className="grid grid-cols-2 gap-2">
-              <F label="E-mail"><Input type="email" value={f.customer_email ?? ""} onChange={(e) => setF({ ...f, customer_email: e.target.value })} /></F>
-              <F label="Telefoon"><Input value={f.customer_phone ?? ""} onChange={(e) => setF({ ...f, customer_phone: e.target.value })} /></F>
+              <F label="E-mail"><Input type="email" value={f.customer_email ?? ""} onChange={(e) => { setF({ ...f, customer_email: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Telefoon"><Input value={f.customer_phone ?? ""} onChange={(e) => { setF({ ...f, customer_phone: e.target.value }); dirtyRef.current = true; }} /></F>
             </div>
-            <F label="Adres"><Input value={f.customer_address ?? ""} onChange={(e) => setF({ ...f, customer_address: e.target.value })} /></F>
+            <F label="Adres"><Input value={f.customer_address ?? ""} onChange={(e) => { setF({ ...f, customer_address: e.target.value }); dirtyRef.current = true; }} /></F>
             <div className="grid grid-cols-3 gap-2">
-              <F label="Postcode"><Input value={f.customer_postal_code ?? ""} onChange={(e) => setF({ ...f, customer_postal_code: e.target.value })} /></F>
-              <F label="Plaats"><Input value={f.customer_city ?? ""} onChange={(e) => setF({ ...f, customer_city: e.target.value })} /></F>
-              <F label="Land"><Input value={f.customer_country ?? ""} onChange={(e) => setF({ ...f, customer_country: e.target.value })} /></F>
+              <F label="Postcode"><Input value={f.customer_postal_code ?? ""} onChange={(e) => { setF({ ...f, customer_postal_code: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Plaats"><Input value={f.customer_city ?? ""} onChange={(e) => { setF({ ...f, customer_city: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Land"><Input value={f.customer_country ?? ""} onChange={(e) => { setF({ ...f, customer_country: e.target.value }); dirtyRef.current = true; }} /></F>
             </div>
 
             <h3 className="text-sm font-semibold uppercase tracking-wide text-foreground/60 pt-2">Details</h3>
             <div className="grid grid-cols-3 gap-2">
-              <F label="Factuurdatum"><Input type="date" value={f.issue_date ?? ""} onChange={(e) => setF({ ...f, issue_date: e.target.value })} /></F>
-              <F label="Vervaldatum"><Input type="date" value={f.due_date ?? ""} onChange={(e) => setF({ ...f, due_date: e.target.value })} /></F>
+              <F label="Factuurdatum"><Input type="date" value={f.issue_date ?? ""} onChange={(e) => { setF({ ...f, issue_date: e.target.value }); dirtyRef.current = true; }} /></F>
+              <F label="Vervaldatum"><Input type="date" value={f.due_date ?? ""} onChange={(e) => { setF({ ...f, due_date: e.target.value }); dirtyRef.current = true; }} /></F>
               <F label="Status">
-                <Select value={f.status} onValueChange={(v) => setF({ ...f, status: v })}>
+                <Select value={f.status} onValueChange={(v) => { setF({ ...f, status: v }); dirtyRef.current = true; }}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>{STATUSES.map((s) => <SelectItem key={s.v} value={s.v}>{s.label}</SelectItem>)}</SelectContent>
                 </Select>
               </F>
             </div>
+            <F label="Korte omschrijving (optioneel, bovenaan factuur)">
+              <Input value={f.header_description ?? ""} onChange={(e) => { setF({ ...f, header_description: e.target.value }); dirtyRef.current = true; }}
+                placeholder="bijv. Reparatie & service week 24" />
+            </F>
+            <label className="flex items-center gap-2 pt-1 text-sm">
+              <Switch checked={!!f.reverse_charge}
+                onCheckedChange={(v) => { setF({ ...f, reverse_charge: v }); dirtyRef.current = true; }} />
+              <span>BTW verleggingsregeling toepassen (BTW 0%)</span>
+            </label>
           </section>
         </div>
 
@@ -572,67 +726,172 @@ function InvoiceEditor({
             <h3 className="text-sm font-semibold uppercase tracking-wide text-foreground/60">Regels</h3>
             <Button size="sm" variant="outline" onClick={addItem}><Plus className="w-3 h-3" /> Regel</Button>
           </div>
-          <div className="rounded-md border border-border overflow-hidden">
-            <table className="w-full text-sm">
+
+          {/* Desktop table */}
+          <div className="rounded-md border border-border overflow-x-auto hidden md:block">
+            <table className="w-full text-sm min-w-[900px]">
               <thead className="bg-muted/30 text-xs uppercase text-foreground/60">
                 <tr>
-                  <th className="text-left px-3 py-2">Omschrijving</th>
+                  <th className="text-left px-3 py-2">Product / Dienst</th>
                   <th className="text-right px-3 py-2 w-20">Aantal</th>
-                  <th className="text-right px-3 py-2 w-32">Prijs (excl)</th>
+                  <th className="text-right px-3 py-2 w-28">Prijs excl.</th>
+                  <th className="text-right px-3 py-2 w-20">Korting %</th>
+                  <th className="text-right px-3 py-2 w-24">Korting €</th>
                   <th className="text-right px-3 py-2 w-20">BTW %</th>
-                  <th className="text-right px-3 py-2 w-28">Totaal</th>
+                  <th className="text-right px-3 py-2 w-28">Regelbedrag</th>
                   <th className="w-10"></th>
                 </tr>
               </thead>
               <tbody>
                 {f.items?.map((it: Item, i: number) => {
-                  const net = Number(it.quantity || 0) * Number(it.unit_price || 0);
-                  const line = net * (1 + Number(it.vat_rate || 0) / 100);
+                  const { net } = lineNet(it);
+                  const lineGross = net * (1 + (Number(it.vat_rate) || 0) / 100);
                   return (
-                    <tr key={i} className="border-t border-border">
-                      <td className="px-2 py-1"><Input value={it.product_name} onChange={(e) => setItem(i, { product_name: e.target.value })} /></td>
-                      <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.quantity} onChange={(e) => setItem(i, { quantity: Number(e.target.value) })} className="text-right" /></td>
-                      <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.unit_price} onChange={(e) => setItem(i, { unit_price: Number(e.target.value) })} className="text-right" /></td>
-                      <td className="px-2 py-1"><Input type="number" step="0.5" min={0} max={100} value={it.vat_rate} onChange={(e) => setItem(i, { vat_rate: Number(e.target.value) })} className="text-right" /></td>
-                      <td className="px-3 py-2 text-right font-medium">{formatPrice(Math.round(line * 100) / 100)}</td>
-                      <td className="px-1"><Button size="icon" variant="ghost" onClick={() => removeItem(i)} className="text-destructive"><X className="w-4 h-4" /></Button></td>
-                    </tr>
+                    <Fragment key={i}>
+                      <tr className="border-t border-border align-top">
+                        <td className="px-2 py-1">
+                          <div className="flex gap-1 items-center">
+                            <Input value={it.product_name}
+                              onChange={(e) => setItem(i, { product_name: e.target.value })}
+                              placeholder="Productnaam of dienst" />
+                            <ProductPicker onPick={(p) => pickProduct(i, p)} />
+                          </div>
+                        </td>
+                        <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.quantity} onChange={(e) => setItem(i, { quantity: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.unit_price} onChange={(e) => setItem(i, { unit_price: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1"><Input type="number" step="1" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1">
+                          <Select value={String(it.vat_rate)} onValueChange={(v) => setItem(i, { vat_rate: Number(v) })}>
+                            <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                              {VAT_OPTIONS.map((r) => <SelectItem key={r} value={String(r)}>{r}%</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                        </td>
+                        <td className="px-3 py-2 text-right font-medium">{formatPrice(r2(lineGross))}</td>
+                        <td className="px-1"><Button size="icon" variant="ghost" onClick={() => removeItem(i)} className="text-destructive"><X className="w-4 h-4" /></Button></td>
+                      </tr>
+                      <tr className="bg-muted/10">
+                        <td colSpan={8} className="px-3 pb-2">
+                          <Input className="h-8 text-xs" value={it.description ?? ""}
+                            onChange={(e) => setItem(i, { description: e.target.value })}
+                            placeholder="Omschrijving (optioneel) — zichtbaar op factuur" />
+                        </td>
+                      </tr>
+                    </Fragment>
                   );
                 })}
               </tbody>
             </table>
           </div>
 
+          {/* Mobile cards */}
+          <div className="md:hidden space-y-3">
+            {f.items?.map((it: Item, i: number) => {
+              const { net } = lineNet(it);
+              const lineGross = net * (1 + (Number(it.vat_rate) || 0) / 100);
+              return (
+                <div key={i} className="rounded-md border border-border p-3 space-y-2 bg-card">
+                  <div className="flex gap-1 items-center">
+                    <Input value={it.product_name} onChange={(e) => setItem(i, { product_name: e.target.value })} placeholder="Product / dienst" />
+                    <ProductPicker onPick={(p) => pickProduct(i, p)} />
+                    <Button size="icon" variant="ghost" onClick={() => removeItem(i)} className="text-destructive h-9 w-9"><X className="w-4 h-4" /></Button>
+                  </div>
+                  <Input value={it.description ?? ""} onChange={(e) => setItem(i, { description: e.target.value })} placeholder="Omschrijving" className="text-xs" />
+                  <div className="grid grid-cols-3 gap-2">
+                    <F label="Aantal"><Input type="number" step="0.01" min={0} value={it.quantity} onChange={(e) => setItem(i, { quantity: Number(e.target.value) })} /></F>
+                    <F label="Prijs excl"><Input type="number" step="0.01" min={0} value={it.unit_price} onChange={(e) => setItem(i, { unit_price: Number(e.target.value) })} /></F>
+                    <F label="BTW">
+                      <Select value={String(it.vat_rate)} onValueChange={(v) => setItem(i, { vat_rate: Number(v) })}>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent>{VAT_OPTIONS.map((r) => <SelectItem key={r} value={String(r)}>{r}%</SelectItem>)}</SelectContent>
+                      </Select>
+                    </F>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <F label="Korting %"><Input type="number" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} /></F>
+                    <F label="Korting €"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} /></F>
+                    <F label="Regelbedrag">
+                      <div className="h-9 flex items-center justify-end px-3 rounded-md border border-border bg-muted/30 font-medium text-sm">
+                        {formatPrice(r2(lineGross))}
+                      </div>
+                    </F>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <F label="Betaalinstructies">
-                <Textarea rows={3} value={f.payment_instructions ?? ""} onChange={(e) => setF({ ...f, payment_instructions: e.target.value })} />
+                <Textarea rows={3} value={f.payment_instructions ?? ""} onChange={(e) => { setF({ ...f, payment_instructions: e.target.value }); dirtyRef.current = true; }} />
               </F>
-              <F label="Notities (intern)">
-                <Textarea rows={2} value={f.notes ?? ""} onChange={(e) => setF({ ...f, notes: e.target.value })} />
+              <F label="Notities (intern, niet zichtbaar op factuur)">
+                <Textarea rows={2} value={f.notes ?? ""} onChange={(e) => { setF({ ...f, notes: e.target.value }); dirtyRef.current = true; }} />
               </F>
             </div>
-            <div className="rounded-md border border-border bg-muted/20 p-4 text-sm space-y-1.5 self-start">
-              <div className="flex justify-between"><span className="text-foreground/60">Subtotaal (excl)</span><span>{formatPrice(totals.sub)}</span></div>
-              {vatGroups.map((g) => (
-                <div key={g.rate} className="flex justify-between text-foreground/70">
-                  <span>BTW {g.rate}% over {formatPrice(g.base)}</span><span>{formatPrice(g.vat)}</span>
-                </div>
-              ))}
-              <div className="flex justify-between border-t border-border pt-2 mt-2 font-semibold text-base">
-                <span>Totaal</span><span>{formatPrice(totals.total)}</span>
+
+            <div className="rounded-md border border-border bg-muted/20 p-4 text-sm space-y-2 self-start">
+              <div className="grid grid-cols-[1fr_auto_110px] gap-2 items-center">
+                <Label className="text-xs">Korting op factuur</Label>
+                <Select value={f.invoice_discount_type ?? "percent"}
+                  onValueChange={(v) => { setF({ ...f, invoice_discount_type: v }); dirtyRef.current = true; }}>
+                  <SelectTrigger className="h-8 w-20"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="percent">%</SelectItem>
+                    <SelectItem value="amount">€</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Input type="number" step="0.01" min={0} value={f.invoice_discount_value ?? 0}
+                  onChange={(e) => { setF({ ...f, invoice_discount_value: Number(e.target.value) }); dirtyRef.current = true; }}
+                  className="h-8 text-right" />
               </div>
-              <div className="text-[11px] text-foreground/50 pt-1">Berekeningen worden bij opslaan opnieuw server-side gevalideerd.</div>
+
+              <div className="border-t border-border pt-2 space-y-1.5">
+                <Row label="Subtotaal (excl. BTW)" value={formatPrice(totals.sub)} />
+                {(totals.lineDiscount > 0 || totals.invoiceDiscount > 0) && (
+                  <Row label="Totaal korting" value={`− ${formatPrice(totals.lineDiscount + totals.invoiceDiscount)}`} muted />
+                )}
+                {f.reverse_charge ? (
+                  <Row label="BTW verlegd" value="—" muted />
+                ) : (
+                  totals.groups.map((g) => (
+                    <Row key={g.rate} muted label={`BTW ${g.rate}% over ${formatPrice(g.base)}`} value={formatPrice(g.vat)} />
+                  ))
+                )}
+                <div className="flex justify-between border-t border-border pt-2 mt-1 font-semibold text-base">
+                  <span>Eindtotaal {f.reverse_charge ? "(excl. BTW)" : "(incl. BTW)"}</span>
+                  <span>{formatPrice(totals.total)}</span>
+                </div>
+                <div className="text-[11px] text-foreground/50 pt-1">Berekeningen worden bij opslaan server-side gevalideerd.</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>Annuleren</Button>
-          <Button onClick={save} disabled={saving}>{saving ? "Opslaan…" : "Opslaan"}</Button>
+        <DialogFooter className="gap-2">
+          <Button variant="outline" onClick={onClose}>Sluiten</Button>
+          {!f.isNew && f.id && (
+            <Button asChild variant="outline">
+              <Link to="/admin/facturen/$id/print" params={{ id: f.id }} target="_blank">
+                <Printer className="w-4 h-4" /> PDF / Print
+              </Link>
+            </Button>
+          )}
+          <Button onClick={() => save()} disabled={saving}>{saving ? "Opslaan…" : "Opslaan"}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function Row({ label, value, muted }: { label: string; value: string; muted?: boolean }) {
+  return (
+    <div className={`flex justify-between ${muted ? "text-foreground/60" : ""}`}>
+      <span>{label}</span><span>{value}</span>
+    </div>
   );
 }
 

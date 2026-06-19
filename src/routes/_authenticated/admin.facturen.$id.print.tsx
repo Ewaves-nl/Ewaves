@@ -9,6 +9,15 @@ export const Route = createFileRoute("/_authenticated/admin/facturen/$id/print")
   component: InvoicePrintPage,
 });
 
+const STATUS_LABEL: Record<string, string> = {
+  concept: "Concept",
+  verzonden: "Verzonden",
+  betaald: "Betaald",
+  gedeeltelijk_betaald: "Gedeeltelijk betaald",
+  vervallen: "Vervallen",
+  geannuleerd: "Geannuleerd",
+};
+
 function InvoicePrintPage() {
   const { id } = Route.useParams();
   const navigate = useNavigate();
@@ -29,18 +38,24 @@ function InvoicePrintPage() {
   const subtotal = Number(inv.subtotal);
   const vatTotal = Number(inv.vat_total);
   const total = Number(inv.total);
+  const discountTotal = Number(inv.discount_total || 0);
+  const reverseCharge = !!inv.reverse_charge;
 
-  // VAT groups
+  // VAT groups from final line amounts (after all discounts)
   const groups = new Map<number, { base: number; vat: number }>();
   for (const it of items) {
     const rate = Number(it.vat_rate);
-    const net = Number(it.quantity) * Number(it.unit_price);
+    const lineGross = Number(it.line_total); // incl vat
+    const lineVat = reverseCharge ? 0 : lineGross - lineGross / (1 + rate / 100);
+    const lineNet = lineGross - lineVat;
     const entry = groups.get(rate) ?? { base: 0, vat: 0 };
-    entry.base += net;
-    entry.vat += net * (rate / 100);
+    entry.base += lineNet; entry.vat += lineVat;
     groups.set(rate, entry);
   }
   const vatRows = Array.from(groups.entries()).sort((a, b) => a[0] - b[0]);
+
+  const hasAnyLineDiscount = items.some((it) =>
+    Number(it.discount_percent || 0) > 0 || Number(it.discount_amount || 0) > 0);
 
   return (
     <div className="min-h-screen bg-muted/20 print:bg-white invoice-print-root">
@@ -93,7 +108,7 @@ function InvoicePrintPage() {
                 <div className="text-sm text-neutral-700 mt-3 space-y-0.5">
                   <div><span className="text-neutral-500">Datum:</span> {formatDate(inv.issue_date)}</div>
                   {inv.due_date && <div><span className="text-neutral-500">Vervalt:</span> {formatDate(inv.due_date)}</div>}
-                  <div><span className="text-neutral-500">Status:</span> <span className="capitalize font-medium">{inv.status}</span></div>
+                  <div><span className="text-neutral-500">Status:</span> <span className="font-medium">{STATUS_LABEL[inv.status] ?? inv.status}</span></div>
                 </div>
               </div>
             </div>
@@ -112,27 +127,43 @@ function InvoicePrintPage() {
               </div>
             </div>
 
+            {inv.header_description && (
+              <div className="mb-6 text-sm text-neutral-700">{inv.header_description}</div>
+            )}
+
             {/* Items */}
             <table className="w-full text-sm mb-8">
               <thead>
-                <tr className="border-b-2 border-neutral-900">
-                  <th className="text-left py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500">Omschrijving</th>
-                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-16">Aantal</th>
-                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-28">Prijs</th>
-                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-16">BTW</th>
-                  <th className="text-right py-2 text-[10px] uppercase tracking-[0.2em] text-neutral-500 w-28">Totaal</th>
+                <tr className="border-b-2 border-neutral-900 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+                  <th className="text-left py-2">Omschrijving</th>
+                  <th className="text-right py-2 w-14">Aantal</th>
+                  <th className="text-right py-2 w-24">Prijs</th>
+                  {hasAnyLineDiscount && <th className="text-right py-2 w-20">Korting</th>}
+                  <th className="text-right py-2 w-14">BTW</th>
+                  <th className="text-right py-2 w-28">Eindbedrag</th>
                 </tr>
               </thead>
               <tbody>
-                {items.map((it, i) => (
-                  <tr key={i} className="border-b border-neutral-200">
-                    <td className="py-3">{it.product_name}</td>
-                    <td className="py-3 text-right">{Number(it.quantity)}</td>
-                    <td className="py-3 text-right">{formatPrice(Number(it.unit_price))}</td>
-                    <td className="py-3 text-right">{Number(it.vat_rate)}%</td>
-                    <td className="py-3 text-right">{formatPrice(Number(it.line_total))}</td>
-                  </tr>
-                ))}
+                {items.map((it, i) => {
+                  const pct = Number(it.discount_percent || 0);
+                  const amt = Number(it.discount_amount || 0);
+                  const discLabel = pct > 0 && amt > 0
+                    ? `${pct}% + €${amt.toFixed(2)}`
+                    : pct > 0 ? `${pct}%` : amt > 0 ? `€${amt.toFixed(2)}` : "—";
+                  return (
+                    <tr key={i} className="border-b border-neutral-200 align-top">
+                      <td className="py-3 pr-2">
+                        <div>{it.product_name}</div>
+                        {it.description && <div className="text-xs text-neutral-500 mt-0.5 whitespace-pre-line">{it.description}</div>}
+                      </td>
+                      <td className="py-3 text-right">{Number(it.quantity)}</td>
+                      <td className="py-3 text-right">{formatPrice(Number(it.unit_price))}</td>
+                      {hasAnyLineDiscount && <td className="py-3 text-right text-neutral-600">{discLabel}</td>}
+                      <td className="py-3 text-right">{reverseCharge ? "—" : `${Number(it.vat_rate)}%`}</td>
+                      <td className="py-3 text-right font-medium">{formatPrice(Number(it.line_total))}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
 
@@ -143,17 +174,23 @@ function InvoicePrintPage() {
                   <span className="text-neutral-600">Subtotaal (excl. BTW)</span>
                   <span>{formatPrice(subtotal)}</span>
                 </div>
-                {vatRows.map(([rate, v]) => (
-                  <div key={rate} className="flex justify-between py-1 text-neutral-600">
-                    <span>BTW {rate}%</span>
-                    <span>{formatPrice(Math.round(v.vat * 100) / 100)}</span>
+                {discountTotal > 0 && (
+                  <div className="flex justify-between py-1 text-neutral-600">
+                    <span>Totale korting</span>
+                    <span>− {formatPrice(discountTotal)}</span>
                   </div>
-                ))}
-                {vatRows.length > 1 && (
-                  <div className="flex justify-between py-1">
-                    <span className="text-neutral-600">BTW totaal</span>
-                    <span>{formatPrice(vatTotal)}</span>
+                )}
+                {reverseCharge ? (
+                  <div className="flex justify-between py-1 text-neutral-600">
+                    <span>BTW verlegd</span><span>—</span>
                   </div>
+                ) : (
+                  vatRows.map(([rate, v]) => (
+                    <div key={rate} className="flex justify-between py-1 text-neutral-600">
+                      <span>BTW {rate}%</span>
+                      <span>{formatPrice(Math.round(v.vat * 100) / 100)}</span>
+                    </div>
+                  ))
                 )}
                 <div className="flex justify-between py-3 border-t-2 border-neutral-900 mt-2 font-semibold text-base">
                   <span>Te betalen</span>
@@ -161,6 +198,12 @@ function InvoicePrintPage() {
                 </div>
               </div>
             </div>
+
+            {reverseCharge && (
+              <div className="mt-6 text-xs text-neutral-600 italic">
+                BTW verlegd — de afnemer is verantwoordelijk voor afdracht van BTW conform artikel 12 lid 5 Wet OB 1968.
+              </div>
+            )}
 
             {inv.payment_instructions && (
               <div className="mt-10 pt-6 border-t border-neutral-200">
