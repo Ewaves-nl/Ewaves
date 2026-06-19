@@ -882,10 +882,8 @@ function InvoiceEditor({
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={onClose}>Sluiten</Button>
           {!f.isNew && f.id && (
-            <Button asChild variant="outline">
-              <Link to="/admin/facturen/$id/print" params={{ id: f.id }} target="_blank">
-                <Printer className="w-4 h-4" /> PDF / Print
-              </Link>
+            <Button variant="outline" onClick={() => window.open(`/admin/facturen/${f.id}/print`, "_blank")}>
+              <Printer className="w-4 h-4" /> PDF / Print
             </Button>
           )}
           <Button onClick={() => save()} disabled={saving}>{saving ? "Opslaan…" : "Opslaan"}</Button>
