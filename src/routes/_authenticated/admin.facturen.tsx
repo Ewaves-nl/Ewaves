@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
@@ -74,6 +74,7 @@ function lineNet(it: Item) {
 
 function InvoicesAdmin() {
   const content = useSiteContent();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<any | null>(null);
@@ -88,6 +89,10 @@ function InvoicesAdmin() {
   const fnDelete = useServerFn(deleteInvoice);
   const fnDup = useServerFn(duplicateInvoice);
   const fnFromOrder = useServerFn(createInvoiceFromOrder);
+
+  if (/^\/admin\/facturen\/[^/]+\/print$/.test(pathname)) {
+    return <Outlet />;
+  }
 
   async function load() {
     setLoading(true);
