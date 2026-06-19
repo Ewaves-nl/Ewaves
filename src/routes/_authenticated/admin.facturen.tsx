@@ -766,8 +766,30 @@ function InvoiceEditor({
                         </td>
                         <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.quantity} onChange={(e) => setItem(i, { quantity: Number(e.target.value) })} className="text-right" /></td>
                         <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.unit_price} onChange={(e) => setItem(i, { unit_price: Number(e.target.value) })} className="text-right" /></td>
-                        <td className="px-2 py-1"><Input type="number" step="1" min={0} max={100} value={it.discount_percent ?? 0} onChange={(e) => setItem(i, { discount_percent: Number(e.target.value) })} className="text-right" /></td>
-                        <td className="px-2 py-1"><Input type="number" step="0.01" min={0} value={it.discount_amount ?? 0} onChange={(e) => setItem(i, { discount_amount: Number(e.target.value) })} className="text-right" /></td>
+                        <td className="px-2 py-1">
+                          <div className="flex gap-1">
+                            <Input type="number" step="0.01" min={0}
+                              value={(Number(it.discount_amount) || 0) > 0 ? (it.discount_amount ?? 0) : (it.discount_percent ?? 0)}
+                              onChange={(e) => {
+                                const v = Number(e.target.value);
+                                const isAmt = (Number(it.discount_amount) || 0) > 0;
+                                setItem(i, isAmt ? { discount_amount: v, discount_percent: 0 } : { discount_percent: v, discount_amount: 0 });
+                              }}
+                              className="text-right" />
+                            <Select
+                              value={(Number(it.discount_amount) || 0) > 0 ? "amount" : "percent"}
+                              onValueChange={(v) => {
+                                if (v === "amount") setItem(i, { discount_amount: Number(it.discount_percent) || 0, discount_percent: 0 });
+                                else setItem(i, { discount_percent: Number(it.discount_amount) || 0, discount_amount: 0 });
+                              }}>
+                              <SelectTrigger className="h-9 w-14 px-2"><SelectValue /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="percent">%</SelectItem>
+                                <SelectItem value="amount">€</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </td>
                         <td className="px-2 py-1">
                           <Select value={String(it.vat_rate)} onValueChange={(v) => setItem(i, { vat_rate: Number(v) })}>
                             <SelectTrigger className="h-9"><SelectValue /></SelectTrigger>
