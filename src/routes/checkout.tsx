@@ -339,9 +339,9 @@ function Checkout() {
               {detailed.map((i) => (
                 <li key={i.slug} className="flex justify-between gap-3">
                   <span className="text-foreground/70 truncate">
-                    {i.qty}× {i.product.name}
+                    {i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}
                   </span>
-                  <span className="font-semibold shrink-0">{formatPrice(i.product.price * i.qty)}</span>
+                  <span className="font-semibold shrink-0">{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
                 </li>
               ))}
             </ul>
