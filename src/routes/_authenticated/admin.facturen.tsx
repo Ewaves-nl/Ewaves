@@ -574,11 +574,9 @@ function InvoiceEditor({
     const url = await uploadToBucket(file, "product-images");
     setUploadingLogo(false);
     if (url) {
-      setF((prev: any) => {
-        const next = { ...prev, company_logo_url: url };
-        fRef.current = next;
-        return next;
-      });
+      const next = { ...fRef.current, company_logo_url: url };
+      fRef.current = next;
+      setF(next);
       dirtyRef.current = true;
       if (!fRef.current.isNew) void save({ silent: true });
     }
