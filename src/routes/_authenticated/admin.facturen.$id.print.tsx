@@ -226,11 +226,30 @@ function InvoicePrintPage() {
       <style>{`
         @media print {
           @page { size: A4; margin: 0; }
-          body { background: white !important; }
+          html, body { background: white !important; height: auto !important; }
           aside, nav { display: none !important; }
-          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: visible; }
+          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: hidden; }
+          .invoice-print-root .invoice-sheet { box-shadow: none !important; border-radius: 0 !important; }
+          .invoice-print-root .invoice-body {
+            padding: 10mm 12mm !important;
+            font-size: 11px !important;
+            line-height: 1.35 !important;
+          }
+          .invoice-print-root .invoice-body table { font-size: 10.5px !important; }
+          .invoice-print-root .invoice-body table td,
+          .invoice-print-root .invoice-body table th { padding-top: 4px !important; padding-bottom: 4px !important; }
+          .invoice-print-root .mb-10 { margin-bottom: 6mm !important; }
+          .invoice-print-root .mb-8 { margin-bottom: 4mm !important; }
+          .invoice-print-root .mb-6 { margin-bottom: 3mm !important; }
+          .invoice-print-root .mt-10 { margin-top: 4mm !important; }
+          .invoice-print-root .pt-6 { padding-top: 3mm !important; }
+          .invoice-print-root .pay-block,
+          .invoice-print-root .footer-block,
+          .invoice-print-root .totals-block { page-break-inside: avoid; break-inside: avoid; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
       `}</style>
+
     </div>
   );
 }
