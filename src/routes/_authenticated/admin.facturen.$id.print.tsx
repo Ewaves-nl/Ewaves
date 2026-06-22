@@ -111,8 +111,8 @@ function InvoicePrintPage() {
                 <div className="text-sm text-neutral-700 mt-3 space-y-0.5">
                   <div><span className="text-neutral-500">Datum:</span> {formatDate(inv.issue_date)}</div>
                   {inv.due_date && <div><span className="text-neutral-500">Vervalt:</span> {formatDate(inv.due_date)}</div>}
-                  <div><span className="text-neutral-500">Status:</span> <span className="font-medium">{STATUS_LABEL[inv.status] ?? inv.status}</span></div>
                 </div>
+
               </div>
             </div>
 
