@@ -72,9 +72,10 @@ function InvoicePrintPage() {
           </Button>
         </div>
 
-        <div className="bg-white text-black shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
+        <div className="invoice-sheet bg-white text-black shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
           <div className="h-2 bg-gradient-to-r from-[#FF6B00] to-[#FF9B3D]" />
-          <div className="p-10 print:p-12">
+          <div className="invoice-body p-10 print:p-12">
+
             {/* Header */}
             <div className="flex justify-between items-start mb-10 gap-6">
               <div className="flex items-start gap-4">
@@ -111,8 +112,8 @@ function InvoicePrintPage() {
                 <div className="text-sm text-neutral-700 mt-3 space-y-0.5">
                   <div><span className="text-neutral-500">Datum:</span> {formatDate(inv.issue_date)}</div>
                   {inv.due_date && <div><span className="text-neutral-500">Vervalt:</span> {formatDate(inv.due_date)}</div>}
-                  <div><span className="text-neutral-500">Status:</span> <span className="font-medium">{STATUS_LABEL[inv.status] ?? inv.status}</span></div>
                 </div>
+
               </div>
             </div>
 
@@ -171,7 +172,7 @@ function InvoicePrintPage() {
             </table>
 
             {/* Totals */}
-            <div className="flex justify-end">
+            <div className="flex justify-end totals-block">
               <div className="w-80 text-sm">
                 <div className="flex justify-between py-1">
                   <span className="text-neutral-600">Subtotaal (excl. BTW)</span>
@@ -209,16 +210,17 @@ function InvoicePrintPage() {
             )}
 
             {inv.payment_instructions && (
-              <div className="mt-10 pt-6 border-t border-neutral-200">
+              <div className="mt-10 pt-6 border-t border-neutral-200 pay-block">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Betaalinstructies</div>
                 <div className="text-sm text-neutral-700 whitespace-pre-line">{inv.payment_instructions}</div>
               </div>
             )}
 
-            <div className="mt-10 pt-6 border-t border-neutral-200 text-xs text-neutral-500 flex justify-between">
+            <div className="mt-10 pt-6 border-t border-neutral-200 text-xs text-neutral-500 flex justify-between footer-block">
               <div>Bedankt voor uw vertrouwen.</div>
               <div>{inv.company_email} · {inv.company_phone}</div>
             </div>
+
           </div>
         </div>
       </div>
@@ -226,11 +228,30 @@ function InvoicePrintPage() {
       <style>{`
         @media print {
           @page { size: A4; margin: 0; }
-          body { background: white !important; }
+          html, body { background: white !important; height: auto !important; }
           aside, nav { display: none !important; }
-          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: visible; }
+          .invoice-print-root { position: fixed; inset: 0; width: 100%; z-index: 9999; background: white; overflow: hidden; }
+          .invoice-print-root .invoice-sheet { box-shadow: none !important; border-radius: 0 !important; }
+          .invoice-print-root .invoice-body {
+            padding: 10mm 12mm !important;
+            font-size: 11px !important;
+            line-height: 1.35 !important;
+          }
+          .invoice-print-root .invoice-body table { font-size: 10.5px !important; }
+          .invoice-print-root .invoice-body table td,
+          .invoice-print-root .invoice-body table th { padding-top: 4px !important; padding-bottom: 4px !important; }
+          .invoice-print-root .mb-10 { margin-bottom: 6mm !important; }
+          .invoice-print-root .mb-8 { margin-bottom: 4mm !important; }
+          .invoice-print-root .mb-6 { margin-bottom: 3mm !important; }
+          .invoice-print-root .mt-10 { margin-top: 4mm !important; }
+          .invoice-print-root .pt-6 { padding-top: 3mm !important; }
+          .invoice-print-root .pay-block,
+          .invoice-print-root .footer-block,
+          .invoice-print-root .totals-block { page-break-inside: avoid; break-inside: avoid; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
       `}</style>
+
     </div>
   );
 }
