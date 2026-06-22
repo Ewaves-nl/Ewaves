@@ -172,7 +172,7 @@ function InvoicePrintPage() {
             </table>
 
             {/* Totals */}
-            <div className="flex justify-end">
+            <div className="flex justify-end totals-block">
               <div className="w-80 text-sm">
                 <div className="flex justify-between py-1">
                   <span className="text-neutral-600">Subtotaal (excl. BTW)</span>
@@ -210,16 +210,17 @@ function InvoicePrintPage() {
             )}
 
             {inv.payment_instructions && (
-              <div className="mt-10 pt-6 border-t border-neutral-200">
+              <div className="mt-10 pt-6 border-t border-neutral-200 pay-block">
                 <div className="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-2">Betaalinstructies</div>
                 <div className="text-sm text-neutral-700 whitespace-pre-line">{inv.payment_instructions}</div>
               </div>
             )}
 
-            <div className="mt-10 pt-6 border-t border-neutral-200 text-xs text-neutral-500 flex justify-between">
+            <div className="mt-10 pt-6 border-t border-neutral-200 text-xs text-neutral-500 flex justify-between footer-block">
               <div>Bedankt voor uw vertrouwen.</div>
               <div>{inv.company_email} · {inv.company_phone}</div>
             </div>
+
           </div>
         </div>
       </div>
