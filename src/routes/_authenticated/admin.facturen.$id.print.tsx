@@ -72,9 +72,10 @@ function InvoicePrintPage() {
           </Button>
         </div>
 
-        <div className="bg-white text-black shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
+        <div className="invoice-sheet bg-white text-black shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
           <div className="h-2 bg-gradient-to-r from-[#FF6B00] to-[#FF9B3D]" />
-          <div className="p-10 print:p-12">
+          <div className="invoice-body p-10 print:p-12">
+
             {/* Header */}
             <div className="flex justify-between items-start mb-10 gap-6">
               <div className="flex items-start gap-4">
