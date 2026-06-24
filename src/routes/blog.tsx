@@ -76,7 +76,7 @@ function Blog() {
                 className="group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col"
               >
                 {p.cover_image ? (
-                  <img src={p.cover_image} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+                  <SignedImg src={p.cover_image} alt={p.title} className="aspect-[16/10] w-full object-cover" />
                 ) : (
                   <Placeholder aspect="aspect-[16/10]" label="Artikel" alt="Artikel" />
                 )}
