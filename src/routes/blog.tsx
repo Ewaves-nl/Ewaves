@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { Placeholder } from "@/components/site/Placeholder";
+import { SignedImg } from "@/components/SignedImg";
 
 import { supabase } from "@/integrations/supabase/client";
 
