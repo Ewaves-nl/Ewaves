@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
+import { SignedImg } from "@/components/SignedImg";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -96,7 +97,7 @@ function BlogPost() {
           </p>
         )}
         {post.cover_image && (
-          <img src={post.cover_image} alt={post.title} className="mt-8 w-full rounded-2xl object-cover aspect-[16/9]" />
+          <SignedImg src={post.cover_image} alt={post.title} className="mt-8 w-full rounded-2xl object-cover aspect-[16/9]" />
         )}
         {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
         <div
