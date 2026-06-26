@@ -75,7 +75,7 @@ export const placeOrder = createServerFn({ method: "POST" })
       price: number;
       options: unknown;
     }> = [];
-    const PLATE_FEE = 109;
+    const PLATE_FEE = 149.99;
     let subtotal = 0;
     for (const item of data.items) {
       const p = productMap.get(item.slug);
