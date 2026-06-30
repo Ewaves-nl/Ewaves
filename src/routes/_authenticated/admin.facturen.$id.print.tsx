@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { formatPrice } from "@/lib/products";
 import { useSignedSrc } from "@/lib/signed-image";
 import ewavesLogoAsset from "@/assets/ewaves-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
@@ -19,6 +18,64 @@ const STATUS_LABEL: Record<string, string> = {
   vervallen: "Vervallen",
   geannuleerd: "Geannuleerd",
 };
+
+const r2 = (n: number) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+
+function invoiceMoney(n: number) {
+  return new Intl.NumberFormat("nl-NL", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Number.isFinite(n) ? n : 0);
+}
+
+function computePrintInvoice(items: any[], opts: {
+  reverseCharge: boolean;
+  invoiceDiscountType: "percent" | "amount";
+  invoiceDiscountValue: number;
+}) {
+  const stage1 = items.map((it, idx) => {
+    const quantity = Number(it.quantity || 0);
+    const unitPrice = Number(it.unit_price || 0);
+    const gross = quantity * unitPrice;
+    const afterPct = gross * (1 - Number(it.discount_percent || 0) / 100);
+    const net = Math.max(0, afterPct - Number(it.discount_amount || 0));
+    return { ...it, idx, gross, net, lineDiscount: gross - net };
+  });
+
+  const stage1NetSum = stage1.reduce((sum, it) => sum + it.net, 0);
+  let invoiceDiscount = 0;
+  if (opts.invoiceDiscountValue > 0 && stage1NetSum > 0) {
+    invoiceDiscount = opts.invoiceDiscountType === "percent"
+      ? stage1NetSum * (opts.invoiceDiscountValue / 100)
+      : Math.min(stage1NetSum, opts.invoiceDiscountValue);
+  }
+
+  const factor = stage1NetSum > 0 ? (stage1NetSum - invoiceDiscount) / stage1NetSum : 1;
+  let subtotal = 0;
+  let vatTotal = 0;
+  let discountTotal = 0;
+
+  const computedItems = stage1.map((it) => {
+    const finalNet = r2(it.net * factor);
+    const lineVat = opts.reverseCharge ? 0 : r2(finalNet * (Number(it.vat_rate || 0) / 100));
+    const lineDiscountTotal = r2(it.lineDiscount + (it.net * (1 - factor)));
+    const computedLineTotal = r2(finalNet + lineVat);
+    subtotal += finalNet;
+    vatTotal += lineVat;
+    discountTotal += lineDiscountTotal;
+    return { ...it, computedLineNet: finalNet, computedLineTotal };
+  });
+
+  return {
+    items: computedItems,
+    subtotal: r2(subtotal),
+    vatTotal: r2(vatTotal),
+    discountTotal: r2(discountTotal),
+    total: r2(subtotal + vatTotal),
+  };
+}
 
 function InvoicePrintPage() {
   const { id } = Route.useParams();
@@ -38,17 +95,22 @@ function InvoicePrintPage() {
 
   if (!inv) return <div className="p-10 text-foreground/60">Factuur laden…</div>;
 
-  const subtotal = Number(inv.subtotal);
-  const vatTotal = Number(inv.vat_total);
-  const total = Number(inv.total);
-  const discountTotal = Number(inv.discount_total || 0);
   const reverseCharge = !!inv.reverse_charge;
+  const calc = computePrintInvoice(items, {
+    reverseCharge,
+    invoiceDiscountType: inv.invoice_discount_type === "amount" ? "amount" : "percent",
+    invoiceDiscountValue: Number(inv.invoice_discount_value || 0),
+  });
+  const subtotal = calc.subtotal;
+  const vatTotal = calc.vatTotal;
+  const total = calc.total;
+  const discountTotal = calc.discountTotal;
 
   // VAT groups from final line amounts (after all discounts)
   const groups = new Map<number, { base: number; vat: number }>();
-  for (const it of items) {
+  for (const it of calc.items) {
     const rate = Number(it.vat_rate);
-    const lineGross = Number(it.line_total); // incl vat
+    const lineGross = Number(it.computedLineTotal); // incl vat
     const lineVat = reverseCharge ? 0 : lineGross - lineGross / (1 + rate / 100);
     const lineNet = lineGross - lineVat;
     const entry = groups.get(rate) ?? { base: 0, vat: 0 };
@@ -148,7 +210,7 @@ function InvoicePrintPage() {
                 </tr>
               </thead>
               <tbody>
-                {items.map((it, i) => {
+                {calc.items.map((it, i) => {
                   const pct = Number(it.discount_percent || 0);
                   const amt = Number(it.discount_amount || 0);
                   const discLabel = pct > 0 && amt > 0
@@ -161,10 +223,10 @@ function InvoicePrintPage() {
                         {it.description && <div className="text-xs text-neutral-500 mt-0.5 whitespace-pre-line">{it.description}</div>}
                       </td>
                       <td className="py-3 text-right">{Number(it.quantity)}</td>
-                      <td className="py-3 text-right">{formatPrice(Number(it.unit_price))}</td>
+                      <td className="py-3 text-right">{invoiceMoney(Number(it.unit_price))}</td>
                       {hasAnyLineDiscount && <td className="py-3 text-right text-neutral-600">{discLabel}</td>}
                       <td className="py-3 text-right">{reverseCharge ? "—" : `${Number(it.vat_rate)}%`}</td>
-                      <td className="py-3 text-right font-medium">{formatPrice(Number(it.line_total))}</td>
+                      <td className="py-3 text-right font-medium">{invoiceMoney(Number(it.computedLineTotal))}</td>
                     </tr>
                   );
                 })}
@@ -176,12 +238,12 @@ function InvoicePrintPage() {
               <div className="w-80 text-sm">
                 <div className="flex justify-between py-1">
                   <span className="text-neutral-600">Subtotaal (excl. BTW)</span>
-                  <span>{formatPrice(subtotal)}</span>
+                  <span>{invoiceMoney(subtotal)}</span>
                 </div>
                 {discountTotal > 0 && (
                   <div className="flex justify-between py-1 text-neutral-600">
                     <span>Totale korting</span>
-                    <span>− {formatPrice(discountTotal)}</span>
+                    <span>− {invoiceMoney(discountTotal)}</span>
                   </div>
                 )}
                 {reverseCharge ? (
@@ -192,13 +254,13 @@ function InvoicePrintPage() {
                   vatRows.map(([rate, v]) => (
                     <div key={rate} className="flex justify-between py-1 text-neutral-600">
                       <span>BTW {rate}%</span>
-                      <span>{formatPrice(Math.round(v.vat * 100) / 100)}</span>
+                      <span>{invoiceMoney(r2(v.vat))}</span>
                     </div>
                   ))
                 )}
                 <div className="flex justify-between py-3 border-t-2 border-neutral-900 mt-2 font-semibold text-base">
                   <span>Te betalen</span>
-                  <span>{formatPrice(total)}</span>
+                  <span>{invoiceMoney(total)}</span>
                 </div>
               </div>
             </div>
