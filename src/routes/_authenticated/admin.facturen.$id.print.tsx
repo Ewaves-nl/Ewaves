@@ -203,10 +203,10 @@ function InvoicePrintPage() {
                 <tr className="border-b-2 border-neutral-900 text-[10px] uppercase tracking-[0.2em] text-neutral-500">
                   <th className="text-left py-2">Omschrijving</th>
                   <th className="text-right py-2 w-14">Aantal</th>
-                  <th className="text-right py-2 w-24">Prijs</th>
+                  <th className="text-right py-2 w-24 whitespace-nowrap">Prijs</th>
                   {hasAnyLineDiscount && <th className="text-right py-2 w-20">Korting</th>}
                   <th className="text-right py-2 w-14">BTW</th>
-                  <th className="text-right py-2 w-28">Eindbedrag</th>
+                  <th className="text-right py-2 w-32 whitespace-nowrap">Eindbedrag</th>
                 </tr>
               </thead>
               <tbody>
@@ -223,10 +223,10 @@ function InvoicePrintPage() {
                         {it.description && <div className="text-xs text-neutral-500 mt-0.5 whitespace-pre-line">{it.description}</div>}
                       </td>
                       <td className="py-3 text-right">{Number(it.quantity)}</td>
-                      <td className="py-3 text-right">{invoiceMoney(Number(it.unit_price))}</td>
+                      <td className="py-3 text-right whitespace-nowrap">{invoiceMoney(Number(it.unit_price))}</td>
                       {hasAnyLineDiscount && <td className="py-3 text-right text-neutral-600">{discLabel}</td>}
                       <td className="py-3 text-right">{reverseCharge ? "—" : `${Number(it.vat_rate)}%`}</td>
-                      <td className="py-3 text-right font-medium">{invoiceMoney(Number(it.computedLineTotal))}</td>
+                      <td className="py-3 text-right font-medium whitespace-nowrap tabular-nums">{invoiceMoney(Number(it.computedLineTotal))}</td>
                     </tr>
                   );
                 })}
