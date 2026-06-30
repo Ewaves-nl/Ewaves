@@ -655,11 +655,15 @@ function InvoiceEditor({
 
   async function printInvoice() {
     setPrinting(true);
+    const printWindow = window.open("about:blank", "_blank");
     const res = await save({ silent: true });
     setPrinting(false);
     const id = res?.id ?? fRef.current.id;
-    if (id) window.open(`/admin/facturen/${id}/print`, "_blank");
-    else toast.error("Sla de factuur eerst op voordat je print");
+    if (id && printWindow) printWindow.location.href = `/admin/facturen/${id}/print`;
+    else {
+      printWindow?.close();
+      toast.error("Sla de factuur eerst op voordat je print");
+    }
   }
 
   // Auto-save: alleen voor bestaande facturen, debounce 2s
