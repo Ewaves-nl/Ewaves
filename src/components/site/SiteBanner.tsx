@@ -5,8 +5,10 @@ export function SiteBanner() {
   const [settings, setSettings] = useState<any>(null);
 
   useEffect(() => {
-    supabase.from("site_settings").select("*").eq("id", 1).maybeSingle()
-      .then(({ data }) => setSettings(data));
+    supabase.rpc("get_public_site_settings").then(({ data }) => {
+      const row = Array.isArray(data) ? data[0] : data;
+      setSettings(row ?? null);
+    });
   }, []);
 
   if (!settings?.banner_enabled || !settings?.banner_text) return null;
