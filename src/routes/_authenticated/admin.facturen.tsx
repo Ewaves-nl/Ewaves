@@ -658,11 +658,10 @@ function InvoiceEditor({
     const printWindow = window.open("about:blank", "_blank");
     const res = await save({ silent: true });
     setPrinting(false);
-    const id = res?.id ?? fRef.current.id;
-    if (id && printWindow) printWindow.location.href = `/admin/facturen/${id}/print`;
+    if (res?.id && printWindow) printWindow.location.href = `/admin/facturen/${res.id}/print`;
     else {
       printWindow?.close();
-      toast.error("Sla de factuur eerst op voordat je print");
+      toast.error("Factuur opslaan is mislukt, print niet geopend");
     }
   }
 
