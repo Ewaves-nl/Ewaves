@@ -179,8 +179,9 @@ let _cache: SiteContent | null = null;
 let _listeners = new Set<(c: SiteContent) => void>();
 
 async function fetchContent(): Promise<SiteContent> {
-  const { data } = await supabase.from("site_settings").select("content").eq("id", 1).maybeSingle();
-  const merged = deepMerge(DEFAULT_CONTENT, (data as any)?.content ?? {});
+  const { data } = await supabase.rpc("get_public_site_settings");
+  const row = Array.isArray(data) ? data[0] : data;
+  const merged = deepMerge(DEFAULT_CONTENT, (row as any)?.content ?? {});
   _cache = merged;
   _listeners.forEach((l) => l(merged));
   return merged;

@@ -769,6 +769,17 @@ export type Database = {
     }
     Functions: {
       generate_invoice_number: { Args: never; Returns: string }
+      get_public_site_settings: {
+        Args: never
+        Returns: {
+          banner_code: string
+          banner_enabled: boolean
+          banner_link: string
+          banner_text: string
+          content: Json
+          id: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
