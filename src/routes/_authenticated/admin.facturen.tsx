@@ -485,6 +485,7 @@ function InvoiceEditor({
 }) {
   const [f, setF] = useState<any>(initial);
   const [saving, setSaving] = useState(false);
+  const [printing, setPrinting] = useState(false);
   const [autoSaving, setAutoSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<number | null>(null);
   const [uploadingLogo, setUploadingLogo] = useState(false);
@@ -628,10 +629,10 @@ function InvoiceEditor({
 
   async function save({ silent = false }: { silent?: boolean } = {}) {
     const cur = fRef.current;
-    if (!cur.customer_name?.trim()) { if (!silent) toast.error("Klantnaam is verplicht"); return; }
-    if (!cur.items?.length) { if (!silent) toast.error("Voeg minstens één regel toe"); return; }
+    if (!cur.customer_name?.trim()) { if (!silent) toast.error("Klantnaam is verplicht"); return null; }
+    if (!cur.items?.length) { if (!silent) toast.error("Voeg minstens één regel toe"); return null; }
     if (cur.items.some((it: Item) => !it.product_name?.trim())) {
-      if (!silent) toast.error("Alle regels moeten een omschrijving hebben"); return;
+      if (!silent) toast.error("Alle regels moeten een omschrijving hebben"); return null;
     }
     silent ? setAutoSaving(true) : setSaving(true);
     try {
@@ -642,12 +643,23 @@ function InvoiceEditor({
         setF((prev: any) => ({ ...prev, isNew: false, id: res.id, invoice_number: res.invoice_number }));
       }
       if (!silent) { toast.success(`Opgeslagen (${res.invoice_number})`); onSaved(); }
+      return res;
     } catch (e: any) {
       if (!silent) toast.error(e.message ?? "Opslaan mislukt");
       else console.warn("Auto-save mislukt:", e?.message);
+      return null;
     } finally {
       silent ? setAutoSaving(false) : setSaving(false);
     }
+  }
+
+  async function printInvoice() {
+    setPrinting(true);
+    const res = await save({ silent: true });
+    setPrinting(false);
+    const id = res?.id ?? fRef.current.id;
+    if (id) window.open(`/admin/facturen/${id}/print`, "_blank");
+    else toast.error("Sla de factuur eerst op voordat je print");
   }
 
   // Auto-save: alleen voor bestaande facturen, debounce 2s
@@ -936,8 +948,8 @@ function InvoiceEditor({
         <DialogFooter className="gap-2">
           <Button variant="outline" onClick={onClose}>Sluiten</Button>
           {!f.isNew && f.id && (
-            <Button variant="outline" onClick={() => window.open(`/admin/facturen/${f.id}/print`, "_blank")}>
-              <Printer className="w-4 h-4" /> PDF / Print
+            <Button variant="outline" onClick={printInvoice} disabled={printing || saving || autoSaving}>
+              {printing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Printer className="w-4 h-4" />} PDF / Print
             </Button>
           )}
           <Button onClick={() => save()} disabled={saving}>{saving ? "Opslaan…" : "Opslaan"}</Button>
