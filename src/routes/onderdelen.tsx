@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { ProductCard } from "@/components/site/ProductCard";
-import { useDbProducts } from "@/lib/products";
+import { PartCategoryCard } from "@/components/site/PartCategoryCard";
+import { useActivePartCategories } from "@/lib/parts";
 
 export const Route = createFileRoute("/onderdelen")({
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
     const TITLE = "Onderdelen e-crossers — Sur-Ron, Talaria, E-Ride Pro | EWaves";
-    const DESC = "Originele onderdelen voor elektrische crossmotoren: accu's, controllers, motoren, remmen, ketting, banden en performance upgrades voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis.";
+    const DESC = "Alle onderdelen voor elektrische crossmotoren, per categorie: accu's, motoren, remmen, banden, verlichting en performance upgrades voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis.";
     return {
       meta: [
         { title: TITLE },
@@ -34,28 +34,26 @@ export const Route = createFileRoute("/onderdelen")({
 });
 
 function Onderdelen() {
-  const items = useDbProducts("onderdeel");
+  const cats = useActivePartCategories();
   return (
     <Layout>
       <PageHeader
         eyebrow="Onderdelen"
-        title="Originele onderdelen, direct leverbaar."
-        description="Voor alle merken die wij voeren. Bestel online of vraag advies — wij helpen je het juiste onderdeel kiezen."
+        title="Originele onderdelen, per categorie."
+        description="Kies een categorie en bestel direct het juiste onderdeel voor jouw e-crosser."
       />
       <section className="py-16 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          {items === null ? (
-            <div className="text-center py-20 text-foreground/60">Onderdelen laden…</div>
-          ) : items.length === 0 ? (
+          {cats === null ? (
+            <div className="text-center py-20 text-foreground/60">Categorieën laden…</div>
+          ) : cats.length === 0 ? (
             <div className="text-center py-20 text-foreground/60">
-              Geen onderdelen gevonden.{" "}
-              <Link to="/contact" className="text-brand">Neem contact op</Link> voor specifieke wensen.
+              Nog geen categorieën beschikbaar.{" "}
+              <Link to="/contact" className="text-brand">Neem contact op</Link>.
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {items.map((p) => (
-                <ProductCard key={p.slug} product={p} />
-              ))}
+              {cats.map((c) => <PartCategoryCard key={c.id} category={c} />)}
             </div>
           )}
           <p className="mt-12 text-sm text-foreground/60 text-center">
