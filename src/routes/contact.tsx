@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { supabase } from "@/integrations/supabase/client";
+import { submitContactMessage } from "@/lib/contact.functions";
 import {
   Mail,
   Phone,
@@ -77,11 +77,14 @@ function Contact() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
-    const { error } = await supabase.from("contact_messages").insert({
-      name, email, phone, topic, message,
-    });
-    setSending(false);
-    if (!error) setSent(true);
+    try {
+      await submitContactMessage({ data: { name, email, phone, topic, message } });
+      setSent(true);
+    } catch {
+      // no-op; UI stays on form
+    } finally {
+      setSending(false);
+    }
   }
 
 
