@@ -59,13 +59,7 @@ function PartCategoryPage() {
   if (sort === "name") products = [...products].sort((a, b) => a.name.localeCompare(b.name));
 
   function order(p: typeof products[number]) {
-    cart.add({
-      slug: p.slug,
-      name: p.name,
-      brand: p.brand ?? "",
-      price: Number(p.price),
-      image: p.image_url ?? undefined,
-    } as any, { plate: false, quantity: 1 });
+    cart.add(p.slug, 1);
     toast.success(`${p.name} toegevoegd aan winkelwagen`);
     navigate({ to: "/winkelwagen" });
   }
