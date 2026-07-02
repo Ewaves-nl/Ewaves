@@ -37,6 +37,7 @@ import { Route as VergelijkenTalariaVs79bikeRouteImport } from './routes/vergeli
 import { Route as VergelijkenSurRonVsERideProRouteImport } from './routes/vergelijken.sur-ron-vs-e-ride-pro'
 import { Route as VergelijkenSurRonVs79bikeRouteImport } from './routes/vergelijken.sur-ron-vs-79bike'
 import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergelijken.79bike-vs-e-ride-pro'
+import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -205,6 +206,11 @@ const Vergelijken79bikeVsERideProRoute =
     path: '/vergelijken/79bike-vs-e-ride-pro',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OnderdelenRoute,
+} as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -339,7 +345,7 @@ export interface FileRoutesByFullPath {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -390,7 +397,7 @@ export interface FileRoutesByTo {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -402,6 +409,7 @@ export interface FileRoutesByTo {
   '/winkelwagen': typeof WinkelwagenRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -442,7 +450,7 @@ export interface FileRoutesById {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -455,6 +463,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -508,6 +517,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -558,6 +568,7 @@ export interface FileRouteTypes {
     | '/winkelwagen'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -610,6 +621,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -650,7 +662,7 @@ export interface RootRouteChildren {
   ECrossersRoute: typeof ECrossersRouteWithChildren
   ERideProRoute: typeof ERideProRoute
   OccasionsRoute: typeof OccasionsRoute
-  OnderdelenRoute: typeof OnderdelenRoute
+  OnderdelenRoute: typeof OnderdelenRouteWithChildren
   OverOnsRoute: typeof OverOnsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -868,6 +880,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vergelijken/79bike-vs-e-ride-pro'
       preLoaderRoute: typeof Vergelijken79bikeVsERideProRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen/$slug': {
+      id: '/onderdelen/$slug'
+      path: '/$slug'
+      fullPath: '/onderdelen/$slug'
+      preLoaderRoute: typeof OnderdelenSlugRouteImport
+      parentRoute: typeof OnderdelenRoute
     }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
@@ -1115,6 +1134,18 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
   ECrossersRouteChildren,
 )
 
+interface OnderdelenRouteChildren {
+  OnderdelenSlugRoute: typeof OnderdelenSlugRoute
+}
+
+const OnderdelenRouteChildren: OnderdelenRouteChildren = {
+  OnderdelenSlugRoute: OnderdelenSlugRoute,
+}
+
+const OnderdelenRouteWithChildren = OnderdelenRoute._addFileChildren(
+  OnderdelenRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1127,7 +1158,7 @@ const rootRouteChildren: RootRouteChildren = {
   ECrossersRoute: ECrossersRouteWithChildren,
   ERideProRoute: ERideProRoute,
   OccasionsRoute: OccasionsRoute,
-  OnderdelenRoute: OnderdelenRoute,
+  OnderdelenRoute: OnderdelenRouteWithChildren,
   OverOnsRoute: OverOnsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
