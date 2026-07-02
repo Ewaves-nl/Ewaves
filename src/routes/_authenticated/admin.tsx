@@ -29,6 +29,7 @@ const GROUPS: NavGroup[] = [
       { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
       { to: "/admin/facturen", label: "Facturen", icon: Receipt },
       { to: "/admin/producten", label: "Producten", icon: Package },
+      { to: "/admin/onderdelen", label: "Onderdelen CMS", icon: Package },
       { to: "/admin/kortingen", label: "Kortingscodes", icon: Tag },
     ],
   },
