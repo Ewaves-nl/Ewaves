@@ -37,6 +37,7 @@ import { Route as VergelijkenTalariaVs79bikeRouteImport } from './routes/vergeli
 import { Route as VergelijkenSurRonVsERideProRouteImport } from './routes/vergelijken.sur-ron-vs-e-ride-pro'
 import { Route as VergelijkenSurRonVs79bikeRouteImport } from './routes/vergelijken.sur-ron-vs-79bike'
 import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergelijken.79bike-vs-e-ride-pro'
+import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -47,6 +48,7 @@ import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_au
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
+import { Route as AuthenticatedAdminOnderdelenRouteImport } from './routes/_authenticated/admin.onderdelen'
 import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authenticated/admin.kortingen'
@@ -205,6 +207,11 @@ const Vergelijken79bikeVsERideProRoute =
     path: '/vergelijken/79bike-vs-e-ride-pro',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OnderdelenRoute,
+} as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -256,6 +263,12 @@ const AuthenticatedAdminProductenRoute =
   AuthenticatedAdminProductenRouteImport.update({
     id: '/producten',
     path: '/producten',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOnderdelenRoute =
+  AuthenticatedAdminOnderdelenRouteImport.update({
+    id: '/onderdelen',
+    path: '/onderdelen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminNavigatieRoute =
@@ -339,7 +352,7 @@ export interface FileRoutesByFullPath {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -352,6 +365,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -369,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
+  '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -390,7 +405,7 @@ export interface FileRoutesByTo {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -402,6 +417,7 @@ export interface FileRoutesByTo {
   '/winkelwagen': typeof WinkelwagenRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -419,6 +435,7 @@ export interface FileRoutesByTo {
   '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
+  '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -442,7 +459,7 @@ export interface FileRoutesById {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -455,6 +472,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
   '/vergelijken/sur-ron-vs-e-ride-pro': typeof VergelijkenSurRonVsERideProRoute
@@ -472,6 +490,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
+  '/_authenticated/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -508,6 +527,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -525,6 +545,7 @@ export interface FileRouteTypes {
     | '/admin/kortingen'
     | '/admin/media'
     | '/admin/navigatie'
+    | '/admin/onderdelen'
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
@@ -558,6 +579,7 @@ export interface FileRouteTypes {
     | '/winkelwagen'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -575,6 +597,7 @@ export interface FileRouteTypes {
     | '/admin/kortingen'
     | '/admin/media'
     | '/admin/navigatie'
+    | '/admin/onderdelen'
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
@@ -610,6 +633,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
     | '/vergelijken/sur-ron-vs-e-ride-pro'
@@ -627,6 +651,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/kortingen'
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/navigatie'
+    | '/_authenticated/admin/onderdelen'
     | '/_authenticated/admin/producten'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
@@ -650,7 +675,7 @@ export interface RootRouteChildren {
   ECrossersRoute: typeof ECrossersRouteWithChildren
   ERideProRoute: typeof ERideProRoute
   OccasionsRoute: typeof OccasionsRoute
-  OnderdelenRoute: typeof OnderdelenRoute
+  OnderdelenRoute: typeof OnderdelenRouteWithChildren
   OverOnsRoute: typeof OverOnsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -869,6 +894,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Vergelijken79bikeVsERideProRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onderdelen/$slug': {
+      id: '/onderdelen/$slug'
+      path: '/$slug'
+      fullPath: '/onderdelen/$slug'
+      preLoaderRoute: typeof OnderdelenSlugRouteImport
+      parentRoute: typeof OnderdelenRoute
+    }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
       path: '/$slug'
@@ -937,6 +969,13 @@ declare module '@tanstack/react-router' {
       path: '/producten'
       fullPath: '/admin/producten'
       preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/onderdelen': {
+      id: '/_authenticated/admin/onderdelen'
+      path: '/onderdelen'
+      fullPath: '/admin/onderdelen'
+      preLoaderRoute: typeof AuthenticatedAdminOnderdelenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/navigatie': {
@@ -1052,6 +1091,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminKortingenRoute: typeof AuthenticatedAdminKortingenRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminNavigatieRoute: typeof AuthenticatedAdminNavigatieRoute
+  AuthenticatedAdminOnderdelenRoute: typeof AuthenticatedAdminOnderdelenRoute
   AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
@@ -1071,6 +1111,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminKortingenRoute: AuthenticatedAdminKortingenRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminNavigatieRoute: AuthenticatedAdminNavigatieRoute,
+  AuthenticatedAdminOnderdelenRoute: AuthenticatedAdminOnderdelenRoute,
   AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
   AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
   AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
@@ -1115,6 +1156,18 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
   ECrossersRouteChildren,
 )
 
+interface OnderdelenRouteChildren {
+  OnderdelenSlugRoute: typeof OnderdelenSlugRoute
+}
+
+const OnderdelenRouteChildren: OnderdelenRouteChildren = {
+  OnderdelenSlugRoute: OnderdelenSlugRoute,
+}
+
+const OnderdelenRouteWithChildren = OnderdelenRoute._addFileChildren(
+  OnderdelenRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1127,7 +1180,7 @@ const rootRouteChildren: RootRouteChildren = {
   ECrossersRoute: ECrossersRouteWithChildren,
   ERideProRoute: ERideProRoute,
   OccasionsRoute: OccasionsRoute,
-  OnderdelenRoute: OnderdelenRoute,
+  OnderdelenRoute: OnderdelenRouteWithChildren,
   OverOnsRoute: OverOnsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,

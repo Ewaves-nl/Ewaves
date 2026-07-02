@@ -553,104 +553,217 @@ export type Database = {
         }
         Relationships: []
       }
+      part_categories: {
+        Row: {
+          banner_url: string | null
+          bg_color: string | null
+          created_at: string
+          icon: string | null
+          id: string
+          image_url: string | null
+          is_active: boolean
+          label: string | null
+          meta_description: string | null
+          og_image: string | null
+          seo_title: string | null
+          short_description: string | null
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          banner_url?: string | null
+          bg_color?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          label?: string | null
+          meta_description?: string | null
+          og_image?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          banner_url?: string | null
+          bg_color?: string | null
+          created_at?: string
+          icon?: string | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean
+          label?: string | null
+          meta_description?: string | null
+          og_image?: string | null
+          seo_title?: string | null
+          short_description?: string | null
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
+          article_number: string | null
           badge: string | null
           battery: string | null
           brand: string
           category: string
+          color: string | null
           colors: Json
+          compatible_models: Json
           created_at: string
+          delivery_time: string | null
+          dimensions: string | null
           gallery: Json
           id: string
           image_url: string | null
+          is_bestseller: boolean
           is_featured: boolean
+          is_new: boolean
           is_occasion: boolean
+          is_sale: boolean
           is_visible: boolean
           long_description: string | null
+          meta_description: string | null
           name: string
           old_price: number | null
+          part_category_id: string | null
           power: string | null
           price: number
           product_type: string
           range_km: string | null
+          seo_title: string | null
           short_description: string | null
+          sku: string | null
           slug: string
           sort_order: number
           specs: Json
           status: string
           stock: number
+          stock_status: string
           street: string | null
+          subcategory: string | null
           supports_plate: boolean
           top_speed: string | null
           updated_at: string
+          vat_percent: number
+          warranty: string | null
           weight: string | null
         }
         Insert: {
+          article_number?: string | null
           badge?: string | null
           battery?: string | null
           brand: string
           category: string
+          color?: string | null
           colors?: Json
+          compatible_models?: Json
           created_at?: string
+          delivery_time?: string | null
+          dimensions?: string | null
           gallery?: Json
           id?: string
           image_url?: string | null
+          is_bestseller?: boolean
           is_featured?: boolean
+          is_new?: boolean
           is_occasion?: boolean
+          is_sale?: boolean
           is_visible?: boolean
           long_description?: string | null
+          meta_description?: string | null
           name: string
           old_price?: number | null
+          part_category_id?: string | null
           power?: string | null
           price?: number
           product_type?: string
           range_km?: string | null
+          seo_title?: string | null
           short_description?: string | null
+          sku?: string | null
           slug: string
           sort_order?: number
           specs?: Json
           status?: string
           stock?: number
+          stock_status?: string
           street?: string | null
+          subcategory?: string | null
           supports_plate?: boolean
           top_speed?: string | null
           updated_at?: string
+          vat_percent?: number
+          warranty?: string | null
           weight?: string | null
         }
         Update: {
+          article_number?: string | null
           badge?: string | null
           battery?: string | null
           brand?: string
           category?: string
+          color?: string | null
           colors?: Json
+          compatible_models?: Json
           created_at?: string
+          delivery_time?: string | null
+          dimensions?: string | null
           gallery?: Json
           id?: string
           image_url?: string | null
+          is_bestseller?: boolean
           is_featured?: boolean
+          is_new?: boolean
           is_occasion?: boolean
+          is_sale?: boolean
           is_visible?: boolean
           long_description?: string | null
+          meta_description?: string | null
           name?: string
           old_price?: number | null
+          part_category_id?: string | null
           power?: string | null
           price?: number
           product_type?: string
           range_km?: string | null
+          seo_title?: string | null
           short_description?: string | null
+          sku?: string | null
           slug?: string
           sort_order?: number
           specs?: Json
           status?: string
           stock?: number
+          stock_status?: string
           street?: string | null
+          subcategory?: string | null
           supports_plate?: boolean
           top_speed?: string | null
           updated_at?: string
+          vat_percent?: number
+          warranty?: string | null
           weight?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "products_part_category_id_fkey"
+            columns: ["part_category_id"]
+            isOneToOne: false
+            referencedRelation: "part_categories"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
