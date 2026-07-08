@@ -31,6 +31,7 @@ import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VergelijkenIndexRouteImport } from './routes/vergelijken.index'
+import { Route as OnderdelenIndexRouteImport } from './routes/onderdelen.index'
 import { Route as VergelijkenTalariaVsSurRonRouteImport } from './routes/vergelijken.talaria-vs-sur-ron'
 import { Route as VergelijkenTalariaVsERideProRouteImport } from './routes/vergelijken.talaria-vs-e-ride-pro'
 import { Route as VergelijkenTalariaVs79bikeRouteImport } from './routes/vergelijken.talaria-vs-79bike'
@@ -170,6 +171,11 @@ const VergelijkenIndexRoute = VergelijkenIndexRouteImport.update({
   id: '/vergelijken/',
   path: '/vergelijken/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const OnderdelenIndexRoute = OnderdelenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OnderdelenRoute,
 } as any)
 const VergelijkenTalariaVsSurRonRoute =
   VergelijkenTalariaVsSurRonRouteImport.update({
@@ -372,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -405,7 +412,6 @@ export interface FileRoutesByTo {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
-  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -424,6 +430,7 @@ export interface FileRoutesByTo {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/onderdelen': typeof OnderdelenIndexRoute
   '/vergelijken': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -479,6 +486,7 @@ export interface FileRoutesById {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
   '/_authenticated/admin/bestellingen': typeof AuthenticatedAdminBestellingenRoute
@@ -534,6 +542,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/onderdelen/'
     | '/vergelijken/'
     | '/admin/berichten'
     | '/admin/bestellingen'
@@ -567,7 +576,6 @@ export interface FileRouteTypes {
     | '/e-crossers'
     | '/e-ride-pro'
     | '/occasions'
-    | '/onderdelen'
     | '/over-ons'
     | '/privacy'
     | '/reset-password'
@@ -586,6 +594,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/onderdelen'
     | '/vergelijken'
     | '/admin/berichten'
     | '/admin/bestellingen'
@@ -640,6 +649,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/onderdelen/'
     | '/vergelijken/'
     | '/_authenticated/admin/berichten'
     | '/_authenticated/admin/bestellingen'
@@ -851,6 +861,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vergelijken/'
       preLoaderRoute: typeof VergelijkenIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen/': {
+      id: '/onderdelen/'
+      path: '/'
+      fullPath: '/onderdelen/'
+      preLoaderRoute: typeof OnderdelenIndexRouteImport
+      parentRoute: typeof OnderdelenRoute
     }
     '/vergelijken/talaria-vs-sur-ron': {
       id: '/vergelijken/talaria-vs-sur-ron'
@@ -1158,10 +1175,12 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
 
 interface OnderdelenRouteChildren {
   OnderdelenSlugRoute: typeof OnderdelenSlugRoute
+  OnderdelenIndexRoute: typeof OnderdelenIndexRoute
 }
 
 const OnderdelenRouteChildren: OnderdelenRouteChildren = {
   OnderdelenSlugRoute: OnderdelenSlugRoute,
+  OnderdelenIndexRoute: OnderdelenIndexRoute,
 }
 
 const OnderdelenRouteWithChildren = OnderdelenRoute._addFileChildren(
