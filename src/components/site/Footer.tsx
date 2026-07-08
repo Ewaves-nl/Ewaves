@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useSiteContent } from "@/lib/site-content";
+import { ArrowLeftRight, CreditCard, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   const c = useSiteContent();
