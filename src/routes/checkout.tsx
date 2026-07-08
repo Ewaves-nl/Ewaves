@@ -303,8 +303,9 @@ function Checkout() {
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {[
-                      { id: "ideal", label: "iDEAL", sub: "Via je bank" },
-                      { id: "bancontact", label: "Bancontact", sub: "Voor BE-klanten" },
+                      { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
+                      { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
+                      { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                       { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
                       { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
                     ].map((p) => (
@@ -316,12 +317,15 @@ function Checkout() {
                           form.payment === p.id
                             ? "border-brand bg-brand/5 glow-brand"
                             : "border-border bg-background hover:border-brand/60"
-                        }`}
+                        } ${p.featured ? "sm:col-span-2" : ""}`}
                       >
                         <div className="flex items-center gap-3">
-                          <CreditCard className="size-5 text-brand" />
+                          {p.id === "mollie" ? <Zap className="size-5 text-brand" /> : <CreditCard className="size-5 text-brand" />}
                           <div>
-                            <div className="font-semibold">{p.label}</div>
+                            <div className="font-semibold flex items-center gap-2">
+                              {p.label}
+                              {p.featured && <span className="text-[10px] uppercase tracking-wider bg-brand/15 text-brand px-2 py-0.5 rounded-full">Aanbevolen</span>}
+                            </div>
                             <div className="text-xs text-foreground/60">{p.sub}</div>
                           </div>
                         </div>
