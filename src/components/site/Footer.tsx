@@ -81,13 +81,12 @@ export function Footer() {
         </div>
         <div className="pt-4 flex justify-end">
           <div className="flex gap-6 text-xs text-foreground/40">
-
-          <div className="flex gap-6 text-xs text-foreground/40">
             {footer.bottom_links.map((l) => (
               <a key={l.to + l.label} href={l.to} className="hover:text-foreground/80">{l.label}</a>
             ))}
           </div>
         </div>
+
       </div>
 
       <div className="pointer-events-none select-none overflow-hidden">
