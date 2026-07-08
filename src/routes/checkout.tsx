@@ -117,17 +117,12 @@ function Checkout() {
     }
     setSubmitting(true);
     setError(null);
-    const planNote = hasEcrosser
-      ? form.plan === "deposit"
-        ? `[Betaalplan: 50% aanbetaling nu (${formatPrice(deposit)}) — restant bij levering (${formatPrice(remainder)})]`
-        : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
-      : "";
-    const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
+    const combinedNotes = form.notes;
 
-    const amountToPay = hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total;
+    const amountToPay = total;
 
     // Mollie flow: create payment on server, redirect to hosted checkout.
-    if (form.payment === "mollie" && !(hasEcrosser && form.plan === "on-delivery")) {
+    if (form.payment === "mollie") {
       try {
         const mollieRes = await startMollie({
           data: {
@@ -172,13 +167,11 @@ function Checkout() {
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
-      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[paymentKey]) as
-        | "ideal"
-        | "bancontact"
-        | "banktransfer",
+      payment_method: paymentMap[paymentKey],
       items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
       notes: combinedNotes || null,
     };
+
     try {
       const result = await submitOrder({ data: payload });
       setOrderNumber(result.order_number);
