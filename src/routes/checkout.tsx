@@ -22,7 +22,6 @@ export const Route = createFileRoute("/checkout")({
 });
 
 type Payment = "mollie" | "ideal" | "bancontact" | "overboeking" | "afspraak";
-type Plan = "deposit" | "on-delivery";
 
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
@@ -37,14 +36,6 @@ function Checkout() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (count > 0) trackEvent("checkout_start", { value: total }); }, []);
 
-  const hasEcrosser = detailed.some(
-    (i) =>
-      ["instap", "gevorderd", "high-end"].includes(i.product.category) &&
-      i.product.price >= 1000,
-  );
-  const deposit = Math.round(total * 0.5);
-  const remainder = total - deposit;
-
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -53,10 +44,10 @@ function Checkout() {
     postal: "",
     city: "",
     country: "Nederland",
-    plan: "deposit" as Plan,
     payment: "mollie" as Payment,
     notes: "",
   });
+
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
