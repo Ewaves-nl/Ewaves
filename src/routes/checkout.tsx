@@ -158,7 +158,7 @@ function Checkout() {
       overboeking: "banktransfer",
       afspraak: "banktransfer",
     };
-    const paymentKey: Exclude<Payment, "mollie"> = form.payment === "mollie" ? "overboeking" : form.payment;
+    const paymentKey = form.payment as Exclude<Payment, "mollie">;
     const payload = {
       customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
       billing: {
