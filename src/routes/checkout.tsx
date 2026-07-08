@@ -54,7 +54,7 @@ function Checkout() {
     city: "",
     country: "Nederland",
     plan: "deposit" as Plan,
-    payment: "ideal" as Payment,
+    payment: "mollie" as Payment,
     notes: "",
   });
 
