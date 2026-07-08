@@ -342,7 +342,7 @@ function DealerStrip() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10 space-y-6">
         <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
           <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
-            Officieel dealer
+            DE MERKEN DIE WIJ VERKOPEN
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             {brands.map((b) => (
@@ -354,7 +354,7 @@ function DealerStrip() {
         </div>
         <div className="pt-6 border-t border-border flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
           <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
-            Betaalmethodes
+            ALLE BETAALMETHODES
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {payments.map((p) => (
