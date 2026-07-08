@@ -18,6 +18,7 @@ import { Route as ServiceRouteImport } from './routes/service'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
+import { Route as OnderdelenRouteImport } from './routes/onderdelen'
 import { Route as OccasionsRouteImport } from './routes/occasions'
 import { Route as ERideProRouteImport } from './routes/e-ride-pro'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
@@ -107,6 +108,11 @@ const OverOnsRoute = OverOnsRouteImport.update({
   path: '/over-ons',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnderdelenRoute = OnderdelenRouteImport.update({
+  id: '/onderdelen',
+  path: '/onderdelen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OccasionsRoute = OccasionsRouteImport.update({
   id: '/occasions',
   path: '/occasions',
@@ -167,9 +173,9 @@ const VergelijkenIndexRoute = VergelijkenIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnderdelenIndexRoute = OnderdelenIndexRouteImport.update({
-  id: '/onderdelen/',
-  path: '/onderdelen/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => OnderdelenRoute,
 } as any)
 const VergelijkenTalariaVsSurRonRoute =
   VergelijkenTalariaVsSurRonRouteImport.update({
@@ -208,9 +214,9 @@ const Vergelijken79bikeVsERideProRoute =
     getParentRoute: () => rootRouteImport,
   } as any)
 const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
-  id: '/onderdelen/$slug',
-  path: '/onderdelen/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OnderdelenRoute,
 } as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
@@ -352,6 +358,7 @@ export interface FileRoutesByFullPath {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -459,6 +466,7 @@ export interface FileRoutesById {
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
   '/occasions': typeof OccasionsRoute
+  '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -514,6 +522,7 @@ export interface FileRouteTypes {
     | '/e-crossers'
     | '/e-ride-pro'
     | '/occasions'
+    | '/onderdelen'
     | '/over-ons'
     | '/privacy'
     | '/reset-password'
@@ -620,6 +629,7 @@ export interface FileRouteTypes {
     | '/e-crossers'
     | '/e-ride-pro'
     | '/occasions'
+    | '/onderdelen'
     | '/over-ons'
     | '/privacy'
     | '/reset-password'
@@ -675,6 +685,7 @@ export interface RootRouteChildren {
   ECrossersRoute: typeof ECrossersRouteWithChildren
   ERideProRoute: typeof ERideProRoute
   OccasionsRoute: typeof OccasionsRoute
+  OnderdelenRoute: typeof OnderdelenRouteWithChildren
   OverOnsRoute: typeof OverOnsRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
@@ -684,14 +695,12 @@ export interface RootRouteChildren {
   TalariaRoute: typeof TalariaRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
-  OnderdelenSlugRoute: typeof OnderdelenSlugRoute
   Vergelijken79bikeVsERideProRoute: typeof Vergelijken79bikeVsERideProRoute
   VergelijkenSurRonVs79bikeRoute: typeof VergelijkenSurRonVs79bikeRoute
   VergelijkenSurRonVsERideProRoute: typeof VergelijkenSurRonVsERideProRoute
   VergelijkenTalariaVs79bikeRoute: typeof VergelijkenTalariaVs79bikeRoute
   VergelijkenTalariaVsERideProRoute: typeof VergelijkenTalariaVsERideProRoute
   VergelijkenTalariaVsSurRonRoute: typeof VergelijkenTalariaVsSurRonRoute
-  OnderdelenIndexRoute: typeof OnderdelenIndexRoute
   VergelijkenIndexRoute: typeof VergelijkenIndexRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
@@ -760,6 +769,13 @@ declare module '@tanstack/react-router' {
       path: '/over-ons'
       fullPath: '/over-ons'
       preLoaderRoute: typeof OverOnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen': {
+      id: '/onderdelen'
+      path: '/onderdelen'
+      fullPath: '/onderdelen'
+      preLoaderRoute: typeof OnderdelenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/occasions': {
@@ -848,10 +864,10 @@ declare module '@tanstack/react-router' {
     }
     '/onderdelen/': {
       id: '/onderdelen/'
-      path: '/onderdelen'
+      path: '/'
       fullPath: '/onderdelen/'
       preLoaderRoute: typeof OnderdelenIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OnderdelenRoute
     }
     '/vergelijken/talaria-vs-sur-ron': {
       id: '/vergelijken/talaria-vs-sur-ron'
@@ -897,10 +913,10 @@ declare module '@tanstack/react-router' {
     }
     '/onderdelen/$slug': {
       id: '/onderdelen/$slug'
-      path: '/onderdelen/$slug'
+      path: '/$slug'
       fullPath: '/onderdelen/$slug'
       preLoaderRoute: typeof OnderdelenSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OnderdelenRoute
     }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
@@ -1157,6 +1173,20 @@ const ECrossersRouteWithChildren = ECrossersRoute._addFileChildren(
   ECrossersRouteChildren,
 )
 
+interface OnderdelenRouteChildren {
+  OnderdelenSlugRoute: typeof OnderdelenSlugRoute
+  OnderdelenIndexRoute: typeof OnderdelenIndexRoute
+}
+
+const OnderdelenRouteChildren: OnderdelenRouteChildren = {
+  OnderdelenSlugRoute: OnderdelenSlugRoute,
+  OnderdelenIndexRoute: OnderdelenIndexRoute,
+}
+
+const OnderdelenRouteWithChildren = OnderdelenRoute._addFileChildren(
+  OnderdelenRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1169,6 +1199,7 @@ const rootRouteChildren: RootRouteChildren = {
   ECrossersRoute: ECrossersRouteWithChildren,
   ERideProRoute: ERideProRoute,
   OccasionsRoute: OccasionsRoute,
+  OnderdelenRoute: OnderdelenRouteWithChildren,
   OverOnsRoute: OverOnsRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
@@ -1178,14 +1209,12 @@ const rootRouteChildren: RootRouteChildren = {
   TalariaRoute: TalariaRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
-  OnderdelenSlugRoute: OnderdelenSlugRoute,
   Vergelijken79bikeVsERideProRoute: Vergelijken79bikeVsERideProRoute,
   VergelijkenSurRonVs79bikeRoute: VergelijkenSurRonVs79bikeRoute,
   VergelijkenSurRonVsERideProRoute: VergelijkenSurRonVsERideProRoute,
   VergelijkenTalariaVs79bikeRoute: VergelijkenTalariaVs79bikeRoute,
   VergelijkenTalariaVsERideProRoute: VergelijkenTalariaVsERideProRoute,
   VergelijkenTalariaVsSurRonRoute: VergelijkenTalariaVsSurRonRoute,
-  OnderdelenIndexRoute: OnderdelenIndexRoute,
   VergelijkenIndexRoute: VergelijkenIndexRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
@@ -1193,3 +1222,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
