@@ -5,8 +5,9 @@ import { Layout, PageHeader } from "@/components/site/Layout";
 import { useCart, lineUnitPrice } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
+import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
-import { Check, CreditCard, Loader2, ShieldCheck } from "lucide-react";
+import { Check, CreditCard, Loader2, ShieldCheck, Zap } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
 
 export const Route = createFileRoute("/checkout")({
