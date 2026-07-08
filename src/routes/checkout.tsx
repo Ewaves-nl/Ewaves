@@ -311,8 +311,8 @@ function Checkout() {
               className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
             >
               {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
-              Bestelling plaatsen — {formatPrice(hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total)}
-              {hasEcrosser && form.plan === "on-delivery" && " (bij levering)"}
+              Bestelling plaatsen — {formatPrice(total)}
+
             </button>
             <p className="text-xs text-foreground/50 text-center -mt-2">
               We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
