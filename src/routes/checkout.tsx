@@ -22,7 +22,6 @@ export const Route = createFileRoute("/checkout")({
 });
 
 type Payment = "mollie" | "ideal" | "bancontact" | "overboeking" | "afspraak";
-type Plan = "deposit" | "on-delivery";
 
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
@@ -37,14 +36,6 @@ function Checkout() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (count > 0) trackEvent("checkout_start", { value: total }); }, []);
 
-  const hasEcrosser = detailed.some(
-    (i) =>
-      ["instap", "gevorderd", "high-end"].includes(i.product.category) &&
-      i.product.price >= 1000,
-  );
-  const deposit = Math.round(total * 0.5);
-  const remainder = total - deposit;
-
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -53,10 +44,10 @@ function Checkout() {
     postal: "",
     city: "",
     country: "Nederland",
-    plan: "deposit" as Plan,
     payment: "mollie" as Payment,
     notes: "",
   });
+
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -126,17 +117,12 @@ function Checkout() {
     }
     setSubmitting(true);
     setError(null);
-    const planNote = hasEcrosser
-      ? form.plan === "deposit"
-        ? `[Betaalplan: 50% aanbetaling nu (${formatPrice(deposit)}) — restant bij levering (${formatPrice(remainder)})]`
-        : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
-      : "";
-    const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
+    const combinedNotes = form.notes;
 
-    const amountToPay = hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total;
+    const amountToPay = total;
 
     // Mollie flow: create payment on server, redirect to hosted checkout.
-    if (form.payment === "mollie" && !(hasEcrosser && form.plan === "on-delivery")) {
+    if (form.payment === "mollie") {
       try {
         const mollieRes = await startMollie({
           data: {
@@ -172,7 +158,7 @@ function Checkout() {
       overboeking: "banktransfer",
       afspraak: "banktransfer",
     };
-    const paymentKey: Exclude<Payment, "mollie"> = form.payment === "mollie" ? "overboeking" : form.payment;
+    const paymentKey = form.payment as Exclude<Payment, "mollie">;
     const payload = {
       customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
       billing: {
@@ -181,13 +167,11 @@ function Checkout() {
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
-      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[paymentKey]) as
-        | "ideal"
-        | "bancontact"
-        | "banktransfer",
+      payment_method: paymentMap[paymentKey],
       items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
       notes: combinedNotes || null,
     };
+
     try {
       const result = await submitOrder({ data: payload });
       setOrderNumber(result.order_number);
@@ -260,80 +244,41 @@ function Checkout() {
             <div className="rounded-3xl border border-border bg-surface p-7 lg:p-9 space-y-5">
               <h2 className="font-display text-2xl font-semibold">Betaling</h2>
 
-              {hasEcrosser && (
-                <div className="space-y-3">
-                  <p className="text-sm text-foreground/60">
-                    Bij elke aankoop van een e-crosser kies je hoe je wilt betalen:
-                  </p>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {[
-                      {
-                        id: "deposit" as Plan,
-                        label: "50% aanbetaling nu",
-                        sub: `${formatPrice(deposit)} nu, ${formatPrice(remainder)} bij levering`,
-                      },
-                      {
-                        id: "on-delivery" as Plan,
-                        label: "Volledige betaling bij levering",
-                        sub: `${formatPrice(total)} bij ophalen of bezorging`,
-                      },
-                    ].map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => set("plan", p.id)}
-                        className={`text-left rounded-2xl border p-4 transition ${
-                          form.plan === p.id
-                            ? "border-brand bg-brand/5 glow-brand"
-                            : "border-border bg-background hover:border-brand/60"
-                        }`}
-                      >
-                        <div className="font-semibold">{p.label}</div>
-                        <div className="text-xs text-foreground/60 mt-1">{p.sub}</div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {(!hasEcrosser || form.plan === "deposit") && (
-                <div className="space-y-3">
-                  <h3 className="font-display text-lg font-semibold mt-2">
-                    {hasEcrosser ? "Hoe wil je de aanbetaling voldoen?" : "Betaalmethode"}
-                  </h3>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {[
-                      { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
-                      { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
-                      { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
-                      { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
-                      { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
-                    ].map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => set("payment", p.id as Payment)}
-                        className={`text-left rounded-2xl border p-4 transition ${
-                          form.payment === p.id
-                            ? "border-brand bg-brand/5 glow-brand"
-                            : "border-border bg-background hover:border-brand/60"
-                        } ${p.featured ? "sm:col-span-2" : ""}`}
-                      >
-                        <div className="flex items-center gap-3">
-                          {p.id === "mollie" ? <Zap className="size-5 text-brand" /> : <CreditCard className="size-5 text-brand" />}
-                          <div>
-                            <div className="font-semibold flex items-center gap-2">
-                              {p.label}
-                              {p.featured && <span className="text-[10px] uppercase tracking-wider bg-brand/15 text-brand px-2 py-0.5 rounded-full">Aanbevolen</span>}
-                            </div>
-                            <div className="text-xs text-foreground/60">{p.sub}</div>
+              <div className="space-y-3">
+                <h3 className="font-display text-lg font-semibold">Betaalmethode</h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {[
+                    { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
+                    { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
+                    { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
+                    { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
+                    { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
+                  ].map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => set("payment", p.id as Payment)}
+                      className={`text-left rounded-2xl border p-4 transition ${
+                        form.payment === p.id
+                          ? "border-brand bg-brand/5 glow-brand"
+                          : "border-border bg-background hover:border-brand/60"
+                      } ${p.featured ? "sm:col-span-2" : ""}`}
+                    >
+                      <div className="flex items-center gap-3">
+                        {p.id === "mollie" ? <Zap className="size-5 text-brand" /> : <CreditCard className="size-5 text-brand" />}
+                        <div>
+                          <div className="font-semibold flex items-center gap-2">
+                            {p.label}
+                            {p.featured && <span className="text-[10px] uppercase tracking-wider bg-brand/15 text-brand px-2 py-0.5 rounded-full">Aanbevolen</span>}
                           </div>
+                          <div className="text-xs text-foreground/60">{p.sub}</div>
                         </div>
-                      </button>
-                    ))}
-                  </div>
+                      </div>
+                    </button>
+                  ))}
                 </div>
-              )}
+              </div>
+
 
               <Field label="Opmerkingen (optioneel)">
                 <textarea
@@ -366,8 +311,8 @@ function Checkout() {
               className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
             >
               {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
-              Bestelling plaatsen — {formatPrice(hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total)}
-              {hasEcrosser && form.plan === "on-delivery" && " (bij levering)"}
+              Bestelling plaatsen — {formatPrice(total)}
+
             </button>
             <p className="text-xs text-foreground/50 text-center -mt-2">
               We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
@@ -389,15 +334,7 @@ function Checkout() {
             <dl className="mt-6 space-y-2 text-sm border-t border-border pt-5">
               <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
               <div className="flex justify-between"><dt className="text-foreground/60">Bezorging</dt><dd className="text-brand">Op afspraak</dd></div>
-              {hasEcrosser && form.plan === "deposit" && (
-                <>
-                  <div className="flex justify-between pt-2 border-t border-border"><dt className="text-foreground/60">Aanbetaling nu (50%)</dt><dd className="font-semibold">{formatPrice(deposit)}</dd></div>
-                  <div className="flex justify-between"><dt className="text-foreground/60">Restant bij levering</dt><dd>{formatPrice(remainder)}</dd></div>
-                </>
-              )}
-              {hasEcrosser && form.plan === "on-delivery" && (
-                <div className="flex justify-between pt-2 border-t border-border"><dt className="text-foreground/60">Betaling</dt><dd className="font-semibold">Bij levering</dd></div>
-              )}
+
             </dl>
             <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
               <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
