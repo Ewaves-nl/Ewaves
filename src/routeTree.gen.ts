@@ -41,10 +41,12 @@ import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergel
 import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BetalingOrderNumberRouteImport } from './routes/betaling.$orderNumber'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as ApiPublicTrackEventRouteImport } from './routes/api/public/track-event'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
+import { Route as ApiPublicMollieWebhookRouteImport } from './routes/api/public/mollie-webhook'
 import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
@@ -228,6 +230,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => BlogRoute,
 } as any)
+const BetalingOrderNumberRoute = BetalingOrderNumberRouteImport.update({
+  id: '/betaling/$orderNumber',
+  path: '/betaling/$orderNumber',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -246,6 +253,11 @@ const ApiPublicTrackEventRoute = ApiPublicTrackEventRouteImport.update({
 const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
   id: '/api/public/track',
   path: '/api/public/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMollieWebhookRoute = ApiPublicMollieWebhookRouteImport.update({
+  id: '/api/public/mollie-webhook',
+  path: '/api/public/mollie-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminStatistiekenRoute =
@@ -369,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
@@ -395,6 +408,7 @@ export interface FileRoutesByFullPath {
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
+  '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
@@ -421,6 +435,7 @@ export interface FileRoutesByTo {
   '/talaria': typeof TalariaRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
+  '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
@@ -447,6 +462,7 @@ export interface FileRoutesByTo {
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
+  '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
@@ -477,6 +493,7 @@ export interface FileRoutesById {
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
@@ -503,6 +520,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
   '/_authenticated/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
+  '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
@@ -533,6 +551,7 @@ export interface FileRouteTypes {
     | '/werkplaats'
     | '/winkelwagen'
     | '/admin'
+    | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/onderdelen/$slug'
@@ -559,6 +578,7 @@ export interface FileRouteTypes {
     | '/admin/reviews'
     | '/admin/seo'
     | '/admin/statistieken'
+    | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
     | '/admin/'
@@ -585,6 +605,7 @@ export interface FileRouteTypes {
     | '/talaria'
     | '/werkplaats'
     | '/winkelwagen'
+    | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/onderdelen/$slug'
@@ -611,6 +632,7 @@ export interface FileRouteTypes {
     | '/admin/reviews'
     | '/admin/seo'
     | '/admin/statistieken'
+    | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
     | '/admin'
@@ -640,6 +662,7 @@ export interface FileRouteTypes {
     | '/werkplaats'
     | '/winkelwagen'
     | '/_authenticated/admin'
+    | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
     | '/onderdelen/$slug'
@@ -666,6 +689,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
     | '/_authenticated/admin/statistieken'
+    | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
     | '/_authenticated/admin/'
@@ -695,6 +719,7 @@ export interface RootRouteChildren {
   TalariaRoute: typeof TalariaRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
+  BetalingOrderNumberRoute: typeof BetalingOrderNumberRoute
   Vergelijken79bikeVsERideProRoute: typeof Vergelijken79bikeVsERideProRoute
   VergelijkenSurRonVs79bikeRoute: typeof VergelijkenSurRonVs79bikeRoute
   VergelijkenSurRonVsERideProRoute: typeof VergelijkenSurRonVsERideProRoute
@@ -702,6 +727,7 @@ export interface RootRouteChildren {
   VergelijkenTalariaVsERideProRoute: typeof VergelijkenTalariaVsERideProRoute
   VergelijkenTalariaVsSurRonRoute: typeof VergelijkenTalariaVsSurRonRoute
   VergelijkenIndexRoute: typeof VergelijkenIndexRoute
+  ApiPublicMollieWebhookRoute: typeof ApiPublicMollieWebhookRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
 }
@@ -932,6 +958,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof BlogRoute
     }
+    '/betaling/$orderNumber': {
+      id: '/betaling/$orderNumber'
+      path: '/betaling/$orderNumber'
+      fullPath: '/betaling/$orderNumber'
+      preLoaderRoute: typeof BetalingOrderNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -958,6 +991,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/track'
       fullPath: '/api/public/track'
       preLoaderRoute: typeof ApiPublicTrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mollie-webhook': {
+      id: '/api/public/mollie-webhook'
+      path: '/api/public/mollie-webhook'
+      fullPath: '/api/public/mollie-webhook'
+      preLoaderRoute: typeof ApiPublicMollieWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/statistieken': {
@@ -1209,6 +1249,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalariaRoute: TalariaRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
+  BetalingOrderNumberRoute: BetalingOrderNumberRoute,
   Vergelijken79bikeVsERideProRoute: Vergelijken79bikeVsERideProRoute,
   VergelijkenSurRonVs79bikeRoute: VergelijkenSurRonVs79bikeRoute,
   VergelijkenSurRonVsERideProRoute: VergelijkenSurRonVsERideProRoute,
@@ -1216,6 +1257,7 @@ const rootRouteChildren: RootRouteChildren = {
   VergelijkenTalariaVsERideProRoute: VergelijkenTalariaVsERideProRoute,
   VergelijkenTalariaVsSurRonRoute: VergelijkenTalariaVsSurRonRoute,
   VergelijkenIndexRoute: VergelijkenIndexRoute,
+  ApiPublicMollieWebhookRoute: ApiPublicMollieWebhookRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
 }
