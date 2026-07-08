@@ -336,18 +336,40 @@ function CategoriesSection({ products, loading }: { products: import("@/lib/prod
 
 function DealerStrip() {
   const brands = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Altis", "Ventus", "Stark"];
+  const payments = ["iDEAL", "Klarna", "Creditcard", "Overboeking"];
   return (
     <section className="py-10 border-y border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10 flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
-          Officieel dealer
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-          {brands.map((b) => (
-            <span key={b} className="font-display text-lg font-semibold text-foreground/70 hover:text-brand transition">
-              {b}
-            </span>
-          ))}
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 space-y-6">
+        <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
+            Officieel dealer
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+            {brands.map((b) => (
+              <span key={b} className="font-display text-lg font-semibold text-foreground/70 hover:text-brand transition">
+                {b}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="pt-6 border-t border-border flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-brand whitespace-nowrap">
+            Betaalmethodes
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {payments.map((p) => (
+              <span
+                key={p}
+                className={`px-3 py-1.5 rounded-md border text-sm font-semibold ${
+                  p === "Klarna"
+                    ? "bg-[#FFA8CD]/15 border-[#FFA8CD]/40 text-[#FFA8CD]"
+                    : "bg-surface border-border text-foreground/80"
+                }`}
+              >
+                {p}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
