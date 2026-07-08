@@ -248,7 +248,7 @@ function Checkout() {
                 <h3 className="font-display text-lg font-semibold">Betaalmethode</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {[
-                    { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
+                    { id: "mollie", label: "Online betalen — inclusief Klarna", sub: "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie", featured: true },
                     { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
                     { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                     { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
