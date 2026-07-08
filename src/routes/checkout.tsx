@@ -28,6 +28,7 @@ function Checkout() {
   const { detailed, total, count, clear } = useCart();
   const navigate = useNavigate();
   const submitOrder = useServerFn(placeOrder);
+  const startMollie = useServerFn(createMolliePayment);
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
