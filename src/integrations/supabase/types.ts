@@ -445,9 +445,11 @@ export type Database = {
           customer_phone: string
           id: string
           items: Json
+          mollie_payment_id: string | null
           notes: string | null
           order_number: string
           payment_method: string
+          payment_status: string | null
           status: string
           subtotal: number
           total: number
@@ -463,9 +465,11 @@ export type Database = {
           customer_phone: string
           id?: string
           items: Json
+          mollie_payment_id?: string | null
           notes?: string | null
           order_number?: string
           payment_method: string
+          payment_status?: string | null
           status?: string
           subtotal: number
           total: number
@@ -481,9 +485,11 @@ export type Database = {
           customer_phone?: string
           id?: string
           items?: Json
+          mollie_payment_id?: string | null
           notes?: string | null
           order_number?: string
           payment_method?: string
+          payment_status?: string | null
           status?: string
           subtotal?: number
           total?: number
