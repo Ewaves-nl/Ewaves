@@ -148,7 +148,8 @@ export const createMolliePayment = createServerFn({ method: "POST" })
           const withPlate = (it.options as { withPlate?: boolean } | null)?.withPlate;
           return {
             type: "physical" as const,
-            name: `${it.brand} ${it.name}${withPlate ? " (met kenteken)" : ""}`.slice(0, 250),
+            description: `${it.brand} ${it.name}${withPlate ? " (met kenteken)" : ""}`.slice(0, 250),
+
             quantity: it.qty,
             unitPrice: { currency: "EUR", value: it.price.toFixed(2) },
             totalAmount: { currency: "EUR", value: totalAmount.toFixed(2) },
