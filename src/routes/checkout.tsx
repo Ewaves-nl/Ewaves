@@ -21,7 +21,7 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
-type Payment = "ideal" | "bancontact" | "overboeking" | "afspraak";
+type Payment = "mollie" | "ideal" | "bancontact" | "overboeking" | "afspraak";
 type Plan = "deposit" | "on-delivery";
 
 function Checkout() {
