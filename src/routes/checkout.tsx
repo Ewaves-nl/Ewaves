@@ -5,8 +5,9 @@ import { Layout, PageHeader } from "@/components/site/Layout";
 import { useCart, lineUnitPrice } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
+import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
-import { Check, CreditCard, Loader2, ShieldCheck } from "lucide-react";
+import { Check, CreditCard, Loader2, ShieldCheck, Zap } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
 
 export const Route = createFileRoute("/checkout")({
@@ -20,13 +21,14 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
-type Payment = "ideal" | "bancontact" | "overboeking" | "afspraak";
+type Payment = "mollie" | "ideal" | "bancontact" | "overboeking" | "afspraak";
 type Plan = "deposit" | "on-delivery";
 
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
   const navigate = useNavigate();
   const submitOrder = useServerFn(placeOrder);
+  const startMollie = useServerFn(createMolliePayment);
   const [submitting, setSubmitting] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +54,7 @@ function Checkout() {
     city: "",
     country: "Nederland",
     plan: "deposit" as Plan,
-    payment: "ideal" as Payment,
+    payment: "mollie" as Payment,
     notes: "",
   });
 
@@ -124,18 +126,53 @@ function Checkout() {
     }
     setSubmitting(true);
     setError(null);
-    const paymentMap: Record<Payment, "ideal" | "bancontact" | "banktransfer"> = {
-      ideal: "ideal",
-      bancontact: "bancontact",
-      overboeking: "banktransfer",
-      afspraak: "banktransfer",
-    };
     const planNote = hasEcrosser
       ? form.plan === "deposit"
         ? `[Betaalplan: 50% aanbetaling nu (${formatPrice(deposit)}) — restant bij levering (${formatPrice(remainder)})]`
         : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
       : "";
     const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
+
+    const amountToPay = hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total;
+
+    // Mollie flow: create payment on server, redirect to hosted checkout.
+    if (form.payment === "mollie" && !(hasEcrosser && form.plan === "on-delivery")) {
+      try {
+        const mollieRes = await startMollie({
+          data: {
+            origin: window.location.origin,
+            customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
+            billing: {
+              address: form.address.trim(),
+              postal: form.postal.trim(),
+              city: form.city.trim(),
+              country: (form.country || "Nederland").trim(),
+            },
+            items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
+            notes: combinedNotes || null,
+            amount_to_pay: amountToPay,
+          },
+        });
+        trackEvent("checkout_complete", { value: amountToPay, meta: { order_number: mollieRes.order_number, provider: "mollie" } });
+        clear();
+        window.location.href = mollieRes.checkout_url;
+        return;
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error("[checkout] mollie failed", err);
+        setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
+        setSubmitting(false);
+        return;
+      }
+    }
+
+    const paymentMap: Record<Exclude<Payment, "mollie">, "ideal" | "bancontact" | "banktransfer"> = {
+      ideal: "ideal",
+      bancontact: "bancontact",
+      overboeking: "banktransfer",
+      afspraak: "banktransfer",
+    };
+    const paymentKey: Exclude<Payment, "mollie"> = form.payment === "mollie" ? "overboeking" : form.payment;
     const payload = {
       customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
       billing: {
@@ -144,7 +181,7 @@ function Checkout() {
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
-      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[form.payment]) as
+      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[paymentKey]) as
         | "ideal"
         | "bancontact"
         | "banktransfer",
@@ -266,8 +303,9 @@ function Checkout() {
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {[
-                      { id: "ideal", label: "iDEAL", sub: "Via je bank" },
-                      { id: "bancontact", label: "Bancontact", sub: "Voor BE-klanten" },
+                      { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
+                      { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
+                      { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                       { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
                       { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
                     ].map((p) => (
@@ -279,12 +317,15 @@ function Checkout() {
                           form.payment === p.id
                             ? "border-brand bg-brand/5 glow-brand"
                             : "border-border bg-background hover:border-brand/60"
-                        }`}
+                        } ${p.featured ? "sm:col-span-2" : ""}`}
                       >
                         <div className="flex items-center gap-3">
-                          <CreditCard className="size-5 text-brand" />
+                          {p.id === "mollie" ? <Zap className="size-5 text-brand" /> : <CreditCard className="size-5 text-brand" />}
                           <div>
-                            <div className="font-semibold">{p.label}</div>
+                            <div className="font-semibold flex items-center gap-2">
+                              {p.label}
+                              {p.featured && <span className="text-[10px] uppercase tracking-wider bg-brand/15 text-brand px-2 py-0.5 rounded-full">Aanbevolen</span>}
+                            </div>
                             <div className="text-xs text-foreground/60">{p.sub}</div>
                           </div>
                         </div>
