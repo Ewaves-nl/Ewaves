@@ -126,18 +126,53 @@ function Checkout() {
     }
     setSubmitting(true);
     setError(null);
-    const paymentMap: Record<Payment, "ideal" | "bancontact" | "banktransfer"> = {
-      ideal: "ideal",
-      bancontact: "bancontact",
-      overboeking: "banktransfer",
-      afspraak: "banktransfer",
-    };
     const planNote = hasEcrosser
       ? form.plan === "deposit"
         ? `[Betaalplan: 50% aanbetaling nu (${formatPrice(deposit)}) — restant bij levering (${formatPrice(remainder)})]`
         : `[Betaalplan: Volledige betaling bij levering (${formatPrice(total)})]`
       : "";
     const combinedNotes = [planNote, form.notes].filter(Boolean).join("\n\n");
+
+    const amountToPay = hasEcrosser && form.plan === "deposit" ? deposit : hasEcrosser && form.plan === "on-delivery" ? 0 : total;
+
+    // Mollie flow: create payment on server, redirect to hosted checkout.
+    if (form.payment === "mollie" && !(hasEcrosser && form.plan === "on-delivery")) {
+      try {
+        const mollieRes = await startMollie({
+          data: {
+            origin: window.location.origin,
+            customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
+            billing: {
+              address: form.address.trim(),
+              postal: form.postal.trim(),
+              city: form.city.trim(),
+              country: (form.country || "Nederland").trim(),
+            },
+            items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
+            notes: combinedNotes || null,
+            amount_to_pay: amountToPay,
+          },
+        });
+        trackEvent("checkout_complete", { value: amountToPay, meta: { order_number: mollieRes.order_number, provider: "mollie" } });
+        clear();
+        window.location.href = mollieRes.checkout_url;
+        return;
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error("[checkout] mollie failed", err);
+        setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
+        setSubmitting(false);
+        return;
+      }
+    }
+
+    const paymentMap: Record<Exclude<Payment, "mollie">, "ideal" | "bancontact" | "banktransfer"> = {
+      ideal: "ideal",
+      bancontact: "bancontact",
+      overboeking: "banktransfer",
+      afspraak: "banktransfer",
+    };
+    const paymentKey: Exclude<Payment, "mollie"> = form.payment === "mollie" ? "overboeking" : form.payment;
     const payload = {
       customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
       billing: {
@@ -146,7 +181,7 @@ function Checkout() {
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
-      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[form.payment]) as
+      payment_method: (form.plan === "on-delivery" && hasEcrosser ? "banktransfer" : paymentMap[paymentKey]) as
         | "ideal"
         | "bancontact"
         | "banktransfer",
