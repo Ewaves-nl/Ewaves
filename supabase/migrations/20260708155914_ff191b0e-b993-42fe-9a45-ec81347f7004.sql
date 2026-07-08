@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Authenticated reads settings" ON public.site_settings;
