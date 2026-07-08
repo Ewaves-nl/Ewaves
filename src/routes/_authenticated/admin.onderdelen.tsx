@@ -112,7 +112,7 @@ function PartsCms() {
     if (!payload.title) { toast.error("Titel is verplicht"); return; }
     if (!payload.slug) payload.slug = slugify(payload.title);
     payload.sort_order = Number(payload.sort_order) || 0;
-    const { id, created_at, updated_at, ...rest } = payload;
+    const { id, created_at, updated_at, productCount, ...rest } = payload;
     const res = id
       ? await supabase.from("part_categories").update(rest).eq("id", id)
       : await supabase.from("part_categories").insert(rest).select().single();
