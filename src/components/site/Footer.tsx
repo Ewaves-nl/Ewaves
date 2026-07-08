@@ -66,16 +66,27 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="pt-8 border-t border-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <span className="uppercase tracking-[0.2em] text-foreground/50 mr-1">Betaal veilig met</span>
+            <span className="px-2 py-1 rounded-md bg-surface border border-border text-foreground/80">iDEAL</span>
+            <span className="px-2 py-1 rounded-md bg-surface border border-border text-foreground/80">Bancontact</span>
+            <span className="px-2 py-1 rounded-md bg-surface border border-border text-foreground/80">Creditcard</span>
+            <span className="px-2 py-1 rounded-md bg-surface border border-border text-foreground/80">PayPal</span>
+            <span className="px-2 py-1 rounded-md bg-[#FFA8CD]/15 border border-[#FFA8CD]/40 text-[#FFA8CD] font-semibold">Klarna — achteraf betalen</span>
+          </div>
           <p className="text-xs text-foreground/40">
             © {new Date().getFullYear()} {company.name}. {footer.copyright_extra}
           </p>
+        </div>
+        <div className="pt-4 flex justify-end">
           <div className="flex gap-6 text-xs text-foreground/40">
             {footer.bottom_links.map((l) => (
               <a key={l.to + l.label} href={l.to} className="hover:text-foreground/80">{l.label}</a>
             ))}
           </div>
         </div>
+
       </div>
 
       <div className="pointer-events-none select-none overflow-hidden">

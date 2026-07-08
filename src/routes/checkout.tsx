@@ -248,7 +248,7 @@ function Checkout() {
                 <h3 className="font-display text-lg font-semibold">Betaalmethode</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {[
-                    { id: "mollie", label: "Online betalen", sub: "iDEAL, Bancontact, creditcard, PayPal via Mollie", featured: true },
+                    { id: "mollie", label: "Online betalen — inclusief Klarna", sub: "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie", featured: true },
                     { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
                     { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                     { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
@@ -299,10 +299,11 @@ function Checkout() {
 
             <div className="rounded-2xl border border-border bg-surface/60 p-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/70">
               <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-brand" /> Veilig betalen via iDEAL</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FFA8CD] bg-[#FFA8CD]/10 px-2 py-0.5 rounded-full">Klarna — achteraf of in 3× betalen</span>
               <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 14 dagen bedenktijd</span>
               <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> Fabrieksgarantie</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 4.8/5 klanten</span>
             </div>
+
 
             <button
               type="button"
