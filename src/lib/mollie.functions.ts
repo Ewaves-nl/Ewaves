@@ -127,13 +127,59 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     const redirectUrl = `${origin}/betaling/${encodeURIComponent(orderNumber)}`;
     const webhookUrl = `${origin}/api/public/mollie-webhook`;
 
-    const molliePayload = {
+    // Build Klarna-compatible line items (VAT-inclusive prices, 21% NL).
+    // Sum of line totals must equal the payment amount, so we only include
+    // lines when charging the full total (no partial deposits).
+    const chargingFull = Math.abs(amountToPay - total) < 0.01;
+    const VAT_RATE = 21;
+    const nameParts = data.customer.name.trim().split(/\s+/);
+    const givenName = nameParts[0] || data.customer.name.trim();
+    const familyName = nameParts.slice(1).join(" ") || givenName;
+    const countryCode =
+      /belg/i.test(data.billing.country) ? "BE" :
+      /german|duits/i.test(data.billing.country) ? "DE" :
+      /france|frank/i.test(data.billing.country) ? "FR" :
+      "NL";
+
+    const lines = chargingFull
+      ? validatedItems.map((it) => {
+          const totalAmount = Math.round(it.price * it.qty * 100) / 100;
+          const vatAmount = Math.round((totalAmount * VAT_RATE * 100) / (100 + VAT_RATE)) / 100;
+          const withPlate = (it.options as { withPlate?: boolean } | null)?.withPlate;
+          return {
+            type: "physical" as const,
+            name: `${it.brand} ${it.name}${withPlate ? " (met kenteken)" : ""}`.slice(0, 250),
+            quantity: it.qty,
+            unitPrice: { currency: "EUR", value: it.price.toFixed(2) },
+            totalAmount: { currency: "EUR", value: totalAmount.toFixed(2) },
+            vatRate: VAT_RATE.toFixed(2),
+            vatAmount: { currency: "EUR", value: vatAmount.toFixed(2) },
+          };
+        })
+      : undefined;
+
+    const billingAddress = {
+      givenName,
+      familyName,
+      email: data.customer.email,
+      phone: data.customer.phone,
+      streetAndNumber: data.billing.address,
+      postalCode: data.billing.postal,
+      city: data.billing.city,
+      country: countryCode,
+    };
+
+    const molliePayload: Record<string, unknown> = {
       amount: { currency: "EUR", value: amountToPay.toFixed(2) },
       description: `EWaves bestelling ${orderNumber}`,
       redirectUrl,
       webhookUrl,
+      locale: countryCode === "BE" ? "nl_BE" : countryCode === "DE" ? "de_DE" : countryCode === "FR" ? "fr_FR" : "nl_NL",
+      billingAddress,
       metadata: { order_number: orderNumber, order_id: orderId },
     };
+    if (lines) molliePayload.lines = lines;
+
 
     const mollieRes = await fetch("https://api.mollie.com/v2/payments", {
       method: "POST",
