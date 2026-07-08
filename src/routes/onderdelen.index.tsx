@@ -3,7 +3,7 @@ import { Layout, PageHeader } from "@/components/site/Layout";
 import { PartCategoryCard } from "@/components/site/PartCategoryCard";
 import { useActivePartCategories } from "@/lib/parts";
 
-export const Route = createFileRoute("/onderdelen")({
+export const Route = createFileRoute("/onderdelen/")({
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
     const TITLE = "Onderdelen e-crossers — Sur-Ron, Talaria, E-Ride Pro | EWaves";
