@@ -42,8 +42,8 @@ const HOME_FAQS = [
 
 export const Route = createFileRoute("/")({
   head: () => {
-    const TITLE = "EWaves — E-Crosser dealer Nederland | Sur-Ron & Talaria";
-    const DESC = "Dé Nederlandse e-crosser dealer. Sur-Ron, Talaria, E-Ride Pro & 79Bike met garantie, eigen werkplaats en snelle bezorging.";
+    const TITLE = "Elektrische crossmotor kopen — Sur-Ron, Talaria, 79Bike | EWaves";
+    const DESC = "Elektrische crossmotor kopen bij EWaves — Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Ventus. Met kenteken (L1e/L3e), eigen werkplaats in Heemstede, garantie en snelle bezorging in NL, BE en DE.";
     return {
       meta: [
         { title: TITLE },
@@ -52,6 +52,8 @@ export const Route = createFileRoute("/")({
         { property: "og:description", content: DESC },
         { property: "og:url", content: SITE_URL },
         { property: "og:type", content: "website" },
+        { name: "twitter:title", content: TITLE },
+        { name: "twitter:description", content: DESC },
       ],
       links: [{ rel: "canonical", href: SITE_URL }],
       scripts: [
@@ -59,12 +61,32 @@ export const Route = createFileRoute("/")({
           type: "application/ld+json",
           children: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: HOME_FAQS.map(({ q, a }) => ({
-              "@type": "Question",
-              name: q,
-              acceptedAnswer: { "@type": "Answer", text: a },
-            })),
+            "@graph": [
+              {
+                "@type": "FAQPage",
+                mainEntity: HOME_FAQS.map(({ q, a }) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              },
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                ],
+              },
+              {
+                "@type": "ItemList",
+                name: "Elektrische crossmotor merken bij EWaves",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Sur-Ron", url: `${SITE_URL}/sur-ron` },
+                  { "@type": "ListItem", position: 2, name: "Talaria", url: `${SITE_URL}/talaria` },
+                  { "@type": "ListItem", position: 3, name: "E-Ride Pro", url: `${SITE_URL}/e-ride-pro` },
+                  { "@type": "ListItem", position: 4, name: "79Bike", url: `${SITE_URL}/79bike` },
+                ],
+              },
+            ],
           }),
         },
       ],
@@ -180,7 +202,11 @@ function Hero() {
           <span className="text-brand text-glow-brand">{hero.title_accent}</span>.
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg text-foreground/70 leading-relaxed animate-fade-up">{hero.subtitle}</p>
+        <p className="mt-6 text-sm uppercase tracking-[0.25em] text-brand/90 animate-fade-up">
+          Elektrische crossmotor kopen · Sur-Ron · Talaria · 79Bike · E-Ride Pro
+        </p>
+
+        <p className="mt-6 max-w-2xl text-lg text-foreground/70 leading-relaxed animate-fade-up">{hero.subtitle}</p>
 
         <div className="mt-10 flex flex-wrap gap-4 animate-fade-up">
           <a href={hero.primary_cta_to} className="group inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
