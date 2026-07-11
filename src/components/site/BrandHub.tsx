@@ -8,6 +8,15 @@ import type { ReactNode } from "react";
 
 export type BrandFaq = { q: string; a: string };
 
+export type BrandSpotlight = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  bullets: string[];
+  primaryCta: { label: string; to: string };
+  secondaryCta?: { label: string; to: string };
+};
+
 export type BrandHubProps = {
   brand: Brand;
   eyebrow: string;
@@ -19,6 +28,7 @@ export type BrandHubProps = {
   bullets: string[];
   faqs: BrandFaq[];
   relatedLinks: { label: string; to: string }[];
+  spotlight?: BrandSpotlight;
 };
 
 
