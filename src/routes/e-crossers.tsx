@@ -77,6 +77,17 @@ export const Route = createFileRoute("/e-crossers")({
                   acceptedAnswer: { "@type": "Answer", text: a },
                 })),
               },
+              {
+                "@type": "ItemList",
+                name: "E-crossers bij EWaves",
+                numberOfItems: list.length,
+                itemListElement: list.map((p, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  url: `${SITE_URL}/e-crossers/${p.slug}`,
+                  name: p.name,
+                })),
+              },
             ],
           }),
         },
