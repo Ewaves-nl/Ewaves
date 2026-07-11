@@ -69,6 +69,21 @@ export const Route = createFileRoute("/sitemap.xml")({
           }
         } catch {}
 
+        try {
+          const { data: cats } = await supabaseAdmin
+            .from("part_categories")
+            .select("slug")
+            .eq("is_active", true);
+          for (const c of cats ?? []) {
+            if (c.slug) entries.push({
+              path: `/onderdelen/${c.slug}`,
+              changefreq: "weekly",
+              priority: "0.6",
+            });
+          }
+        } catch {}
+
+
         const urls = entries.map((e) =>
           [
             `  <url>`,

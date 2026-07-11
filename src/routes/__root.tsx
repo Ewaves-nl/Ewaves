@@ -125,6 +125,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 telephone: "+31613793079",
                 areaServed: ["NL", "BE", "DE"],
                 slogan: "Dé e-crosser dealer van Nederland",
+                foundingLocation: { "@type": "Place", name: "Heemstede, Nederland" },
+                knowsAbout: [
+                  "Elektrische crossmotor",
+                  "Sur-Ron",
+                  "Talaria",
+                  "79Bike",
+                  "E-Ride Pro",
+                  "Elektrische motorfiets",
+                  "L1e homologatie",
+                  "L3e homologatie",
+                  "Motorfiets kentekenregistratie RDW",
+                  "Elektrische offroad motor",
+                  "E-crosser onderhoud",
+                  "E-crosser tuning",
+                ],
                 identifier: {
                   "@type": "PropertyValue",
                   propertyID: "Google Knowledge Graph",
@@ -143,6 +158,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   "https://www.google.com/search?kgmid=/g/11nqxmbjth",
                   "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
                 ],
+
 
               },
               {
