@@ -108,6 +108,7 @@ export const Route = createFileRoute("/blog/$slug")({
                   { "@type": "ListItem", position: 3, name: p.title, item: url },
                 ],
               },
+              ...(BLOG_EXTRA_SCHEMA[params.slug] ?? []),
             ],
           }),
         },
