@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
@@ -62,7 +62,48 @@ function BikePage79() {
           </p>
         </>
       }
+      extendedSections={
+        <>
+          <h2>Wie is 79Bike?</h2>
+          <p>
+            <strong>79Bike</strong> is een relatief jong Chinees merk (opgericht in 2020) dat zich onderscheidt door <strong>premium componenten uit Zuid-Korea en Japan</strong> tegen een lagere prijs dan gevestigde concurrenten. De keuze voor <strong>LG-accucellen</strong> in plaats van goedkopere Chinese alternatieven is de meest opvallende differentiator — die cellen zijn identiek aan wat in high-end elektrische fietsen en e-scooters wordt gebruikt en hebben een levensduur van 800+ laadcycli.
+          </p>
+          <p>
+            Het merk heeft in korte tijd erkenning gekregen op internationale e-crosser reviews, met name in Europa waar de <strong>Falcon-serie</strong> steeds vaker als "value pick" wordt aanbevolen.
+          </p>
+
+          <h2>79Bike Falcon modellen</h2>
+          <h3>79Bike Falcon (instap)</h3>
+          <p>
+            De standaard <strong>Falcon</strong> is 79Bike's toegangsmodel: 60V-architectuur, ~6 kW piekvermogen, hydraulische remmen en een 21"/18" wielsetup. Ideaal voor rijders die net beginnen of een tweede motor zoeken voor recreatief gebruik.
+          </p>
+          <h3>79Bike Falcon Pro</h3>
+          <p>
+            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, KKE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting — maar voor honderden euro's minder.
+          </p>
+          <h3>79Bike Falcon GT (nieuw)</h3>
+          <p>
+            De nieuwste <strong>Falcon GT</strong> is sportiever afgesteld: strakkere geometrie, verbeterde koeling en een controller-update die piekprestaties langer volhoudt zonder terugregelen. Voor riders die competitief offroad willen rijden zonder direct richting de €10.000-klasse te schuiven.
+          </p>
+
+          <h2>79Bike met kenteken — L1e met kentekenprocedure</h2>
+          <p>
+            De <strong>Falcon Pro L1e</strong> is volledig gehomologeerd voor de Europese openbare weg. Dat betekent 45 km/u begrensd, met kenteken en verzekering rijden met een AM-rijbewijs (vanaf 16 jaar). EWaves regelt de complete registratie via de RDW; je haalt de motor rijklaar op inclusief gele plaat en groene kaart.
+          </p>
+
+          <h2>Onderhoud, service en garantie</h2>
+          <p>
+            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria — jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> 24 maanden frame, 12 maanden op accu en elektronica. Directe afhandeling zonder buitenlandse RMA.
+          </p>
+
+          <h2>Voor wie is een 79Bike?</h2>
+          <p>
+            Kies 79Bike als je <strong>maximale specs voor je budget</strong> wilt en niet vastzit aan een merknaam. De Falcon Pro is objectief een van de sterkste value picks in de markt van 2026. Vergelijk hem rechtstreeks tegen <Link to="/vergelijken/talaria-vs-79bike" className="text-brand hover:underline">Talaria</Link> of <Link to="/vergelijken/sur-ron-vs-79bike" className="text-brand hover:underline">Sur-Ron</Link>, of bekijk alle <Link to="/e-crossers" className="text-brand hover:underline">e-crossers</Link> in de showroom.
+          </p>
+        </>
+      }
       faqs={FAQS}
+
       relatedLinks={[
         { label: "79Bike vs Talaria", to: "/vergelijken/talaria-vs-79bike" },
         { label: "79Bike vs Sur-Ron", to: "/vergelijken/sur-ron-vs-79bike" },

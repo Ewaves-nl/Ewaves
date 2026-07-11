@@ -13,11 +13,13 @@ export type BrandHubProps = {
   title: string;
   intro: string;
   about: ReactNode;
+  extendedSections?: ReactNode;
   highlights: { icon: "battery" | "gauge" | "shield" | "wrench" | "truck" | "map"; label: string; value: string }[];
   bullets: string[];
   faqs: BrandFaq[];
   relatedLinks: { label: string; to: string }[];
 };
+
 
 const ICONS = {
   battery: BatteryCharging,
@@ -28,7 +30,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, intro, about, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
   const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
@@ -65,6 +67,15 @@ export function BrandHub({ brand, eyebrow, title, intro, about, highlights, bull
           </ul>
         </div>
       </section>
+
+      {extendedSections && (
+        <section className="py-16 lg:py-20 bg-background border-b border-border">
+          <div className="mx-auto max-w-4xl px-6 lg:px-10 prose prose-invert max-w-none text-foreground/80 leading-relaxed prose-headings:font-display prose-headings:text-foreground prose-h2:text-3xl prose-h2:font-semibold prose-h2:mt-14 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3 prose-strong:text-foreground">
+            {extendedSections}
+          </div>
+        </section>
+      )}
+
 
       {brandProducts.length > 0 && (
         <section className="py-16 lg:py-20 bg-surface border-b border-border">
@@ -144,6 +155,9 @@ export function brandHubHead({
       { property: "og:description", content: desc },
       { property: "og:url", content: url },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: desc },
     ],
     links: [{ rel: "canonical", href: url }],
     scripts: [{
@@ -153,8 +167,17 @@ export function brandHubHead({
         "@graph": [
           {
             "@type": "CollectionPage",
+            "@id": `${url}#collection`,
             name: title,
             url,
+            description: desc,
+            isPartOf: { "@id": `${SITE}/#website` },
+            about: { "@id": `${url}#brand` },
+          },
+          {
+            "@type": "Brand",
+            "@id": `${url}#brand`,
+            name: breadcrumbName,
             description: desc,
           },
           {
@@ -178,3 +201,4 @@ export function brandHubHead({
     }],
   };
 }
+

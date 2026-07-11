@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
@@ -62,7 +62,51 @@ function TalariaPage() {
           </p>
         </>
       }
+      extendedSections={
+        <>
+          <h2>De opkomst van Talaria</h2>
+          <p>
+            <strong>Talaria Electric</strong> werd opgericht in 2019 en groeide binnen drie jaar uit tot een van de best verkopende elektrische crossmerken in Europa. Waar Sur-Ron de pioniersrol vervulde, positioneerde Talaria zich bewust als <strong>"de sterkere alternatieve keuze"</strong> — grotere accu's, meer koppel op het achterwiel en een frame dat qua geometrie dichter bij een klassieke motocross ligt. Die strategie werkte: in landen als Nederland, Duitsland en Frankrijk is Talaria voor veel offroad-riders inmiddels het merk van eerste keuze.
+          </p>
+          <p>
+            Talaria is opgezet als samenwerking tussen ex-ingenieurs van grote Chinese motorfabrikanten en Europese distributeurs. Dat verklaart waarom de kwaliteitsstandaarden (lasnaden, kabelrouting, IP-rating) merkbaar strakker liggen dan bij veel andere Aziatische e-crossmerken.
+          </p>
+
+          <h2>Talaria modellen — de volledige line-up</h2>
+          <h3>Talaria Sting MX4 &amp; MX5</h3>
+          <p>
+            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De <strong>MX5</strong> heeft een 60V/45Ah accu, ~8 kW piekvermogen en 90–110 km bereik in eco-stand. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
+          </p>
+          <h3>Talaria XXX</h3>
+          <p>
+            De <strong>XXX</strong> is de sportieve upgrade: 10–11 kW, KKE USD-voorvork, remklauwen met grotere zuigers en een geoptimaliseerde koeling. De XXX is beschikbaar in verschillende homologatie-uitvoeringen — inclusief L1e voor de openbare weg.
+          </p>
+          <h3>Talaria X3 &amp; Komodo</h3>
+          <p>
+            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. Vermogen tot 14 kW, 72V-architectuur, geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
+          </p>
+
+          <h2>Talaria met kenteken — L1e uitvoeringen</h2>
+          <p>
+            Meerdere Talaria-modellen zijn beschikbaar met <strong>L1e-B homologatie</strong> (bromfietscategorie, max 45 km/u). Met een <strong>AM-rijbewijs</strong> (vanaf 16 jaar) mag je hiermee de openbare weg op. EWaves regelt de volledige kentekenprocedure via de RDW: COC-papieren, keuring en gele plaat inbegrepen. Voor de zwaardere Talaria's onderzoeken we per aanvraag of <strong>L3e-registratie</strong> mogelijk is; dat vereist een A1/A2-rijbewijs maar geeft je onbeperkte snelheid op de weg.
+          </p>
+
+          <h2>Onderhoud, tuning en garantie</h2>
+          <p>
+            Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up (vanaf €99)</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
+          </p>
+          <p>
+            <strong>Garantie:</strong> 24 maanden op frame, 12 maanden op accu en elektronica. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
+          </p>
+
+          <h2>Voor wie is een Talaria?</h2>
+          <p>
+            Kies Talaria als je meer koppel, meer bereik en een steviger frame wilt dan een Sur-Ron Light Bee kan bieden — zonder direct naar de allerzwaarste (en duurdere) modellen te grijpen. Voor beginners is de <strong>Sting MX5</strong> ideaal; voor gevorderden de <strong>XXX</strong>; en voor de meest veeleisende rijders de <strong>Komodo</strong>. Twijfel je nog tussen merken? Bekijk onze <Link to="/vergelijken/talaria-vs-sur-ron" className="text-brand hover:underline">Talaria vs Sur-Ron vergelijking</Link> of <Link to="/vergelijken/talaria-vs-e-ride-pro" className="text-brand hover:underline">Talaria vs E-Ride Pro</Link>.
+          </p>
+        </>
+      }
       faqs={FAQS}
+
       relatedLinks={[
         { label: "Talaria vs Sur-Ron — welke kies je?", to: "/vergelijken/talaria-vs-sur-ron" },
         { label: "Talaria vs 79Bike", to: "/vergelijken/talaria-vs-79bike" },
