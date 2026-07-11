@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 
