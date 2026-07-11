@@ -155,7 +155,31 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                     },
                   },
                 },
+                ...(ratingCount > 0
+                  ? {
+                      aggregateRating: {
+                        "@type": "AggregateRating",
+                        ratingValue,
+                        reviewCount: ratingCount,
+                        bestRating: 5,
+                        worstRating: 1,
+                      },
+                      review: reviews.slice(0, 10).map((r) => ({
+                        "@type": "Review",
+                        author: { "@type": "Person", name: r.name },
+                        reviewRating: {
+                          "@type": "Rating",
+                          ratingValue: r.rating,
+                          bestRating: 5,
+                          worstRating: 1,
+                        },
+                        reviewBody: r.quote,
+                        ...(r.created_at ? { datePublished: new Date(r.created_at).toISOString().slice(0, 10) } : {}),
+                      })),
+                    }
+                  : {}),
               },
+
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
