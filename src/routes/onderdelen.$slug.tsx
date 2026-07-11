@@ -73,10 +73,10 @@ export const Route = createFileRoute("/onderdelen/$slug")({
               itemListElement: list.map((p: any, i: number) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                url: `https://ewaves.nl/e-crossers/${p.slug}`,
-                name: p.name,
+                item: { "@type": "Product", name: p.name },
               })),
             }] : []),
+
           ],
         }),
       }],
