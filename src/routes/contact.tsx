@@ -92,6 +92,9 @@ function Contact() {
 
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
+      </div>
       <PageHeader
         eyebrow="Contact"
         title="Even contact opnemen?"
