@@ -155,6 +155,9 @@ export function brandHubHead({
       { property: "og:description", content: desc },
       { property: "og:url", content: url },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: desc },
     ],
     links: [{ rel: "canonical", href: url }],
     scripts: [{
@@ -164,8 +167,17 @@ export function brandHubHead({
         "@graph": [
           {
             "@type": "CollectionPage",
+            "@id": `${url}#collection`,
             name: title,
             url,
+            description: desc,
+            isPartOf: { "@id": `${SITE}/#website` },
+            about: { "@id": `${url}#brand` },
+          },
+          {
+            "@type": "Brand",
+            "@id": `${url}#brand`,
+            name: breadcrumbName,
             description: desc,
           },
           {
@@ -189,3 +201,4 @@ export function brandHubHead({
     }],
   };
 }
+
