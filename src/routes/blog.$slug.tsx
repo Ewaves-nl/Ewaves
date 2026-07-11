@@ -181,7 +181,7 @@ function BlogPost() {
           <section className="mt-16 border-t border-white/10 pt-10">
             <h2 className="font-display text-2xl font-semibold">Lees ook</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((r) => (
+              {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
                 <li key={r.slug}>
                   <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-brand/40 hover:bg-white/[0.05] transition">
                     {r.cover_image && (
