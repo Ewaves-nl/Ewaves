@@ -132,13 +132,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 },
                 address: {
                   "@type": "PostalAddress",
+                  streetAddress: "Cruquiusweg",
                   addressLocality: "Heemstede",
+                  postalCode: "2103 LS",
                   addressRegion: "Noord-Holland",
                   addressCountry: "NL",
                 },
                 sameAs: [
                   "https://www.instagram.com/ewaves.nl",
                   "https://www.google.com/search?kgmid=/g/11nqxmbjth",
+                  "https://www.google.com/maps/place/?q=place_id:ChIJ_____EWaves_Heemstede",
                 ],
               },
               {
@@ -156,7 +159,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 areaServed: ["NL", "BE", "DE"],
                 address: {
                   "@type": "PostalAddress",
+                  streetAddress: "Cruquiusweg",
                   addressLocality: "Heemstede",
+                  postalCode: "2103 LS",
                   addressRegion: "Noord-Holland",
                   addressCountry: "NL",
                 },
@@ -165,14 +170,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   latitude: 52.3508,
                   longitude: 4.6236,
                 },
+                hasMap: "https://www.google.com/maps/search/?api=1&query=EWaves+Cruquiusweg+Heemstede",
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: "5.0",
+                  reviewCount: "2",
+                  bestRating: "5",
+                  worstRating: "1",
+                },
                 openingHoursSpecification: [
                   {
                     "@type": "OpeningHoursSpecification",
-                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-                    description: "Op afspraak",
+                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                    opens: "09:30",
+                    closes: "17:00",
                   },
                 ],
               },
+
               {
                 "@type": "WebSite",
                 "@id": `${SITE_URL}/#website`,
