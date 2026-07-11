@@ -52,8 +52,16 @@ export const Route = createFileRoute("/e-crossers/$slug")({
       .eq("is_visible", true)
       .maybeSingle();
     if (!data) throw notFound();
-    return { product: mapDbProduct(data) };
+    const { data: reviewsData } = await supabase
+      .from("testimonials")
+      .select("name,location,rating,quote,created_at")
+      .eq("product_ref", params.slug)
+      .eq("is_visible", true)
+      .order("sort_order", { ascending: true });
+    const reviews = (reviewsData ?? []).filter((r) => typeof r.rating === "number" && r.quote);
+    return { product: mapDbProduct(data), reviews };
   },
+
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
     const p = loaderData.product;
