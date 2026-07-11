@@ -40,23 +40,39 @@ export const Route = createFileRoute("/contact")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ContactPage",
-          name: "Contact EWaves",
-          url,
-          mainEntity: {
-            "@type": "Organization",
-            name: "EWaves",
-            email: EMAIL,
-            telephone: PHONE_TEL,
-            address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
-            contactPoint: [{
-              "@type": "ContactPoint",
-              telephone: PHONE_TEL,
-              contactType: "customer service",
-              areaServed: ["NL", "BE", "DE"],
-              availableLanguage: ["Dutch", "English"],
-            }],
-          },
+          "@graph": [
+            {
+              "@type": "ContactPage",
+              "@id": `${url}#contactpage`,
+              name: "Contact EWaves",
+              url,
+              mainEntity: {
+                "@type": "Organization",
+                name: "EWaves",
+                email: EMAIL,
+                telephone: PHONE_TEL,
+                address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
+                contactPoint: [{
+                  "@type": "ContactPoint",
+                  telephone: PHONE_TEL,
+                  contactType: "customer service",
+                  areaServed: ["NL", "BE", "DE"],
+                  availableLanguage: ["Dutch", "English"],
+                }],
+              },
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: [
+                { "@type": "Question", name: "Hoe snel reageert EWaves op een bericht?", acceptedAnswer: { "@type": "Answer", text: "Op werkdagen reageren we binnen 2 uur via WhatsApp of e-mail. Bellen tijdens openingstijden geeft direct antwoord." } },
+                { "@type": "Question", name: "Kan ik langskomen voor een proefrit?", acceptedAnswer: { "@type": "Answer", text: "Ja, in onze showroom in Heemstede staan meerdere modellen klaar. Plan vooraf via WhatsApp of het contactformulier zodat we tijd voor je vrij kunnen maken." } },
+                { "@type": "Question", name: "Wat zijn de openingstijden?", acceptedAnswer: { "@type": "Answer", text: "Maandag t/m vrijdag van 09:30 tot 17:00. Zaterdag alleen op afspraak." } },
+                { "@type": "Question", name: "Leveren jullie ook naar België en Duitsland?", acceptedAnswer: { "@type": "Answer", text: "Ja, we leveren gratis in Nederland, België en Duitsland. Kenteken- en homologatiepapieren worden meegeleverd." } },
+                { "@type": "Question", name: "Kan ik ook een offerte per e-mail krijgen?", acceptedAnswer: { "@type": "Answer", text: "Zeker. Mail naar info@ewaves.nl met je gewenste model en gebruik, en je ontvangt binnen 1 werkdag een persoonlijk voorstel." } },
+              ],
+            },
+          ],
         }),
       }],
     };

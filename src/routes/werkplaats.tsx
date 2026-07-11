@@ -45,13 +45,40 @@ export const Route = createFileRoute("/werkplaats")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "AutoRepair",
-          name: "EWaves Werkplaats",
-          url,
-          telephone: "+31613793079",
-          areaServed: ["NL", "BE", "DE"],
-          address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
-          serviceType: ["Onderhoud e-crosser", "Reparatie elektrische crossmotor", "Tuning", "Garantieafhandeling"],
+          "@graph": [
+            {
+              "@type": ["AutoRepair", "LocalBusiness"],
+              "@id": `${url}#autorepair`,
+              name: "EWaves Werkplaats",
+              url,
+              telephone: "+31613793079",
+              areaServed: ["NL", "BE", "DE"],
+              address: { "@type": "PostalAddress", streetAddress: "Cruquiusweg", addressLocality: "Heemstede", postalCode: "2103 LS", addressCountry: "NL" },
+              openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "17:00" }],
+              priceRange: "€49 - €499",
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "Werkplaats-diensten e-crosser",
+                itemListElement: [
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Onderhoudsbeurt e-crosser", description: "Complete check: banden, ketting, remmen, accu-diagnose, softwarecheck." }, price: "99", priceCurrency: "EUR" },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Reparatie & diagnose", description: "Elektrische en mechanische storingen, controller/motor-analyse." } },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Tuning & upgrades", description: "Controllerupgrade, sterkere veren, 72V-conversie Sur-Ron, remupgrade." } },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Garantieafhandeling", description: "Directe afhandeling van fabrieksgarantie voor bij ons gekochte modellen." } },
+                ],
+              },
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: [
+                { "@type": "Question", name: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", acceptedAnswer: { "@type": "Answer", text: "Een standaard onderhoudsbeurt kost vanaf €99. Hierin zit een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." } },
+                { "@type": "Question", name: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", acceptedAnswer: { "@type": "Answer", text: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer) — ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." } },
+                { "@type": "Question", name: "Hoe lang duurt een reparatie gemiddeld?", acceptedAnswer: { "@type": "Answer", text: "Kleine reparaties zijn vaak dezelfde dag klaar. Complexe diagnose of onderdelen op bestelling kan 3-10 werkdagen duren; we koppelen altijd een verwachte einddatum terug." } },
+                { "@type": "Question", name: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", acceptedAnswer: { "@type": "Answer", text: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit — inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." } },
+                { "@type": "Question", name: "Krijg ik een vervangende motor tijdens de reparatie?", acceptedAnswer: { "@type": "Answer", text: "Op aanvraag en afhankelijk van beschikbaarheid kunnen we een leen-e-crosser regelen bij grote reparaties of langere garantietrajecten." } },
+              ],
+            },
+          ],
         }),
       }],
     };
