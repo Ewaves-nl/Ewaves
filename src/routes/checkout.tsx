@@ -111,17 +111,30 @@ function Checkout() {
   const canSubmit = Object.values(errors).every((e) => e === null);
 
   async function submit() {
+    // Hard guard: block any double-click / double-submit even if React state hasn't settled yet.
+    if (submittingRef.current) return;
     if (!canSubmit) {
       setShowErrors(true);
       const firstError = document.querySelector("[data-field-error='true']");
       firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    submittingRef.current = true;
     setSubmitting(true);
     setError(null);
     const combinedNotes = form.notes;
 
     const amountToPay = total;
+
+    // One idempotency key per checkout attempt — reused across retries so the
+    // server never creates a second order for the same click.
+    if (!idempotencyRef.current) {
+      idempotencyRef.current =
+        (typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+    }
+    const idempotencyKey = idempotencyRef.current;
 
     // Mollie flow: create payment on server, redirect to hosted checkout.
     if (form.payment === "mollie") {
@@ -139,6 +152,7 @@ function Checkout() {
             items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
             notes: combinedNotes || null,
             amount_to_pay: amountToPay,
+            idempotency_key: idempotencyKey,
           },
         });
         trackEvent("checkout_complete", { value: amountToPay, meta: { order_number: mollieRes.order_number, provider: "mollie" } });
@@ -150,6 +164,7 @@ function Checkout() {
         console.error("[checkout] mollie failed", err);
         setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
         setSubmitting(false);
+        submittingRef.current = false;
         return;
       }
     }
