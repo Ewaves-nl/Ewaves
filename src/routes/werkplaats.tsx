@@ -30,8 +30,8 @@ function VideoGrid() {
 export const Route = createFileRoute("/werkplaats")({
   head: () => {
     const url = "https://ewaves.nl/werkplaats";
-    const TITLE = "Werkplaats elektrische crossmotor — onderhoud, reparatie & tuning | EWaves";
-    const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantieafhandeling van Sur-Ron, Talaria, E-Ride Pro en andere e-crossers. Specialisten met jarenlange ervaring.";
+    const TITLE = "Werkplaats e-crosser — onderhoud & reparatie | EWaves";
+    const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantie van Sur-Ron, Talaria, E-Ride Pro en 79Bike.";
     return {
       meta: [
         { title: TITLE },

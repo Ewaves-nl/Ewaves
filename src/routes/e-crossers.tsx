@@ -39,8 +39,8 @@ export const Route = createFileRoute("/e-crossers")({
   head: ({ loaderData }) => {
     const list = loaderData?.productList ?? [];
     const url = `${SITE_URL}/e-crossers`;
-    const TITLE = "Alle e-crossers kopen — Sur-Ron, Talaria, E-Ride Pro | EWaves";
-    const DESC = "Bekijk en koop online alle nieuwe elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Ventus en Stark. Direct uit voorraad, met garantie en eigen werkplaats.";
+    const TITLE = "E-crossers kopen — Sur-Ron, Talaria & E-Ride Pro | EWaves";
+    const DESC = "Nieuwe elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Stark. Uit voorraad, met garantie en eigen werkplaats.";
     return {
       meta: [
         { title: TITLE },

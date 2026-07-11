@@ -25,8 +25,8 @@ const EMAIL = "info@ewaves.nl";
 export const Route = createFileRoute("/contact")({
   head: () => {
     const url = "https://ewaves.nl/contact";
-    const TITLE = "Contact EWaves — bel, app of plan een proefrit | E-crosser specialist";
-    const DESC = "Direct contact met dé #1 e-crosser dealer van Nederland. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede. Persoonlijk advies van echte specialisten in elektrische crossmotoren.";
+    const TITLE = "Contact EWaves — bel, app of plan een proefrit";
+    const DESC = "Direct contact met dé #1 e-crosser dealer van Nederland. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede.";
     return {
       meta: [
         { title: TITLE },

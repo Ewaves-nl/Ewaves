@@ -75,8 +75,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => {
     const SITE_URL = "https://ewaves.nl";
-    const TITLE = "EWaves — #1 E-Crosser dealer Nederland | Elektrische crossmotoren";
-    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren (e-crossers), elektrische dirt bikes en offroad voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
+    const TITLE = "EWaves — Dé #1 e-crosser dealer van Nederland";
+    const DESC = "Dé Nederlandse specialist in elektrische crossmotoren: Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
     const OG_IMAGE = `${SITE_URL}/og-default.jpg`;
     return {
       meta: [
@@ -97,10 +97,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:type", content: "website" },
         { property: "og:locale", content: "nl_NL" },
         { property: "og:url", content: SITE_URL },
+        { property: "og:image", content: OG_IMAGE },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: TITLE },
         { name: "twitter:description", content: DESC },
+        { name: "twitter:image", content: OG_IMAGE },
       ],
+
       links: [
         { rel: "stylesheet", href: appCss },
         { rel: "icon", type: "image/png", href: "/__l5e/assets-v1/3c4b840f-5ce8-4029-8f50-93dfa1a8fd70/ewaves-favicon.png" },

@@ -30,8 +30,8 @@ function VideoGrid() {
 export const Route = createFileRoute("/over-ons")({
   head: () => {
     const url = "https://ewaves.nl/over-ons";
-    const TITLE = "Over EWaves — #1 dealer in elektrische crossmotoren Nederland";
-    const DESC = "EWaves is dé Nederlandse specialist in elektrische crossmotoren en offroad voertuigen. Eigen showroom, werkplaats en service in Heemstede. Sur-Ron, Talaria, E-Ride Pro en meer.";
+    const TITLE = "Over EWaves — #1 e-crosser dealer Nederland";
+    const DESC = "Dé Nederlandse specialist in elektrische crossmotoren. Eigen showroom, werkplaats en service in Heemstede. Sur-Ron, Talaria, E-Ride Pro en meer.";
     return {
       meta: [
         { title: TITLE },

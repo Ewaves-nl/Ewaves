@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog")({
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/blog";
     const TITLE = "Blog EWaves — reviews & tests elektrische crossmotoren";
-    const DESC = "Eerlijke tests, reviews en updates over Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis. Praktijkervaring van het EWaves-team met de nieuwste elektrische crossmotoren.";
+    const DESC = "Eerlijke tests, reviews en updates over Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis. Praktijkervaring van het EWaves-team.";
     const posts = loaderData?.postList ?? [];
     return {
       meta: [
