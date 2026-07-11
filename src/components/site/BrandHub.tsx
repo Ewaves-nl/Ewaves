@@ -37,6 +37,9 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
   return (
     <Layout>
+      <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} />
+      </div>
       <PageHeader eyebrow={eyebrow} title={title} description={intro} />
 
       <section className="py-16 lg:py-20 bg-background border-b border-border">
