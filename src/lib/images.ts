@@ -26,7 +26,7 @@ export const brandImage: Record<Brand, string | undefined> = {
 
 // Per-product overrides (echte productfotografie)
 export const productImage: Record<string, string> = {
-  "79bike-falcon-pro-l1e": falconPro.url,
+  "79bike-falcon-pro": falconPro.url,
 };
 
 export function getProductImage(slug: string, brand: Brand | string): string {

@@ -92,7 +92,7 @@ export const brands: { name: Brand; tagline: string }[] = [
 
 export const products: Product[] = [
   {
-    slug: "79bike-falcon-pro-l1e",
+    slug: "79bike-falcon-pro",
     name: "79Bike Falcon Pro — L1e",
     brand: "79Bike",
     price: 4490,

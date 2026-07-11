@@ -152,7 +152,7 @@ function FalconProSpotlight() {
               ))}
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href="/e-crossers/79bike-falcon-pro-l1e" className="inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+              <a href="/e-crossers/79bike-falcon-pro" className="inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
                 Bekijk de Falcon Pro →
               </a>
               <a href="/79bike" className="inline-flex items-center gap-2 h-14 px-8 rounded-full border border-border bg-surface/40 backdrop-blur hover:bg-surface/80 transition font-medium">

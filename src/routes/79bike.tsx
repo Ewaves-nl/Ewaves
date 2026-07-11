@@ -116,7 +116,7 @@ function BikePage79() {
           "Direct uit voorraad · levering NL · BE · DE",
           "Volledige service & garantie via eigen werkplaats",
         ],
-        primaryCta: { label: "Bekijk de Falcon Pro", to: "/e-crossers/79bike-falcon-pro-l1e" },
+        primaryCta: { label: "Bekijk de Falcon Pro", to: "/e-crossers/79bike-falcon-pro" },
         secondaryCta: { label: "Vergelijk met Sur-Ron", to: "/vergelijken/sur-ron-vs-79bike" },
       }}
       relatedLinks={[
