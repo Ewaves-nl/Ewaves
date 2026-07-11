@@ -116,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "@type": "Organization",
                 "@id": `${SITE_URL}/#organization`,
                 name: "EWaves",
-                alternateName: "eWaves",
+                alternateName: ["eWaves", "EWaves Heemstede"],
                 url: SITE_URL,
                 logo: OG_IMAGE,
                 image: OG_IMAGE,
@@ -124,14 +124,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 email: "info@ewaves.nl",
                 telephone: "+31613793079",
                 areaServed: ["NL", "BE", "DE"],
-                slogan: "Dé #1 e-crosser dealer van Nederland",
+                slogan: "Dé e-crosser dealer van Nederland",
+                identifier: {
+                  "@type": "PropertyValue",
+                  propertyID: "Google Knowledge Graph",
+                  value: "kg:/g/11nqxmbjth",
+                },
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Heemstede",
+                  addressRegion: "Noord-Holland",
                   addressCountry: "NL",
                 },
                 sameAs: [
                   "https://www.instagram.com/ewaves.nl",
+                  "https://www.google.com/search?kgmid=/g/11nqxmbjth",
                 ],
               },
               {
