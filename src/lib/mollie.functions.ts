@@ -142,31 +142,39 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       throw new Error("Ongeldig betaalbedrag.");
     }
 
-    // Insert order first so we have an order_number for the description
-    const { data: inserted, error: insErr } = await supabaseAdmin
-      .from("orders")
-      .insert({
-        customer_name: data.customer.name,
-        customer_email: data.customer.email,
-        customer_phone: data.customer.phone,
-        billing_address: data.billing.address,
-        billing_postal_code: data.billing.postal,
-        billing_city: data.billing.city,
-        billing_country: data.billing.country,
-        payment_method: "mollie",
-        items: validatedItems as unknown as never,
-        subtotal,
-        total,
-        notes: data.notes || null,
-        status: "pending",
-        payment_status: "open",
-      } as never)
-      .select("id, order_number")
-      .single();
-    if (insErr || !inserted) throw new Error("Bestelling kon niet worden opgeslagen.");
+    // Insert order first (or reuse one from a previous idempotent attempt).
+    let orderNumber: string;
+    let orderId: string;
+    if (reuseOrder) {
+      orderNumber = reuseOrder.order_number;
+      orderId = reuseOrder.id;
+    } else {
+      const { data: inserted, error: insErr } = await supabaseAdmin
+        .from("orders")
+        .insert({
+          customer_name: data.customer.name,
+          customer_email: data.customer.email,
+          customer_phone: data.customer.phone,
+          billing_address: data.billing.address,
+          billing_postal_code: data.billing.postal,
+          billing_city: data.billing.city,
+          billing_country: data.billing.country,
+          payment_method: "mollie",
+          items: validatedItems as unknown as never,
+          subtotal,
+          total,
+          notes: data.notes || null,
+          status: "pending",
+          payment_status: "open",
+          idempotency_key: data.idempotency_key ?? null,
+        } as never)
+        .select("id, order_number")
+        .single();
+      if (insErr || !inserted) throw new Error("Bestelling kon niet worden opgeslagen.");
+      orderNumber = (inserted as { order_number: string }).order_number;
+      orderId = (inserted as { id: string }).id;
+    }
 
-    const orderNumber = (inserted as { order_number: string }).order_number;
-    const orderId = (inserted as { id: string }).id;
 
     const origin = data.origin.replace(/\/+$/, "");
     const redirectUrl = `${origin}/betaling/${encodeURIComponent(orderNumber)}`;
