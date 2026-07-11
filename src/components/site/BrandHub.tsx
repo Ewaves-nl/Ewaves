@@ -30,7 +30,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, intro, about, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
   const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
