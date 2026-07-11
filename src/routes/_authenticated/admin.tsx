@@ -57,8 +57,10 @@ const GROUPS: NavGroup[] = [
     items: [
       { to: "/admin/instellingen", label: "Bedrijf & banner", icon: Settings },
       { to: "/admin/seo", label: "SEO & meta", icon: Search },
+      { to: "/admin/outreach", label: "Outreach tracker", icon: Link2 },
     ],
   },
+
 ];
 
 function AdminLayout() {
