@@ -13,11 +13,13 @@ export type BrandHubProps = {
   title: string;
   intro: string;
   about: ReactNode;
+  extendedSections?: ReactNode;
   highlights: { icon: "battery" | "gauge" | "shield" | "wrench" | "truck" | "map"; label: string; value: string }[];
   bullets: string[];
   faqs: BrandFaq[];
   relatedLinks: { label: string; to: string }[];
 };
+
 
 const ICONS = {
   battery: BatteryCharging,
