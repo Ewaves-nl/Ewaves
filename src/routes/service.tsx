@@ -44,6 +44,9 @@ export const Route = createFileRoute("/service")({
 function Service() {
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]} />
+      </div>
       <PageHeader
         eyebrow="Service & garantie"
         title="Service staat bij ons voorop."
