@@ -113,7 +113,7 @@ function ReviewsAdmin() {
                   </label>
                 </div>
               </Field>
-              <Field label="Product (optioneel slug, bv. 79bike-falcon-pro-l1e)"><Input value={editing.product_ref ?? ""} onChange={(e) => setEditing({ ...editing, product_ref: e.target.value })} /></Field>
+              <Field label="Product (optioneel slug, bv. 79bike-falcon-pro)"><Input value={editing.product_ref ?? ""} onChange={(e) => setEditing({ ...editing, product_ref: e.target.value })} /></Field>
               <div className="flex items-center gap-3"><Switch checked={editing.is_visible} onCheckedChange={(v) => setEditing({ ...editing, is_visible: v })} /><Label>Zichtbaar</Label></div>
             </div>
           )}
