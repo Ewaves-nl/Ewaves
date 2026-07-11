@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, Package, ShoppingBag, Mail, FileText, Settings, LogOut, ArrowLeft,
   LayoutTemplate, Menu, HelpCircle, Star, Tag, Image as ImageIcon, Search, BarChart3, Receipt,
-} from "lucide-react";
+  Link2,
+
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
