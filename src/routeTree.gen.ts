@@ -62,6 +62,7 @@ import { Route as AuthenticatedAdminFacturenRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
 import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
 import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as AuthenticatedAdminFactuurIdRouteImport } from './routes/_authenticated/admin.factuur.$id'
 import { Route as AuthenticatedAdminFacturenIdPrintRouteImport } from './routes/_authenticated/admin.facturen.$id.print'
 
@@ -346,6 +347,12 @@ const AuthenticatedAdminBerichtenRoute =
     path: '/berichten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminFactuurIdRoute =
   AuthenticatedAdminFactuurIdRouteImport.update({
     id: '/factuur/$id',
@@ -413,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesByTo {
@@ -467,6 +475,7 @@ export interface FileRoutesByTo {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesById {
@@ -525,6 +534,7 @@ export interface FileRoutesById {
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/_authenticated/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRouteTypes {
@@ -583,6 +593,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/admin/'
     | '/admin/factuur/$id'
+    | '/lovable/email/queue/process'
     | '/admin/facturen/$id/print'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -637,6 +648,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/admin'
     | '/admin/factuur/$id'
+    | '/lovable/email/queue/process'
     | '/admin/facturen/$id/print'
   id:
     | '__root__'
@@ -694,6 +706,7 @@ export interface FileRouteTypes {
     | '/api/public/track-event'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
+    | '/lovable/email/queue/process'
     | '/_authenticated/admin/facturen/$id/print'
   fileRoutesById: FileRoutesById
 }
@@ -730,6 +743,7 @@ export interface RootRouteChildren {
   ApiPublicMollieWebhookRoute: typeof ApiPublicMollieWebhookRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
+  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1105,6 +1119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminBerichtenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/factuur/$id': {
       id: '/_authenticated/admin/factuur/$id'
       path: '/factuur/$id'
@@ -1260,6 +1281,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMollieWebhookRoute: ApiPublicMollieWebhookRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
+  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
