@@ -107,6 +107,7 @@ function Home() {
     <Layout>
       <Hero />
       <DealerStrip />
+      <FalconProSpotlight />
       <ServiceSection />
       <CategoriesSection products={products} loading={loading} />
       {showcase.length > 0 && <FeaturedSection products={showcase} />}
@@ -118,6 +119,76 @@ function Home() {
       <AboutSection />
       <ContactCTA />
     </Layout>
+  );
+}
+
+function FalconProSpotlight() {
+  return (
+    <section className="py-16 lg:py-24 bg-gradient-to-br from-surface via-background to-surface border-b border-border relative overflow-hidden">
+      <div className="absolute -top-40 -right-40 size-[500px] rounded-full bg-brand/15 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-40 -left-40 size-[400px] rounded-full bg-brand/10 blur-3xl pointer-events-none" />
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 relative">
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-brand">Bestseller 2026 · EWaves keuze</p>
+            <h2 className="mt-4 font-display text-4xl lg:text-6xl font-semibold leading-[1.05] text-balance">
+              79Bike Falcon Pro — <span className="text-brand text-glow-brand">de e-crosser die alles wint op prijs/kwaliteit.</span>
+            </h2>
+            <p className="mt-6 text-lg text-foreground/75 leading-relaxed max-w-xl">
+              10 kW motor, 72V/35Ah LG-accu, KKE USD-vering en L1e uitvoering met kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in onze showroom.
+            </p>
+            <div className="mt-8 grid sm:grid-cols-2 gap-3 max-w-lg">
+              {[
+                "72V · 35Ah LG-accu",
+                "10 kW piek · 95 km/u top",
+                "L1e met kenteken",
+                "KKE USD-vering",
+                "Uit voorraad leverbaar",
+                "Garantie via eigen werkplaats",
+              ].map((b) => (
+                <div key={b} className="flex items-start gap-2 text-sm text-foreground/85">
+                  <span className="text-brand">✓</span> {b}
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href="/e-crossers/79bike-falcon-pro-l1e" className="inline-flex items-center gap-2 h-14 px-8 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+                Bekijk de Falcon Pro →
+              </a>
+              <a href="/79bike" className="inline-flex items-center gap-2 h-14 px-8 rounded-full border border-border bg-surface/40 backdrop-blur hover:bg-surface/80 transition font-medium">
+                Alle 79Bike modellen
+              </a>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-4 text-xs text-foreground/60">
+              <a href="/blog/79bike-falcon-pro-review-2026" className="hover:text-brand">→ Review 2026</a>
+              <a href="/blog/79bike-falcon-pro-vs-sur-ron-light-bee" className="hover:text-brand">→ Vs Sur-Ron Light Bee</a>
+              <a href="/blog/79bike-falcon-pro-kopen-nederland" className="hover:text-brand">→ Kopen in Nederland</a>
+              <a href="/blog/79bike-falcon-pro-tuning-upgrades" className="hover:text-brand">→ Tuning & upgrades</a>
+            </div>
+          </div>
+          <div className="rounded-3xl border border-brand/30 bg-background/60 backdrop-blur p-8 lg:p-10">
+            <p className="text-xs uppercase tracking-[0.2em] text-foreground/50">Specificaties</p>
+            <dl className="mt-4 divide-y divide-border">
+              {[
+                ["Motor", "10 kW piek (mid-drive PMSM)"],
+                ["Accu", "72V · 35Ah LG-cellen"],
+                ["Bereik", "70 – 120 km"],
+                ["Topsnelheid", "95 km/u (offroad) · 45 km/u (L1e)"],
+                ["Vering", "KKE USD-voorvork · progressief achter"],
+                ["Remmen", "Hydraulisch (4-zuiger voor)"],
+                ["Homologatie", "L1e — kenteken mogelijk"],
+                ["Garantie", "24 mnd · afhandeling door EWaves"],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between py-3 text-sm">
+                  <dt className="text-foreground/60">{k}</dt>
+                  <dd className="font-medium text-foreground/90 text-right">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
