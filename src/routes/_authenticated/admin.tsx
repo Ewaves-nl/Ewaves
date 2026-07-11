@@ -6,7 +6,11 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, Package, ShoppingBag, Mail, FileText, Settings, LogOut, ArrowLeft,
   LayoutTemplate, Menu, HelpCircle, Star, Tag, Image as ImageIcon, Search, BarChart3, Receipt,
+  Link2,
 } from "lucide-react";
+
+
+
 
 export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
@@ -53,8 +57,10 @@ const GROUPS: NavGroup[] = [
     items: [
       { to: "/admin/instellingen", label: "Bedrijf & banner", icon: Settings },
       { to: "/admin/seo", label: "SEO & meta", icon: Search },
+      { to: "/admin/outreach", label: "Outreach tracker", icon: Link2 },
     ],
   },
+
 ];
 
 function AdminLayout() {

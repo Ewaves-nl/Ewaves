@@ -51,6 +51,7 @@ import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_au
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
+import { Route as AuthenticatedAdminOutreachRouteImport } from './routes/_authenticated/admin.outreach'
 import { Route as AuthenticatedAdminOnderdelenRouteImport } from './routes/_authenticated/admin.onderdelen'
 import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
@@ -284,6 +285,12 @@ const AuthenticatedAdminProductenRoute =
     path: '/producten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminOutreachRoute =
+  AuthenticatedAdminOutreachRouteImport.update({
+    id: '/outreach',
+    path: '/outreach',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminOnderdelenRoute =
   AuthenticatedAdminOnderdelenRouteImport.update({
     id: '/onderdelen',
@@ -411,6 +418,7 @@ export interface FileRoutesByFullPath {
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
+  '/admin/outreach': typeof AuthenticatedAdminOutreachRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -466,6 +474,7 @@ export interface FileRoutesByTo {
   '/admin/media': typeof AuthenticatedAdminMediaRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
+  '/admin/outreach': typeof AuthenticatedAdminOutreachRoute
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -525,6 +534,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
   '/_authenticated/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/_authenticated/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
+  '/_authenticated/admin/outreach': typeof AuthenticatedAdminOutreachRoute
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
@@ -584,6 +594,7 @@ export interface FileRouteTypes {
     | '/admin/media'
     | '/admin/navigatie'
     | '/admin/onderdelen'
+    | '/admin/outreach'
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
@@ -639,6 +650,7 @@ export interface FileRouteTypes {
     | '/admin/media'
     | '/admin/navigatie'
     | '/admin/onderdelen'
+    | '/admin/outreach'
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
@@ -697,6 +709,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/media'
     | '/_authenticated/admin/navigatie'
     | '/_authenticated/admin/onderdelen'
+    | '/_authenticated/admin/outreach'
     | '/_authenticated/admin/producten'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
@@ -1042,6 +1055,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/outreach': {
+      id: '/_authenticated/admin/outreach'
+      path: '/outreach'
+      fullPath: '/admin/outreach'
+      preLoaderRoute: typeof AuthenticatedAdminOutreachRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/onderdelen': {
       id: '/_authenticated/admin/onderdelen'
       path: '/onderdelen'
@@ -1170,6 +1190,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
   AuthenticatedAdminNavigatieRoute: typeof AuthenticatedAdminNavigatieRoute
   AuthenticatedAdminOnderdelenRoute: typeof AuthenticatedAdminOnderdelenRoute
+  AuthenticatedAdminOutreachRoute: typeof AuthenticatedAdminOutreachRoute
   AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
@@ -1190,6 +1211,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
   AuthenticatedAdminNavigatieRoute: AuthenticatedAdminNavigatieRoute,
   AuthenticatedAdminOnderdelenRoute: AuthenticatedAdminOnderdelenRoute,
+  AuthenticatedAdminOutreachRoute: AuthenticatedAdminOutreachRoute,
   AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
   AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
   AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,

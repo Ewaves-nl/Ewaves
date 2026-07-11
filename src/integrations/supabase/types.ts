@@ -586,6 +586,69 @@ export type Database = {
         }
         Relationships: []
       }
+      outreach_targets: {
+        Row: {
+          authority_score: number | null
+          category: string | null
+          contact_email: string | null
+          contact_name: string | null
+          contacted_at: string | null
+          created_at: string
+          domain: string | null
+          follow_up_at: string | null
+          id: string
+          link_acquired_at: string | null
+          link_url: string | null
+          name: string
+          notes: string | null
+          priority: number
+          replied_at: string | null
+          status: string
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          authority_score?: number | null
+          category?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contacted_at?: string | null
+          created_at?: string
+          domain?: string | null
+          follow_up_at?: string | null
+          id?: string
+          link_acquired_at?: string | null
+          link_url?: string | null
+          name: string
+          notes?: string | null
+          priority?: number
+          replied_at?: string | null
+          status?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          authority_score?: number | null
+          category?: string | null
+          contact_email?: string | null
+          contact_name?: string | null
+          contacted_at?: string | null
+          created_at?: string
+          domain?: string | null
+          follow_up_at?: string | null
+          id?: string
+          link_acquired_at?: string | null
+          link_url?: string | null
+          name?: string
+          notes?: string | null
+          priority?: number
+          replied_at?: string | null
+          status?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           browser: string | null
