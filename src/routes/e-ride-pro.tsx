@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
   { q: "Wat maakt E-Ride Pro uniek?", a: "E-Ride Pro is een Europees ontwikkeld merk dat zich richt op snelle, lichte e-crossers met merkbaar meer vermogen in piekstand dan de meeste concurrenten. De E-Ride Pro SR levert tot 25 kW piekvermogen — vergelijkbaar met een 250cc benzine-crosser." },
@@ -13,7 +13,9 @@ const FAQS: BrandFaq[] = [
 ];
 
 export const Route = createFileRoute("/e-ride-pro")({
-  head: () => brandHubHead({
+  loader: () => loadBrandProducts("E-Ride Pro").then((productList) => ({ productList })),
+  head: ({ loaderData }) => brandHubHead({
+    products: loaderData?.productList,
     slug: "e-ride-pro",
     title: "E-Ride Pro kopen Nederland — 2.0, 3.0, SR | EWaves",
     desc: "E-Ride Pro dealer Nederland. Pro 2.0, Pro 3.0 en de high-performance E-Ride Pro SR. Door ons zelf getest, met garantie en service uit eigen werkplaats.",
