@@ -104,13 +104,31 @@ function BikePage79() {
       }
       faqs={FAQS}
 
+      spotlight={{
+        eyebrow: "Onze topper 2026",
+        title: "79Bike Falcon Pro — de e-crosser die alles wint op prijs/kwaliteit.",
+        subtitle: "10 kW motor, 72V/35Ah LG-accu, KKE USD-vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in Heemstede.",
+        bullets: [
+          "72V · 35Ah LG-accu — 70 tot 120 km bereik",
+          "10 kW piek — 0-50 km/u in ~3 sec",
+          "L1e uitvoering met kenteken (openbare weg)",
+          "KKE USD-voorvork · hydraulische remmen",
+          "Direct uit voorraad · levering NL · BE · DE",
+          "Volledige service & garantie via eigen werkplaats",
+        ],
+        primaryCta: { label: "Bekijk de Falcon Pro", to: "/e-crossers/79bike-falcon-pro-l1e" },
+        secondaryCta: { label: "Vergelijk met Sur-Ron", to: "/vergelijken/sur-ron-vs-79bike" },
+      }}
       relatedLinks={[
+        { label: "79Bike Falcon Pro — review 2026", to: "/blog/79bike-falcon-pro-review-2026" },
+        { label: "79Bike Falcon Pro vs Sur-Ron Light Bee", to: "/blog/79bike-falcon-pro-vs-sur-ron-light-bee" },
+        { label: "79Bike Falcon Pro kopen in Nederland", to: "/blog/79bike-falcon-pro-kopen-nederland" },
+        { label: "79Bike Falcon Pro tuning & upgrades", to: "/blog/79bike-falcon-pro-tuning-upgrades" },
         { label: "79Bike vs Talaria", to: "/vergelijken/talaria-vs-79bike" },
         { label: "79Bike vs Sur-Ron", to: "/vergelijken/sur-ron-vs-79bike" },
         { label: "Beste e-crosser 2026", to: "/vergelijken" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Werkplaats", to: "/werkplaats" },
-        { label: "Service & garantie", to: "/service" },
       ]}
     />
   );
