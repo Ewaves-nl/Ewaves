@@ -123,7 +123,14 @@ function OrderRow({
         <td className="px-4 py-3 font-mono text-xs">{o.order_number}</td>
         <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div></td>
         <td className="px-4 py-3">{formatPrice(Number(o.total))}</td>
-        <td className="px-4 py-3 capitalize">{o.payment_method}</td>
+        <td className="px-4 py-3">
+          <div className="capitalize">{formatPaymentMethod(o.payment_method)}</div>
+          {o.payment_status && (
+            <div className={`text-xs mt-0.5 ${paymentStatusColor(o.payment_status)}`}>
+              {formatPaymentStatus(o.payment_status)}
+            </div>
+          )}
+        </td>
         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
           <Select value={o.status} onValueChange={onStatus}>
             <SelectTrigger className="w-36 h-8"><SelectValue /></SelectTrigger>
