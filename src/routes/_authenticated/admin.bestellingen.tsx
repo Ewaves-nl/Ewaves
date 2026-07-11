@@ -21,6 +21,38 @@ export const Route = createFileRoute("/_authenticated/admin/bestellingen")({
 
 const STATUSES = ["pending", "processing", "shipped", "cancelled"] as const;
 
+const METHOD_LABELS: Record<string, string> = {
+  ideal: "iDEAL",
+  creditcard: "Creditcard",
+  banktransfer: "Overboeking",
+  bancontact: "Bancontact",
+  klarna: "Klarna",
+  paypal: "PayPal",
+  applepay: "Apple Pay",
+  mollie: "Mollie (nog niet gekozen)",
+};
+function formatPaymentMethod(m?: string | null) {
+  if (!m) return "—";
+  return METHOD_LABELS[m] ?? m;
+}
+const PAYMENT_STATUS_LABELS: Record<string, string> = {
+  open: "Open",
+  pending: "In afwachting",
+  paid: "Betaald",
+  failed: "Mislukt",
+  canceled: "Geannuleerd",
+  expired: "Verlopen",
+  authorized: "Geautoriseerd",
+};
+function formatPaymentStatus(s: string) {
+  return PAYMENT_STATUS_LABELS[s] ?? s;
+}
+function paymentStatusColor(s: string) {
+  if (s === "paid" || s === "authorized") return "text-green-600";
+  if (s === "failed" || s === "canceled" || s === "expired") return "text-destructive";
+  return "text-foreground/60";
+}
+
 function OrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -123,7 +155,14 @@ function OrderRow({
         <td className="px-4 py-3 font-mono text-xs">{o.order_number}</td>
         <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div></td>
         <td className="px-4 py-3">{formatPrice(Number(o.total))}</td>
-        <td className="px-4 py-3 capitalize">{o.payment_method}</td>
+        <td className="px-4 py-3">
+          <div className="capitalize">{formatPaymentMethod(o.payment_method)}</div>
+          {o.payment_status && (
+            <div className={`text-xs mt-0.5 ${paymentStatusColor(o.payment_status)}`}>
+              {formatPaymentStatus(o.payment_status)}
+            </div>
+          )}
+        </td>
         <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
           <Select value={o.status} onValueChange={onStatus}>
             <SelectTrigger className="w-36 h-8"><SelectValue /></SelectTrigger>
