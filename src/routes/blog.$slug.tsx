@@ -65,6 +65,8 @@ export const Route = createFileRoute("/blog/$slug")({
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/blog/${params.slug}`;
     const desc = p.excerpt ?? p.title;
+    const plainBody = (p.content ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const wordCount = plainBody ? plainBody.split(" ").filter(Boolean).length : 0;
     return {
       meta: [
         { title: `${p.title} — EWaves Blog` },
@@ -76,6 +78,7 @@ export const Route = createFileRoute("/blog/$slug")({
         ...(p.cover_image ? [{ property: "og:image", content: p.cover_image }, { name: "twitter:image", content: p.cover_image }] : []),
         { property: "article:publisher", content: SITE_URL },
         ...(p.published_at ? [{ property: "article:published_time", content: new Date(p.published_at).toISOString() }] : []),
+        ...(p.updated_at ? [{ property: "article:modified_time", content: new Date(p.updated_at).toISOString() }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -86,19 +89,27 @@ export const Route = createFileRoute("/blog/$slug")({
             "@graph": [
               {
                 "@type": "Article",
+                "@id": `${url}#article`,
                 headline: p.title,
                 description: desc,
                 ...(p.cover_image ? { image: p.cover_image } : {}),
                 datePublished: p.published_at ?? p.created_at,
                 dateModified: p.updated_at ?? p.published_at ?? p.created_at,
-                author: { "@type": "Organization", name: "EWaves" },
-                publisher: {
+                author: {
                   "@type": "Organization",
                   name: "EWaves",
-                  logo: { "@type": "ImageObject", url: `${SITE_URL}/og-default.jpg` },
+                  url: SITE_URL,
                 },
+                publisher: { "@id": "https://ewaves.nl/#organization" },
                 mainEntityOfPage: url,
                 inLanguage: "nl-NL",
+                ...(wordCount > 0 ? { wordCount } : {}),
+                ...(plainBody ? { articleBody: plainBody.slice(0, 5000) } : {}),
+                articleSection: loaderData.brand ? loaderData.brand : "E-crossers",
+                speakable: {
+                  "@type": "SpeakableSpecification",
+                  cssSelector: ["h1", ".prose"],
+                },
               },
               {
                 "@type": "BreadcrumbList",
@@ -115,6 +126,7 @@ export const Route = createFileRoute("/blog/$slug")({
       ],
     };
   },
+
   component: BlogPost,
   notFoundComponent: () => (
     <Layout>
