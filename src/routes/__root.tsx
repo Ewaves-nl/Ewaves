@@ -141,8 +141,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 sameAs: [
                   "https://www.instagram.com/ewaves.nl",
                   "https://www.google.com/search?kgmid=/g/11nqxmbjth",
-                  "https://www.google.com/maps/place/?q=place_id:ChIJ_____EWaves_Heemstede",
+                  "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
                 ],
+
               },
               {
                 "@type": ["LocalBusiness", "AutomotiveBusiness", "Store"],
