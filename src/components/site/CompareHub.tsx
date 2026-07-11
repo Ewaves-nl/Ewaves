@@ -29,7 +29,11 @@ export function CompareHub({
 }: CompareHubProps) {
   return (
     <Layout>
+      <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]} />
+      </div>
       <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+
 
       <section className="py-12 lg:py-16 bg-background border-b border-border">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
