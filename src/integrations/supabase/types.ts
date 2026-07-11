@@ -444,6 +444,7 @@ export type Database = {
           customer_name: string
           customer_phone: string
           id: string
+          idempotency_key: string | null
           items: Json
           mollie_payment_id: string | null
           notes: string | null
@@ -464,6 +465,7 @@ export type Database = {
           customer_name: string
           customer_phone: string
           id?: string
+          idempotency_key?: string | null
           items: Json
           mollie_payment_id?: string | null
           notes?: string | null
@@ -484,6 +486,7 @@ export type Database = {
           customer_name?: string
           customer_phone?: string
           id?: string
+          idempotency_key?: string | null
           items?: Json
           mollie_payment_id?: string | null
           notes?: string | null
