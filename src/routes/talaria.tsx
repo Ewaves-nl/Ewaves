@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
