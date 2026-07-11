@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { brands, categories, useDbProducts } from "@/lib/products";
+import { supabase } from "@/integrations/supabase/client";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
 
