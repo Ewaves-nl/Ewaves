@@ -68,6 +68,9 @@ function Werkplaats() {
   ];
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]} />
+      </div>
       <PageHeader
         eyebrow="Werkplaats"
         title="Eigen werkplaats voor jouw e-crosser."
