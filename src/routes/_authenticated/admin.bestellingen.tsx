@@ -21,6 +21,38 @@ export const Route = createFileRoute("/_authenticated/admin/bestellingen")({
 
 const STATUSES = ["pending", "processing", "shipped", "cancelled"] as const;
 
+const METHOD_LABELS: Record<string, string> = {
+  ideal: "iDEAL",
+  creditcard: "Creditcard",
+  banktransfer: "Overboeking",
+  bancontact: "Bancontact",
+  klarna: "Klarna",
+  paypal: "PayPal",
+  applepay: "Apple Pay",
+  mollie: "Mollie (nog niet gekozen)",
+};
+function formatPaymentMethod(m?: string | null) {
+  if (!m) return "—";
+  return METHOD_LABELS[m] ?? m;
+}
+const PAYMENT_STATUS_LABELS: Record<string, string> = {
+  open: "Open",
+  pending: "In afwachting",
+  paid: "Betaald",
+  failed: "Mislukt",
+  canceled: "Geannuleerd",
+  expired: "Verlopen",
+  authorized: "Geautoriseerd",
+};
+function formatPaymentStatus(s: string) {
+  return PAYMENT_STATUS_LABELS[s] ?? s;
+}
+function paymentStatusColor(s: string) {
+  if (s === "paid" || s === "authorized") return "text-green-600";
+  if (s === "failed" || s === "canceled" || s === "expired") return "text-destructive";
+  return "text-foreground/60";
+}
+
 function OrdersPage() {
   const [orders, setOrders] = useState<any[]>([]);
   const [openId, setOpenId] = useState<string | null>(null);
