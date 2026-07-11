@@ -58,6 +58,33 @@ export const createMolliePayment = createServerFn({ method: "POST" })
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    // Idempotency: if this exact checkout attempt was already processed,
+    // return the existing order + a working checkout URL instead of creating
+    // a second order.
+    if (data.idempotency_key) {
+      const { data: existing } = await supabaseAdmin
+        .from("orders")
+        .select("order_number, mollie_payment_id, status, payment_status")
+        .eq("idempotency_key", data.idempotency_key)
+        .maybeSingle();
+      if (existing) {
+        const row = existing as unknown as {
+          order_number: string;
+          mollie_payment_id: string | null;
+          status: string;
+          payment_status: string | null;
+        };
+        if (row.mollie_payment_id) {
+          const info = await fetchMollieCheckoutUrl(apiKey, row.mollie_payment_id);
+          if (info?.checkoutUrl) {
+            return { order_number: row.order_number, checkout_url: info.checkoutUrl };
+          }
+        }
+        // No usable checkout URL — fall through to create a fresh payment for this order.
+      }
+    }
+
+
     // Rebuild validated items using trusted server-side prices (same as placeOrder)
     const slugs = Array.from(new Set(data.items.map((i) => i.slug)));
     const { data: dbProducts, error: prodErr } = await supabaseAdmin
