@@ -81,17 +81,55 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                 ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
                 category: "Elektrische crossmotor",
                 sku: p.slug,
+                mpn: p.slug,
                 offers: {
                   "@type": "Offer",
                   url,
                   priceCurrency: "EUR",
                   price: typeof p.price === "number" ? p.price : undefined,
+                  priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
                   itemCondition: "https://schema.org/NewCondition",
                   availability:
                     p.status === "sold-out"
                       ? "https://schema.org/OutOfStock"
                       : "https://schema.org/InStock",
                   seller: { "@type": "Organization", name: "EWaves", url: SITE_URL },
+                  hasMerchantReturnPolicy: {
+                    "@type": "MerchantReturnPolicy",
+                    applicableCountry: ["NL", "BE", "DE"],
+                    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                    merchantReturnDays: 14,
+                    returnMethod: "https://schema.org/ReturnByMail",
+                    returnFees: "https://schema.org/FreeReturn",
+                  },
+                  shippingDetails: {
+                    "@type": "OfferShippingDetails",
+                    shippingRate: {
+                      "@type": "MonetaryAmount",
+                      value: "0",
+                      currency: "EUR",
+                    },
+                    shippingDestination: [
+                      { "@type": "DefinedRegion", addressCountry: "NL" },
+                      { "@type": "DefinedRegion", addressCountry: "BE" },
+                      { "@type": "DefinedRegion", addressCountry: "DE" },
+                    ],
+                    deliveryTime: {
+                      "@type": "ShippingDeliveryTime",
+                      handlingTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 0,
+                        maxValue: 2,
+                        unitCode: "DAY",
+                      },
+                      transitTime: {
+                        "@type": "QuantitativeValue",
+                        minValue: 1,
+                        maxValue: 5,
+                        unitCode: "DAY",
+                      },
+                    },
+                  },
                 },
               },
               {
