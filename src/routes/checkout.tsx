@@ -29,6 +29,8 @@ function Checkout() {
   const submitOrder = useServerFn(placeOrder);
   const startMollie = useServerFn(createMolliePayment);
   const [submitting, setSubmitting] = useState(false);
+  const submittingRef = useRef(false);
+  const idempotencyRef = useRef<string | null>(null);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showErrors, setShowErrors] = useState(false);
