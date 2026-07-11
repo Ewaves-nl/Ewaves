@@ -26,7 +26,18 @@ export const Route = createFileRoute("/e-crossers")({
     cat: (["instap", "gevorderd", "high-end"] as const).find((c) => c === s.cat),
     brand: typeof s.brand === "string" ? s.brand : undefined,
   }),
-  head: () => {
+  loader: async () => {
+    const { data } = await supabase
+      .from("products")
+      .select("slug,name,brand,price")
+      .eq("is_visible", true)
+      .order("is_featured", { ascending: false })
+      .order("price", { ascending: true })
+      .limit(30);
+    return { productList: data ?? [] };
+  },
+  head: ({ loaderData }) => {
+    const list = loaderData?.productList ?? [];
     const url = `${SITE_URL}/e-crossers`;
     const TITLE = "Alle e-crossers kopen — Sur-Ron, Talaria, E-Ride Pro | EWaves";
     const DESC = "Bekijk en koop online alle nieuwe elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, Ventus en Stark. Direct uit voorraad, met garantie en eigen werkplaats.";
