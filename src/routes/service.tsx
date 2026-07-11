@@ -28,14 +28,53 @@ export const Route = createFileRoute("/service")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: SERVICE_FAQS.map(({ q, a }) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
-          })),
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+                { "@type": "ListItem", position: 2, name: "Service & garantie", item: url },
+              ],
+            },
+            {
+              "@type": "Service",
+              "@id": `${url}#service`,
+              name: "E-crosser service, garantie & advies",
+              serviceType: "Verkoop, garantie en levering elektrische crossmotor",
+              provider: { "@id": "https://ewaves.nl/#organization" },
+              areaServed: [
+                { "@type": "Country", name: "Nederland" },
+                { "@type": "Country", name: "België" },
+                { "@type": "Country", name: "Duitsland" },
+              ],
+              availableChannel: [
+                { "@type": "ServiceChannel", serviceUrl: "https://ewaves.nl/contact", availableLanguage: ["nl", "en"] },
+                { "@type": "ServiceChannel", serviceSmsNumber: "+31613793079", servicePhone: "+31613793079" },
+              ],
+              hasOfferCatalog: {
+                "@type": "OfferCatalog",
+                name: "EWaves service-diensten",
+                itemListElement: [
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fabrieksgarantie afhandeling" } },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Persoonlijk aankoopadvies" } },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Persoonlijke bezorging NL/BE/DE" } },
+                  { "@type": "Offer", itemOffered: { "@type": "Service", name: "Proefrit op afspraak in Heemstede" } },
+                ],
+              },
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: SERVICE_FAQS.map(({ q, a }) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ],
         }),
       }],
+
     };
   },
   component: Service,
