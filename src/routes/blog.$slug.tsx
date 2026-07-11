@@ -127,12 +127,19 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post } = Route.useLoaderData();
+  const { post, related, brand } = Route.useLoaderData();
+  const brandCta = brand ? BRAND_ROUTES[brand] : null;
 
   return (
     <Layout>
       <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-28 pb-20">
-        <Link to="/blog" className="text-sm text-foreground/60 hover:text-brand">← Alle artikelen</Link>
+        <nav aria-label="Breadcrumb" className="text-sm text-foreground/60">
+          <ol className="flex flex-wrap gap-1">
+            <li><Link to="/" className="hover:text-brand">Home</Link><span className="mx-1">/</span></li>
+            <li><Link to="/blog" className="hover:text-brand">Blog</Link><span className="mx-1">/</span></li>
+            <li className="text-foreground/40 truncate max-w-[60vw]">{post.title}</li>
+          </ol>
+        </nav>
         <h1 className="font-display text-4xl lg:text-5xl font-semibold mt-6">{post.title}</h1>
         {post.published_at && (
           <p className="mt-3 text-sm text-foreground/50">
@@ -155,6 +162,39 @@ function BlogPost() {
             allowedSchemes: ["http", "https", "mailto"],
           }) }}
         />
+
+        {brandCta && (
+          <aside className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8">
+            <p className="text-xs uppercase tracking-widest text-brand">Direct kopen</p>
+            <h2 className="font-display text-2xl font-semibold mt-2">{brandCta.label}</h2>
+            <p className="mt-3 text-foreground/70">{brandCta.blurb}</p>
+            <Link
+              to={brandCta.to}
+              className="inline-flex mt-5 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-black hover:opacity-90"
+            >
+              {brandCta.label} →
+            </Link>
+          </aside>
+        )}
+
+        {related.length > 0 && (
+          <section className="mt-16 border-t border-white/10 pt-10">
+            <h2 className="font-display text-2xl font-semibold">Lees ook</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r) => (
+                <li key={r.slug}>
+                  <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-brand/40 hover:bg-white/[0.05] transition">
+                    {r.cover_image && (
+                      <SignedImg src={r.cover_image} alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
+                    )}
+                    <h3 className="font-medium text-foreground group-hover:text-brand line-clamp-2">{r.title}</h3>
+                    {r.excerpt && <p className="mt-2 text-sm text-foreground/60 line-clamp-2">{r.excerpt}</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </Layout>
   );
