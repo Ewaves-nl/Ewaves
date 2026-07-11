@@ -135,19 +135,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 ],
               },
               {
-                "@type": "LocalBusiness",
+                "@type": ["LocalBusiness", "AutomotiveBusiness", "Store"],
                 "@id": `${SITE_URL}/#localbusiness`,
                 name: "EWaves",
                 url: SITE_URL,
                 image: OG_IMAGE,
+                logo: OG_IMAGE,
                 telephone: "+31613793079",
                 email: "info@ewaves.nl",
-                priceRange: "€€€",
+                priceRange: "€2.500 - €12.000",
+                currenciesAccepted: "EUR",
+                paymentAccepted: "iDEAL, Klarna, Creditcard, Overboeking",
                 areaServed: ["NL", "BE", "DE"],
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Heemstede",
+                  addressRegion: "Noord-Holland",
                   addressCountry: "NL",
+                },
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: 52.3508,
+                  longitude: 4.6236,
                 },
                 openingHoursSpecification: [
                   {
