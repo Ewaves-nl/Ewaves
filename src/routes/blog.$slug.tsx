@@ -4,6 +4,19 @@ import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
 import { supabase } from "@/integrations/supabase/client";
 
+const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
+  "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Light Bee X, Storm Bee en Ultra Bee — direct uit voorraad met kenteken, garantie en service via onze eigen werkplaats." },
+  "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting R MX4, XXX en Dragon — scherp koppel en race-DNA, geleverd rijklaar met Nederlandse garantie." },
+  "79bike": { label: "Bekijk alle 79Bike modellen", to: "/79bike", blurb: "Falcon Pro en Falcon M — premium afwerking, top-vering en de scherpste prijs-kwaliteit in het segment." },
+  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "SR, SS en X — high-power e-crossers met bewezen Duitse importkwaliteit." },
+};
+
+function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
+  const s = slug.toLowerCase();
+  for (const key of Object.keys(BRAND_ROUTES)) if (s.includes(key)) return key as keyof typeof BRAND_ROUTES;
+  return null;
+}
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const { data } = await supabase
@@ -13,7 +26,37 @@ export const Route = createFileRoute("/blog/$slug")({
       .eq("is_published", true)
       .maybeSingle();
     if (!data) throw notFound();
-    return { post: data };
+
+    // Related posts: prefer same-brand, fallback recent
+    const brand = detectBrand(params.slug);
+    let related: Array<{ slug: string; title: string; excerpt: string | null; cover_image: string | null }> = [];
+    if (brand) {
+      const { data: sameBrand } = await supabase
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_image")
+        .eq("is_published", true)
+        .neq("slug", params.slug)
+        .ilike("slug", `%${brand}%`)
+        .order("published_at", { ascending: false })
+        .limit(3);
+      related = sameBrand ?? [];
+    }
+    if (related.length < 3) {
+      const { data: recent } = await supabase
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_image")
+        .eq("is_published", true)
+        .neq("slug", params.slug)
+        .order("published_at", { ascending: false })
+        .limit(6);
+      const existing = new Set(related.map((r) => r.slug));
+      for (const r of recent ?? []) {
+        if (related.length >= 3) break;
+        if (!existing.has(r.slug)) related.push(r);
+      }
+    }
+
+    return { post: data, related, brand };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
