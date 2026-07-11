@@ -70,6 +70,11 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
     const faqs = buildProductFaqs(p);
+    const reviews = loaderData.reviews ?? [];
+    const ratings = reviews.map((r) => r.rating as number);
+    const ratingCount = ratings.length;
+    const ratingValue = ratingCount > 0 ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratingCount) * 10) / 10 : 0;
+
     return {
       meta: [
         { title },
