@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { submitContactMessage } from "@/lib/contact.functions";
 import {
   Mail,
