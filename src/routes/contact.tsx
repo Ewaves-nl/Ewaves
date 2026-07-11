@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { submitContactMessage } from "@/lib/contact.functions";
 import {
   Mail,
@@ -91,6 +92,9 @@ function Contact() {
 
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Contact" }]} />
+      </div>
       <PageHeader
         eyebrow="Contact"
         title="Even contact opnemen?"

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
@@ -67,6 +68,9 @@ function Werkplaats() {
   ];
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]} />
+      </div>
       <PageHeader
         eyebrow="Werkplaats"
         title="Eigen werkplaats voor jouw e-crosser."

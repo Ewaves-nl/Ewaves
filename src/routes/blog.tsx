@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Layout, PageHeader } from "@/components/site/Layout";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Placeholder } from "@/components/site/Placeholder";
 import { SignedImg } from "@/components/SignedImg";
 
@@ -58,6 +59,9 @@ function Blog() {
 
   return (
     <Layout>
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Blog" }]} />
+      </div>
       <PageHeader
         eyebrow="Blog & nieuws"
         title="Tests, reviews en updates."
