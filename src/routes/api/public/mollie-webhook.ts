@@ -38,6 +38,7 @@ export const Route = createFileRoute("/api/public/mollie-webhook")({
           const payment = (await res.json()) as {
             id: string;
             status: string;
+            method?: string | null;
             metadata?: { order_number?: string; order_id?: string } | null;
           };
 
@@ -53,6 +54,8 @@ export const Route = createFileRoute("/api/public/mollie-webhook")({
             payment_status: payment.status,
             status: mapped,
           };
+          // Store the actual method the customer chose (ideal, klarna, creditcard, ...)
+          if (payment.method) update.payment_method = payment.method;
           const { error } = await supabaseAdmin
             .from("orders")
             .update(update as never)
