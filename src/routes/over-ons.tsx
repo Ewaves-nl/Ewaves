@@ -60,6 +60,9 @@ export const Route = createFileRoute("/over-ons")({
 function OverOns() {
   return (
     <Layout>
+      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Over ons" }]} />
+      </div>
       <PageHeader
         eyebrow="Over ons"
         title="Dé specialist in elektrische crossmotoren."
