@@ -8,12 +8,33 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
-  head: ({ params }) => {
+  loader: async ({ params }) => {
+    const [{ data: cat }, { data: prods }] = await Promise.all([
+      supabase
+        .from("part_categories")
+        .select("title,short_description,seo_title,meta_description,og_image")
+        .eq("slug", params.slug)
+        .eq("is_active", true)
+        .maybeSingle(),
+      supabase
+        .from("products")
+        .select("slug,name")
+        .eq("is_visible", true)
+        .contains("categories", [params.slug])
+        .limit(50),
+    ]);
+    return { cat: cat ?? null, prodList: prods ?? [] };
+  },
+  head: ({ params, loaderData }) => {
     const url = `https://ewaves.nl/onderdelen/${params.slug}`;
-    const TITLE = `Onderdelen — ${params.slug} | EWaves`;
-    const DESC = `Bekijk alle beschikbare onderdelen in de categorie ${params.slug}. Snelle levering, deskundig advies.`;
+    const cat = loaderData?.cat;
+    const list = loaderData?.prodList ?? [];
+    const catTitle = cat?.title ?? params.slug;
+    const TITLE = cat?.seo_title || `${catTitle} — onderdelen voor e-crossers | EWaves`;
+    const DESC = cat?.meta_description || cat?.short_description || `Bekijk alle beschikbare ${catTitle.toLowerCase()} voor Sur-Ron, Talaria, 79Bike en E-Ride Pro. Snelle levering vanuit onze werkplaats in Heemstede.`;
     return {
       meta: [
         { title: TITLE },
@@ -21,12 +42,47 @@ export const Route = createFileRoute("/onderdelen/$slug")({
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESC },
         { property: "og:url", content: url },
+        ...(cat?.og_image ? [{ property: "og:image", content: cat.og_image }, { name: "twitter:image", content: cat.og_image }] : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+                { "@type": "ListItem", position: 2, name: "Onderdelen", item: "https://ewaves.nl/onderdelen" },
+                { "@type": "ListItem", position: 3, name: catTitle, item: url },
+              ],
+            },
+            {
+              "@type": "CollectionPage",
+              name: catTitle,
+              url,
+              description: DESC,
+            },
+            ...(list.length > 0 ? [{
+              "@type": "ItemList",
+              name: `${catTitle} bij EWaves`,
+              numberOfItems: list.length,
+              itemListElement: list.map((p: any, i: number) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://ewaves.nl/e-crossers/${p.slug}`,
+                name: p.name,
+              })),
+            }] : []),
+          ],
+        }),
+      }],
     };
   },
   component: PartCategoryPage,
 });
+
 
 function PartCategoryPage() {
   const { slug } = Route.useParams();
