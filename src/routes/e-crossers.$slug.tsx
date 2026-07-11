@@ -52,8 +52,16 @@ export const Route = createFileRoute("/e-crossers/$slug")({
       .eq("is_visible", true)
       .maybeSingle();
     if (!data) throw notFound();
-    return { product: mapDbProduct(data) };
+    const { data: reviewsData } = await supabase
+      .from("testimonials")
+      .select("name,location,rating,quote,created_at")
+      .eq("product_ref", params.slug)
+      .eq("is_visible", true)
+      .order("sort_order", { ascending: true });
+    const reviews = (reviewsData ?? []).filter((r) => typeof r.rating === "number" && r.quote);
+    return { product: mapDbProduct(data), reviews };
   },
+
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
     const p = loaderData.product;
@@ -62,6 +70,11 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
     const faqs = buildProductFaqs(p);
+    const reviews = loaderData.reviews ?? [];
+    const ratings = reviews.map((r) => r.rating as number);
+    const ratingCount = ratings.length;
+    const ratingValue = ratingCount > 0 ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratingCount) * 10) / 10 : 0;
+
     return {
       meta: [
         { title },
@@ -142,7 +155,31 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                     },
                   },
                 },
+                ...(ratingCount > 0
+                  ? {
+                      aggregateRating: {
+                        "@type": "AggregateRating",
+                        ratingValue,
+                        reviewCount: ratingCount,
+                        bestRating: 5,
+                        worstRating: 1,
+                      },
+                      review: reviews.slice(0, 10).map((r) => ({
+                        "@type": "Review",
+                        author: { "@type": "Person", name: r.name },
+                        reviewRating: {
+                          "@type": "Rating",
+                          ratingValue: r.rating,
+                          bestRating: 5,
+                          worstRating: 1,
+                        },
+                        reviewBody: r.quote,
+                        ...(r.created_at ? { datePublished: new Date(r.created_at).toISOString().slice(0, 10) } : {}),
+                      })),
+                    }
+                  : {}),
               },
+
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
