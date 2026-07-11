@@ -182,27 +182,40 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     if (lines) molliePayload.lines = lines;
 
 
-    const mollieRes = await fetch("https://api.mollie.com/v2/payments", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(molliePayload),
-    });
+    let mollie: { id: string; status: string; _links?: { checkout?: { href?: string } } };
+    try {
+      const mollieRes = await fetch("https://api.mollie.com/v2/payments", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(molliePayload),
+      });
 
-    if (!mollieRes.ok) {
-      const errText = await mollieRes.text();
-      console.error(`Mollie create payment failed [${mollieRes.status}]: ${errText}`);
-      throw new Error(`Mollie betaling aanmaken mislukt (${mollieRes.status}).`);
+      if (!mollieRes.ok) {
+        const errText = await mollieRes.text();
+        console.error(`Mollie create payment failed [${mollieRes.status}]: ${errText}`);
+        throw new Error(`Mollie betaling aanmaken mislukt (${mollieRes.status}).`);
+      }
+      mollie = (await mollieRes.json()) as typeof mollie;
+    } catch (e) {
+      // Mark the pending order as failed so it doesn't linger as an orphan.
+      await supabaseAdmin
+        .from("orders")
+        .update({ status: "cancelled", payment_status: "failed" } as never)
+        .eq("id", orderId);
+      throw e;
     }
-    const mollie = (await mollieRes.json()) as {
-      id: string;
-      status: string;
-      _links?: { checkout?: { href?: string } };
-    };
+
     const checkoutUrl = mollie._links?.checkout?.href;
-    if (!checkoutUrl) throw new Error("Mollie gaf geen checkout-URL terug.");
+    if (!checkoutUrl) {
+      await supabaseAdmin
+        .from("orders")
+        .update({ status: "cancelled", payment_status: "failed" } as never)
+        .eq("id", orderId);
+      throw new Error("Mollie gaf geen checkout-URL terug.");
+    }
 
     await supabaseAdmin
       .from("orders")
