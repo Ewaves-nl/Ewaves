@@ -12,22 +12,24 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
   loader: async ({ params }) => {
-    const [{ data: cat }, { data: prods }] = await Promise.all([
-      supabase
-        .from("part_categories")
-        .select("title,short_description,seo_title,meta_description,og_image")
-        .eq("slug", params.slug)
-        .eq("is_active", true)
-        .maybeSingle(),
-      supabase
-        .from("products")
-        .select("slug,name")
-        .eq("is_visible", true)
-        .contains("categories", [params.slug])
-        .limit(50),
-    ]);
-    return { cat: cat ?? null, prodList: prods ?? [] };
+    const { data: cat } = await supabase
+      .from("part_categories")
+      .select("id,title,short_description,seo_title,meta_description,og_image")
+      .eq("slug", params.slug)
+      .eq("is_active", true)
+      .maybeSingle();
+    if (!cat) return { cat: null, prodList: [] };
+    const { data: prods } = await supabase
+      .from("products")
+      .select("slug,name")
+      .eq("is_visible", true)
+      .eq("part_category_id", cat.id)
+      .order("sort_order")
+      .order("name")
+      .limit(50);
+    return { cat, prodList: prods ?? [] };
   },
+
   head: ({ params, loaderData }) => {
     const url = `https://ewaves.nl/onderdelen/${params.slug}`;
     const cat = loaderData?.cat;
