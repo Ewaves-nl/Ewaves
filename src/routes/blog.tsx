@@ -59,6 +59,9 @@ function Blog() {
 
   return (
     <Layout>
+      <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Blog" }]} />
+      </div>
       <PageHeader
         eyebrow="Blog & nieuws"
         title="Tests, reviews en updates."
