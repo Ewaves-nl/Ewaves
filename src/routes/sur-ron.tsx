@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
 
 
 const FAQS: BrandFaq[] = [
@@ -14,7 +14,9 @@ const FAQS: BrandFaq[] = [
 ];
 
 export const Route = createFileRoute("/sur-ron")({
-  head: () => brandHubHead({
+  loader: () => loadBrandProducts("Sur-Ron").then((productList) => ({ productList })),
+  head: ({ loaderData }) => brandHubHead({
+    products: loaderData?.productList,
     slug: "sur-ron",
     title: "Sur-Ron kopen Nederland — Light Bee, Ultra Bee | EWaves",
     desc: "Sur-Ron dealer Nederland. Light Bee X, Storm Bee, Ultra Bee en Ultra Bee HP 2025 direct uit voorraad. Eigen werkplaats, garantie, levering NL/BE/DE.",

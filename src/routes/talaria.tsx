@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
   { q: "Wat maakt Talaria anders dan Sur-Ron?", a: "Talaria-modellen hebben doorgaans meer koppel, een grotere accu en een agressievere geometrie dan vergelijkbare Sur-Ron-modellen. Sur-Ron is iets lichter en speelser; Talaria voelt steviger en heeft meer trekkracht op losse ondergrond." },
@@ -13,7 +13,9 @@ const FAQS: BrandFaq[] = [
 ];
 
 export const Route = createFileRoute("/talaria")({
-  head: () => brandHubHead({
+  loader: () => loadBrandProducts("Talaria").then((productList) => ({ productList })),
+  head: ({ loaderData }) => brandHubHead({
+    products: loaderData?.productList,
     slug: "talaria",
     title: "Talaria kopen Nederland — alle modellen | EWaves",
     desc: "Talaria officiële dealer Nederland. Sting, XXX, X3 en Komodo direct uit voorraad. Eigen werkplaats, garantie en levering in NL, BE en DE.",

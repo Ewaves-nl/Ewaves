@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
   { q: "Wie zit er achter 79Bike?", a: "79Bike is een Chinees merk dat zich richt op het premium prijs/kwaliteit-segment. Sterke specs op papier, een uitstekend gefinishte frame en — bij de Falcon Pro — een 10 kW motor met 72V/35Ah LG-accu die je voor minder geld dan een vergelijkbare Sur-Ron of Talaria binnenhaalt." },
@@ -13,7 +13,9 @@ const FAQS: BrandFaq[] = [
 ];
 
 export const Route = createFileRoute("/79bike")({
-  head: () => brandHubHead({
+  loader: () => loadBrandProducts("79Bike").then((productList) => ({ productList })),
+  head: ({ loaderData }) => brandHubHead({
+    products: loaderData?.productList,
     slug: "79bike",
     title: "79Bike Falcon kopen Nederland — Falcon Pro & GT | EWaves",
     desc: "79Bike officiële dealer Nederland. Falcon, Falcon Pro (L1e met kenteken) en Falcon GT uit voorraad. Premium prijs/kwaliteit, garantie, eigen werkplaats.",

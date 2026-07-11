@@ -210,11 +210,69 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
   );
 }
 
+export type BrandProductForSchema = { slug: string; name: string; price?: number | null };
+
 export function brandHubHead({
-  slug, title, desc, faqs, breadcrumbName,
-}: { slug: string; title: string; desc: string; faqs: BrandFaq[]; breadcrumbName: string }) {
+  slug, title, desc, faqs, breadcrumbName, products,
+}: {
+  slug: string;
+  title: string;
+  desc: string;
+  faqs: BrandFaq[];
+  breadcrumbName: string;
+  products?: BrandProductForSchema[];
+}) {
   const SITE = "https://ewaves.nl";
   const url = `${SITE}/${slug}`;
+  const graph: unknown[] = [
+    {
+      "@type": "CollectionPage",
+      "@id": `${url}#collection`,
+      name: title,
+      url,
+      description: desc,
+      isPartOf: { "@id": `${SITE}/#website` },
+      about: { "@id": `${url}#brand` },
+    },
+    {
+      "@type": "Brand",
+      "@id": `${url}#brand`,
+      name: breadcrumbName,
+      description: desc,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE}/e-crossers` },
+        { "@type": "ListItem", position: 3, name: breadcrumbName, item: url },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ];
+
+  if (products && products.length > 0) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#itemlist`,
+      name: `${breadcrumbName} modellen bij EWaves`,
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${SITE}/e-crossers/${p.slug}`,
+        name: p.name,
+      })),
+    });
+  }
+
   return {
     meta: [
       { title },
@@ -230,43 +288,22 @@ export function brandHubHead({
     links: [{ rel: "canonical", href: url }],
     scripts: [{
       type: "application/ld+json",
-      children: JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "CollectionPage",
-            "@id": `${url}#collection`,
-            name: title,
-            url,
-            description: desc,
-            isPartOf: { "@id": `${SITE}/#website` },
-            about: { "@id": `${url}#brand` },
-          },
-          {
-            "@type": "Brand",
-            "@id": `${url}#brand`,
-            name: breadcrumbName,
-            description: desc,
-          },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-              { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE}/e-crossers` },
-              { "@type": "ListItem", position: 3, name: breadcrumbName, item: url },
-            ],
-          },
-          {
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.q,
-              acceptedAnswer: { "@type": "Answer", text: f.a },
-            })),
-          },
-        ],
-      }),
+      children: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }),
     }],
   };
 }
+
+export async function loadBrandProducts(brand: string): Promise<BrandProductForSchema[]> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const { data } = await supabase
+    .from("products")
+    .select("slug,name,price")
+    .eq("brand", brand)
+    .eq("is_visible", true)
+    .order("is_featured", { ascending: false })
+    .order("price", { ascending: true })
+    .limit(20);
+  return data ?? [];
+}
+
 
