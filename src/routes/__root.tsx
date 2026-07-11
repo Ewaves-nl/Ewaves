@@ -171,7 +171,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   latitude: 52.3508,
                   longitude: 4.6236,
                 },
-                hasMap: "https://www.google.com/maps/search/?api=1&query=EWaves+Cruquiusweg+Heemstede",
+                hasMap: "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
                 aggregateRating: {
                   "@type": "AggregateRating",
                   ratingValue: "5.0",
