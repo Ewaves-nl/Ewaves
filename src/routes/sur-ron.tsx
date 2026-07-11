@@ -113,6 +113,7 @@ function SurRonPage() {
           </p>
         </>
       }
+      faqs={FAQS}
 
       relatedLinks={[
         { label: "Sur-Ron vs Talaria — vergelijking", to: "/vergelijken/talaria-vs-sur-ron" },
