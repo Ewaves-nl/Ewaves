@@ -2,12 +2,25 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { useDbProducts } from "@/lib/products";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/occasions")({
-  head: () => {
+  loader: async () => {
+    const { data } = await supabase
+      .from("products")
+      .select("slug,name,is_occasion")
+      .eq("is_visible", true)
+      .eq("is_occasion", true)
+      .order("is_featured", { ascending: false })
+      .order("price", { ascending: true })
+      .limit(30);
+    return { occasionList: data ?? [] };
+  },
+  head: ({ loaderData }) => {
     const url = "https://ewaves.nl/occasions";
     const TITLE = "Occasions e-crossers — gebruikte elektrische crossmotoren | EWaves";
     const DESC = "Gecontroleerde occasions, inruil- en demomodellen van Sur-Ron, Talaria en meer. Elke gebruikte e-crosser bij EWaves is technisch nagekeken in onze werkplaats in Heemstede.";
+    const list = loaderData?.occasionList ?? [];
     return {
       meta: [
         { title: TITLE },
@@ -21,10 +34,25 @@ export const Route = createFileRoute("/occasions")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
-            { "@type": "ListItem", position: 2, name: "Occasions", item: url },
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+                { "@type": "ListItem", position: 2, name: "Occasions", item: url },
+              ],
+            },
+            ...(list.length > 0 ? [{
+              "@type": "ItemList",
+              name: "Occasions e-crossers bij EWaves",
+              numberOfItems: list.length,
+              itemListElement: list.map((p: any, i: number) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://ewaves.nl/e-crossers/${p.slug}`,
+                name: p.name,
+              })),
+            }] : []),
           ],
         }),
       }],
@@ -32,6 +60,7 @@ export const Route = createFileRoute("/occasions")({
   },
   component: Occasions,
 });
+
 
 function Occasions() {
   const all = useDbProducts(["e-crosser", "occasion"]);
