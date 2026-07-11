@@ -142,6 +142,27 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         </section>
       )}
 
+      {brand.toLowerCase() !== "79bike" && (
+        <section className="py-14 bg-background border-b border-border">
+          <div className="mx-auto max-w-5xl px-6 lg:px-10">
+            <div className="rounded-2xl border border-brand/30 bg-surface/50 p-6 lg:p-8 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-brand mb-2">Ook interessant</p>
+                <h3 className="font-display text-xl lg:text-2xl font-semibold">
+                  Zoek je vergelijkbare specs voor minder geld?
+                </h3>
+                <p className="mt-2 text-foreground/70 max-w-2xl">
+                  De <strong>79Bike Falcon Pro</strong> levert 10 kW, 72V/35Ah LG-accu en L1e-kenteken — vaak honderden euro's voordeliger dan een vergelijkbare {brand}. Onze bestseller van 2026.
+                </p>
+              </div>
+              <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="shrink-0 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+                Bekijk Falcon Pro <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="py-16 lg:py-20 bg-background border-b border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
