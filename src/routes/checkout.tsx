@@ -210,6 +210,7 @@ function Checkout() {
       clear();
     } finally {
       setSubmitting(false);
+      submittingRef.current = false;
     }
   }
 
