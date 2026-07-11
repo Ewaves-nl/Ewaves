@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -32,7 +32,18 @@ function buildProductFaqs(p: Product): Faq[] {
   ];
 }
 
+// 301-redirects for legacy product slugs. Preserves SEO juice from old URLs.
+const SLUG_REDIRECTS: Record<string, string> = {
+  "79bike-falcon-pro-l1e": "79bike-falcon-pro",
+};
+
 export const Route = createFileRoute("/e-crossers/$slug")({
+  beforeLoad: ({ params }) => {
+    const target = SLUG_REDIRECTS[params.slug];
+    if (target) {
+      throw redirect({ to: "/e-crossers/$slug", params: { slug: target }, statusCode: 301 });
+    }
+  },
   loader: async ({ params }) => {
     const { data } = await supabase
       .from("products")
