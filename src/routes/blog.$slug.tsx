@@ -4,6 +4,19 @@ import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
 import { supabase } from "@/integrations/supabase/client";
 
+const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
+  "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Light Bee X, Storm Bee en Ultra Bee — direct uit voorraad met kenteken, garantie en service via onze eigen werkplaats." },
+  "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting R MX4, XXX en Dragon — scherp koppel en race-DNA, geleverd rijklaar met Nederlandse garantie." },
+  "79bike": { label: "Bekijk alle 79Bike modellen", to: "/79bike", blurb: "Falcon Pro en Falcon M — premium afwerking, top-vering en de scherpste prijs-kwaliteit in het segment." },
+  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "SR, SS en X — high-power e-crossers met bewezen Duitse importkwaliteit." },
+};
+
+function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
+  const s = slug.toLowerCase();
+  for (const key of Object.keys(BRAND_ROUTES)) if (s.includes(key)) return key as keyof typeof BRAND_ROUTES;
+  return null;
+}
+
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
     const { data } = await supabase
@@ -13,7 +26,37 @@ export const Route = createFileRoute("/blog/$slug")({
       .eq("is_published", true)
       .maybeSingle();
     if (!data) throw notFound();
-    return { post: data };
+
+    // Related posts: prefer same-brand, fallback recent
+    const brand = detectBrand(params.slug);
+    let related: Array<{ slug: string; title: string; excerpt: string | null; cover_image: string | null }> = [];
+    if (brand) {
+      const { data: sameBrand } = await supabase
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_image")
+        .eq("is_published", true)
+        .neq("slug", params.slug)
+        .ilike("slug", `%${brand}%`)
+        .order("published_at", { ascending: false })
+        .limit(3);
+      related = sameBrand ?? [];
+    }
+    if (related.length < 3) {
+      const { data: recent } = await supabase
+        .from("blog_posts")
+        .select("slug,title,excerpt,cover_image")
+        .eq("is_published", true)
+        .neq("slug", params.slug)
+        .order("published_at", { ascending: false })
+        .limit(6);
+      const existing = new Set(related.map((r) => r.slug));
+      for (const r of recent ?? []) {
+        if (related.length >= 3) break;
+        if (!existing.has(r.slug)) related.push(r);
+      }
+    }
+
+    return { post: data, related, brand };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
@@ -84,12 +127,19 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post } = Route.useLoaderData();
+  const { post, related, brand } = Route.useLoaderData();
+  const brandCta = brand ? BRAND_ROUTES[brand] : null;
 
   return (
     <Layout>
       <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-28 pb-20">
-        <Link to="/blog" className="text-sm text-foreground/60 hover:text-brand">← Alle artikelen</Link>
+        <nav aria-label="Breadcrumb" className="text-sm text-foreground/60">
+          <ol className="flex flex-wrap gap-1">
+            <li><Link to="/" className="hover:text-brand">Home</Link><span className="mx-1">/</span></li>
+            <li><Link to="/blog" className="hover:text-brand">Blog</Link><span className="mx-1">/</span></li>
+            <li className="text-foreground/40 truncate max-w-[60vw]">{post.title}</li>
+          </ol>
+        </nav>
         <h1 className="font-display text-4xl lg:text-5xl font-semibold mt-6">{post.title}</h1>
         {post.published_at && (
           <p className="mt-3 text-sm text-foreground/50">
@@ -112,6 +162,39 @@ function BlogPost() {
             allowedSchemes: ["http", "https", "mailto"],
           }) }}
         />
+
+        {brandCta && (
+          <aside className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8">
+            <p className="text-xs uppercase tracking-widest text-brand">Direct kopen</p>
+            <h2 className="font-display text-2xl font-semibold mt-2">{brandCta.label}</h2>
+            <p className="mt-3 text-foreground/70">{brandCta.blurb}</p>
+            <Link
+              to={brandCta.to}
+              className="inline-flex mt-5 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-black hover:opacity-90"
+            >
+              {brandCta.label} →
+            </Link>
+          </aside>
+        )}
+
+        {related.length > 0 && (
+          <section className="mt-16 border-t border-white/10 pt-10">
+            <h2 className="font-display text-2xl font-semibold">Lees ook</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
+                <li key={r.slug}>
+                  <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-brand/40 hover:bg-white/[0.05] transition">
+                    {r.cover_image && (
+                      <SignedImg src={r.cover_image} alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
+                    )}
+                    <h3 className="font-medium text-foreground group-hover:text-brand line-clamp-2">{r.title}</h3>
+                    {r.excerpt && <p className="mt-2 text-sm text-foreground/60 line-clamp-2">{r.excerpt}</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </Layout>
   );
