@@ -135,14 +135,14 @@ function FalconProSpotlight() {
               79Bike Falcon Pro — <span className="text-brand text-glow-brand">de e-crosser die alles wint op prijs/kwaliteit.</span>
             </h2>
             <p className="mt-6 text-lg text-foreground/75 leading-relaxed max-w-xl">
-              10 kW motor, 72V/35Ah LG-accu, KKE USD-vering en L1e uitvoering met kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in onze showroom.
+              10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e uitvoering met kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in onze showroom.
             </p>
             <div className="mt-8 grid sm:grid-cols-2 gap-3 max-w-lg">
               {[
                 "72V · 35Ah LG-accu",
                 "10 kW piek · 95 km/u top",
                 "L1e met kenteken",
-                "KKE USD-vering",
+                "Fast ACE vering",
                 "Uit voorraad leverbaar",
                 "Garantie via eigen werkplaats",
               ].map((b) => (
@@ -174,7 +174,7 @@ function FalconProSpotlight() {
                 ["Accu", "72V · 35Ah LG-cellen"],
                 ["Bereik", "70 – 120 km"],
                 ["Topsnelheid", "95 km/u (offroad) · 45 km/u (L1e)"],
-                ["Vering", "KKE USD-voorvork · progressief achter"],
+                ["Vering", "Fast ACE USD-voorvork · progressief achter"],
                 ["Remmen", "Hydraulisch (4-zuiger voor)"],
                 ["Homologatie", "L1e — kenteken mogelijk"],
                 ["Garantie", "24 mnd · afhandeling door EWaves"],
