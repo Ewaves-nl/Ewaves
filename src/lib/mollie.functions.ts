@@ -34,7 +34,21 @@ const CreatePaymentSchema = z.object({
   items: z.array(ItemInputSchema).min(1).max(100),
   notes: z.string().max(2000).optional().nullable(),
   amount_to_pay: z.number().positive().max(1000000),
+  idempotency_key: z.string().trim().min(8).max(80).optional(),
 });
+
+async function fetchMollieCheckoutUrl(apiKey: string, paymentId: string) {
+  try {
+    const res = await fetch(`https://api.mollie.com/v2/payments/${encodeURIComponent(paymentId)}`, {
+      headers: { Authorization: `Bearer ${apiKey}` },
+    });
+    if (!res.ok) return null;
+    const p = (await res.json()) as { status?: string; _links?: { checkout?: { href?: string } } };
+    return { status: p.status ?? null, checkoutUrl: p._links?.checkout?.href ?? null };
+  } catch {
+    return null;
+  }
+}
 
 export const createMolliePayment = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => CreatePaymentSchema.parse(data))
