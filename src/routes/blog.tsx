@@ -8,10 +8,20 @@ import { SignedImg } from "@/components/SignedImg";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/blog")({
-  head: () => {
+  loader: async () => {
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("slug,title,excerpt,published_at,updated_at")
+      .eq("is_published", true)
+      .order("published_at", { ascending: false })
+      .limit(50);
+    return { postList: data ?? [] };
+  },
+  head: ({ loaderData }) => {
     const url = "https://ewaves.nl/blog";
     const TITLE = "Blog EWaves — reviews & tests elektrische crossmotoren";
     const DESC = "Eerlijke tests, reviews en updates over Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis. Praktijkervaring van het EWaves-team met de nieuwste elektrische crossmotoren.";
+    const posts = loaderData?.postList ?? [];
     return {
       meta: [
         { title: TITLE },
@@ -25,17 +35,43 @@ export const Route = createFileRoute("/blog")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "Blog",
-          name: "EWaves Blog",
-          url,
-          description: DESC,
-          publisher: { "@id": "https://ewaves.nl/#organization" },
+          "@graph": [
+            {
+              "@type": "Blog",
+              "@id": `${url}#blog`,
+              name: "EWaves Blog",
+              url,
+              description: DESC,
+              publisher: { "@id": "https://ewaves.nl/#organization" },
+              ...(posts.length > 0 ? {
+                blogPost: posts.slice(0, 20).map((p: any) => ({
+                  "@type": "BlogPosting",
+                  headline: p.title,
+                  url: `https://ewaves.nl/blog/${p.slug}`,
+                  ...(p.published_at ? { datePublished: new Date(p.published_at).toISOString() } : {}),
+                  ...(p.updated_at ? { dateModified: new Date(p.updated_at).toISOString() } : {}),
+                })),
+              } : {}),
+            },
+            ...(posts.length > 0 ? [{
+              "@type": "ItemList",
+              name: "Artikelen op EWaves Blog",
+              numberOfItems: posts.length,
+              itemListElement: posts.map((p: any, i: number) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://ewaves.nl/blog/${p.slug}`,
+                name: p.title,
+              })),
+            }] : []),
+          ],
         }),
       }],
     };
   },
   component: Blog,
 });
+
 
 const fallbackPosts = [
   { slug: "surron-ultra-bee", title: "Onze ervaring met de Sur-Ron Ultra Bee HP 2025", excerpt: "Sinds vandaag hebben wij de nieuwe Sur-Ron Ultra Bee HP 2025 aan ons assortiment toegevoegd.", cover_image: null },
