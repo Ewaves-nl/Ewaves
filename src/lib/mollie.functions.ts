@@ -61,14 +61,16 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     // Idempotency: if this exact checkout attempt was already processed,
     // return the existing order + a working checkout URL instead of creating
     // a second order.
+    let reuseOrder: { id: string; order_number: string } | null = null;
     if (data.idempotency_key) {
       const { data: existing } = await supabaseAdmin
         .from("orders")
-        .select("order_number, mollie_payment_id, status, payment_status")
+        .select("id, order_number, mollie_payment_id, status, payment_status")
         .eq("idempotency_key", data.idempotency_key)
         .maybeSingle();
       if (existing) {
         const row = existing as unknown as {
+          id: string;
           order_number: string;
           mollie_payment_id: string | null;
           status: string;
@@ -80,9 +82,11 @@ export const createMolliePayment = createServerFn({ method: "POST" })
             return { order_number: row.order_number, checkout_url: info.checkoutUrl };
           }
         }
-        // No usable checkout URL — fall through to create a fresh payment for this order.
+        // Order row exists but no usable checkout URL — reuse it for a fresh payment.
+        reuseOrder = { id: row.id, order_number: row.order_number };
       }
     }
+
 
 
     // Rebuild validated items using trusted server-side prices (same as placeOrder)
