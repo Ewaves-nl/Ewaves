@@ -1,5 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, type BrandFaq } from "@/components/site/BrandHub";
+
 
 const FAQS: BrandFaq[] = [
   { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de meest geteste e-crossers ter wereld, met een bewezen track record." },
