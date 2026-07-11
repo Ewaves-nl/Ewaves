@@ -315,7 +315,7 @@ export const getOrderPaymentStatus = createServerFn({ method: "GET" })
       subtotal: Number(row.subtotal),
       customer_email: row.customer_email,
       customer_name: row.customer_name,
-      items: row.items as Array<{ slug: string; name: string; brand: string; qty: number; price: number; options?: unknown }> | null,
+      items: row.items as Array<{ slug: string; name: string; brand: string; qty: number; price: number; options?: { colorId?: string; colorLabel?: string; withPlate?: boolean; fulfillment?: string } | null }> | null,
       created_at: row.created_at,
     };
   });
