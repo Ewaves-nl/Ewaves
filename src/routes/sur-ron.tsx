@@ -62,7 +62,57 @@ function SurRonPage() {
           </p>
         </>
       }
-      faqs={FAQS}
+      extendedSections={
+        <>
+          <h2>De geschiedenis van Sur-Ron</h2>
+          <p>
+            <strong>Sur-Ron</strong> werd in 2014 opgericht in <strong>Chongqing (China)</strong> door een team ingenieurs met een achtergrond in racemotoren en accutechnologie. Het merk kreeg wereldwijd bekendheid met de introductie van de <strong>Light Bee</strong> in 2018 — een lichte elektrische crossmotor die de brug sloeg tussen mountainbike en motocross. In korte tijd werd Sur-Ron dé referentie voor de "e-crosser"-categorie en fungeert nu als benchmark waaraan concurrenten als Talaria, E-Ride Pro en 79Bike zich meten.
+          </p>
+          <p>
+            De R&amp;D en assemblage vinden nog altijd plaats in China, maar Sur-Ron werkt samen met gerenommeerde toeleveranciers: <strong>Farasis Energy</strong> voor de accucellen, <strong>KKE</strong> en <strong>DNM</strong> voor vering, en eigen ontwikkelde <strong>PMSM-motoren</strong>. Sinds 2022 is er ook officiële Europese homologatie voor meerdere modellen, waardoor rijden met kenteken in Nederland juridisch geregeld is.
+          </p>
+
+          <h2>Sur-Ron modellen — welke past bij jou?</h2>
+          <h3>Sur-Ron Light Bee X (60V · 6 kW · ~60 kg)</h3>
+          <p>
+            De <strong>Light Bee X</strong> is het instapmodel en direct het populairste model van EWaves. Met een gewicht van slechts 60 kg voelt hij eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. De <strong>60V/32Ah accu</strong> levert 40–80 km bereik afhankelijk van rijstijl. In eco-stand haal je richting 80 km, in sport-stand met veel volle acceleratie kom je rond de 40 km uit.
+          </p>
+          <h3>Sur-Ron Storm Bee (F / S)</h3>
+          <p>
+            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron: 22 pk, 45 Nm koppel op de motoras (~380 Nm op het achterwiel), 105 km/u top. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag.
+          </p>
+          <h3>Sur-Ron Ultra Bee &amp; Ultra Bee HP 2025</h3>
+          <p>
+            De <strong>Ultra Bee</strong> is Sur-Ron's antwoord op de Talaria XXX en E-Ride Pro SR. 12,5 kW piekvermogen, 74V/55Ah accu, 90–120 km bereik en een volwaardig crossmotor-frame met 19"/21" wielen en KKE USD-voorvork. De nieuwe <strong>Ultra Bee HP 2025</strong> voegt een sterkere controller, verbeterde koeling en een herzien remsysteem toe — voor onze werkplaats de meest complete Sur-Ron ooit.
+          </p>
+
+          <h2>Sur-Ron met kenteken in Nederland</h2>
+          <p>
+            De juridische status van elektrische crossmotoren is verwarrend voor veel kopers. Kort samengevat: zonder kenteken mag je <strong>alleen op eigen terrein</strong> rijden. Voor de openbare weg heb je typegoedkeuring nodig — bij Sur-Ron beschikbaar in twee categorieën:
+          </p>
+          <ul>
+            <li><strong>L1e-B</strong> — bromfiets-categorie, max 45 km/u, AM-rijbewijs vanaf 16 jaar, gele plaat.</li>
+            <li><strong>L3e</strong> — motorfiets-categorie, geen snelheidslimiet, A1/A2-rijbewijs afhankelijk van vermogen, witte plaat.</li>
+          </ul>
+          <p>
+            EWaves regelt de <strong>volledige kentekenprocedure</strong> via de RDW — inclusief COC-papieren, keuring en plaatinstallatie. Dat voorkomt de gebruikelijke valkuilen bij grijze import waarbij achteraf blijkt dat een motor niet geregistreerd kan worden.
+          </p>
+
+          <h2>Onderhoud, garantie en tuning</h2>
+          <p>
+            Een grote sterkte van Sur-Ron ten opzichte van benzine-crossers is <strong>lage onderhoudskosten</strong>. Geen olie, geen luchtfilter, geen versnellingsbak. Slijtdelen beperken zich tot ketting, tandwielen, remblokken en banden. Onze werkplaats in Heemstede voert de <strong>standaard service (vanaf €99)</strong> uit, verzorgt garantieclaims direct bij de fabrikant, en installeert veelgevraagde upgrades zoals de <strong>ASI BAC8000-controller</strong>, sterkere veren, of een <strong>72V-conversie</strong> voor de Light Bee.
+          </p>
+          <p>
+            <strong>Garantie:</strong> 24 maanden op frame, 12 maanden op accu en elektronica. Reparaties gebeuren in-house — geen weken wachten op internationale RMA-procedures.
+          </p>
+
+          <h2>Voor wie is een Sur-Ron?</h2>
+          <p>
+            Sur-Ron is de <strong>veilige keuze</strong>: bewezen techniek, ruime onderdelenvoorraad en de grootste aftermarket-community wereldwijd. Kies Sur-Ron als je waarde hecht aan betrouwbaarheid, voorspelbaar rijgedrag en directe service. Ben je op zoek naar het scherpste koppel of de laagste prijs per pk? Dan zijn <Link to="/talaria" className="text-brand hover:underline">Talaria</Link> of <Link to="/e-ride-pro" className="text-brand hover:underline">E-Ride Pro</Link> mogelijk beter passend — vergelijk ze rechtstreeks via onze <Link to="/vergelijken" className="text-brand hover:underline">vergelijkingspagina's</Link>.
+          </p>
+        </>
+      }
+
       relatedLinks={[
         { label: "Sur-Ron vs Talaria — vergelijking", to: "/vergelijken/talaria-vs-sur-ron" },
         { label: "Sur-Ron vs 79Bike", to: "/vergelijken/sur-ron-vs-79bike" },
