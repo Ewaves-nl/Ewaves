@@ -68,6 +68,15 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         </div>
       </section>
 
+      {extendedSections && (
+        <section className="py-16 lg:py-20 bg-background border-b border-border">
+          <div className="mx-auto max-w-4xl px-6 lg:px-10 prose prose-invert max-w-none text-foreground/80 leading-relaxed prose-headings:font-display prose-headings:text-foreground prose-h2:text-3xl prose-h2:font-semibold prose-h2:mt-14 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3 prose-strong:text-foreground">
+            {extendedSections}
+          </div>
+        </section>
+      )}
+
+
       {brandProducts.length > 0 && (
         <section className="py-16 lg:py-20 bg-surface border-b border-border">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
