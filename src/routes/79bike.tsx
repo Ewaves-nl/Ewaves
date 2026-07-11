@@ -79,7 +79,7 @@ function BikePage79() {
           </p>
           <h3>79Bike Falcon Pro</h3>
           <p>
-            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, KKE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting — maar voor honderden euro's minder.
+            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, Fast ACE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting — maar voor honderden euro's minder.
           </p>
           <h3>79Bike Falcon GT (nieuw)</h3>
           <p>
@@ -107,12 +107,12 @@ function BikePage79() {
       spotlight={{
         eyebrow: "Onze topper 2026",
         title: "79Bike Falcon Pro — de e-crosser die alles wint op prijs/kwaliteit.",
-        subtitle: "10 kW motor, 72V/35Ah LG-accu, KKE USD-vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in Heemstede.",
+        subtitle: "10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in Heemstede.",
         bullets: [
           "72V · 35Ah LG-accu — 70 tot 120 km bereik",
           "10 kW piek — 0-50 km/u in ~3 sec",
           "L1e uitvoering met kenteken (openbare weg)",
-          "KKE USD-voorvork · hydraulische remmen",
+          "Fast ACE USD-voorvork · hydraulische remmen",
           "Direct uit voorraad · levering NL · BE · DE",
           "Volledige service & garantie via eigen werkplaats",
         ],

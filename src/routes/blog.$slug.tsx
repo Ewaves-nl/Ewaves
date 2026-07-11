@@ -3,6 +3,7 @@ import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
 import { supabase } from "@/integrations/supabase/client";
+import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
   "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Light Bee X, Storm Bee en Ultra Bee — direct uit voorraad met kenteken, garantie en service via onze eigen werkplaats." },
@@ -107,6 +108,7 @@ export const Route = createFileRoute("/blog/$slug")({
                   { "@type": "ListItem", position: 3, name: p.title, item: url },
                 ],
               },
+              ...(BLOG_EXTRA_SCHEMA[params.slug] ?? []),
             ],
           }),
         },
