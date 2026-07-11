@@ -41,7 +41,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight }: BrandHubProps) {
   const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
@@ -51,6 +51,39 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} />
       </div>
       <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+
+      {spotlight && (
+        <section className="py-14 lg:py-20 bg-gradient-to-br from-surface via-background to-surface border-b border-border">
+          <div className="mx-auto max-w-5xl px-6 lg:px-10">
+            <div className="rounded-3xl border border-brand/30 bg-background/60 backdrop-blur p-8 lg:p-12 relative overflow-hidden">
+              <div className="absolute -top-24 -right-24 size-64 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
+              <p className="text-xs uppercase tracking-[0.3em] text-brand">{spotlight.eyebrow}</p>
+              <h2 className="mt-3 font-display text-3xl lg:text-5xl font-semibold leading-tight">
+                {spotlight.title}
+              </h2>
+              <p className="mt-4 text-lg text-foreground/70 max-w-2xl leading-relaxed">{spotlight.subtitle}</p>
+              <ul className="mt-6 grid sm:grid-cols-2 gap-3 max-w-2xl">
+                {spotlight.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-3 text-sm text-foreground/85">
+                    <CheckCircle2 className="size-4 text-brand mt-1 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link to={spotlight.primaryCta.to} className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
+                  {spotlight.primaryCta.label} <ArrowRight className="size-4" />
+                </Link>
+                {spotlight.secondaryCta && (
+                  <Link to={spotlight.secondaryCta.to} className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-border bg-surface/40 hover:bg-surface/80 transition font-medium">
+                    {spotlight.secondaryCta.label}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="py-16 lg:py-20 bg-background border-b border-border">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
