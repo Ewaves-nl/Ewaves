@@ -27,14 +27,14 @@ export function PartCategoryCard({ category }: Props) {
       aria-label={`Bekijk categorie ${category.title}`}
     >
       <div
-        className="relative aspect-[4/3] bg-muted/30"
+        className="relative aspect-[4/3] bg-muted/30 p-4"
         style={category.bg_color ? { backgroundColor: category.bg_color } : undefined}
       >
         {image ? (
           <SignedImg
             src={image}
             alt={category.title}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain p-4"
             loading="lazy"
           />
         ) : category.icon ? (
