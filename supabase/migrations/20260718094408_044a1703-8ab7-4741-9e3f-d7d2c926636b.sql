@@ -1,1 +1,0 @@
-UPDATE public.part_categories SET image_url = 'https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/covers/' || slug || '.png' WHERE slug IN ('banden','accu','add-ons','overige','verlichting','stuur','zadels','display','spatborden','motor','gas','remmen');

@@ -34,7 +34,7 @@ export function PartCategoryCard({ category }: Props) {
           <SignedImg
             src={image}
             alt={category.title}
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain object-center p-6 sm:p-8"
             loading="lazy"
           />
         ) : category.icon ? (
