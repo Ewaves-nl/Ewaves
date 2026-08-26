@@ -6,8 +6,6 @@ import { usePartCategoryBySlug } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useCart } from "@/lib/cart";
-import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
@@ -92,7 +90,6 @@ function PartCategoryPage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
-  const cart = useCart();
 
   if (data === null) {
     return <Layout><div className="py-32 text-center text-foreground/60">Laden…</div></Layout>;
@@ -117,9 +114,7 @@ function PartCategoryPage() {
   if (sort === "name") products = [...products].sort((a, b) => a.name.localeCompare(b.name));
 
   function order(p: typeof products[number]) {
-    cart.add(p.slug, 1);
-    toast.success(`${p.name} toegevoegd aan winkelwagen`);
-    navigate({ to: "/winkelwagen" });
+    navigate({ to: "/onderdeel/$slug", params: { slug: p.slug } });
   }
 
   return (
