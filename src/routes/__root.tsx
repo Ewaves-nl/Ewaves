@@ -251,6 +251,7 @@ function RootShell({ children }: { children: ReactNode }) {
 import { CartProvider } from "@/lib/cart";
 import { useRouterState } from "@tanstack/react-router";
 import { trackPageview } from "@/lib/track";
+import { Toaster } from "@/components/ui/sonner";
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -265,6 +266,7 @@ function RootComponent() {
       <CartProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <Toaster />
       </CartProvider>
     </QueryClientProvider>
   );

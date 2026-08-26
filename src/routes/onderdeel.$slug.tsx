@@ -94,6 +94,14 @@ function PartDetailPage() {
     return Array.isArray(raw) ? (raw as { id: string; label: string; swatch?: string; image?: string }[]) : [];
   }, [product]);
 
+  // Preselect the first variant so the add-to-cart button never silently blocks
+  useEffect(() => {
+    if (colors.length > 0 && !colorId) {
+      setColorId(colors[0].id);
+      if (colors[0].image) setActiveImg(colors[0].image);
+    }
+  }, [colors, colorId]);
+
   const gallery = useMemo(() => {
     const g = Array.isArray(product?.gallery) ? product!.gallery : [];
     const all = [product?.image_url, ...g, ...colors.map((c) => c.image)].filter(Boolean) as string[];
