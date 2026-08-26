@@ -1,0 +1,307 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Layout } from "@/components/site/Layout";
+import { SignedImg } from "@/components/SignedImg";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useCart } from "@/lib/cart";
+import { formatPrice } from "@/lib/products";
+import type { PartProduct } from "@/lib/parts";
+import { toast } from "sonner";
+import { ArrowLeft, Phone, ShoppingCart, Check } from "lucide-react";
+
+const PHONE_TEL = "+31613793079";
+
+export const Route = createFileRoute("/onderdeel/$slug")({
+  loader: async ({ params }) => {
+    const { data } = await supabase
+      .from("products")
+      .select("name,short_description,meta_description,seo_title,image_url,part_category_id")
+      .eq("slug", params.slug)
+      .eq("is_visible", true)
+      .maybeSingle();
+    return { p: data };
+  },
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.p;
+    const url = `https://ewaves.nl/onderdeel/${params.slug}`;
+    const TITLE = p?.seo_title || (p?.name ? `${p.name} kopen | EWaves onderdelen` : "Onderdeel | EWaves");
+    const DESC =
+      p?.meta_description ||
+      p?.short_description ||
+      "Onderdelen en upgrades voor Sur-Ron, Talaria, 79Bike en E-Ride Pro. Snelle levering vanuit Heemstede.";
+    return {
+      meta: [
+        { title: TITLE.slice(0, 60) },
+        { name: "description", content: DESC.slice(0, 158) },
+        { property: "og:title", content: TITLE.slice(0, 60) },
+        { property: "og:description", content: DESC.slice(0, 158) },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(p?.image_url?.startsWith("https://")
+          ? [
+              { property: "og:image", content: p.image_url },
+              { name: "twitter:image", content: p.image_url },
+            ]
+          : []),
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
+  component: PartDetailPage,
+});
+
+function PartDetailPage() {
+  const { slug } = Route.useParams();
+  const navigate = useNavigate();
+  const cart = useCart();
+  const [product, setProduct] = useState<PartProduct | null | undefined>(undefined);
+  const [category, setCategory] = useState<{ slug: string; title: string } | null>(null);
+  const [colorId, setColorId] = useState<string | undefined>();
+  const [qty, setQty] = useState(1);
+  const [activeImg, setActiveImg] = useState<string | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const { data } = await supabase
+        .from("products")
+        .select("*")
+        .eq("slug", slug)
+        .eq("is_visible", true)
+        .maybeSingle();
+      if (!alive) return;
+      const p = (data ?? null) as any as PartProduct | null;
+      setProduct(p);
+      setActiveImg(p?.image_url ?? null);
+      if (p?.part_category_id) {
+        const { data: cat } = await supabase
+          .from("part_categories")
+          .select("slug,title")
+          .eq("id", p.part_category_id)
+          .maybeSingle();
+        if (alive) setCategory((cat as any) ?? null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [slug]);
+
+  const colors = useMemo(() => {
+    const raw = (product as any)?.colors;
+    return Array.isArray(raw) ? (raw as { id: string; label: string; swatch?: string; image?: string }[]) : [];
+  }, [product]);
+
+  const gallery = useMemo(() => {
+    const g = Array.isArray(product?.gallery) ? product!.gallery : [];
+    const all = [product?.image_url, ...g, ...colors.map((c) => c.image)].filter(Boolean) as string[];
+    return Array.from(new Set(all));
+  }, [product, colors]);
+
+  if (product === undefined) {
+    return (
+      <Layout>
+        <div className="py-32 text-center text-foreground/60">Laden…</div>
+      </Layout>
+    );
+  }
+  if (!product) {
+    return (
+      <Layout>
+        <div className="py-32 text-center">
+          <h1 className="font-display text-3xl font-semibold mb-3">Product niet gevonden</h1>
+          <Link to="/onderdelen" className="text-brand">
+            ← Terug naar onderdelen
+          </Link>
+        </div>
+      </Layout>
+    );
+  }
+
+  const inStock = product.stock_status === "in_stock" && product.stock !== 0;
+  const selectedColor = colors.find((c) => c.id === colorId);
+  const price = Number(product.price);
+
+  function addToCart(goToCart: boolean) {
+    if (colors.length > 0 && !colorId) {
+      toast.error("Kies eerst een kleur/variant");
+      return;
+    }
+    cart.add(product!.slug, qty, selectedColor ? { colorId: selectedColor.id, colorLabel: selectedColor.label } : undefined);
+    toast.success(`${product!.name} toegevoegd aan winkelwagen`);
+    if (goToCart) navigate({ to: "/winkelwagen" });
+  }
+
+  return (
+    <Layout>
+      <section className="border-b border-border bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-4">
+          <nav className="text-xs text-foreground/50 flex flex-wrap items-center gap-1.5">
+            <Link to="/onderdelen" className="hover:text-brand">
+              Onderdelen
+            </Link>
+            {category && (
+              <>
+                <span>·</span>
+                <Link to="/onderdelen/$slug" params={{ slug: category.slug }} className="hover:text-brand">
+                  {category.title}
+                </Link>
+              </>
+            )}
+            <span>·</span>
+            <span className="text-foreground/70">{product.name}</span>
+          </nav>
+        </div>
+      </section>
+
+      <section className="py-10 bg-background">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid gap-10 lg:grid-cols-2">
+          <div>
+            <div className="relative aspect-square rounded-2xl border border-border bg-muted/20 overflow-hidden">
+              {activeImg ? (
+                <SignedImg src={activeImg} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-6" />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center text-foreground/30 text-sm">Geen foto</div>
+              )}
+            </div>
+            {gallery.length > 1 && (
+              <div className="mt-4 grid grid-cols-5 gap-3">
+                {gallery.slice(0, 10).map((img) => (
+                  <button
+                    key={img}
+                    onClick={() => setActiveImg(img)}
+                    className={`relative aspect-square rounded-xl border overflow-hidden bg-muted/20 ${
+                      activeImg === img ? "border-brand" : "border-border hover:border-brand/50"
+                    }`}
+                  >
+                    <SignedImg src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-2" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div>
+            {product.brand && (
+              <div className="text-[10px] uppercase tracking-[0.25em] text-foreground/50">{product.brand}</div>
+            )}
+            <h1 className="font-display text-3xl lg:text-4xl font-semibold mt-2">{product.name}</h1>
+
+            <div className="mt-4 flex items-baseline gap-3">
+              {product.old_price && (
+                <span className="text-sm text-foreground/40 line-through">{formatPrice(Number(product.old_price))}</span>
+              )}
+              <span className="font-display text-3xl font-semibold">
+                {price > 0 ? formatPrice(price) : "Op aanvraag"}
+              </span>
+              <span className="text-xs text-foreground/50">incl. {Number(product.vat_percent ?? 21)}% btw</span>
+            </div>
+
+            <div className="mt-3 text-xs">
+              <span className={`inline-flex items-center gap-1.5 ${inStock ? "text-emerald-500" : "text-foreground/50"}`}>
+                <span className={`size-1.5 rounded-full ${inStock ? "bg-emerald-500" : "bg-foreground/30"}`} />
+                {inStock ? "Op voorraad — snel verzonden" : product.delivery_time || "Op aanvraag"}
+              </span>
+            </div>
+
+            {product.short_description && (
+              <p className="mt-5 text-foreground/70 leading-relaxed">{product.short_description}</p>
+            )}
+
+            {colors.length > 0 && (
+              <div className="mt-7">
+                <div className="text-xs uppercase tracking-[0.2em] text-foreground/50 mb-3">
+                  Kleur / variant {selectedColor && <span className="text-foreground/80">— {selectedColor.label}</span>}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {colors.map((c) => (
+                    <button
+                      key={c.id}
+                      onClick={() => {
+                        setColorId(c.id);
+                        if (c.image) setActiveImg(c.image);
+                      }}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition-colors ${
+                        colorId === c.id ? "border-brand text-foreground" : "border-border text-foreground/70 hover:border-brand/50"
+                      }`}
+                    >
+                      {c.swatch && (
+                        <span className="size-3.5 rounded-full border border-border" style={{ backgroundColor: c.swatch }} />
+                      )}
+                      {c.label}
+                      {colorId === c.id && <Check className="size-3.5 text-brand" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-7 flex items-center gap-3">
+              <div className="inline-flex items-center rounded-full border border-border">
+                <button className="px-3.5 py-2 text-foreground/70 hover:text-foreground" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                  −
+                </button>
+                <span className="w-8 text-center text-sm">{qty}</span>
+                <button className="px-3.5 py-2 text-foreground/70 hover:text-foreground" onClick={() => setQty((q) => q + 1)}>
+                  +
+                </button>
+              </div>
+              <Button size="lg" className="flex-1" onClick={() => addToCart(true)} disabled={price <= 0}>
+                <ShoppingCart className="size-4" /> In winkelwagen
+              </Button>
+            </div>
+
+            <div className="mt-3 flex flex-col sm:flex-row gap-3">
+              <Button variant="outline" size="lg" asChild className="flex-1">
+                <a href={`tel:${PHONE_TEL}`}>
+                  <Phone className="size-4" /> Bel ons
+                </a>
+              </Button>
+              <Button variant="ghost" size="lg" className="flex-1" onClick={() => window.history.back()}>
+                <ArrowLeft className="size-4" /> Terug
+              </Button>
+            </div>
+
+            {(product.long_description || (product.specs?.length ?? 0) > 0 || (product.compatible_models?.length ?? 0) > 0) && (
+              <div className="mt-10 space-y-6">
+                {product.long_description && (
+                  <div>
+                    <h2 className="font-display text-lg font-semibold mb-2">Omschrijving</h2>
+                    <p className="text-sm text-foreground/70 leading-relaxed whitespace-pre-line">{product.long_description}</p>
+                  </div>
+                )}
+                {(product.specs?.length ?? 0) > 0 && (
+                  <div>
+                    <h2 className="font-display text-lg font-semibold mb-2">Specificaties</h2>
+                    <dl className="text-sm divide-y divide-border rounded-xl border border-border overflow-hidden">
+                      {product.specs.map((s, i) => (
+                        <div key={i} className="flex justify-between gap-4 px-4 py-2.5">
+                          <dt className="text-foreground/60">{s.label}</dt>
+                          <dd className="text-foreground/90 text-right">{s.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+                {(product.compatible_models?.length ?? 0) > 0 && (
+                  <div>
+                    <h2 className="font-display text-lg font-semibold mb-2">Past op</h2>
+                    <div className="flex flex-wrap gap-2">
+                      {product.compatible_models.map((m) => (
+                        <span key={m} className="rounded-full border border-border px-3 py-1 text-xs text-foreground/70">
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
