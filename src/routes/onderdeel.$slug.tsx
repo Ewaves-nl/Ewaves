@@ -128,7 +128,7 @@ function PartDetailPage() {
     );
   }
 
-  const inStock = product.stock_status === "in_stock" && product.stock !== 0;
+  const inStock = product.stock_status === "in_stock";
   const selectedColor = colors.find((c) => c.id === colorId);
   const price = Number(product.price);
 

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 
 export function PartProductCard({ product, onOrder }: { product: PartProduct; onOrder?: (p: PartProduct) => void }) {
-  const inStock = product.stock_status === "in_stock" && product.stock !== 0;
+  const inStock = product.stock_status === "in_stock";
   const badges: { label: string; className: string }[] = [];
   if (product.is_new) badges.push({ label: "Nieuw", className: "bg-brand text-brand-foreground" });
   if (product.is_sale || product.old_price) badges.push({ label: "Sale", className: "bg-red-500 text-white" });

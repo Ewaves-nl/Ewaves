@@ -47,10 +47,27 @@ function Accessoires() {
           {items === null ? (
             <div className="text-center py-20 text-foreground/60">Accessoires laden…</div>
           ) : items.length === 0 ? (
-            <div className="text-center py-20 text-foreground/60">
-              Geen accessoires gevonden.{" "}
-              <Link to="/contact" className="text-brand">Neem contact op</Link>.
+            <div className="text-center py-20">
+              <p className="text-foreground/60">
+                Onze accessoires komen binnenkort online. Bekijk ondertussen ons complete
+                onderdelen- en upgrade-assortiment.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3">
+                <Link
+                  to="/onderdelen"
+                  className="rounded-full bg-brand text-brand-foreground px-6 py-3 text-sm font-semibold"
+                >
+                  Naar onderdelen
+                </Link>
+                <Link
+                  to="/contact"
+                  className="rounded-full border border-border px-6 py-3 text-sm font-semibold hover:border-brand/50"
+                >
+                  Neem contact op
+                </Link>
+              </div>
             </div>
+
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {items.map((p) => (
