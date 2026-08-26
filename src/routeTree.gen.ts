@@ -39,6 +39,7 @@ import { Route as VergelijkenSurRonVsERideProRouteImport } from './routes/vergel
 import { Route as VergelijkenSurRonVs79bikeRouteImport } from './routes/vergelijken.sur-ron-vs-79bike'
 import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergelijken.79bike-vs-e-ride-pro'
 import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
+import { Route as OnderdeelSlugRouteImport } from './routes/onderdeel.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as BetalingOrderNumberRouteImport } from './routes/betaling.$orderNumber'
@@ -222,6 +223,11 @@ const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => OnderdelenRoute,
 } as any)
+const OnderdeelSlugRoute = OnderdeelSlugRouteImport.update({
+  id: '/onderdeel/$slug',
+  path: '/onderdeel/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -398,6 +404,7 @@ export interface FileRoutesByFullPath {
   '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdeel/$slug': typeof OnderdeelSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
@@ -454,6 +461,7 @@ export interface FileRoutesByTo {
   '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdeel/$slug': typeof OnderdeelSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
@@ -514,6 +522,7 @@ export interface FileRoutesById {
   '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/e-crossers/$slug': typeof ECrossersSlugRoute
+  '/onderdeel/$slug': typeof OnderdeelSlugRoute
   '/onderdelen/$slug': typeof OnderdelenSlugRoute
   '/vergelijken/79bike-vs-e-ride-pro': typeof Vergelijken79bikeVsERideProRoute
   '/vergelijken/sur-ron-vs-79bike': typeof VergelijkenSurRonVs79bikeRoute
@@ -574,6 +583,7 @@ export interface FileRouteTypes {
     | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdeel/$slug'
     | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
@@ -630,6 +640,7 @@ export interface FileRouteTypes {
     | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdeel/$slug'
     | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
@@ -689,6 +700,7 @@ export interface FileRouteTypes {
     | '/betaling/$orderNumber'
     | '/blog/$slug'
     | '/e-crossers/$slug'
+    | '/onderdeel/$slug'
     | '/onderdelen/$slug'
     | '/vergelijken/79bike-vs-e-ride-pro'
     | '/vergelijken/sur-ron-vs-79bike'
@@ -746,6 +758,7 @@ export interface RootRouteChildren {
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   BetalingOrderNumberRoute: typeof BetalingOrderNumberRoute
+  OnderdeelSlugRoute: typeof OnderdeelSlugRoute
   Vergelijken79bikeVsERideProRoute: typeof Vergelijken79bikeVsERideProRoute
   VergelijkenSurRonVs79bikeRoute: typeof VergelijkenSurRonVs79bikeRoute
   VergelijkenSurRonVsERideProRoute: typeof VergelijkenSurRonVsERideProRoute
@@ -970,6 +983,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/onderdelen/$slug'
       preLoaderRoute: typeof OnderdelenSlugRouteImport
       parentRoute: typeof OnderdelenRoute
+    }
+    '/onderdeel/$slug': {
+      id: '/onderdeel/$slug'
+      path: '/onderdeel/$slug'
+      fullPath: '/onderdeel/$slug'
+      preLoaderRoute: typeof OnderdeelSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
@@ -1293,6 +1313,7 @@ const rootRouteChildren: RootRouteChildren = {
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   BetalingOrderNumberRoute: BetalingOrderNumberRoute,
+  OnderdeelSlugRoute: OnderdeelSlugRoute,
   Vergelijken79bikeVsERideProRoute: Vergelijken79bikeVsERideProRoute,
   VergelijkenSurRonVs79bikeRoute: VergelijkenSurRonVs79bikeRoute,
   VergelijkenSurRonVsERideProRoute: VergelijkenSurRonVsERideProRoute,

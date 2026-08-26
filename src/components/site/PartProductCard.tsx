@@ -2,6 +2,7 @@ import { SignedImg } from "@/components/SignedImg";
 import { formatPrice } from "@/lib/products";
 import type { PartProduct } from "@/lib/parts";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 
 export function PartProductCard({ product, onOrder }: { product: PartProduct; onOrder?: (p: PartProduct) => void }) {
   const inStock = product.stock_status === "in_stock" && product.stock !== 0;
@@ -57,13 +58,15 @@ export function PartProductCard({ product, onOrder }: { product: PartProduct; on
               {product.price > 0 ? formatPrice(Number(product.price)) : "Op aanvraag"}
             </div>
           </div>
-          <Button
-            size="sm"
-            onClick={() => onOrder?.(product)}
-            variant={inStock ? "default" : "outline"}
-          >
-            {inStock ? "Bestellen" : "Bekijken"}
-          </Button>
+          {onOrder ? (
+            <Button size="sm" onClick={() => onOrder(product)} variant={inStock ? "default" : "outline"}>
+              Bekijken
+            </Button>
+          ) : (
+            <Button size="sm" asChild variant={inStock ? "default" : "outline"}>
+              <Link to="/onderdeel/$slug" params={{ slug: product.slug }}>Bekijken</Link>
+            </Button>
+          )}
         </div>
       </div>
     </article>
