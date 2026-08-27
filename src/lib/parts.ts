@@ -63,6 +63,29 @@ export function slugify(s: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
+export function useSearchPartProducts(query: string) {
+  const [results, setResults] = useState<PartProduct[] | null>(null);
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) { setResults(null); return; }
+    let cancelled = false;
+    const t = setTimeout(async () => {
+      const like = `%${q}%`;
+      const { data } = await supabase
+        .from("products").select("*")
+        .eq("is_visible", true)
+        .eq("product_type", "onderdeel")
+        .or(`name.ilike.${like},brand.ilike.${like},sku.ilike.${like},article_number.ilike.${like},short_description.ilike.${like}`)
+        .order("is_bestseller", { ascending: false })
+        .order("name")
+        .limit(60);
+      if (!cancelled) setResults((data ?? []) as any);
+    }, 250);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [query]);
+  return results;
+}
+
 export function useActivePartCategories() {
   const [items, setItems] = useState<(PartCategory & { productCount: number; minPrice: number | null })[] | null>(null);
   useEffect(() => {
