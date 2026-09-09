@@ -103,7 +103,7 @@ function PartCategoryPage() {
       <Layout>
         <div className="py-32 text-center">
           <h1 className="font-display text-3xl font-semibold mb-3">Categorie niet gevonden</h1>
-          <Link to="/onderdelen" className="text-brand">← Terug naar onderdelen</Link>
+          <Link to="/onderdelen" search={{ merk }} className="text-brand">← Terug naar onderdelen</Link>
         </div>
       </Layout>
     );
@@ -129,7 +129,7 @@ function PartCategoryPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
           <div className="relative h-full mx-auto max-w-7xl px-6 lg:px-10 flex flex-col justify-end pb-8">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">
-              <Link to="/onderdelen" className="hover:underline">Onderdelen</Link> · {cat.title}
+              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
             </p>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
             {cat.short_description && <p className="mt-3 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
@@ -139,7 +139,7 @@ function PartCategoryPage() {
         <section className="border-b border-border bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-28 pb-14">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
-              <Link to="/onderdelen" className="hover:underline">Onderdelen</Link> · {cat.title}
+              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
             </p>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
             {cat.short_description && <p className="mt-4 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
