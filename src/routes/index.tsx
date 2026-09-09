@@ -177,7 +177,7 @@ function FalconProSpotlight() {
                 ["Vering", "Fast ACE USD-voorvork · progressief achter"],
                 ["Remmen", "Hydraulisch (4-zuiger voor)"],
                 ["Homologatie", "L1e — kenteken mogelijk"],
-                ["Garantie", "24 mnd · afhandeling door EWaves"],
+                ["Garantie", "12 mnd · afhandeling door EWaves"],
               ].map(([k, v]) => (
                 <div key={k} className="flex justify-between py-3 text-sm">
                   <dt className="text-foreground/60">{k}</dt>

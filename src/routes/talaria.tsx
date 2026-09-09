@@ -98,7 +98,7 @@ function TalariaPage() {
             Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up (vanaf €99)</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
           </p>
           <p>
-            <strong>Garantie:</strong> 24 maanden op frame, 12 maanden op accu en elektronica. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
+            <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
           </p>
 
           <h2>Voor wie is een Talaria?</h2>

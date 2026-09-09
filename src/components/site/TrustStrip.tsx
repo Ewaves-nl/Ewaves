@@ -8,8 +8,8 @@ export function TrustStrip({ variant = "default" }: { variant?: "default" | "com
   const items = [
     {
       icon: Star,
-      title: "4.8 / 5",
-      sub: "Klantenoordeel",
+      title: "Google reviews",
+      sub: "Echte klantbeoordelingen",
     },
     {
       icon: ShieldCheck,

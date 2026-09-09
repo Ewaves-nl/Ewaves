@@ -95,7 +95,7 @@ function BikePage79() {
 
           <h2>Onderhoud, service en garantie</h2>
           <p>
-            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria — jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> 24 maanden frame, 12 maanden op accu en elektronica. Directe afhandeling zonder buitenlandse RMA.
+            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria — jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica. Directe afhandeling zonder buitenlandse RMA.
           </p>
 
           <h2>Voor wie is een 79Bike?</h2>

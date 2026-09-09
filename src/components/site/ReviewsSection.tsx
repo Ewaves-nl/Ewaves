@@ -11,36 +11,7 @@ type Testimonial = {
   product_ref: string | null;
 };
 
-// Fallback quotes used until real Google/Trustpilot reviews are imported via admin.
-const FALLBACK: Testimonial[] = [
-  {
-    id: "fb-1",
-    name: "Mark — Amsterdam",
-    location: "Sur-Ron Ultra Bee",
-    rating: 5,
-    quote:
-      "Werd goed geholpen in de winkel in Heemstede. Had mijn Ultra Bee na een week thuis, kenteken was al geregeld. Werkt prima tot nu toe.",
-    product_ref: "Sur-Ron Ultra Bee",
-  },
-  {
-    id: "fb-2",
-    name: "Joost — Utrecht",
-    location: "Talaria Sting",
-    rating: 4,
-    quote:
-      "Goede uitleg gekregen, geen gedoe. Wilden me eerst een duurder model verkopen maar na wat vragen hadden we de Sting uitgezocht. Levering duurde iets langer dan gezegd maar verder prima.",
-    product_ref: "Talaria Sting",
-  },
-  {
-    id: "fb-3",
-    name: "Sven — Rotterdam",
-    location: "E-Ride Pro SR",
-    rating: 4,
-    quote:
-      "Fijn dat ze zelf een werkplaats hebben. Had een raar geluid uit de motor, volgende dag kon ik langs en was het gefixed. Wel duurder dan bij sommige webshops maar je betaalt voor de service denk ik.",
-    product_ref: "E-Ride Pro SR",
-  },
-];
+const GOOGLE_URL = "https://www.google.com/search?q=ewaves+heemstede";
 
 export function ReviewsSection() {
   const [items, setItems] = useState<Testimonial[] | null>(null);
@@ -52,13 +23,14 @@ export function ReviewsSection() {
       .eq("is_visible", true)
       .order("sort_order")
       .limit(6)
-      .then(({ data }) => {
-        if (data && data.length > 0) setItems(data as Testimonial[]);
-        else setItems(FALLBACK);
-      });
+      .then(({ data }) => setItems((data as Testimonial[]) ?? []));
   }, []);
 
-  const reviews = items ?? FALLBACK;
+  // Only real, imported Google reviews are shown — never placeholders.
+  if (!items || items.length === 0) return null;
+
+  const avg =
+    Math.round((items.reduce((a, r) => a + (r.rating || 0), 0) / items.length) * 10) / 10;
 
   return (
     <section className="py-24 lg:py-32 bg-background border-y border-border" aria-labelledby="reviews-heading">
@@ -67,12 +39,12 @@ export function ReviewsSection() {
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Wat klanten zeggen</p>
             <h2 id="reviews-heading" className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-              Beoordeeld met een 4.8 op Google.
+              Echte reviews van klanten op Google.
             </h2>
           </div>
 
           <a
-            href="https://www.google.com/search?q=ewaves+heemstede"
+            href={GOOGLE_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-4 rounded-2xl border border-border bg-surface px-5 py-4 hover:border-brand/50 transition self-start"
@@ -84,14 +56,16 @@ export function ReviewsSection() {
               ))}
             </div>
             <div className="leading-tight">
-              <div className="text-sm font-semibold">4.8 / 5 · Google</div>
+              <div className="text-sm font-semibold">
+                {avg.toFixed(1)} / 5 · Google ({items.length})
+              </div>
               <div className="text-xs text-foreground/60">Lees alle reviews →</div>
             </div>
           </a>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {reviews.map((r) => (
+          {items.map((r) => (
             <figure
               key={r.id}
               className="relative rounded-3xl border border-border bg-surface p-7 flex flex-col gap-5 hover:border-brand/40 transition"

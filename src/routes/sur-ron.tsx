@@ -106,7 +106,7 @@ function SurRonPage() {
             Een grote sterkte van Sur-Ron ten opzichte van benzine-crossers is <strong>lage onderhoudskosten</strong>. Geen olie, geen luchtfilter, geen versnellingsbak. Slijtdelen beperken zich tot ketting, tandwielen, remblokken en banden. Onze werkplaats in Heemstede voert de <strong>standaard service (vanaf €99)</strong> uit, verzorgt garantieclaims direct bij de fabrikant, en installeert veelgevraagde upgrades zoals de <strong>ASI BAC8000-controller</strong>, sterkere veren, of een <strong>72V-conversie</strong> voor de Light Bee.
           </p>
           <p>
-            <strong>Garantie:</strong> 24 maanden op frame, 12 maanden op accu en elektronica. Reparaties gebeuren in-house — geen weken wachten op internationale RMA-procedures.
+            <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica. Reparaties gebeuren in-house — geen weken wachten op internationale RMA-procedures.
           </p>
 
           <h2>Voor wie is een Sur-Ron?</h2>
