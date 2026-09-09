@@ -15,14 +15,16 @@ type Props = {
     productCount: number;
     minPrice: number | null;
   };
+  brandSlug?: string | null;
 };
 
-export function PartCategoryCard({ category }: Props) {
+export function PartCategoryCard({ category, brandSlug }: Props) {
   const image = category.image_url || category.banner_url;
   return (
     <Link
       to="/onderdelen/$slug"
       params={{ slug: category.slug }}
+      search={{ merk: brandSlug ?? undefined }}
       className="group relative rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition-all duration-500 flex flex-col"
       aria-label={`Bekijk categorie ${category.title}`}
     >
