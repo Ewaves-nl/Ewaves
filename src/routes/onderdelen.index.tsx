@@ -8,9 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Search, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/onderdelen/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    merk: typeof search.merk === "string" ? search.merk : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { merk?: string } =>
+    typeof search.merk === "string" ? { merk: search.merk } : {},
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
     const TITLE = "Onderdelen e-crossers — 79Bike & Altis Sigma | EWaves";
