@@ -149,6 +149,27 @@ function PartCategoryPage() {
 
       <section className="py-12 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mb-8 flex flex-wrap items-center gap-2">
+            <span className="text-xs uppercase tracking-[0.25em] text-foreground/50 mr-2">Merk</span>
+            {PART_BRANDS.map((b) => {
+              const active = brand?.slug === b.slug;
+              return (
+                <Link
+                  key={b.slug}
+                  to="/onderdelen/$slug"
+                  params={{ slug }}
+                  search={{ merk: active ? undefined : b.slug }}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold border transition-colors ${
+                    active
+                      ? "bg-brand text-brand-foreground border-brand"
+                      : "border-border text-foreground/70 hover:border-brand/60 hover:text-foreground"
+                  }`}
+                >
+                  {b.label}
+                </Link>
+              );
+            })}
+          </div>
           {data.products.length > 0 && (
             <div className="mb-8 flex flex-col md:flex-row md:items-center gap-3">
               <Input
