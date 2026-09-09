@@ -9,6 +9,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
+  validateSearch: (search: Record<string, unknown>): { merk?: string } =>
+    typeof search.merk === "string" ? { merk: search.merk } : {},
   loader: async ({ params }) => {
     const { data: cat } = await supabase
       .from("part_categories")
