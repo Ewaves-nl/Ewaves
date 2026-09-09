@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
-  { q: "Hoe lang is de garantie op de accu?", a: "De accu-garantie verschilt per merk en model, maar bedraagt doorgaans 12 tot 24 maanden. Wij informeren je vooraf over de exacte voorwaarden van het gekozen model." },
+  { q: "Hoe lang is de garantie op de accu?", a: "De garantie bedraagt maximaal 12 maanden, ook op de accu. Wij informeren je vooraf over de exacte voorwaarden van het gekozen model." },
   { q: "Verzorgt EWaves ook bezorging?", a: "Ja, EWaves bezorgt persoonlijk door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland — geen anonieme pakketdienst." },
   { q: "Kan ik proefrijden voordat ik koop?", a: "Bij serieuze interesse is proefrijden mogelijk op afspraak in Heemstede." },
   { q: "Hoe vraag ik advies aan over een model?", a: "Bel, mail of WhatsApp ons direct. We adviseren persoonlijk op basis van je rijniveau, gebruik en budget." },

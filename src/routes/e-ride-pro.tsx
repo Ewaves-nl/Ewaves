@@ -95,7 +95,7 @@ function ERidePage() {
 
           <h2>Onderhoud, upgrades en garantie</h2>
           <p>
-            E-Ride Pro's — vooral de SR — vragen door hun hogere vermogen iets meer service dan een Sur-Ron Light Bee: <strong>vaker remblok-controle</strong>, aandacht voor ketting-slijtage en periodieke controle van de vering. Onze werkplaats voert de <strong>jaarlijkse service (vanaf €99)</strong> uit en installeert veelgevraagde upgrades zoals <strong>race-vering</strong>, <strong>zwaardere remschijven</strong> en <strong>protection kits</strong>. <strong>Garantie:</strong> 24 maanden frame, 12 maanden accu en elektronica — volledig via ons afgehandeld.
+            E-Ride Pro's — vooral de SR — vragen door hun hogere vermogen iets meer service dan een Sur-Ron Light Bee: <strong>vaker remblok-controle</strong>, aandacht voor ketting-slijtage en periodieke controle van de vering. Onze werkplaats voert de <strong>jaarlijkse service (vanaf €99)</strong> uit en installeert veelgevraagde upgrades zoals <strong>race-vering</strong>, <strong>zwaardere remschijven</strong> en <strong>protection kits</strong>. <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica — volledig via ons afgehandeld.
           </p>
 
           <h2>Voor wie is een E-Ride Pro?</h2>
