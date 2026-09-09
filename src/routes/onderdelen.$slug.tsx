@@ -2,13 +2,15 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { PartProductCard } from "@/components/site/PartProductCard";
-import { usePartCategoryBySlug } from "@/lib/parts";
+import { usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
+  validateSearch: (search: Record<string, unknown>): { merk?: string } =>
+    typeof search.merk === "string" ? { merk: search.merk } : {},
   loader: async ({ params }) => {
     const { data: cat } = await supabase
       .from("part_categories")
@@ -86,7 +88,9 @@ export const Route = createFileRoute("/onderdelen/$slug")({
 
 function PartCategoryPage() {
   const { slug } = Route.useParams();
-  const data = usePartCategoryBySlug(slug);
+  const { merk } = Route.useSearch();
+  const brand = brandFromSlug(merk);
+  const data = usePartCategoryBySlug(slug, brand?.id ?? null);
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
@@ -99,7 +103,7 @@ function PartCategoryPage() {
       <Layout>
         <div className="py-32 text-center">
           <h1 className="font-display text-3xl font-semibold mb-3">Categorie niet gevonden</h1>
-          <Link to="/onderdelen" className="text-brand">← Terug naar onderdelen</Link>
+          <Link to="/onderdelen" search={{ merk }} className="text-brand">← Terug naar onderdelen</Link>
         </div>
       </Layout>
     );
@@ -125,7 +129,7 @@ function PartCategoryPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
           <div className="relative h-full mx-auto max-w-7xl px-6 lg:px-10 flex flex-col justify-end pb-8">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">
-              <Link to="/onderdelen" className="hover:underline">Onderdelen</Link> · {cat.title}
+              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
             </p>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
             {cat.short_description && <p className="mt-3 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
@@ -135,7 +139,7 @@ function PartCategoryPage() {
         <section className="border-b border-border bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-28 pb-14">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
-              <Link to="/onderdelen" className="hover:underline">Onderdelen</Link> · {cat.title}
+              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
             </p>
             <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
             {cat.short_description && <p className="mt-4 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
@@ -145,6 +149,27 @@ function PartCategoryPage() {
 
       <section className="py-12 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="mb-8 flex flex-wrap items-center gap-2">
+            <span className="text-xs uppercase tracking-[0.25em] text-foreground/50 mr-2">Merk</span>
+            {PART_BRANDS.map((b) => {
+              const active = brand?.slug === b.slug;
+              return (
+                <Link
+                  key={b.slug}
+                  to="/onderdelen/$slug"
+                  params={{ slug }}
+                  search={{ merk: active ? undefined : b.slug }}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold border transition-colors ${
+                    active
+                      ? "bg-brand text-brand-foreground border-brand"
+                      : "border-border text-foreground/70 hover:border-brand/60 hover:text-foreground"
+                  }`}
+                >
+                  {b.label}
+                </Link>
+              );
+            })}
+          </div>
           {data.products.length > 0 && (
             <div className="mb-8 flex flex-col md:flex-row md:items-center gap-3">
               <Input

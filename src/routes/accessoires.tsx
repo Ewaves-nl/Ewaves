@@ -54,7 +54,7 @@ function Accessoires() {
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <Link
-                  to="/onderdelen"
+                  to="/onderdelen" search={{}}
                   className="rounded-full bg-brand text-brand-foreground px-6 py-3 text-sm font-semibold"
                 >
                   Naar onderdelen

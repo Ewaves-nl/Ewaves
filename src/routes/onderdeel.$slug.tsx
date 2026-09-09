@@ -120,7 +120,7 @@ function PartDetailPage() {
       <Layout>
         <div className="py-32 text-center">
           <h1 className="font-display text-3xl font-semibold mb-3">Product niet gevonden</h1>
-          <Link to="/onderdelen" className="text-brand">
+          <Link to="/onderdelen" search={{}} className="text-brand">
             ← Terug naar onderdelen
           </Link>
         </div>
@@ -147,7 +147,7 @@ function PartDetailPage() {
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-4">
           <nav className="text-xs text-foreground/50 flex flex-wrap items-center gap-1.5">
-            <Link to="/onderdelen" className="hover:text-brand">
+            <Link to="/onderdelen" search={{}} className="hover:text-brand">
               Onderdelen
             </Link>
             {category && (

@@ -63,7 +63,30 @@ export function slugify(s: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
-export function useSearchPartProducts(query: string) {
+/** Merken waarvoor wij onderdelen op voorraad hebben. */
+export const PART_BRANDS = [
+  {
+    id: "79Bike",
+    slug: "79bike",
+    label: "79Bike",
+    tagline: "Falcon Pro & Falcon GT",
+    description: "Originele 79Bike onderdelen en performance upgrades voor de Falcon Pro en GT.",
+  },
+  {
+    id: "Altis",
+    slug: "altis",
+    label: "Altis",
+    tagline: "Sigma & Sigma MX",
+    description: "Originele Altis Powersports onderdelen voor de Sigma en Sigma MX (2025, Limited & 2026).",
+  },
+] as const;
+
+export function brandFromSlug(slug?: string | null) {
+  if (!slug) return null;
+  return PART_BRANDS.find((b) => b.slug === slug.toLowerCase()) ?? null;
+}
+
+export function useSearchPartProducts(query: string, brand?: string | null) {
   const [results, setResults] = useState<PartProduct[] | null>(null);
   useEffect(() => {
     const q = query.trim();
@@ -71,10 +94,12 @@ export function useSearchPartProducts(query: string) {
     let cancelled = false;
     const t = setTimeout(async () => {
       const like = `%${q}%`;
-      const { data } = await supabase
+      let req = supabase
         .from("products").select("*")
         .eq("is_visible", true)
-        .eq("product_type", "onderdeel")
+        .eq("product_type", "onderdeel");
+      if (brand) req = req.eq("brand", brand);
+      const { data } = await req
         .or(`name.ilike.${like},brand.ilike.${like},sku.ilike.${like},article_number.ilike.${like},short_description.ilike.${like}`)
         .order("is_bestseller", { ascending: false })
         .order("name")
@@ -82,18 +107,21 @@ export function useSearchPartProducts(query: string) {
       if (!cancelled) setResults((data ?? []) as any);
     }, 250);
     return () => { cancelled = true; clearTimeout(t); };
-  }, [query]);
+  }, [query, brand]);
   return results;
 }
 
-export function useActivePartCategories() {
+export function useActivePartCategories(brand?: string | null) {
   const [items, setItems] = useState<(PartCategory & { productCount: number; minPrice: number | null })[] | null>(null);
   useEffect(() => {
+    let cancelled = false;
     (async () => {
       const { data: cats } = await supabase
         .from("part_categories").select("*").eq("is_active", true).order("sort_order");
-      const { data: prods } = await supabase
+      let req = supabase
         .from("products").select("part_category_id, price").eq("is_visible", true).eq("product_type", "onderdeel");
+      if (brand) req = req.eq("brand", brand);
+      const { data: prods } = await req;
       const map = new Map<string, { count: number; min: number | null }>();
       (prods ?? []).forEach((p: any) => {
         if (!p.part_category_id) return;
@@ -103,30 +131,41 @@ export function useActivePartCategories() {
         if (price > 0 && (cur.min == null || price < cur.min)) cur.min = price;
         map.set(p.part_category_id, cur);
       });
-      setItems((cats ?? []).map((c: any) => ({
-        ...c,
-        productCount: map.get(c.id)?.count ?? 0,
-        minPrice: map.get(c.id)?.min ?? null,
-      })));
+      if (cancelled) return;
+      setItems((cats ?? [])
+        .map((c: any) => ({
+          ...c,
+          productCount: map.get(c.id)?.count ?? 0,
+          minPrice: map.get(c.id)?.min ?? null,
+        }))
+        // Bij een merkkeuze tonen we alleen categorieën die dat merk ook echt heeft
+        .filter((c) => !brand || c.productCount > 0));
     })();
-  }, []);
+    return () => { cancelled = true; };
+  }, [brand]);
   return items;
 }
 
-export function usePartCategoryBySlug(slug: string) {
+export function usePartCategoryBySlug(slug: string, brand?: string | null) {
   const [state, setState] = useState<{ category: PartCategory | null; products: PartProduct[] } | null>(null);
   useEffect(() => {
+    let cancelled = false;
+    setState(null);
     (async () => {
       const { data: cat } = await supabase
         .from("part_categories").select("*").eq("slug", slug).eq("is_active", true).maybeSingle();
+      if (cancelled) return;
       if (!cat) { setState({ category: null, products: [] }); return; }
-      const { data: prods } = await supabase
+      let req = supabase
         .from("products").select("*")
         .eq("is_visible", true)
-        .eq("part_category_id", cat.id)
-        .order("sort_order").order("name");
+        .eq("part_category_id", cat.id);
+      if (brand) req = req.eq("brand", brand);
+      const { data: prods } = await req.order("sort_order").order("name");
+      if (cancelled) return;
       setState({ category: cat as any, products: (prods ?? []) as any });
     })();
-  }, [slug]);
+    return () => { cancelled = true; };
+  }, [slug, brand]);
   return state;
 }
