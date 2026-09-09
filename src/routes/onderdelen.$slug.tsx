@@ -88,7 +88,9 @@ export const Route = createFileRoute("/onderdelen/$slug")({
 
 function PartCategoryPage() {
   const { slug } = Route.useParams();
-  const data = usePartCategoryBySlug(slug);
+  const { merk } = Route.useSearch();
+  const brand = brandFromSlug(merk);
+  const data = usePartCategoryBySlug(slug, brand?.id ?? null);
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
