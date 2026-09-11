@@ -61,6 +61,10 @@ function ProductsAdmin() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
+  const [brandFilter, setBrandFilter] = useState<string>("all");
+  const [visibleFilter, setVisibleFilter] = useState<string>("all");
 
   async function load() {
     setLoading(true);
