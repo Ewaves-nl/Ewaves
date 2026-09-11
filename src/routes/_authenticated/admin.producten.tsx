@@ -120,6 +120,21 @@ function ProductsAdmin() {
     else { toast.success("Verwijderd"); load(); }
   }
 
+  const brands = Array.from(new Set(items.map((p) => p.brand).filter(Boolean))).sort();
+  const filteredItems = items.filter((p) => {
+    const q = query.trim().toLowerCase();
+    const matchesQuery = !q ||
+      String(p.name).toLowerCase().includes(q) ||
+      String(p.brand).toLowerCase().includes(q) ||
+      String(p.slug).toLowerCase().includes(q) ||
+      String(p.sku ?? "").toLowerCase().includes(q) ||
+      String(p.article_number ?? "").toLowerCase().includes(q);
+    const matchesType = typeFilter === "all" || p.product_type === typeFilter;
+    const matchesBrand = brandFilter === "all" || p.brand === brandFilter;
+    const matchesVisible = visibleFilter === "all" || (visibleFilter === "visible" ? p.is_visible : !p.is_visible);
+    return matchesQuery && matchesType && matchesBrand && matchesVisible;
+  });
+
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
@@ -128,6 +143,42 @@ function ProductsAdmin() {
           <p className="text-sm text-foreground/60 mt-1">Beheer alle producten die op de website verschijnen.</p>
         </div>
         <Button onClick={startNew}><Plus className="size-4 mr-2" /> Nieuw product</Button>
+      </div>
+
+      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-card p-4 lg:flex-row lg:items-center">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground/40" />
+          <Input
+            placeholder="Zoek op naam, merk, slug, SKU of artikelnummer…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Select value={typeFilter} onValueChange={setTypeFilter}>
+            <SelectTrigger className="w-[140px]"><SelectValue placeholder="Type" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle types</SelectItem>
+              {PRODUCT_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={brandFilter} onValueChange={setBrandFilter}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="Merk" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle merken</SelectItem>
+              {brands.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={visibleFilter} onValueChange={setVisibleFilter}>
+            <SelectTrigger className="w-[150px]"><SelectValue placeholder="Zichtbaarheid" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle statussen</SelectItem>
+              <SelectItem value="visible">Zichtbaar</SelectItem>
+              <SelectItem value="hidden">Verborgen</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="rounded-lg border border-border bg-card overflow-hidden">
