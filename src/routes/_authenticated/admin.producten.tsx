@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
+import { Pencil, Plus, Trash2, Search, Upload, X, GripVertical } from "lucide-react";
 import { formatPrice } from "@/lib/products";
 import { SignedImg } from "@/components/SignedImg";
 
