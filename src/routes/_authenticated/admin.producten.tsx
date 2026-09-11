@@ -190,6 +190,11 @@ function ProductsAdmin() {
             <Button onClick={startNew}><Plus className="size-4 mr-2" /> Nieuw product</Button>
           </div>
         ) : (
+          <>
+          <div className="px-4 py-2 text-xs text-foreground/60 border-b border-border">
+            {filteredItems.length} van {items.length} producten
+          </div>
+          <table className="w-full text-sm">
           <table className="w-full text-sm">
             <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-foreground/60">
               <tr>
