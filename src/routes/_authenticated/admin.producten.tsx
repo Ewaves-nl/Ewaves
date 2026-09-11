@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Pencil, Plus, Trash2, Upload, X, GripVertical } from "lucide-react";
+import { Pencil, Plus, Trash2, Search, Upload, X, GripVertical } from "lucide-react";
 import { formatPrice } from "@/lib/products";
 import { SignedImg } from "@/components/SignedImg";
 
@@ -61,6 +61,10 @@ function ProductsAdmin() {
   const [editing, setEditing] = useState<Product | null>(null);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState("");
+  const [typeFilter, setTypeFilter] = useState<string>("all");
+  const [brandFilter, setBrandFilter] = useState<string>("all");
+  const [visibleFilter, setVisibleFilter] = useState<string>("all");
 
   async function load() {
     setLoading(true);
@@ -116,6 +120,21 @@ function ProductsAdmin() {
     else { toast.success("Verwijderd"); load(); }
   }
 
+  const brands = Array.from(new Set(items.map((p) => p.brand).filter(Boolean))).sort();
+  const filteredItems = items.filter((p) => {
+    const q = query.trim().toLowerCase();
+    const matchesQuery = !q ||
+      String(p.name).toLowerCase().includes(q) ||
+      String(p.brand).toLowerCase().includes(q) ||
+      String(p.slug).toLowerCase().includes(q) ||
+      String(p.sku ?? "").toLowerCase().includes(q) ||
+      String(p.article_number ?? "").toLowerCase().includes(q);
+    const matchesType = typeFilter === "all" || p.product_type === typeFilter;
+    const matchesBrand = brandFilter === "all" || p.brand === brandFilter;
+    const matchesVisible = visibleFilter === "all" || (visibleFilter === "visible" ? p.is_visible : !p.is_visible);
+    return matchesQuery && matchesType && matchesBrand && matchesVisible;
+  });
+
   return (
     <div className="p-8">
       <div className="flex items-center justify-between mb-6">
@@ -124,6 +143,42 @@ function ProductsAdmin() {
           <p className="text-sm text-foreground/60 mt-1">Beheer alle producten die op de website verschijnen.</p>
         </div>
         <Button onClick={startNew}><Plus className="size-4 mr-2" /> Nieuw product</Button>
+      </div>
+
+      <div className="mb-4 flex flex-col gap-3 rounded-lg border border-border bg-card p-4 lg:flex-row lg:items-center">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-foreground/40" />
+          <Input
+            placeholder="Zoek op naam, merk, slug, SKU of artikelnummer…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Select value={typeFilter} onValueChange={setTypeFilter}>
+            <SelectTrigger className="w-[140px]"><SelectValue placeholder="Type" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle types</SelectItem>
+              {PRODUCT_TYPES.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={brandFilter} onValueChange={setBrandFilter}>
+            <SelectTrigger className="w-[160px]"><SelectValue placeholder="Merk" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle merken</SelectItem>
+              {brands.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={visibleFilter} onValueChange={setVisibleFilter}>
+            <SelectTrigger className="w-[150px]"><SelectValue placeholder="Zichtbaarheid" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Alle statussen</SelectItem>
+              <SelectItem value="visible">Zichtbaar</SelectItem>
+              <SelectItem value="hidden">Verborgen</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       <div className="rounded-lg border border-border bg-card overflow-hidden">
@@ -135,45 +190,56 @@ function ProductsAdmin() {
             <Button onClick={startNew}><Plus className="size-4 mr-2" /> Nieuw product</Button>
           </div>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-foreground/60">
-              <tr>
-                <th className="px-4 py-3">Foto</th>
-                <th className="px-4 py-3">Naam</th>
-                <th className="px-4 py-3">Type</th>
-                <th className="px-4 py-3">Prijs</th>
-                <th className="px-4 py-3">Voorraad</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Zichtbaar</th>
-                <th className="px-4 py-3"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((p) => (
-                <tr key={p.id} className="border-t border-border">
-                  <td className="px-4 py-3">
-                    {p.image_url ? <SignedImg src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="font-medium">{p.name}</div>
-                    <div className="text-xs text-foreground/50">{p.brand} · {p.slug}</div>
-                  </td>
-                  <td className="px-4 py-3 text-xs">{p.product_type}</td>
-                  <td className="px-4 py-3">
-                    {formatPrice(Number(p.price))}
-                    {p.old_price && <div className="text-xs text-foreground/50 line-through">{formatPrice(Number(p.old_price))}</div>}
-                  </td>
-                  <td className="px-4 py-3">{p.stock}</td>
-                  <td className="px-4 py-3 text-xs">{p.status}</td>
-                  <td className="px-4 py-3">{p.is_visible ? "Ja" : "Nee"}</td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap">
-                    <Button size="sm" variant="ghost" onClick={() => startEdit(p)}><Pencil className="size-4" /></Button>
-                    <Button size="sm" variant="ghost" onClick={() => remove(p)}><Trash2 className="size-4 text-red-500" /></Button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <>
+            <div className="px-4 py-2 text-xs text-foreground/60 border-b border-border">
+              {filteredItems.length} van {items.length} producten
+            </div>
+            {filteredItems.length === 0 ? (
+              <div className="p-12 text-center text-foreground/50">
+                Geen producten gevonden voor deze filters.
+              </div>
+            ) : (
+              <table className="w-full text-sm">
+                <thead className="bg-muted/30 text-left text-xs uppercase tracking-wide text-foreground/60">
+                  <tr>
+                    <th className="px-4 py-3">Foto</th>
+                    <th className="px-4 py-3">Naam</th>
+                    <th className="px-4 py-3">Type</th>
+                    <th className="px-4 py-3">Prijs</th>
+                    <th className="px-4 py-3">Voorraad</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3">Zichtbaar</th>
+                    <th className="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredItems.map((p) => (
+                    <tr key={p.id} className="border-t border-border">
+                      <td className="px-4 py-3">
+                        {p.image_url ? <SignedImg src={p.image_url} alt="" className="size-12 rounded object-cover" /> : <div className="size-12 rounded bg-muted" />}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="font-medium">{p.name}</div>
+                        <div className="text-xs text-foreground/50">{p.brand} · {p.slug}</div>
+                      </td>
+                      <td className="px-4 py-3 text-xs">{p.product_type}</td>
+                      <td className="px-4 py-3">
+                        {formatPrice(Number(p.price))}
+                        {p.old_price && <div className="text-xs text-foreground/50 line-through">{formatPrice(Number(p.old_price))}</div>}
+                      </td>
+                      <td className="px-4 py-3">{p.stock}</td>
+                      <td className="px-4 py-3 text-xs">{p.status}</td>
+                      <td className="px-4 py-3">{p.is_visible ? "Ja" : "Nee"}</td>
+                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                        <Button size="sm" variant="ghost" onClick={() => startEdit(p)}><Pencil className="size-4" /></Button>
+                        <Button size="sm" variant="ghost" onClick={() => remove(p)}><Trash2 className="size-4 text-red-500" /></Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
         )}
       </div>
 
