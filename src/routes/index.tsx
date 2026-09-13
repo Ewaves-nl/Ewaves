@@ -402,7 +402,7 @@ function CategoriesSection({ products, loading }: { products: import("@/lib/prod
                 className="group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition-all"
                 aria-label={`Bekijk ${c.label} e-crossers`}
               >
-                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={c.label} imageClassName={isContain ? "object-contain p-4" : "object-cover"} />
+                <Placeholder aspect="aspect-[4/3]" src={catImg} alt={`${c.label} e-crosser categorie`} imageClassName={isContain ? "object-contain p-4" : "object-cover"} />
                 <div className="p-7">
                   <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">
                     {c.power}
@@ -567,7 +567,7 @@ function ShopSection() {
               to={i.to}
               className="group rounded-3xl border border-border bg-background p-8 hover:border-brand/50 transition-all flex flex-col"
             >
-              <Placeholder aspect="aspect-[4/3]" src={i.img} alt={i.title} className="mb-6" />
+              <Placeholder aspect="aspect-[4/3]" src={i.img} alt={`${i.title} voor e-crossers bij EWaves`} className="mb-6" />
               <h3 className="font-display text-2xl font-semibold group-hover:text-brand transition">
                 {i.title}
               </h3>
