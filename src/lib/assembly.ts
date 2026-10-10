@@ -20,6 +20,7 @@ export type AssemblyReference = {
   sources: AssemblySource[];
   specs: TorqueSpec[];
   notes: string[];
+  instructions?: { title: string; steps: string[]; page: number; sourceId: string }[];
 };
 
 export const inspectionPoints = [

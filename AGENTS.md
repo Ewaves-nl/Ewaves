@@ -1,3 +1,4 @@
 # Architecture rules
 - Keep assembly references in a typed, browser-safe reference module and expose them only through the authenticated admin route, so model applicability and source citations remain explicit without changing webshop products.
 - Only display numerical assembly torque values when a manufacturer document identifies the exact component and applicable model; show missing specifications explicitly rather than inferring from bolt size or another model, because incorrect torque can damage safety-critical parts.
+- Store translated assembly instructions on the exact variant reference with original-page citations and an asset pointer to the supplied manual, so translations remain traceable and do not leak specifications across variants.

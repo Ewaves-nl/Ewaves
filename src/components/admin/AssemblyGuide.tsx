@@ -70,6 +70,7 @@ export function AssemblyGuide({ bikes, references }: { bikes: Bike[]; references
 
       <div className="flex flex-wrap gap-2 border-b border-border pb-4" role="tablist" aria-label="Montageoverzicht">
         <Button role="tab" aria-selected={tab === "torques"} variant={tab === "torques" ? "default" : "outline"} onClick={() => setTab("torques")}><Wrench className="size-4" /> Nm-overzicht</Button>
+        {reference?.instructions?.length ? <Button role="tab" aria-selected={tab === "instructions"} variant={tab === "instructions" ? "default" : "outline"} onClick={() => setTab("instructions")}><BookOpen className="size-4" /> Montagehandleiding NL</Button> : null}
         <Button role="tab" aria-selected={tab === "checks"} variant={tab === "checks" ? "default" : "outline"} onClick={() => setTab("checks")}><ListChecks className="size-4" /> Montage & eindcontrole</Button>
         <Button role="tab" aria-selected={tab === "sources"} variant={tab === "sources" ? "default" : "outline"} onClick={() => setTab("sources")}><BookOpen className="size-4" /> Handleidingen</Button>
       </div>
@@ -98,6 +99,17 @@ export function AssemblyGuide({ bikes, references }: { bikes: Bike[]; references
             </table>
           </div>
         </>}
+
+        {tab === "instructions" && <div className="divide-y divide-border">
+          {!reference?.instructions?.length && <p className="py-4 text-sm text-muted-foreground">Voor deze uitvoering is nog geen vertaalde montagehandleiding toegevoegd.</p>}
+          {reference?.instructions?.map((instruction, index) => {
+            const source = reference.sources.find((entry) => entry.id === instruction.sourceId);
+            return <section key={instruction.title} className="py-5 space-y-3">
+              <div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-semibold tracking-normal">{index + 1}. {instruction.title}</h3>{source && <a href={`${source.url}#page=${instruction.page}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 text-xs text-brand underline underline-offset-4">Origineel · p. {instruction.page}<ExternalLink className="size-3" /></a>}</div>
+              <ol className="list-decimal pl-5 space-y-2 text-sm leading-relaxed">{instruction.steps.map((step) => <li key={step} className="pl-1">{step}</li>)}</ol>
+            </section>;
+          })}
+        </div>}
 
         {tab === "checks" && <>
           <p className="text-sm text-muted-foreground">Algemene werkplaatscontrole, geen vervanging van de modelhandleiding. Vinkjes gelden alleen zolang deze pagina en modelselectie open blijven; dit is geen opgeslagen werkbon.</p>
