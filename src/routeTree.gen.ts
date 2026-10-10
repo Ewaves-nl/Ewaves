@@ -9,70 +9,155 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
+import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
+import { Route as TalariaRouteImport } from './routes/talaria'
+import { Route as SurRonRouteImport } from './routes/sur-ron'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ServiceRouteImport } from './routes/service'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OverOnsRouteImport } from './routes/over-ons'
+import { Route as OnderdelenRouteImport } from './routes/onderdelen'
+import { Route as OccasionsRouteImport } from './routes/occasions'
+import { Route as ERideProRouteImport } from './routes/e-ride-pro'
+import { Route as ECrossersRouteImport } from './routes/e-crossers'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AccessoiresRouteImport } from './routes/accessoires'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as CheckoutRouteImport } from './routes/checkout'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ECrossersRouteImport } from './routes/e-crossers'
-import { Route as ERideProRouteImport } from './routes/e-ride-pro'
-import { Route as OccasionsRouteImport } from './routes/occasions'
-import { Route as OnderdelenRouteImport } from './routes/onderdelen'
-import { Route as OverOnsRouteImport } from './routes/over-ons'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as ServiceRouteImport } from './routes/service'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SurRonRouteImport } from './routes/sur-ron'
-import { Route as TalariaRouteImport } from './routes/talaria'
-import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
-import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
-import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as BetalingOrderNumberRouteImport } from './routes/betaling.$orderNumber'
-import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
-import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
-import { Route as OnderdeelSlugRouteImport } from './routes/onderdeel.$slug'
-import { Route as OnderdelenIndexRouteImport } from './routes/onderdelen.index'
-import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as VergelijkenIndexRouteImport } from './routes/vergelijken.index'
-import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergelijken.79bike-vs-e-ride-pro'
-import { Route as VergelijkenSurRonVs79bikeRouteImport } from './routes/vergelijken.sur-ron-vs-79bike'
-import { Route as VergelijkenSurRonVsERideProRouteImport } from './routes/vergelijken.sur-ron-vs-e-ride-pro'
-import { Route as VergelijkenTalariaVs79bikeRouteImport } from './routes/vergelijken.talaria-vs-79bike'
-import { Route as VergelijkenTalariaVsERideProRouteImport } from './routes/vergelijken.talaria-vs-e-ride-pro'
+import { Route as OnderdelenIndexRouteImport } from './routes/onderdelen.index'
 import { Route as VergelijkenTalariaVsSurRonRouteImport } from './routes/vergelijken.talaria-vs-sur-ron'
+import { Route as VergelijkenTalariaVsERideProRouteImport } from './routes/vergelijken.talaria-vs-e-ride-pro'
+import { Route as VergelijkenTalariaVs79bikeRouteImport } from './routes/vergelijken.talaria-vs-79bike'
+import { Route as VergelijkenSurRonVsERideProRouteImport } from './routes/vergelijken.sur-ron-vs-e-ride-pro'
+import { Route as VergelijkenSurRonVs79bikeRouteImport } from './routes/vergelijken.sur-ron-vs-79bike'
+import { Route as Vergelijken79bikeVsERideProRouteImport } from './routes/vergelijken.79bike-vs-e-ride-pro'
+import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
+import { Route as OnderdeelSlugRouteImport } from './routes/onderdeel.$slug'
+import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BetalingOrderNumberRouteImport } from './routes/betaling.$orderNumber'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
-import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
-import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
-import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
-import { Route as AuthenticatedAdminFacturenRouteImport } from './routes/_authenticated/admin.facturen'
-import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
-import { Route as AuthenticatedAdminInhoudRouteImport } from './routes/_authenticated/admin.inhoud'
-import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
-import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authenticated/admin.kortingen'
-import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
-import { Route as AuthenticatedAdminMontageRouteImport } from './routes/_authenticated/admin.montage'
-import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
-import { Route as AuthenticatedAdminOnderdelenRouteImport } from './routes/_authenticated/admin.onderdelen'
-import { Route as AuthenticatedAdminOutreachRouteImport } from './routes/_authenticated/admin.outreach'
-import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
-import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
-import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
-import { Route as AuthenticatedAdminServiceRouteImport } from './routes/_authenticated/admin.service'
-import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
-import { Route as ApiPublicMollieWebhookRouteImport } from './routes/api/public/mollie-webhook'
-import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as ApiPublicTrackEventRouteImport } from './routes/api/public/track-event'
-import { Route as AuthenticatedAdminFactuurIdRouteImport } from './routes/_authenticated/admin.factuur.$id'
+import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
+import { Route as ApiPublicMollieWebhookRouteImport } from './routes/api/public/mollie-webhook'
+import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
+import { Route as AuthenticatedAdminServiceRouteImport } from './routes/_authenticated/admin.service'
+import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
+import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
+import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
+import { Route as AuthenticatedAdminOutreachRouteImport } from './routes/_authenticated/admin.outreach'
+import { Route as AuthenticatedAdminOnderdelenRouteImport } from './routes/_authenticated/admin.onderdelen'
+import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
+import { Route as AuthenticatedAdminMontageRouteImport } from './routes/_authenticated/admin.montage'
+import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
+import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authenticated/admin.kortingen'
+import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
+import { Route as AuthenticatedAdminInhoudRouteImport } from './routes/_authenticated/admin.inhoud'
+import { Route as AuthenticatedAdminFaqsRouteImport } from './routes/_authenticated/admin.faqs'
+import { Route as AuthenticatedAdminFacturenRouteImport } from './routes/_authenticated/admin.facturen'
+import { Route as AuthenticatedAdminBlogsRouteImport } from './routes/_authenticated/admin.blogs'
+import { Route as AuthenticatedAdminBestellingenRouteImport } from './routes/_authenticated/admin.bestellingen'
+import { Route as AuthenticatedAdminBerichtenRouteImport } from './routes/_authenticated/admin.berichten'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as AuthenticatedAdminFactuurIdRouteImport } from './routes/_authenticated/admin.factuur.$id'
 import { Route as AuthenticatedAdminFacturenIdPrintRouteImport } from './routes/_authenticated/admin.facturen.$id.print'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const WinkelwagenRoute = WinkelwagenRouteImport.update({
+  id: '/winkelwagen',
+  path: '/winkelwagen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WerkplaatsRoute = WerkplaatsRouteImport.update({
+  id: '/werkplaats',
+  path: '/werkplaats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalariaRoute = TalariaRouteImport.update({
+  id: '/talaria',
+  path: '/talaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SurRonRoute = SurRonRouteImport.update({
+  id: '/sur-ron',
+  path: '/sur-ron',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceRoute = ServiceRouteImport.update({
+  id: '/service',
+  path: '/service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverOnsRoute = OverOnsRouteImport.update({
+  id: '/over-ons',
+  path: '/over-ons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnderdelenRoute = OnderdelenRouteImport.update({
+  id: '/onderdelen',
+  path: '/onderdelen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OccasionsRoute = OccasionsRouteImport.update({
+  id: '/occasions',
+  path: '/occasions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ERideProRoute = ERideProRouteImport.update({
+  id: '/e-ride-pro',
+  path: '/e-ride-pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ECrossersRoute = ECrossersRouteImport.update({
+  id: '/e-crossers',
+  path: '/e-crossers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessoiresRoute = AccessoiresRouteImport.update({
+  id: '/accessoires',
+  path: '/accessoires',
   getParentRoute: () => rootRouteImport,
 } as any)
 const R79bikeRoute = R79bikeRouteImport.update({
@@ -84,119 +169,14 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccessoiresRoute = AccessoiresRouteImport.update({
-  id: '/accessoires',
-  path: '/accessoires',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CheckoutRoute = CheckoutRouteImport.update({
-  id: '/checkout',
-  path: '/checkout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ECrossersRoute = ECrossersRouteImport.update({
-  id: '/e-crossers',
-  path: '/e-crossers',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ERideProRoute = ERideProRouteImport.update({
-  id: '/e-ride-pro',
-  path: '/e-ride-pro',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OccasionsRoute = OccasionsRouteImport.update({
-  id: '/occasions',
-  path: '/occasions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnderdelenRoute = OnderdelenRouteImport.update({
-  id: '/onderdelen',
-  path: '/onderdelen',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OverOnsRoute = OverOnsRouteImport.update({
-  id: '/over-ons',
-  path: '/over-ons',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServiceRoute = ServiceRouteImport.update({
-  id: '/service',
-  path: '/service',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SurRonRoute = SurRonRouteImport.update({
-  id: '/sur-ron',
-  path: '/sur-ron',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TalariaRoute = TalariaRouteImport.update({
-  id: '/talaria',
-  path: '/talaria',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WerkplaatsRoute = WerkplaatsRouteImport.update({
-  id: '/werkplaats',
-  path: '/werkplaats',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WinkelwagenRoute = WinkelwagenRouteImport.update({
-  id: '/winkelwagen',
-  path: '/winkelwagen',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const BetalingOrderNumberRoute = BetalingOrderNumberRouteImport.update({
-  id: '/betaling/$orderNumber',
-  path: '/betaling/$orderNumber',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
-} as any)
-const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ECrossersRoute,
-} as any)
-const OnderdeelSlugRoute = OnderdeelSlugRouteImport.update({
-  id: '/onderdeel/$slug',
-  path: '/onderdeel/$slug',
+const VergelijkenIndexRoute = VergelijkenIndexRouteImport.update({
+  id: '/vergelijken/',
+  path: '/vergelijken/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnderdelenIndexRoute = OnderdelenIndexRouteImport.update({
@@ -204,38 +184,10 @@ const OnderdelenIndexRoute = OnderdelenIndexRouteImport.update({
   path: '/',
   getParentRoute: () => OnderdelenRoute,
 } as any)
-const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => OnderdelenRoute,
-} as any)
-const VergelijkenIndexRoute = VergelijkenIndexRouteImport.update({
-  id: '/vergelijken/',
-  path: '/vergelijken/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Vergelijken79bikeVsERideProRoute =
-  Vergelijken79bikeVsERideProRouteImport.update({
-    id: '/vergelijken/79bike-vs-e-ride-pro',
-    path: '/vergelijken/79bike-vs-e-ride-pro',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VergelijkenSurRonVs79bikeRoute =
-  VergelijkenSurRonVs79bikeRouteImport.update({
-    id: '/vergelijken/sur-ron-vs-79bike',
-    path: '/vergelijken/sur-ron-vs-79bike',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VergelijkenSurRonVsERideProRoute =
-  VergelijkenSurRonVsERideProRouteImport.update({
-    id: '/vergelijken/sur-ron-vs-e-ride-pro',
-    path: '/vergelijken/sur-ron-vs-e-ride-pro',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const VergelijkenTalariaVs79bikeRoute =
-  VergelijkenTalariaVs79bikeRouteImport.update({
-    id: '/vergelijken/talaria-vs-79bike',
-    path: '/vergelijken/talaria-vs-79bike',
+const VergelijkenTalariaVsSurRonRoute =
+  VergelijkenTalariaVsSurRonRouteImport.update({
+    id: '/vergelijken/talaria-vs-sur-ron',
+    path: '/vergelijken/talaria-vs-sur-ron',
     getParentRoute: () => rootRouteImport,
   } as any)
 const VergelijkenTalariaVsERideProRoute =
@@ -244,90 +196,101 @@ const VergelijkenTalariaVsERideProRoute =
     path: '/vergelijken/talaria-vs-e-ride-pro',
     getParentRoute: () => rootRouteImport,
   } as any)
-const VergelijkenTalariaVsSurRonRoute =
-  VergelijkenTalariaVsSurRonRouteImport.update({
-    id: '/vergelijken/talaria-vs-sur-ron',
-    path: '/vergelijken/talaria-vs-sur-ron',
+const VergelijkenTalariaVs79bikeRoute =
+  VergelijkenTalariaVs79bikeRouteImport.update({
+    id: '/vergelijken/talaria-vs-79bike',
+    path: '/vergelijken/talaria-vs-79bike',
     getParentRoute: () => rootRouteImport,
   } as any)
+const VergelijkenSurRonVsERideProRoute =
+  VergelijkenSurRonVsERideProRouteImport.update({
+    id: '/vergelijken/sur-ron-vs-e-ride-pro',
+    path: '/vergelijken/sur-ron-vs-e-ride-pro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const VergelijkenSurRonVs79bikeRoute =
+  VergelijkenSurRonVs79bikeRouteImport.update({
+    id: '/vergelijken/sur-ron-vs-79bike',
+    path: '/vergelijken/sur-ron-vs-79bike',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Vergelijken79bikeVsERideProRoute =
+  Vergelijken79bikeVsERideProRouteImport.update({
+    id: '/vergelijken/79bike-vs-e-ride-pro',
+    path: '/vergelijken/79bike-vs-e-ride-pro',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const OnderdelenSlugRoute = OnderdelenSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => OnderdelenRoute,
+} as any)
+const OnderdeelSlugRoute = OnderdeelSlugRouteImport.update({
+  id: '/onderdeel/$slug',
+  path: '/onderdeel/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ECrossersRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BetalingOrderNumberRoute = BetalingOrderNumberRouteImport.update({
+  id: '/betaling/$orderNumber',
+  path: '/betaling/$orderNumber',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminBerichtenRoute =
-  AuthenticatedAdminBerichtenRouteImport.update({
-    id: '/berichten',
-    path: '/berichten',
+const ApiPublicTrackEventRoute = ApiPublicTrackEventRouteImport.update({
+  id: '/api/public/track-event',
+  path: '/api/public/track-event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
+  id: '/api/public/track',
+  path: '/api/public/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMollieWebhookRoute = ApiPublicMollieWebhookRouteImport.update({
+  id: '/api/public/mollie-webhook',
+  path: '/api/public/mollie-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminStatistiekenRoute =
+  AuthenticatedAdminStatistiekenRouteImport.update({
+    id: '/statistieken',
+    path: '/statistieken',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminBestellingenRoute =
-  AuthenticatedAdminBestellingenRouteImport.update({
-    id: '/bestellingen',
-    path: '/bestellingen',
+const AuthenticatedAdminServiceRoute =
+  AuthenticatedAdminServiceRouteImport.update({
+    id: '/service',
+    path: '/service',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
-  id: '/blogs',
-  path: '/blogs',
+const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminFacturenRoute =
-  AuthenticatedAdminFacturenRouteImport.update({
-    id: '/facturen',
-    path: '/facturen',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminFaqsRoute = AuthenticatedAdminFaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminInhoudRoute =
-  AuthenticatedAdminInhoudRouteImport.update({
-    id: '/inhoud',
-    path: '/inhoud',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminInstellingenRoute =
-  AuthenticatedAdminInstellingenRouteImport.update({
-    id: '/instellingen',
-    path: '/instellingen',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminKortingenRoute =
-  AuthenticatedAdminKortingenRouteImport.update({
-    id: '/kortingen',
-    path: '/kortingen',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
-  id: '/media',
-  path: '/media',
-  getParentRoute: () => AuthenticatedAdminRoute,
-} as any)
-const AuthenticatedAdminMontageRoute =
-  AuthenticatedAdminMontageRouteImport.update({
-    id: '/montage',
-    path: '/montage',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminNavigatieRoute =
-  AuthenticatedAdminNavigatieRouteImport.update({
-    id: '/navigatie',
-    path: '/navigatie',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminOnderdelenRoute =
-  AuthenticatedAdminOnderdelenRouteImport.update({
-    id: '/onderdelen',
-    path: '/onderdelen',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminOutreachRoute =
-  AuthenticatedAdminOutreachRouteImport.update({
-    id: '/outreach',
-    path: '/outreach',
+const AuthenticatedAdminReviewsRoute =
+  AuthenticatedAdminReviewsRouteImport.update({
+    id: '/reviews',
+    path: '/reviews',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProductenRoute =
@@ -336,48 +299,79 @@ const AuthenticatedAdminProductenRoute =
     path: '/producten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminReviewsRoute =
-  AuthenticatedAdminReviewsRouteImport.update({
-    id: '/reviews',
-    path: '/reviews',
+const AuthenticatedAdminOutreachRoute =
+  AuthenticatedAdminOutreachRouteImport.update({
+    id: '/outreach',
+    path: '/outreach',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
-  id: '/seo',
-  path: '/seo',
+const AuthenticatedAdminOnderdelenRoute =
+  AuthenticatedAdminOnderdelenRouteImport.update({
+    id: '/onderdelen',
+    path: '/onderdelen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNavigatieRoute =
+  AuthenticatedAdminNavigatieRouteImport.update({
+    id: '/navigatie',
+    path: '/navigatie',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMontageRoute =
+  AuthenticatedAdminMontageRouteImport.update({
+    id: '/montage',
+    path: '/montage',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AuthenticatedAdminServiceRoute =
-  AuthenticatedAdminServiceRouteImport.update({
-    id: '/service',
-    path: '/service',
+const AuthenticatedAdminKortingenRoute =
+  AuthenticatedAdminKortingenRouteImport.update({
+    id: '/kortingen',
+    path: '/kortingen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const AuthenticatedAdminStatistiekenRoute =
-  AuthenticatedAdminStatistiekenRouteImport.update({
-    id: '/statistieken',
-    path: '/statistieken',
+const AuthenticatedAdminInstellingenRoute =
+  AuthenticatedAdminInstellingenRouteImport.update({
+    id: '/instellingen',
+    path: '/instellingen',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
-const ApiPublicMollieWebhookRoute = ApiPublicMollieWebhookRouteImport.update({
-  id: '/api/public/mollie-webhook',
-  path: '/api/public/mollie-webhook',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAdminInhoudRoute =
+  AuthenticatedAdminInhoudRouteImport.update({
+    id: '/inhoud',
+    path: '/inhoud',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFaqsRoute = AuthenticatedAdminFaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const ApiPublicTrackRoute = ApiPublicTrackRouteImport.update({
-  id: '/api/public/track',
-  path: '/api/public/track',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedAdminFacturenRoute =
+  AuthenticatedAdminFacturenRouteImport.update({
+    id: '/facturen',
+    path: '/facturen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBlogsRoute = AuthenticatedAdminBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const ApiPublicTrackEventRoute = ApiPublicTrackEventRouteImport.update({
-  id: '/api/public/track-event',
-  path: '/api/public/track-event',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedAdminFactuurIdRoute =
-  AuthenticatedAdminFactuurIdRouteImport.update({
-    id: '/factuur/$id',
-    path: '/factuur/$id',
+const AuthenticatedAdminBestellingenRoute =
+  AuthenticatedAdminBestellingenRouteImport.update({
+    id: '/bestellingen',
+    path: '/bestellingen',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminBerichtenRoute =
+  AuthenticatedAdminBerichtenRouteImport.update({
+    id: '/berichten',
+    path: '/berichten',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const LovableEmailQueueProcessRoute =
@@ -385,6 +379,12 @@ const LovableEmailQueueProcessRoute =
     id: '/lovable/email/queue/process',
     path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedAdminFactuurIdRoute =
+  AuthenticatedAdminFactuurIdRouteImport.update({
+    id: '/factuur/$id',
+    path: '/factuur/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminFacturenIdPrintRoute =
   AuthenticatedAdminFacturenIdPrintRouteImport.update({
@@ -800,11 +800,130 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/winkelwagen': {
+      id: '/winkelwagen'
+      path: '/winkelwagen'
+      fullPath: '/winkelwagen'
+      preLoaderRoute: typeof WinkelwagenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/werkplaats': {
+      id: '/werkplaats'
+      path: '/werkplaats'
+      fullPath: '/werkplaats'
+      preLoaderRoute: typeof WerkplaatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talaria': {
+      id: '/talaria'
+      path: '/talaria'
+      fullPath: '/talaria'
+      preLoaderRoute: typeof TalariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sur-ron': {
+      id: '/sur-ron'
+      path: '/sur-ron'
+      fullPath: '/sur-ron'
+      preLoaderRoute: typeof SurRonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service': {
+      id: '/service'
+      path: '/service'
+      fullPath: '/service'
+      preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/over-ons': {
+      id: '/over-ons'
+      path: '/over-ons'
+      fullPath: '/over-ons'
+      preLoaderRoute: typeof OverOnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen': {
+      id: '/onderdelen'
+      path: '/onderdelen'
+      fullPath: '/onderdelen'
+      preLoaderRoute: typeof OnderdelenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/occasions': {
+      id: '/occasions'
+      path: '/occasions'
+      fullPath: '/occasions'
+      preLoaderRoute: typeof OccasionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-ride-pro': {
+      id: '/e-ride-pro'
+      path: '/e-ride-pro'
+      fullPath: '/e-ride-pro'
+      preLoaderRoute: typeof ERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-crossers': {
+      id: '/e-crossers'
+      path: '/e-crossers'
+      fullPath: '/e-crossers'
+      preLoaderRoute: typeof ECrossersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessoires': {
+      id: '/accessoires'
+      path: '/accessoires'
+      fullPath: '/accessoires'
+      preLoaderRoute: typeof AccessoiresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/79bike': {
@@ -821,165 +940,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accessoires': {
-      id: '/accessoires'
-      path: '/accessoires'
-      fullPath: '/accessoires'
-      preLoaderRoute: typeof AccessoiresRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/checkout': {
-      id: '/checkout'
-      path: '/checkout'
-      fullPath: '/checkout'
-      preLoaderRoute: typeof CheckoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/e-crossers': {
-      id: '/e-crossers'
-      path: '/e-crossers'
-      fullPath: '/e-crossers'
-      preLoaderRoute: typeof ECrossersRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/e-ride-pro': {
-      id: '/e-ride-pro'
-      path: '/e-ride-pro'
-      fullPath: '/e-ride-pro'
-      preLoaderRoute: typeof ERideProRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/occasions': {
-      id: '/occasions'
-      path: '/occasions'
-      fullPath: '/occasions'
-      preLoaderRoute: typeof OccasionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onderdelen': {
-      id: '/onderdelen'
-      path: '/onderdelen'
-      fullPath: '/onderdelen'
-      preLoaderRoute: typeof OnderdelenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/over-ons': {
-      id: '/over-ons'
-      path: '/over-ons'
-      fullPath: '/over-ons'
-      preLoaderRoute: typeof OverOnsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/service': {
-      id: '/service'
-      path: '/service'
-      fullPath: '/service'
-      preLoaderRoute: typeof ServiceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sur-ron': {
-      id: '/sur-ron'
-      path: '/sur-ron'
-      fullPath: '/sur-ron'
-      preLoaderRoute: typeof SurRonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/talaria': {
-      id: '/talaria'
-      path: '/talaria'
-      fullPath: '/talaria'
-      preLoaderRoute: typeof TalariaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/werkplaats': {
-      id: '/werkplaats'
-      path: '/werkplaats'
-      fullPath: '/werkplaats'
-      preLoaderRoute: typeof WerkplaatsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/winkelwagen': {
-      id: '/winkelwagen'
-      path: '/winkelwagen'
-      fullPath: '/winkelwagen'
-      preLoaderRoute: typeof WinkelwagenRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/admin': {
-      id: '/_authenticated/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AuthenticatedAdminRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/betaling/$orderNumber': {
-      id: '/betaling/$orderNumber'
-      path: '/betaling/$orderNumber'
-      fullPath: '/betaling/$orderNumber'
-      preLoaderRoute: typeof BetalingOrderNumberRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog/$slug': {
-      id: '/blog/$slug'
-      path: '/$slug'
-      fullPath: '/blog/$slug'
-      preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
-    }
-    '/e-crossers/$slug': {
-      id: '/e-crossers/$slug'
-      path: '/$slug'
-      fullPath: '/e-crossers/$slug'
-      preLoaderRoute: typeof ECrossersSlugRouteImport
-      parentRoute: typeof ECrossersRoute
-    }
-    '/onderdeel/$slug': {
-      id: '/onderdeel/$slug'
-      path: '/onderdeel/$slug'
-      fullPath: '/onderdeel/$slug'
-      preLoaderRoute: typeof OnderdeelSlugRouteImport
+    '/vergelijken/': {
+      id: '/vergelijken/'
+      path: '/vergelijken'
+      fullPath: '/vergelijken/'
+      preLoaderRoute: typeof VergelijkenIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onderdelen/': {
@@ -989,46 +961,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnderdelenIndexRouteImport
       parentRoute: typeof OnderdelenRoute
     }
-    '/onderdelen/$slug': {
-      id: '/onderdelen/$slug'
-      path: '/$slug'
-      fullPath: '/onderdelen/$slug'
-      preLoaderRoute: typeof OnderdelenSlugRouteImport
-      parentRoute: typeof OnderdelenRoute
-    }
-    '/vergelijken/': {
-      id: '/vergelijken/'
-      path: '/vergelijken'
-      fullPath: '/vergelijken/'
-      preLoaderRoute: typeof VergelijkenIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vergelijken/79bike-vs-e-ride-pro': {
-      id: '/vergelijken/79bike-vs-e-ride-pro'
-      path: '/vergelijken/79bike-vs-e-ride-pro'
-      fullPath: '/vergelijken/79bike-vs-e-ride-pro'
-      preLoaderRoute: typeof Vergelijken79bikeVsERideProRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vergelijken/sur-ron-vs-79bike': {
-      id: '/vergelijken/sur-ron-vs-79bike'
-      path: '/vergelijken/sur-ron-vs-79bike'
-      fullPath: '/vergelijken/sur-ron-vs-79bike'
-      preLoaderRoute: typeof VergelijkenSurRonVs79bikeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vergelijken/sur-ron-vs-e-ride-pro': {
-      id: '/vergelijken/sur-ron-vs-e-ride-pro'
-      path: '/vergelijken/sur-ron-vs-e-ride-pro'
-      fullPath: '/vergelijken/sur-ron-vs-e-ride-pro'
-      preLoaderRoute: typeof VergelijkenSurRonVsERideProRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/vergelijken/talaria-vs-79bike': {
-      id: '/vergelijken/talaria-vs-79bike'
-      path: '/vergelijken/talaria-vs-79bike'
-      fullPath: '/vergelijken/talaria-vs-79bike'
-      preLoaderRoute: typeof VergelijkenTalariaVs79bikeRouteImport
+    '/vergelijken/talaria-vs-sur-ron': {
+      id: '/vergelijken/talaria-vs-sur-ron'
+      path: '/vergelijken/talaria-vs-sur-ron'
+      fullPath: '/vergelijken/talaria-vs-sur-ron'
+      preLoaderRoute: typeof VergelijkenTalariaVsSurRonRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vergelijken/talaria-vs-e-ride-pro': {
@@ -1038,12 +975,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VergelijkenTalariaVsERideProRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/vergelijken/talaria-vs-sur-ron': {
-      id: '/vergelijken/talaria-vs-sur-ron'
-      path: '/vergelijken/talaria-vs-sur-ron'
-      fullPath: '/vergelijken/talaria-vs-sur-ron'
-      preLoaderRoute: typeof VergelijkenTalariaVsSurRonRouteImport
+    '/vergelijken/talaria-vs-79bike': {
+      id: '/vergelijken/talaria-vs-79bike'
+      path: '/vergelijken/talaria-vs-79bike'
+      fullPath: '/vergelijken/talaria-vs-79bike'
+      preLoaderRoute: typeof VergelijkenTalariaVs79bikeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/vergelijken/sur-ron-vs-e-ride-pro': {
+      id: '/vergelijken/sur-ron-vs-e-ride-pro'
+      path: '/vergelijken/sur-ron-vs-e-ride-pro'
+      fullPath: '/vergelijken/sur-ron-vs-e-ride-pro'
+      preLoaderRoute: typeof VergelijkenSurRonVsERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vergelijken/sur-ron-vs-79bike': {
+      id: '/vergelijken/sur-ron-vs-79bike'
+      path: '/vergelijken/sur-ron-vs-79bike'
+      fullPath: '/vergelijken/sur-ron-vs-79bike'
+      preLoaderRoute: typeof VergelijkenSurRonVs79bikeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vergelijken/79bike-vs-e-ride-pro': {
+      id: '/vergelijken/79bike-vs-e-ride-pro'
+      path: '/vergelijken/79bike-vs-e-ride-pro'
+      fullPath: '/vergelijken/79bike-vs-e-ride-pro'
+      preLoaderRoute: typeof Vergelijken79bikeVsERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onderdelen/$slug': {
+      id: '/onderdelen/$slug'
+      path: '/$slug'
+      fullPath: '/onderdelen/$slug'
+      preLoaderRoute: typeof OnderdelenSlugRouteImport
+      parentRoute: typeof OnderdelenRoute
+    }
+    '/onderdeel/$slug': {
+      id: '/onderdeel/$slug'
+      path: '/onderdeel/$slug'
+      fullPath: '/onderdeel/$slug'
+      preLoaderRoute: typeof OnderdeelSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/e-crossers/$slug': {
+      id: '/e-crossers/$slug'
+      path: '/$slug'
+      fullPath: '/e-crossers/$slug'
+      preLoaderRoute: typeof ECrossersSlugRouteImport
+      parentRoute: typeof ECrossersRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/betaling/$orderNumber': {
+      id: '/betaling/$orderNumber'
+      path: '/betaling/$orderNumber'
+      fullPath: '/betaling/$orderNumber'
+      preLoaderRoute: typeof BetalingOrderNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -1052,137 +1052,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/berichten': {
-      id: '/_authenticated/admin/berichten'
-      path: '/berichten'
-      fullPath: '/admin/berichten'
-      preLoaderRoute: typeof AuthenticatedAdminBerichtenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/bestellingen': {
-      id: '/_authenticated/admin/bestellingen'
-      path: '/bestellingen'
-      fullPath: '/admin/bestellingen'
-      preLoaderRoute: typeof AuthenticatedAdminBestellingenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/blogs': {
-      id: '/_authenticated/admin/blogs'
-      path: '/blogs'
-      fullPath: '/admin/blogs'
-      preLoaderRoute: typeof AuthenticatedAdminBlogsRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/facturen': {
-      id: '/_authenticated/admin/facturen'
-      path: '/facturen'
-      fullPath: '/admin/facturen'
-      preLoaderRoute: typeof AuthenticatedAdminFacturenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/faqs': {
-      id: '/_authenticated/admin/faqs'
-      path: '/faqs'
-      fullPath: '/admin/faqs'
-      preLoaderRoute: typeof AuthenticatedAdminFaqsRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/inhoud': {
-      id: '/_authenticated/admin/inhoud'
-      path: '/inhoud'
-      fullPath: '/admin/inhoud'
-      preLoaderRoute: typeof AuthenticatedAdminInhoudRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/instellingen': {
-      id: '/_authenticated/admin/instellingen'
-      path: '/instellingen'
-      fullPath: '/admin/instellingen'
-      preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/kortingen': {
-      id: '/_authenticated/admin/kortingen'
-      path: '/kortingen'
-      fullPath: '/admin/kortingen'
-      preLoaderRoute: typeof AuthenticatedAdminKortingenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/media': {
-      id: '/_authenticated/admin/media'
-      path: '/media'
-      fullPath: '/admin/media'
-      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/montage': {
-      id: '/_authenticated/admin/montage'
-      path: '/montage'
-      fullPath: '/admin/montage'
-      preLoaderRoute: typeof AuthenticatedAdminMontageRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/navigatie': {
-      id: '/_authenticated/admin/navigatie'
-      path: '/navigatie'
-      fullPath: '/admin/navigatie'
-      preLoaderRoute: typeof AuthenticatedAdminNavigatieRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/onderdelen': {
-      id: '/_authenticated/admin/onderdelen'
-      path: '/onderdelen'
-      fullPath: '/admin/onderdelen'
-      preLoaderRoute: typeof AuthenticatedAdminOnderdelenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/outreach': {
-      id: '/_authenticated/admin/outreach'
-      path: '/outreach'
-      fullPath: '/admin/outreach'
-      preLoaderRoute: typeof AuthenticatedAdminOutreachRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/producten': {
-      id: '/_authenticated/admin/producten'
-      path: '/producten'
-      fullPath: '/admin/producten'
-      preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/reviews': {
-      id: '/_authenticated/admin/reviews'
-      path: '/reviews'
-      fullPath: '/admin/reviews'
-      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/seo': {
-      id: '/_authenticated/admin/seo'
-      path: '/seo'
-      fullPath: '/admin/seo'
-      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/service': {
-      id: '/_authenticated/admin/service'
-      path: '/service'
-      fullPath: '/admin/service'
-      preLoaderRoute: typeof AuthenticatedAdminServiceRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/_authenticated/admin/statistieken': {
-      id: '/_authenticated/admin/statistieken'
-      path: '/statistieken'
-      fullPath: '/admin/statistieken'
-      preLoaderRoute: typeof AuthenticatedAdminStatistiekenRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/api/public/mollie-webhook': {
-      id: '/api/public/mollie-webhook'
-      path: '/api/public/mollie-webhook'
-      fullPath: '/api/public/mollie-webhook'
-      preLoaderRoute: typeof ApiPublicMollieWebhookRouteImport
+    '/api/public/track-event': {
+      id: '/api/public/track-event'
+      path: '/api/public/track-event'
+      fullPath: '/api/public/track-event'
+      preLoaderRoute: typeof ApiPublicTrackEventRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/track': {
@@ -1192,18 +1066,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTrackRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/track-event': {
-      id: '/api/public/track-event'
-      path: '/api/public/track-event'
-      fullPath: '/api/public/track-event'
-      preLoaderRoute: typeof ApiPublicTrackEventRouteImport
+    '/api/public/mollie-webhook': {
+      id: '/api/public/mollie-webhook'
+      path: '/api/public/mollie-webhook'
+      fullPath: '/api/public/mollie-webhook'
+      preLoaderRoute: typeof ApiPublicMollieWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/admin/factuur/$id': {
-      id: '/_authenticated/admin/factuur/$id'
-      path: '/factuur/$id'
-      fullPath: '/admin/factuur/$id'
-      preLoaderRoute: typeof AuthenticatedAdminFactuurIdRouteImport
+    '/_authenticated/admin/statistieken': {
+      id: '/_authenticated/admin/statistieken'
+      path: '/statistieken'
+      fullPath: '/admin/statistieken'
+      preLoaderRoute: typeof AuthenticatedAdminStatistiekenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/service': {
+      id: '/_authenticated/admin/service'
+      path: '/service'
+      fullPath: '/admin/service'
+      preLoaderRoute: typeof AuthenticatedAdminServiceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/seo': {
+      id: '/_authenticated/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AuthenticatedAdminSeoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/reviews': {
+      id: '/_authenticated/admin/reviews'
+      path: '/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AuthenticatedAdminReviewsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/producten': {
+      id: '/_authenticated/admin/producten'
+      path: '/producten'
+      fullPath: '/admin/producten'
+      preLoaderRoute: typeof AuthenticatedAdminProductenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/outreach': {
+      id: '/_authenticated/admin/outreach'
+      path: '/outreach'
+      fullPath: '/admin/outreach'
+      preLoaderRoute: typeof AuthenticatedAdminOutreachRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/onderdelen': {
+      id: '/_authenticated/admin/onderdelen'
+      path: '/onderdelen'
+      fullPath: '/admin/onderdelen'
+      preLoaderRoute: typeof AuthenticatedAdminOnderdelenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/navigatie': {
+      id: '/_authenticated/admin/navigatie'
+      path: '/navigatie'
+      fullPath: '/admin/navigatie'
+      preLoaderRoute: typeof AuthenticatedAdminNavigatieRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/montage': {
+      id: '/_authenticated/admin/montage'
+      path: '/montage'
+      fullPath: '/admin/montage'
+      preLoaderRoute: typeof AuthenticatedAdminMontageRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/media': {
+      id: '/_authenticated/admin/media'
+      path: '/media'
+      fullPath: '/admin/media'
+      preLoaderRoute: typeof AuthenticatedAdminMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/kortingen': {
+      id: '/_authenticated/admin/kortingen'
+      path: '/kortingen'
+      fullPath: '/admin/kortingen'
+      preLoaderRoute: typeof AuthenticatedAdminKortingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/instellingen': {
+      id: '/_authenticated/admin/instellingen'
+      path: '/instellingen'
+      fullPath: '/admin/instellingen'
+      preLoaderRoute: typeof AuthenticatedAdminInstellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/inhoud': {
+      id: '/_authenticated/admin/inhoud'
+      path: '/inhoud'
+      fullPath: '/admin/inhoud'
+      preLoaderRoute: typeof AuthenticatedAdminInhoudRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/faqs': {
+      id: '/_authenticated/admin/faqs'
+      path: '/faqs'
+      fullPath: '/admin/faqs'
+      preLoaderRoute: typeof AuthenticatedAdminFaqsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/facturen': {
+      id: '/_authenticated/admin/facturen'
+      path: '/facturen'
+      fullPath: '/admin/facturen'
+      preLoaderRoute: typeof AuthenticatedAdminFacturenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/blogs': {
+      id: '/_authenticated/admin/blogs'
+      path: '/blogs'
+      fullPath: '/admin/blogs'
+      preLoaderRoute: typeof AuthenticatedAdminBlogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/bestellingen': {
+      id: '/_authenticated/admin/bestellingen'
+      path: '/bestellingen'
+      fullPath: '/admin/bestellingen'
+      preLoaderRoute: typeof AuthenticatedAdminBestellingenRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/berichten': {
+      id: '/_authenticated/admin/berichten'
+      path: '/berichten'
+      fullPath: '/admin/berichten'
+      preLoaderRoute: typeof AuthenticatedAdminBerichtenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/lovable/email/queue/process': {
@@ -1212,6 +1205,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/lovable/email/queue/process'
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/factuur/$id': {
+      id: '/_authenticated/admin/factuur/$id'
+      path: '/factuur/$id'
+      fullPath: '/admin/factuur/$id'
+      preLoaderRoute: typeof AuthenticatedAdminFactuurIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/facturen/$id/print': {
       id: '/_authenticated/admin/facturen/$id/print'
