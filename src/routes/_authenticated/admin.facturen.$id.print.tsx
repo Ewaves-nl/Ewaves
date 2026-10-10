@@ -135,8 +135,8 @@ function InvoicePrintPage() {
         </div>
 
         <div className="invoice-sheet bg-white text-neutral-900 shadow-xl print:shadow-none rounded-lg print:rounded-none overflow-hidden">
-          {/* Dark header band */}
-          <div className="bg-neutral-950 text-white px-10 py-8 print:px-12 flex justify-between items-center gap-6">
+          {/* White header band */}
+          <div className="bg-white text-neutral-900 px-10 py-8 print:px-12 flex justify-between items-center gap-6 border-b border-neutral-200">
             <div className="flex items-center gap-4">
               {logoSrc ? (
                 <img src={logoSrc} alt={`${inv.company_name ?? "EWaves"} logo`} className="max-h-14 max-w-[170px] object-contain" />
@@ -145,7 +145,7 @@ function InvoicePrintPage() {
               )}
             </div>
             <div className="text-right">
-              <div className="text-[10px] uppercase tracking-[0.35em] text-[#FF8A2B]">Factuur</div>
+              <div className="text-[10px] uppercase tracking-[0.35em] text-[#FF6B00]">Factuur</div>
               <div className="font-mono text-xl font-semibold mt-1">{inv.invoice_number}</div>
             </div>
           </div>
@@ -193,7 +193,7 @@ function InvoicePrintPage() {
             {/* Items */}
             <table className="w-full text-sm mb-8 border-collapse">
               <thead>
-                <tr className="bg-neutral-950 text-white text-[10px] uppercase tracking-[0.2em]">
+                <tr className="bg-neutral-100 text-neutral-700 text-[10px] uppercase tracking-[0.2em]">
                   <th className="text-left py-2.5 px-3 rounded-l-md">Omschrijving</th>
                   <th className="text-right py-2.5 px-3 w-16">Aantal</th>
                   <th className="text-right py-2.5 px-3 w-28 whitespace-nowrap">Prijs</th>
@@ -233,7 +233,7 @@ function InvoicePrintPage() {
                     <span>Korting</span><span>− {invoiceMoney(discountTotal)}</span>
                   </div>
                 )}
-                <div className="flex justify-between items-center rounded-lg bg-neutral-950 text-white px-4 py-3 mt-1">
+                <div className="flex justify-between items-center rounded-lg bg-neutral-100 border border-neutral-300 text-neutral-900 px-4 py-3 mt-1">
                   <span className="font-medium">Totaal</span>
                   <span className="text-lg font-bold tabular-nums">{invoiceMoney(total)}</span>
                 </div>
