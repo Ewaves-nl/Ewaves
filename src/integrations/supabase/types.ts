@@ -942,6 +942,113 @@ export type Database = {
         }
         Relationships: []
       }
+      service_jobs: {
+        Row: {
+          complaint: string | null
+          created_at: string
+          customer_address: string | null
+          customer_city: string | null
+          customer_email: string | null
+          customer_name: string
+          customer_phone: string | null
+          customer_postal_code: string | null
+          id: string
+          invoice_id: string | null
+          items: Json
+          job_number: string
+          notes: string | null
+          status: string
+          total: number
+          updated_at: string
+          vehicle: string | null
+        }
+        Insert: {
+          complaint?: string | null
+          created_at?: string
+          customer_address?: string | null
+          customer_city?: string | null
+          customer_email?: string | null
+          customer_name: string
+          customer_phone?: string | null
+          customer_postal_code?: string | null
+          id?: string
+          invoice_id?: string | null
+          items?: Json
+          job_number?: string
+          notes?: string | null
+          status?: string
+          total?: number
+          updated_at?: string
+          vehicle?: string | null
+        }
+        Update: {
+          complaint?: string | null
+          created_at?: string
+          customer_address?: string | null
+          customer_city?: string | null
+          customer_email?: string | null
+          customer_name?: string
+          customer_phone?: string | null
+          customer_postal_code?: string | null
+          id?: string
+          invoice_id?: string | null
+          items?: Json
+          job_number?: string
+          notes?: string | null
+          status?: string
+          total?: number
+          updated_at?: string
+          vehicle?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_jobs_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      service_tasks: {
+        Row: {
+          category: string
+          created_at: string
+          duration_minutes: number | null
+          id: string
+          is_active: boolean
+          name: string
+          price: number
+          sort_order: number
+          updated_at: string
+          vat_rate: number
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          is_active?: boolean
+          name: string
+          price?: number
+          sort_order?: number
+          updated_at?: string
+          vat_rate?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          price?: number
+          sort_order?: number
+          updated_at?: string
+          vat_rate?: number
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           banner_code: string | null

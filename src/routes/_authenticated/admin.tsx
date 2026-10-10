@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import {
   LayoutDashboard, Package, ShoppingBag, Mail, FileText, Settings, LogOut, ArrowLeft,
   LayoutTemplate, Menu, HelpCircle, Star, Tag, Image as ImageIcon, Search, BarChart3, Receipt,
-  Link2,
+  Link2, Wrench,
 } from "lucide-react";
 
 
@@ -32,6 +32,7 @@ const GROUPS: NavGroup[] = [
     items: [
       { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
       { to: "/admin/facturen", label: "Facturen", icon: Receipt },
+      { to: "/admin/service", label: "Service/Onderhoud", icon: Wrench },
       { to: "/admin/producten", label: "Producten", icon: Package },
       { to: "/admin/onderdelen", label: "Onderdelen CMS", icon: Package },
       { to: "/admin/kortingen", label: "Kortingscodes", icon: Tag },

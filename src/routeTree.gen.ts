@@ -49,6 +49,7 @@ import { Route as ApiPublicTrackEventRouteImport } from './routes/api/public/tra
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as ApiPublicMollieWebhookRouteImport } from './routes/api/public/mollie-webhook'
 import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_authenticated/admin.statistieken'
+import { Route as AuthenticatedAdminServiceRouteImport } from './routes/_authenticated/admin.service'
 import { Route as AuthenticatedAdminSeoRouteImport } from './routes/_authenticated/admin.seo'
 import { Route as AuthenticatedAdminReviewsRouteImport } from './routes/_authenticated/admin.reviews'
 import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authenticated/admin.producten'
@@ -274,6 +275,12 @@ const AuthenticatedAdminStatistiekenRoute =
     path: '/statistieken',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminServiceRoute =
+  AuthenticatedAdminServiceRouteImport.update({
+    id: '/service',
+    path: '/service',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminSeoRoute = AuthenticatedAdminSeoRouteImport.update({
   id: '/seo',
   path: '/seo',
@@ -429,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/admin/service': typeof AuthenticatedAdminServiceRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
@@ -486,6 +494,7 @@ export interface FileRoutesByTo {
   '/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/admin/service': typeof AuthenticatedAdminServiceRoute
   '/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
@@ -547,6 +556,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/producten': typeof AuthenticatedAdminProductenRoute
   '/_authenticated/admin/reviews': typeof AuthenticatedAdminReviewsRoute
   '/_authenticated/admin/seo': typeof AuthenticatedAdminSeoRoute
+  '/_authenticated/admin/service': typeof AuthenticatedAdminServiceRoute
   '/_authenticated/admin/statistieken': typeof AuthenticatedAdminStatistiekenRoute
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
@@ -608,6 +618,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/admin/service'
     | '/admin/statistieken'
     | '/api/public/mollie-webhook'
     | '/api/public/track'
@@ -665,6 +676,7 @@ export interface FileRouteTypes {
     | '/admin/producten'
     | '/admin/reviews'
     | '/admin/seo'
+    | '/admin/service'
     | '/admin/statistieken'
     | '/api/public/mollie-webhook'
     | '/api/public/track'
@@ -725,6 +737,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/producten'
     | '/_authenticated/admin/reviews'
     | '/_authenticated/admin/seo'
+    | '/_authenticated/admin/service'
     | '/_authenticated/admin/statistieken'
     | '/api/public/mollie-webhook'
     | '/api/public/track'
@@ -1054,6 +1067,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminStatistiekenRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/service': {
+      id: '/_authenticated/admin/service'
+      path: '/service'
+      fullPath: '/admin/service'
+      preLoaderRoute: typeof AuthenticatedAdminServiceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/seo': {
       id: '/_authenticated/admin/seo'
       path: '/seo'
@@ -1214,6 +1234,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminProductenRoute: typeof AuthenticatedAdminProductenRoute
   AuthenticatedAdminReviewsRoute: typeof AuthenticatedAdminReviewsRoute
   AuthenticatedAdminSeoRoute: typeof AuthenticatedAdminSeoRoute
+  AuthenticatedAdminServiceRoute: typeof AuthenticatedAdminServiceRoute
   AuthenticatedAdminStatistiekenRoute: typeof AuthenticatedAdminStatistiekenRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminFactuurIdRoute: typeof AuthenticatedAdminFactuurIdRoute
@@ -1235,6 +1256,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminProductenRoute: AuthenticatedAdminProductenRoute,
   AuthenticatedAdminReviewsRoute: AuthenticatedAdminReviewsRoute,
   AuthenticatedAdminSeoRoute: AuthenticatedAdminSeoRoute,
+  AuthenticatedAdminServiceRoute: AuthenticatedAdminServiceRoute,
   AuthenticatedAdminStatistiekenRoute: AuthenticatedAdminStatistiekenRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminFactuurIdRoute: AuthenticatedAdminFactuurIdRoute,
