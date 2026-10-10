@@ -56,6 +56,7 @@ import { Route as AuthenticatedAdminProductenRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminOutreachRouteImport } from './routes/_authenticated/admin.outreach'
 import { Route as AuthenticatedAdminOnderdelenRouteImport } from './routes/_authenticated/admin.onderdelen'
 import { Route as AuthenticatedAdminNavigatieRouteImport } from './routes/_authenticated/admin.navigatie'
+import { Route as AuthenticatedAdminMontageRouteImport } from './routes/_authenticated/admin.montage'
 import { Route as AuthenticatedAdminMediaRouteImport } from './routes/_authenticated/admin.media'
 import { Route as AuthenticatedAdminKortingenRouteImport } from './routes/_authenticated/admin.kortingen'
 import { Route as AuthenticatedAdminInstellingenRouteImport } from './routes/_authenticated/admin.instellingen'
@@ -316,6 +317,12 @@ const AuthenticatedAdminNavigatieRoute =
     path: '/navigatie',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminMontageRoute =
+  AuthenticatedAdminMontageRouteImport.update({
+    id: '/montage',
+    path: '/montage',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMediaRoute = AuthenticatedAdminMediaRouteImport.update({
   id: '/media',
   path: '/media',
@@ -430,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/montage': typeof AuthenticatedAdminMontageRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/admin/outreach': typeof AuthenticatedAdminOutreachRoute
@@ -488,6 +496,7 @@ export interface FileRoutesByTo {
   '/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/admin/montage': typeof AuthenticatedAdminMontageRoute
   '/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/admin/outreach': typeof AuthenticatedAdminOutreachRoute
@@ -550,6 +559,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/instellingen': typeof AuthenticatedAdminInstellingenRoute
   '/_authenticated/admin/kortingen': typeof AuthenticatedAdminKortingenRoute
   '/_authenticated/admin/media': typeof AuthenticatedAdminMediaRoute
+  '/_authenticated/admin/montage': typeof AuthenticatedAdminMontageRoute
   '/_authenticated/admin/navigatie': typeof AuthenticatedAdminNavigatieRoute
   '/_authenticated/admin/onderdelen': typeof AuthenticatedAdminOnderdelenRoute
   '/_authenticated/admin/outreach': typeof AuthenticatedAdminOutreachRoute
@@ -612,6 +622,7 @@ export interface FileRouteTypes {
     | '/admin/instellingen'
     | '/admin/kortingen'
     | '/admin/media'
+    | '/admin/montage'
     | '/admin/navigatie'
     | '/admin/onderdelen'
     | '/admin/outreach'
@@ -670,6 +681,7 @@ export interface FileRouteTypes {
     | '/admin/instellingen'
     | '/admin/kortingen'
     | '/admin/media'
+    | '/admin/montage'
     | '/admin/navigatie'
     | '/admin/onderdelen'
     | '/admin/outreach'
@@ -731,6 +743,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/instellingen'
     | '/_authenticated/admin/kortingen'
     | '/_authenticated/admin/media'
+    | '/_authenticated/admin/montage'
     | '/_authenticated/admin/navigatie'
     | '/_authenticated/admin/onderdelen'
     | '/_authenticated/admin/outreach'
@@ -1116,6 +1129,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminNavigatieRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/montage': {
+      id: '/_authenticated/admin/montage'
+      path: '/montage'
+      fullPath: '/admin/montage'
+      preLoaderRoute: typeof AuthenticatedAdminMontageRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/media': {
       id: '/_authenticated/admin/media'
       path: '/media'
@@ -1228,6 +1248,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInstellingenRoute: typeof AuthenticatedAdminInstellingenRoute
   AuthenticatedAdminKortingenRoute: typeof AuthenticatedAdminKortingenRoute
   AuthenticatedAdminMediaRoute: typeof AuthenticatedAdminMediaRoute
+  AuthenticatedAdminMontageRoute: typeof AuthenticatedAdminMontageRoute
   AuthenticatedAdminNavigatieRoute: typeof AuthenticatedAdminNavigatieRoute
   AuthenticatedAdminOnderdelenRoute: typeof AuthenticatedAdminOnderdelenRoute
   AuthenticatedAdminOutreachRoute: typeof AuthenticatedAdminOutreachRoute
@@ -1250,6 +1271,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminInstellingenRoute: AuthenticatedAdminInstellingenRoute,
   AuthenticatedAdminKortingenRoute: AuthenticatedAdminKortingenRoute,
   AuthenticatedAdminMediaRoute: AuthenticatedAdminMediaRoute,
+  AuthenticatedAdminMontageRoute: AuthenticatedAdminMontageRoute,
   AuthenticatedAdminNavigatieRoute: AuthenticatedAdminNavigatieRoute,
   AuthenticatedAdminOnderdelenRoute: AuthenticatedAdminOnderdelenRoute,
   AuthenticatedAdminOutreachRoute: AuthenticatedAdminOutreachRoute,
