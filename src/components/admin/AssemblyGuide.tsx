@@ -3,6 +3,7 @@ import { BookOpen, Search, ExternalLink, ShieldCheck, AlertTriangle, ListChecks,
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { assemblyChecks, inspectionPoints, matchReference, type AssemblyReference } from "@/lib/assembly";
 
@@ -100,7 +101,7 @@ export function AssemblyGuide({ bikes, references }: { bikes: Bike[]; references
 
         {tab === "checks" && <>
           <p className="text-sm text-muted-foreground">Algemene werkplaatscontrole, geen vervanging van de modelhandleiding. Vinkjes gelden alleen zolang deze pagina en modelselectie open blijven; dit is geen opgeslagen werkbon.</p>
-          <ol className="divide-y divide-border">{assemblyChecks.map((step, index) => <li key={step.title} className="py-4 flex gap-3 items-start"><input type="checkbox" aria-label={step.title} className="size-4 mt-1 accent-brand" checked={checked.includes(step.title)} onChange={(event) => setChecked(event.target.checked ? [...checked, step.title] : checked.filter((title) => title !== step.title))} /><div><h3 className="font-medium text-sm tracking-normal">{index + 1}. {step.title}</h3><p className="text-sm text-muted-foreground mt-1 leading-relaxed">{step.detail}</p></div></li>)}</ol>
+          <ol className="divide-y divide-border">{assemblyChecks.map((step, index) => <li key={step.title} className="py-4 flex gap-3 items-start"><Checkbox aria-label={step.title} className="mt-1 shrink-0" checked={checked.includes(step.title)} onCheckedChange={(value) => setChecked(value === true ? [...checked, step.title] : checked.filter((title) => title !== step.title))} /><div><h3 className="font-medium text-sm tracking-normal">{index + 1}. {step.title}</h3><p className="text-sm text-muted-foreground mt-1 leading-relaxed">{step.detail}</p></div></li>)}</ol>
           <div className="flex items-center justify-between gap-3 border-t border-border pt-4"><span className="text-sm inline-flex items-center gap-2"><ShieldCheck className="size-4 text-brand" /> {checked.length} / {assemblyChecks.length} gecontroleerd</span><Button variant="outline" onClick={() => setChecked([])}>Controle wissen</Button></div>
         </>}
 
