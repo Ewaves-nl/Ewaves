@@ -79,6 +79,8 @@ function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState("open");
   const [taskQ, setTaskQ] = useState("");
+  const [pickTab, setPickTab] = useState<"werk" | "onderdelen">("werk");
+  const [partQ, setPartQ] = useState("");
   const [busy, setBusy] = useState(false);
   const save = useServerFn(saveInvoice);
   const navigate = useNavigate();
@@ -105,13 +107,27 @@ function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
     return [...m.entries()];
   }, [tasks, taskQ]);
 
+  const filteredParts = useMemo(() => {
+    const s = partQ.toLowerCase();
+    return parts.filter((p) => !s || [p.name, p.brand, p.sku, p.article_number].some((v) => String(v ?? "").toLowerCase().includes(s)));
+  }, [parts, partQ]);
+
   function toggle(t: Task) {
     const items: JobItem[] = editing.items;
     const has = items.some((i) => i.task_id === t.id);
     setEditing({
       ...editing,
       items: has ? items.filter((i) => i.task_id !== t.id)
-        : [...items, { task_id: t.id, name: t.name, price: Number(t.price), vat_rate: Number(t.vat_rate), quantity: 1 }],
+        : [...items, { task_id: t.id, part_id: null, name: t.name, price: Number(t.price), vat_rate: Number(t.vat_rate), quantity: 1 }],
+    });
+  }
+  function togglePart(p: Part) {
+    const items: JobItem[] = editing.items;
+    const has = items.some((i) => i.part_id === p.id);
+    setEditing({
+      ...editing,
+      items: has ? items.filter((i) => i.part_id !== p.id)
+        : [...items, { task_id: null, part_id: p.id, name: p.name, price: Number(p.price), vat_rate: Number(p.vat_percent ?? 21), quantity: 1 }],
     });
   }
   function updItem(idx: number, patch: Partial<JobItem>) {
