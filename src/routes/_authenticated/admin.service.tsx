@@ -291,27 +291,59 @@ function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
               </div>
 
               <div>
-                <div className="relative mb-3">
-                  <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
-                  <Input className="pl-9" placeholder="Zoek werkzaamheid..." value={taskQ} onChange={(e) => setTaskQ(e.target.value)} />
+                <div className="flex gap-2 mb-3">
+                  <Button size="sm" variant={pickTab === "werk" ? "default" : "outline"} onClick={() => setPickTab("werk")}>Werkzaamheden</Button>
+                  <Button size="sm" variant={pickTab === "onderdelen" ? "default" : "outline"} onClick={() => setPickTab("onderdelen")}>Onderdelen</Button>
                 </div>
-                <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
-                  {grouped.map(([cat, list]) => (
-                    <div key={cat}>
-                      <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 mb-1">{cat}</div>
-                      {list.map((t) => {
-                        const checked = editing.items.some((i: JobItem) => i.task_id === t.id);
+                {pickTab === "werk" ? (
+                  <>
+                    <div className="relative mb-3">
+                      <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
+                      <Input className="pl-9" placeholder="Zoek werkzaamheid..." value={taskQ} onChange={(e) => setTaskQ(e.target.value)} />
+                    </div>
+                    <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                      {grouped.map(([cat, list]) => (
+                        <div key={cat}>
+                          <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 mb-1">{cat}</div>
+                          {list.map((t) => {
+                            const checked = editing.items.some((i: JobItem) => i.task_id === t.id);
+                            return (
+                              <label key={t.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
+                                <Checkbox checked={checked} onCheckedChange={() => toggle(t)} />
+                                <span className="flex-1">{t.name}</span>
+                                <span className="text-foreground/70">{eur(Number(t.price))}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="relative mb-3">
+                      <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
+                      <Input className="pl-9" placeholder="Zoek onderdeel op naam, merk of artikelnr..." value={partQ} onChange={(e) => setPartQ(e.target.value)} />
+                    </div>
+                    <div className="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
+                      {filteredParts.map((p) => {
+                        const checked = editing.items.some((i: JobItem) => i.part_id === p.id);
+                        const out = p.stock_status === "uitverkocht";
                         return (
-                          <label key={t.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
-                            <Checkbox checked={checked} onCheckedChange={() => toggle(t)} />
-                            <span className="flex-1">{t.name}</span>
-                            <span className="text-foreground/70">{eur(Number(t.price))}</span>
+                          <label key={p.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
+                            <Checkbox checked={checked} onCheckedChange={() => togglePart(p)} />
+                            <span className="flex-1">
+                              {p.name}
+                              <span className="block text-xs text-foreground/50">{p.brand}{p.article_number ? ` · ${p.article_number}` : ""}{out ? " · uitverkocht" : ""}</span>
+                            </span>
+                            <span className="text-foreground/70">{eur(Number(p.price))}</span>
                           </label>
                         );
                       })}
+                      {!filteredParts.length && <p className="text-sm text-foreground/50 p-2">Geen onderdelen gevonden.</p>}
                     </div>
-                  ))}
-                </div>
+                  </>
+                )}
               </div>
 
               <div className="md:col-span-2 flex justify-end gap-2 border-t border-border pt-4">
