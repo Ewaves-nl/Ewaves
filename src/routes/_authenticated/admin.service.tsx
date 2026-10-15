@@ -328,7 +328,7 @@ function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
                     <div className="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
                       {filteredParts.map((p) => {
                         const checked = editing.items.some((i: JobItem) => i.part_id === p.id);
-                        const out = p.stock_status === "uitverkocht";
+                        const out = !!p.stock_status && p.stock_status !== "in_stock";
                         return (
                           <label key={p.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
                             <Checkbox checked={checked} onCheckedChange={() => togglePart(p)} />
