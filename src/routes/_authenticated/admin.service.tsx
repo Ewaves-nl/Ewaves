@@ -18,7 +18,8 @@ export const Route = createFileRoute("/_authenticated/admin/service")({
 });
 
 type Task = { id: string; name: string; category: string; price: number; vat_rate: number; duration_minutes: number | null; is_active: boolean; sort_order: number };
-type JobItem = { task_id: string | null; name: string; price: number; vat_rate: number; quantity: number };
+type Part = { id: string; name: string; brand: string; sku: string | null; article_number: string | null; price: number; vat_percent: number; stock_status: string };
+type JobItem = { task_id: string | null; part_id?: string | null; name: string; price: number; vat_rate: number; quantity: number };
 
 const STATUSES = [
   { v: "aangemeld", l: "Aangemeld" },
@@ -40,12 +41,22 @@ const emptyJob = {
 function ServiceAdmin() {
   const [tab, setTab] = useState<"jobs" | "prices">("jobs");
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [parts, setParts] = useState<Part[]>([]);
 
   async function loadTasks() {
     const { data } = await supabase.from("service_tasks").select("*").order("category").order("sort_order");
     setTasks((data as any) ?? []);
   }
-  useEffect(() => { loadTasks(); }, []);
+  async function loadParts() {
+    const { data } = await supabase
+      .from("products")
+      .select("id, name, brand, sku, article_number, price, vat_percent, stock_status")
+      .eq("product_type", "onderdeel")
+      .eq("is_visible", true)
+      .order("name");
+    setParts((data as any) ?? []);
+  }
+  useEffect(() => { loadTasks(); loadParts(); }, []);
 
   return (
     <div className="p-8">
@@ -57,7 +68,7 @@ function ServiceAdmin() {
         <Button variant={tab === "jobs" ? "default" : "outline"} onClick={() => setTab("jobs")}>Werkbonnen</Button>
         <Button variant={tab === "prices" ? "default" : "outline"} onClick={() => setTab("prices")}>Prijslijst werkzaamheden</Button>
       </div>
-      {tab === "jobs" ? <Jobs tasks={tasks.filter((t) => t.is_active)} /> : <Prices tasks={tasks} reload={loadTasks} />}
+      {tab === "jobs" ? <Jobs tasks={tasks.filter((t) => t.is_active)} parts={parts} /> : <Prices tasks={tasks} reload={loadTasks} />}
     </div>
   );
 }
