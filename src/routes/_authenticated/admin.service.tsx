@@ -73,7 +73,7 @@ function ServiceAdmin() {
   );
 }
 
-function Jobs({ tasks }: { tasks: Task[] }) {
+function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
   const [jobs, setJobs] = useState<any[]>([]);
   const [editing, setEditing] = useState<any | null>(null);
   const [q, setQ] = useState("");
