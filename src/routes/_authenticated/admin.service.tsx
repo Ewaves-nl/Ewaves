@@ -18,7 +18,8 @@ export const Route = createFileRoute("/_authenticated/admin/service")({
 });
 
 type Task = { id: string; name: string; category: string; price: number; vat_rate: number; duration_minutes: number | null; is_active: boolean; sort_order: number };
-type JobItem = { task_id: string | null; name: string; price: number; vat_rate: number; quantity: number };
+type Part = { id: string; name: string; brand: string; sku: string | null; article_number: string | null; price: number; vat_percent: number; stock_status: string };
+type JobItem = { task_id: string | null; part_id?: string | null; name: string; price: number; vat_rate: number; quantity: number };
 
 const STATUSES = [
   { v: "aangemeld", l: "Aangemeld" },
@@ -40,12 +41,22 @@ const emptyJob = {
 function ServiceAdmin() {
   const [tab, setTab] = useState<"jobs" | "prices">("jobs");
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [parts, setParts] = useState<Part[]>([]);
 
   async function loadTasks() {
     const { data } = await supabase.from("service_tasks").select("*").order("category").order("sort_order");
     setTasks((data as any) ?? []);
   }
-  useEffect(() => { loadTasks(); }, []);
+  async function loadParts() {
+    const { data } = await supabase
+      .from("products")
+      .select("id, name, brand, sku, article_number, price, vat_percent, stock_status")
+      .eq("product_type", "onderdeel")
+      .eq("is_visible", true)
+      .order("name");
+    setParts((data as any) ?? []);
+  }
+  useEffect(() => { loadTasks(); loadParts(); }, []);
 
   return (
     <div className="p-8">
@@ -57,17 +68,19 @@ function ServiceAdmin() {
         <Button variant={tab === "jobs" ? "default" : "outline"} onClick={() => setTab("jobs")}>Werkbonnen</Button>
         <Button variant={tab === "prices" ? "default" : "outline"} onClick={() => setTab("prices")}>Prijslijst werkzaamheden</Button>
       </div>
-      {tab === "jobs" ? <Jobs tasks={tasks.filter((t) => t.is_active)} /> : <Prices tasks={tasks} reload={loadTasks} />}
+      {tab === "jobs" ? <Jobs tasks={tasks.filter((t) => t.is_active)} parts={parts} /> : <Prices tasks={tasks} reload={loadTasks} />}
     </div>
   );
 }
 
-function Jobs({ tasks }: { tasks: Task[] }) {
+function Jobs({ tasks, parts }: { tasks: Task[]; parts: Part[] }) {
   const [jobs, setJobs] = useState<any[]>([]);
   const [editing, setEditing] = useState<any | null>(null);
   const [q, setQ] = useState("");
   const [statusFilter, setStatusFilter] = useState("open");
   const [taskQ, setTaskQ] = useState("");
+  const [pickTab, setPickTab] = useState<"werk" | "onderdelen">("werk");
+  const [partQ, setPartQ] = useState("");
   const [busy, setBusy] = useState(false);
   const save = useServerFn(saveInvoice);
   const navigate = useNavigate();
@@ -94,13 +107,27 @@ function Jobs({ tasks }: { tasks: Task[] }) {
     return [...m.entries()];
   }, [tasks, taskQ]);
 
+  const filteredParts = useMemo(() => {
+    const s = partQ.toLowerCase();
+    return parts.filter((p) => !s || [p.name, p.brand, p.sku, p.article_number].some((v) => String(v ?? "").toLowerCase().includes(s)));
+  }, [parts, partQ]);
+
   function toggle(t: Task) {
     const items: JobItem[] = editing.items;
     const has = items.some((i) => i.task_id === t.id);
     setEditing({
       ...editing,
       items: has ? items.filter((i) => i.task_id !== t.id)
-        : [...items, { task_id: t.id, name: t.name, price: Number(t.price), vat_rate: Number(t.vat_rate), quantity: 1 }],
+        : [...items, { task_id: t.id, part_id: null, name: t.name, price: Number(t.price), vat_rate: Number(t.vat_rate), quantity: 1 }],
+    });
+  }
+  function togglePart(p: Part) {
+    const items: JobItem[] = editing.items;
+    const has = items.some((i) => i.part_id === p.id);
+    setEditing({
+      ...editing,
+      items: has ? items.filter((i) => i.part_id !== p.id)
+        : [...items, { task_id: null, part_id: p.id, name: p.name, price: Number(p.price), vat_rate: Number(p.vat_percent ?? 21), quantity: 1 }],
     });
   }
   function updItem(idx: number, patch: Partial<JobItem>) {
@@ -264,27 +291,59 @@ function Jobs({ tasks }: { tasks: Task[] }) {
               </div>
 
               <div>
-                <div className="relative mb-3">
-                  <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
-                  <Input className="pl-9" placeholder="Zoek werkzaamheid..." value={taskQ} onChange={(e) => setTaskQ(e.target.value)} />
+                <div className="flex gap-2 mb-3">
+                  <Button size="sm" variant={pickTab === "werk" ? "default" : "outline"} onClick={() => setPickTab("werk")}>Werkzaamheden</Button>
+                  <Button size="sm" variant={pickTab === "onderdelen" ? "default" : "outline"} onClick={() => setPickTab("onderdelen")}>Onderdelen</Button>
                 </div>
-                <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
-                  {grouped.map(([cat, list]) => (
-                    <div key={cat}>
-                      <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 mb-1">{cat}</div>
-                      {list.map((t) => {
-                        const checked = editing.items.some((i: JobItem) => i.task_id === t.id);
+                {pickTab === "werk" ? (
+                  <>
+                    <div className="relative mb-3">
+                      <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
+                      <Input className="pl-9" placeholder="Zoek werkzaamheid..." value={taskQ} onChange={(e) => setTaskQ(e.target.value)} />
+                    </div>
+                    <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+                      {grouped.map(([cat, list]) => (
+                        <div key={cat}>
+                          <div className="text-[10px] uppercase tracking-[0.2em] text-foreground/40 mb-1">{cat}</div>
+                          {list.map((t) => {
+                            const checked = editing.items.some((i: JobItem) => i.task_id === t.id);
+                            return (
+                              <label key={t.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
+                                <Checkbox checked={checked} onCheckedChange={() => toggle(t)} />
+                                <span className="flex-1">{t.name}</span>
+                                <span className="text-foreground/70">{eur(Number(t.price))}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="relative mb-3">
+                      <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-foreground/40" />
+                      <Input className="pl-9" placeholder="Zoek onderdeel op naam, merk of artikelnr..." value={partQ} onChange={(e) => setPartQ(e.target.value)} />
+                    </div>
+                    <div className="space-y-1 max-h-[60vh] overflow-y-auto pr-1">
+                      {filteredParts.map((p) => {
+                        const checked = editing.items.some((i: JobItem) => i.part_id === p.id);
+                        const out = !!p.stock_status && p.stock_status !== "in_stock";
                         return (
-                          <label key={t.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
-                            <Checkbox checked={checked} onCheckedChange={() => toggle(t)} />
-                            <span className="flex-1">{t.name}</span>
-                            <span className="text-foreground/70">{eur(Number(t.price))}</span>
+                          <label key={p.id} className={`flex items-center gap-3 rounded-md px-2 py-1.5 text-sm cursor-pointer hover:bg-accent ${checked ? "bg-accent" : ""}`}>
+                            <Checkbox checked={checked} onCheckedChange={() => togglePart(p)} />
+                            <span className="flex-1">
+                              {p.name}
+                              <span className="block text-xs text-foreground/50">{p.brand}{p.article_number ? ` · ${p.article_number}` : ""}{out ? " · uitverkocht" : ""}</span>
+                            </span>
+                            <span className="text-foreground/70">{eur(Number(p.price))}</span>
                           </label>
                         );
                       })}
+                      {!filteredParts.length && <p className="text-sm text-foreground/50 p-2">Geen onderdelen gevonden.</p>}
                     </div>
-                  ))}
-                </div>
+                  </>
+                )}
               </div>
 
               <div className="md:col-span-2 flex justify-end gap-2 border-t border-border pt-4">
