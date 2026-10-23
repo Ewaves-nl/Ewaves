@@ -185,9 +185,9 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
@@ -783,6 +783,7 @@ export interface RootRouteChildren {
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   BetalingOrderNumberRoute: typeof BetalingOrderNumberRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   OnderdeelSlugRoute: typeof OnderdeelSlugRoute
   Vergelijken79bikeVsERideProRoute: typeof Vergelijken79bikeVsERideProRoute
   VergelijkenSurRonVs79bikeRoute: typeof VergelijkenSurRonVs79bikeRoute
@@ -963,10 +964,10 @@ declare module '@tanstack/react-router' {
     }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
@@ -1346,6 +1347,7 @@ const rootRouteChildren: RootRouteChildren = {
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   BetalingOrderNumberRoute: BetalingOrderNumberRoute,
+  BlogSlugRoute: BlogSlugRoute,
   OnderdeelSlugRoute: OnderdeelSlugRoute,
   Vergelijken79bikeVsERideProRoute: Vergelijken79bikeVsERideProRoute,
   VergelijkenSurRonVs79bikeRoute: VergelijkenSurRonVs79bikeRoute,
