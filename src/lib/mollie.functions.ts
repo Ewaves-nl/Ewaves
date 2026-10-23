@@ -37,6 +37,23 @@ const CreatePaymentSchema = z.object({
   idempotency_key: z.string().trim().min(8).max(80).optional(),
 });
 
+
+const PROD_ORIGIN = "https://ewaves.nl";
+function safeOrigin(input: string): string {
+  try {
+    const u = new URL(input);
+    const h = u.hostname.toLowerCase();
+    const ok =
+      u.protocol === "https:" &&
+      (h === "ewaves.nl" || h === "www.ewaves.nl" || h.endsWith(".lovable.app"));
+    return ok ? u.origin : PROD_ORIGIN;
+  } catch {
+    return PROD_ORIGIN;
+  }
+}
+// Payment notifications always go to the live store (same database as previews).
+const WEBHOOK_URL = `${PROD_ORIGIN}/api/public/mollie-webhook`;
+
 async function fetchMollieCheckoutUrl(apiKey: string, paymentId: string) {
   try {
     const res = await fetch(`https://api.mollie.com/v2/payments/${encodeURIComponent(paymentId)}`, {
@@ -178,9 +195,9 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     }
 
 
-    const origin = data.origin.replace(/\/+$/, "");
+    const origin = safeOrigin(data.origin);
     const redirectUrl = `${origin}/betaling/${encodeURIComponent(orderNumber)}?t=${encodeURIComponent(accessToken)}`;
-    const webhookUrl = `${origin}/api/public/mollie-webhook`;
+    const webhookUrl = WEBHOOK_URL;
 
     // Build Klarna-compatible line items (VAT-inclusive prices, 21% NL).
     // Sum of line totals must equal the payment amount, so we only include
@@ -371,9 +388,9 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
       }
     }
 
-    const origin = data.origin.replace(/\/+$/, "");
+    const origin = safeOrigin(data.origin);
     const redirectUrl = `${origin}/betaling/${encodeURIComponent(row.order_number)}?t=${encodeURIComponent(data.token)}`;
-    const webhookUrl = `${origin}/api/public/mollie-webhook`;
+    const webhookUrl = WEBHOOK_URL;
     const countryCode =
       /belg/i.test(row.billing_country) ? "BE" :
       /german|duits/i.test(row.billing_country) ? "DE" :

@@ -93,7 +93,10 @@ export function useSearchPartProducts(query: string, brand?: string | null) {
     if (q.length < 2) { setResults(null); return; }
     let cancelled = false;
     const t = setTimeout(async () => {
-      const like = `%${q}%`;
+      // Strip PostgREST filter syntax characters so search text can't inject filters.
+      const safe = q.replace(/[,()*%\\:."']/g, " ").replace(/\s+/g, " ").trim().slice(0, 100);
+      if (!safe) { if (!cancelled) setResults([]); return; }
+      const like = `%${safe}%`;
       let req = supabase
         .from("products").select("*")
         .eq("is_visible", true)
