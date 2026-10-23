@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { title: TITLE },
         { name: "description", content: DESC },
         { name: "author", content: "EWaves" },
+        { name: "google-site-verification", content: "5HxW85WWI0yQ5Qv0scBNF8Pu63-cY5gEz5EjT73dUtY" },
         { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
         { name: "googlebot", content: "index, follow" },
         { name: "keywords", content: "e crosser, elektrische crossmotor, elektrische dirt bike, e cross motor, elektrische motorcross, elektrische offroad motor, Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, elektrische crossmotor kopen, e-crosser Nederland" },
