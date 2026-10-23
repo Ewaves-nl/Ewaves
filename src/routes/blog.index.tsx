@@ -7,7 +7,7 @@ import { SignedImg } from "@/components/SignedImg";
 
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   loader: async () => {
     const { data } = await supabase
       .from("blog_posts")
