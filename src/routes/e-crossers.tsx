@@ -36,7 +36,10 @@ export const Route = createFileRoute("/e-crossers")({
       .limit(30);
     return { productList: data ?? [] };
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
+    // This route is also the parent of /e-crossers/$slug: only emit listing
+    // metadata (canonical, CollectionPage) when the listing itself is the leaf.
+    if (matches[matches.length - 1]?.routeId !== "/e-crossers") return {};
     const list = loaderData?.productList ?? [];
     const url = `${SITE_URL}/e-crossers`;
     const TITLE = "E-crossers kopen — Sur-Ron, Talaria & E-Ride Pro | EWaves";
