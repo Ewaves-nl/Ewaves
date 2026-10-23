@@ -14,7 +14,6 @@ import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
 import { Route as AuthRouteImport } from './routes/auth'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
@@ -32,6 +31,7 @@ import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
 import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BetalingOrderNumberRouteImport } from './routes/betaling.$orderNumber'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as OnderdeelSlugRouteImport } from './routes/onderdeel.$slug'
@@ -92,11 +92,6 @@ const AccessoiresRoute = AccessoiresRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckoutRoute = CheckoutRouteImport.update({
@@ -184,10 +179,15 @@ const BetalingOrderNumberRoute = BetalingOrderNumberRouteImport.update({
   path: '/betaling/$orderNumber',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
   id: '/$slug',
@@ -398,7 +398,6 @@ export interface FileRoutesByFullPath {
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -426,6 +425,7 @@ export interface FileRoutesByFullPath {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/blog/': typeof BlogIndexRoute
   '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -459,7 +459,6 @@ export interface FileRoutesByTo {
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -485,6 +484,7 @@ export interface FileRoutesByTo {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/blog': typeof BlogIndexRoute
   '/onderdelen': typeof OnderdelenIndexRoute
   '/vergelijken': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -520,7 +520,6 @@ export interface FileRoutesById {
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
   '/auth': typeof AuthRoute
-  '/blog': typeof BlogRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
@@ -548,6 +547,7 @@ export interface FileRoutesById {
   '/vergelijken/talaria-vs-79bike': typeof VergelijkenTalariaVs79bikeRoute
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
+  '/blog/': typeof BlogIndexRoute
   '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -583,7 +583,6 @@ export interface FileRouteTypes {
     | '/79bike'
     | '/accessoires'
     | '/auth'
-    | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
@@ -611,6 +610,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/blog/'
     | '/onderdelen/'
     | '/vergelijken/'
     | '/admin/berichten'
@@ -644,7 +644,6 @@ export interface FileRouteTypes {
     | '/79bike'
     | '/accessoires'
     | '/auth'
-    | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
@@ -670,6 +669,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/blog'
     | '/onderdelen'
     | '/vergelijken'
     | '/admin/berichten'
@@ -704,7 +704,6 @@ export interface FileRouteTypes {
     | '/79bike'
     | '/accessoires'
     | '/auth'
-    | '/blog'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
@@ -732,6 +731,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-79bike'
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
+    | '/blog/'
     | '/onderdelen/'
     | '/vergelijken/'
     | '/_authenticated/admin/berichten'
@@ -767,7 +767,6 @@ export interface RootRouteChildren {
   R79bikeRoute: typeof R79bikeRoute
   AccessoiresRoute: typeof AccessoiresRoute
   AuthRoute: typeof AuthRoute
-  BlogRoute: typeof BlogRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
@@ -784,6 +783,7 @@ export interface RootRouteChildren {
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   BetalingOrderNumberRoute: typeof BetalingOrderNumberRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   OnderdeelSlugRoute: typeof OnderdeelSlugRoute
   Vergelijken79bikeVsERideProRoute: typeof Vergelijken79bikeVsERideProRoute
   VergelijkenSurRonVs79bikeRoute: typeof VergelijkenSurRonVs79bikeRoute
@@ -791,6 +791,7 @@ export interface RootRouteChildren {
   VergelijkenTalariaVs79bikeRoute: typeof VergelijkenTalariaVs79bikeRoute
   VergelijkenTalariaVsERideProRoute: typeof VergelijkenTalariaVsERideProRoute
   VergelijkenTalariaVsSurRonRoute: typeof VergelijkenTalariaVsSurRonRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   VergelijkenIndexRoute: typeof VergelijkenIndexRoute
   ApiPublicMollieWebhookRoute: typeof ApiPublicMollieWebhookRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
@@ -833,13 +834,6 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkout': {
@@ -961,12 +955,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BetalingOrderNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/e-crossers/$slug': {
       id: '/e-crossers/$slug'
@@ -1298,16 +1299,6 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
-interface BlogRouteChildren {
-  BlogSlugRoute: typeof BlogSlugRoute
-}
-
-const BlogRouteChildren: BlogRouteChildren = {
-  BlogSlugRoute: BlogSlugRoute,
-}
-
-const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
-
 interface ECrossersRouteChildren {
   ECrossersSlugRoute: typeof ECrossersSlugRoute
 }
@@ -1340,7 +1331,6 @@ const rootRouteChildren: RootRouteChildren = {
   R79bikeRoute: R79bikeRoute,
   AccessoiresRoute: AccessoiresRoute,
   AuthRoute: AuthRoute,
-  BlogRoute: BlogRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
@@ -1357,6 +1347,7 @@ const rootRouteChildren: RootRouteChildren = {
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   BetalingOrderNumberRoute: BetalingOrderNumberRoute,
+  BlogSlugRoute: BlogSlugRoute,
   OnderdeelSlugRoute: OnderdeelSlugRoute,
   Vergelijken79bikeVsERideProRoute: Vergelijken79bikeVsERideProRoute,
   VergelijkenSurRonVs79bikeRoute: VergelijkenSurRonVs79bikeRoute,
@@ -1364,6 +1355,7 @@ const rootRouteChildren: RootRouteChildren = {
   VergelijkenTalariaVs79bikeRoute: VergelijkenTalariaVs79bikeRoute,
   VergelijkenTalariaVsERideProRoute: VergelijkenTalariaVsERideProRoute,
   VergelijkenTalariaVsSurRonRoute: VergelijkenTalariaVsSurRonRoute,
+  BlogIndexRoute: BlogIndexRoute,
   VergelijkenIndexRoute: VergelijkenIndexRoute,
   ApiPublicMollieWebhookRoute: ApiPublicMollieWebhookRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,

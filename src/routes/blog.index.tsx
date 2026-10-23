@@ -7,11 +7,11 @@ import { SignedImg } from "@/components/SignedImg";
 
 import { supabase } from "@/integrations/supabase/client";
 
-export const Route = createFileRoute("/blog")({
+export const Route = createFileRoute("/blog/")({
   loader: async () => {
     const { data } = await supabase
       .from("blog_posts")
-      .select("slug,title,excerpt,published_at,updated_at")
+      .select("slug,title,excerpt,cover_image,published_at,updated_at")
       .eq("is_published", true)
       .order("published_at", { ascending: false })
       .limit(50);
@@ -80,7 +80,8 @@ const fallbackPosts = [
 ];
 
 function Blog() {
-  const [posts, setPosts] = useState<any[] | null>(null);
+  const { postList } = Route.useLoaderData();
+  const [posts, setPosts] = useState<any[] | null>(postList.length ? postList : null);
 
   useEffect(() => {
     supabase
