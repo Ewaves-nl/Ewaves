@@ -20,13 +20,13 @@ function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
-    const { data, error: _e } = await supabase
+    const { data } = await supabase
       .from("blog_posts")
       .select("*")
       .eq("slug", params.slug)
       .eq("is_published", true)
       .maybeSingle();
-    if (!data) { console.log("BLOGDBG", params.slug, JSON.stringify(_e)); throw notFound(); }
+    if (!data) throw notFound();
 
     // Related posts: prefer same-brand, fallback recent
     const brand = detectBrand(params.slug);
