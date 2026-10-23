@@ -522,6 +522,7 @@ export type Database = {
       }
       orders: {
         Row: {
+          access_token: string
           billing_address: string
           billing_city: string
           billing_country: string
@@ -543,6 +544,7 @@ export type Database = {
           total: number
         }
         Insert: {
+          access_token?: string
           billing_address: string
           billing_city: string
           billing_country?: string
@@ -564,6 +566,7 @@ export type Database = {
           total: number
         }
         Update: {
+          access_token?: string
           billing_address?: string
           billing_city?: string
           billing_country?: string

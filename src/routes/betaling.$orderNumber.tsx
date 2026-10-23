@@ -13,6 +13,7 @@ export const Route = createFileRoute("/betaling/$orderNumber")({
       { name: "robots", content: "noindex" },
     ],
   }),
+  validateSearch: (s: Record<string, unknown>) => ({ t: typeof s.t === "string" ? s.t : "" }),
   component: PaymentStatus,
 });
 
@@ -31,6 +32,7 @@ type Order = NonNullable<Awaited<ReturnType<typeof getOrderPaymentStatus>>>;
 
 function PaymentStatus() {
   const { orderNumber } = Route.useParams();
+  const { t: token } = Route.useSearch();
   const fetchStatus = useServerFn(getOrderPaymentStatus);
   const resumePayment = useServerFn(resumeOrderPayment);
   const [order, setOrder] = useState<Order | null>(null);
@@ -44,7 +46,8 @@ function PaymentStatus() {
     let timer: ReturnType<typeof setTimeout> | null = null;
     async function tick() {
       try {
-        const r = await fetchStatus({ data: { order_number: orderNumber } });
+        if (!token) { setLoading(false); return; }
+        const r = await fetchStatus({ data: { order_number: orderNumber, token } });
         if (!alive) return;
         setOrder(r);
         setLoading(false);
@@ -60,7 +63,7 @@ function PaymentStatus() {
       alive = false;
       if (timer) clearTimeout(timer);
     };
-  }, [orderNumber, tries, fetchStatus]);
+  }, [orderNumber, token, tries, fetchStatus]);
 
   const state: "paid" | "pending" | "failed" | "unknown" =
     !order ? "unknown" : order.status === "paid" ? "paid" : order.status === "cancelled" ? "failed" : "pending";
@@ -70,7 +73,7 @@ function PaymentStatus() {
     setResumeError(null);
     try {
       const r = await resumePayment({
-        data: { order_number: orderNumber, origin: window.location.origin },
+        data: { order_number: orderNumber, token, origin: window.location.origin },
       });
       window.location.href = r.checkout_url;
     } catch (e) {

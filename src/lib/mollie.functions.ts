@@ -33,7 +33,7 @@ const CreatePaymentSchema = z.object({
   }),
   items: z.array(ItemInputSchema).min(1).max(100),
   notes: z.string().max(2000).optional().nullable(),
-  amount_to_pay: z.number().positive().max(1000000),
+  amount_to_pay: z.number().positive().max(1000000).optional(),
   idempotency_key: z.string().trim().min(8).max(80).optional(),
 });
 
@@ -61,17 +61,18 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     // Idempotency: if this exact checkout attempt was already processed,
     // return the existing order + a working checkout URL instead of creating
     // a second order.
-    let reuseOrder: { id: string; order_number: string } | null = null;
+    let reuseOrder: { id: string; order_number: string; access_token: string } | null = null;
     if (data.idempotency_key) {
       const { data: existing } = await supabaseAdmin
         .from("orders")
-        .select("id, order_number, mollie_payment_id, status, payment_status")
+        .select("id, order_number, access_token, mollie_payment_id, status, payment_status")
         .eq("idempotency_key", data.idempotency_key)
         .maybeSingle();
       if (existing) {
         const row = existing as unknown as {
           id: string;
           order_number: string;
+          access_token: string;
           mollie_payment_id: string | null;
           status: string;
           payment_status: string | null;
@@ -79,11 +80,11 @@ export const createMolliePayment = createServerFn({ method: "POST" })
         if (row.mollie_payment_id) {
           const info = await fetchMollieCheckoutUrl(apiKey, row.mollie_payment_id);
           if (info?.checkoutUrl) {
-            return { order_number: row.order_number, checkout_url: info.checkoutUrl };
+            return { order_number: row.order_number, access_token: row.access_token, checkout_url: info.checkoutUrl };
           }
         }
         // Order row exists but no usable checkout URL — reuse it for a fresh payment.
-        reuseOrder = { id: row.id, order_number: row.order_number };
+        reuseOrder = { id: row.id, order_number: row.order_number, access_token: row.access_token };
       }
     }
 
@@ -136,17 +137,17 @@ export const createMolliePayment = createServerFn({ method: "POST" })
     }
     const total = subtotal;
 
-    // Sanity check the amount the client wants to charge now (deposit or full)
-    const amountToPay = Math.round(data.amount_to_pay * 100) / 100;
-    if (amountToPay <= 0 || amountToPay > total + 0.01) {
-      throw new Error("Ongeldig betaalbedrag.");
-    }
+    // Always charge the full server-calculated total; client amounts are ignored.
+    const amountToPay = Math.round(total * 100) / 100;
+    if (amountToPay <= 0) throw new Error("Ongeldig betaalbedrag.");
 
     // Insert order first (or reuse one from a previous idempotent attempt).
     let orderNumber: string;
     let orderId: string;
+    let accessToken: string;
     if (reuseOrder) {
       orderNumber = reuseOrder.order_number;
+      accessToken = reuseOrder.access_token;
       orderId = reuseOrder.id;
     } else {
       const { data: inserted, error: insErr } = await supabaseAdmin
@@ -168,16 +169,17 @@ export const createMolliePayment = createServerFn({ method: "POST" })
           payment_status: "open",
           idempotency_key: data.idempotency_key ?? null,
         } as never)
-        .select("id, order_number")
+        .select("id, order_number, access_token")
         .single();
       if (insErr || !inserted) throw new Error("Bestelling kon niet worden opgeslagen.");
       orderNumber = (inserted as { order_number: string }).order_number;
       orderId = (inserted as { id: string }).id;
+      accessToken = (inserted as { access_token: string }).access_token;
     }
 
 
     const origin = data.origin.replace(/\/+$/, "");
-    const redirectUrl = `${origin}/betaling/${encodeURIComponent(orderNumber)}`;
+    const redirectUrl = `${origin}/betaling/${encodeURIComponent(orderNumber)}?t=${encodeURIComponent(accessToken)}`;
     const webhookUrl = `${origin}/api/public/mollie-webhook`;
 
     // Build Klarna-compatible line items (VAT-inclusive prices, 21% NL).
@@ -278,10 +280,10 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       } as never)
       .eq("id", orderId);
 
-    return { order_number: orderNumber, checkout_url: checkoutUrl };
+    return { order_number: orderNumber, access_token: accessToken, checkout_url: checkoutUrl };
   });
 
-const StatusSchema = z.object({ order_number: z.string().min(1).max(50) });
+const StatusSchema = z.object({ order_number: z.string().min(1).max(50), token: z.string().uuid() });
 
 export const getOrderPaymentStatus = createServerFn({ method: "GET" })
   .inputValidator((data: unknown) => StatusSchema.parse(data))
@@ -291,6 +293,7 @@ export const getOrderPaymentStatus = createServerFn({ method: "GET" })
       .from("orders")
       .select("order_number, status, payment_status, payment_method, total, subtotal, customer_email, customer_name, items, created_at")
       .eq("order_number", data.order_number)
+      .eq("access_token", data.token)
       .maybeSingle();
     if (error) throw new Error("Kon bestelling niet ophalen.");
     if (!order) return null;
@@ -322,6 +325,7 @@ export const getOrderPaymentStatus = createServerFn({ method: "GET" })
 
 const ResumeSchema = z.object({
   order_number: z.string().min(1).max(50),
+  token: z.string().uuid(),
   origin: z.string().url().max(200),
 });
 
@@ -336,6 +340,7 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
       .from("orders")
       .select("id, order_number, status, payment_status, mollie_payment_id, total, customer_name, customer_email, customer_phone, billing_address, billing_postal_code, billing_city, billing_country")
       .eq("order_number", data.order_number)
+      .eq("access_token", data.token)
       .maybeSingle();
     if (error) throw new Error("Kon bestelling niet ophalen.");
     if (!order) throw new Error("Bestelling niet gevonden.");
@@ -367,7 +372,7 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
     }
 
     const origin = data.origin.replace(/\/+$/, "");
-    const redirectUrl = `${origin}/betaling/${encodeURIComponent(row.order_number)}`;
+    const redirectUrl = `${origin}/betaling/${encodeURIComponent(row.order_number)}?t=${encodeURIComponent(data.token)}`;
     const webhookUrl = `${origin}/api/public/mollie-webhook`;
     const countryCode =
       /belg/i.test(row.billing_country) ? "BE" :
