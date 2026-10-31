@@ -1,3 +1,4 @@
+import { normalizePhone, normalizePostal } from "./contact-format";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { products as staticProducts } from "./products";
@@ -231,16 +232,18 @@ export const createMolliePayment = createServerFn({ method: "POST" })
         })
       : undefined;
 
-    const billingAddress = {
+    const e164 = normalizePhone(data.customer.phone, countryCode);
+    const billingAddress: Record<string, string> = {
       givenName,
       familyName,
       email: data.customer.email,
-      phone: data.customer.phone,
       streetAndNumber: data.billing.address,
-      postalCode: data.billing.postal,
+      postalCode: normalizePostal(data.billing.postal, countryCode),
       city: data.billing.city,
       country: countryCode,
     };
+    // Mollie rejects malformed phone numbers; only send a valid E.164 one.
+    if (e164) billingAddress.phone = e164;
 
     const molliePayload: Record<string, unknown> = {
       amount: { currency: "EUR", value: amountToPay.toFixed(2) },
@@ -256,14 +259,27 @@ export const createMolliePayment = createServerFn({ method: "POST" })
 
     let mollie: { id: string; status: string; _links?: { checkout?: { href?: string } } };
     try {
-      const mollieRes = await fetch("https://api.mollie.com/v2/payments", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(molliePayload),
-      });
+      const post = (payload: Record<string, unknown>) =>
+        fetch("https://api.mollie.com/v2/payments", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+      let mollieRes = await post(molliePayload);
+
+      // Validation error on customer details (phone, postcode, address…):
+      // retry without them so the customer can always continue to Mollie,
+      // which then asks for any missing info itself.
+      if (mollieRes.status === 422) {
+        console.error(`Mollie 422, retrying without billing details: ${await mollieRes.text()}`);
+        const fallback = { ...molliePayload };
+        delete fallback.billingAddress;
+        delete fallback.lines;
+        mollieRes = await post(fallback);
+      }
 
       if (!mollieRes.ok) {
         const errText = await mollieRes.text();

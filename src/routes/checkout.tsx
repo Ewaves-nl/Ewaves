@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
 import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
+import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
 import { Check, CreditCard, Loader2, ShieldCheck, Zap } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
 
@@ -98,7 +99,8 @@ function Checkout() {
     );
   }
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim());
+  const cc = countryToCode(form.country);
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalizeEmail(form.email));
   const phoneValid = form.phone.replace(/\D/g, "").length >= 6;
   const errors = {
     name: form.name.trim().length < 2 ? "Vul je naam in" : null,
@@ -142,10 +144,10 @@ function Checkout() {
         const mollieRes = await startMollie({
           data: {
             origin: window.location.origin,
-            customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
+            customer: { name: form.name.trim(), email: normalizeEmail(form.email), phone: cleanPhone(form.phone, cc) },
             billing: {
               address: form.address.trim(),
-              postal: form.postal.trim(),
+              postal: normalizePostal(form.postal, cc),
               city: form.city.trim(),
               country: (form.country || "Nederland").trim(),
             },
@@ -177,10 +179,10 @@ function Checkout() {
     };
     const paymentKey = form.payment as Exclude<Payment, "mollie">;
     const payload = {
-      customer: { name: form.name.trim(), email: form.email.trim(), phone: form.phone.trim() },
+      customer: { name: form.name.trim(), email: normalizeEmail(form.email), phone: cleanPhone(form.phone, cc) },
       billing: {
         address: form.address.trim(),
-        postal: form.postal.trim(),
+        postal: normalizePostal(form.postal, cc),
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
@@ -236,10 +238,10 @@ function Checkout() {
               </Field>
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label="E-mail" required error={showErrors ? errors.email : null}>
-                  <Input type="email" value={form.email} onChange={(v) => set("email", v)} maxLength={255} />
+                  <Input type="email" value={form.email} onChange={(v) => set("email", v)} onBlur={() => set("email", normalizeEmail(form.email))} maxLength={255} />
                 </Field>
                 <Field label="Telefoon" required error={showErrors ? errors.phone : null}>
-                  <Input type="tel" value={form.phone} onChange={(v) => set("phone", v)} maxLength={20} />
+                  <Input type="tel" value={form.phone} onChange={(v) => set("phone", v)} onBlur={() => set("phone", cleanPhone(form.phone, cc))} maxLength={30} placeholder="06 12345678" />
                 </Field>
               </div>
               <Field label="Adres + huisnummer" required error={showErrors ? errors.address : null}>
@@ -247,7 +249,7 @@ function Checkout() {
               </Field>
               <div className="grid sm:grid-cols-3 gap-4">
                 <Field label="Postcode" required error={showErrors ? errors.postal : null}>
-                  <Input value={form.postal} onChange={(v) => set("postal", v)} maxLength={10} />
+                  <Input value={form.postal} onChange={(v) => set("postal", v)} onBlur={() => set("postal", normalizePostal(form.postal, cc))} maxLength={10} />
                 </Field>
                 <Field label="Plaats" required error={showErrors ? errors.city : null}>
                   <Input value={form.city} onChange={(v) => set("city", v)} maxLength={100} />
@@ -402,9 +404,13 @@ function Input(props: {
   onChange: (v: string) => void;
   type?: string;
   maxLength?: number;
+  onBlur?: () => void;
+  placeholder?: string;
 }) {
   return (
     <input
+      onBlur={props.onBlur}
+      placeholder={props.placeholder}
       type={props.type ?? "text"}
       value={props.value}
       onChange={(e) => props.onChange(e.target.value)}
