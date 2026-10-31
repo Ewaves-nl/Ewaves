@@ -404,9 +404,13 @@ function Input(props: {
   onChange: (v: string) => void;
   type?: string;
   maxLength?: number;
+  onBlur?: () => void;
+  placeholder?: string;
 }) {
   return (
     <input
+      onBlur={props.onBlur}
+      placeholder={props.placeholder}
       type={props.type ?? "text"}
       value={props.value}
       onChange={(e) => props.onChange(e.target.value)}
