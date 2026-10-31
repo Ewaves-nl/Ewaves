@@ -1,3 +1,4 @@
+import { normalizePhone, normalizePostal } from "./contact-format";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { products as staticProducts } from "./products";
