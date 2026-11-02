@@ -51,7 +51,8 @@ function Onderdelen() {
   const navigate = Route.useNavigate();
   const content = useSiteContent();
   const brand = brandFromSlug(search.merk);
-  const cats = useActivePartCategories(brand?.id ?? null);
+  const allCats = useActivePartCategories(brand?.id ?? null);
+  const cats = allCats?.filter((c) => c.productCount > 0) ?? null;
   const all = useAllPartProducts(brand?.id ?? null);
   const activeCat = cats?.find((c) => c.slug === search.cat);
   const filtered = useMemo(() => (all ?? []).filter((p) => (!activeCat || p.part_category_id === activeCat.id) && partMatchesQuery(p, search.q ?? "")), [all, activeCat, search.q]);
