@@ -119,7 +119,9 @@ function ECrossersOverview() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const hash = useRouterState({ select: (state) => state.location.hash });
-  const anchorCat = categories.find((c) => c.id === hash)?.id;
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  const anchorCat = hydrated ? categories.find((c) => c.id === hash)?.id : undefined;
   const cat = search.cat ?? anchorCat;
   const brand = search.brand;
   const [query, setQuery] = useState("");
