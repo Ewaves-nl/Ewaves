@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Menu,
   X,
@@ -11,10 +11,13 @@ import {
 import { useCart } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
 import ewavesLogo from "@/assets/ewaves-logo.svg";
+import { Button } from "@/components/ui/button";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { count } = useCart();
   const content = useSiteContent();
@@ -22,37 +25,53 @@ export function Nav() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const close = () => setOpen(false);
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    desktop.addEventListener("change", close);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        toggleRef.current?.focus();
+      }
+      if (event.key !== "Tab") return;
+      const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? [])
+        .filter((element) => element.getClientRects().length > 0);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const links = content.nav.items;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50">
-      {/* Subtle hairline at top */}
-      <div
-        className={`h-px w-full bg-gradient-to-r from-transparent via-brand/40 to-transparent transition-opacity duration-500 ${
-          scrolled || open ? "opacity-100" : "opacity-0"
-        }`}
-        aria-hidden
-      />
-
-      {/* Header surface */}
-      <div
-        className={`transition-all duration-500 ${
-          scrolled || open
-            ? "bg-background/85 backdrop-blur-xl border-b border-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto max-w-[1400px] px-5 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4 lg:gap-6">
-          {/* Logo */}
+    <header ref={headerRef} className={`ewaves-header fixed top-0 inset-x-0 z-50 ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
+        <div className="ewaves-header-row mx-auto w-full max-w-[1600px] px-5 sm:px-8 xl:px-6 2xl:px-10 flex items-center justify-between gap-5">
           <Link
             to="/"
-            className="flex items-center shrink-0"
+            className="ewaves-header-logo flex items-center shrink-0"
             aria-label="EWaves.nl"
           >
             <img
@@ -60,12 +79,11 @@ export function Nav() {
               alt="EWaves.nl"
               width={921}
               height={417}
-              className="block h-[34px] lg:h-[44px] w-auto"
+              className="block h-9 xl:h-12 w-auto"
             />
           </Link>
 
-          {/* Nav pills */}
-          <nav className="hidden lg:flex items-center gap-0.5 p-1 rounded-full border border-border/60 bg-background/50 backdrop-blur-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]">
+          <nav aria-label="Hoofdnavigatie" className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {links.map((l) => {
               const active =
                 pathname === l.to || pathname.startsWith(l.to + "/");
@@ -73,11 +91,8 @@ export function Nav() {
                 <a
                   key={l.to + l.label}
                   href={l.to}
-                  className={`relative px-4 py-2 text-[13px] font-medium rounded-full whitespace-nowrap transition-all duration-200 ${
-                    active
-                      ? "text-brand-foreground bg-brand shadow-[0_4px_14px_-4px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
-                      : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
-                  }`}
+                  aria-current={active ? "page" : undefined}
+                  className={`ewaves-nav-link relative py-3 text-[11px] 2xl:text-xs font-bold uppercase whitespace-nowrap ${active ? "is-active" : ""}`}
                 >
                   {l.label}
                 </a>
@@ -85,61 +100,60 @@ export function Nav() {
             })}
           </nav>
 
-          {/* Actions */}
-          <div className="flex items-center gap-1.5">
-            <a
+          <div className="flex items-center gap-2 xl:gap-1.5 2xl:gap-2">
+            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden xl:inline-flex"><a
               href={`tel:${content.company.phone.replace(/\s/g, "")}`}
-              className="hidden md:inline-flex size-10 rounded-full border border-border/80 bg-background/30 items-center justify-center hover:border-brand/40 hover:text-brand hover:bg-brand/5 transition-all"
               aria-label="Bel ons"
+              title="Bel ons"
             >
               <Phone className="size-[15px]" />
-            </a>
-            <a
+            </a></Button>
+            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden xl:inline-flex"><a
               href={`whatsapp://send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
-              className="hidden md:inline-flex size-10 rounded-full border border-border/80 bg-background/30 items-center justify-center hover:border-[#25D366]/50 hover:text-[#25D366] hover:bg-[#25D366]/5 transition-all"
               aria-label="WhatsApp ons"
+              title="WhatsApp ons"
             >
               <MessageCircle className="size-[18px]" />
-            </a>
+            </a></Button>
 
-            <Link
+            <Button asChild variant="ghost" size="icon" className="ewaves-icon relative"><Link
               to="/winkelwagen"
-              className="relative inline-flex items-center gap-2 h-10 px-3.5 rounded-full border border-border/80 bg-background/30 hover:border-brand/40 hover:text-brand hover:bg-brand/5 transition-all text-sm font-medium"
-              aria-label="Winkelwagen"
+              aria-label={count > 0 ? `Winkelwagen, ${count} artikelen` : "Winkelwagen"}
+              title="Winkelwagen"
             >
               <ShoppingBag className="size-[15px]" />
               {count > 0 && (
-                <span className="min-w-5 h-5 px-1.5 rounded-full bg-brand text-brand-foreground text-[10px] font-bold flex items-center justify-center shadow-sm">
+                <span className="ewaves-cart-count absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full text-[10px] font-bold flex items-center justify-center">
                   {count}
                 </span>
               )}
-            </Link>
+            </Link></Button>
 
             {content.nav.cta_label && (
-              <a
+              <Button asChild variant="ghost" className="ewaves-header-cta hidden xl:inline-flex ml-2"><a
                 href={content.nav.cta_to}
-                className="hidden md:inline-flex items-center gap-1.5 h-10 pl-5 pr-4 rounded-full bg-brand text-brand-foreground text-[13px] font-semibold hover:opacity-90 transition-all glow-brand group whitespace-nowrap"
               >
-                {content.nav.cta_label}
-                <ArrowUpRight className="size-[15px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+                <span>{content.nav.cta_label}</span>
+                <ArrowUpRight />
+              </a></Button>
             )}
 
-            <button
-              className="lg:hidden size-10 rounded-full border border-border/80 bg-background/30 flex items-center justify-center hover:border-brand/40 hover:text-brand transition-all"
+            <Button ref={toggleRef} variant="ghost" size="icon"
+              className="ewaves-icon xl:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Sluit menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="ewaves-mobile-menu"
             >
               {open ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
+            </Button>
           </div>
         </div>
-      </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-border bg-background/95 backdrop-blur-xl">
-          <div className="mx-auto max-w-7xl px-5 sm:px-6 py-5 grid gap-1">
+        <div id="ewaves-mobile-menu" className="ewaves-mobile-menu xl:hidden flex flex-col overflow-y-auto px-6 sm:px-8 pt-4 pb-8">
+          <nav aria-label="Mobiele navigatie" className="flex flex-col">
             {links.map((l) => {
               const active =
                 pathname === l.to || pathname.startsWith(l.to + "/");
@@ -147,11 +161,9 @@ export function Nav() {
                 <a
                   key={l.to + l.label}
                   href={l.to}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl text-[15px] font-medium whitespace-nowrap transition-all ${
-                    active
-                      ? "bg-brand text-brand-foreground shadow-[0_4px_14px_-4px_color-mix(in_oklab,var(--brand)_60%,transparent)]"
-                      : "text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
-                  }`}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`ewaves-mobile-link flex items-center justify-between py-3 text-2xl sm:text-3xl font-bold uppercase ${active ? "is-active" : ""}`}
                 >
                   <span>{l.label}</span>
                   <ArrowUpRight
@@ -161,23 +173,24 @@ export function Nav() {
               );
             })}
 
-            <div className="mt-4 pt-4 border-t border-border/60 flex flex-col gap-2">
-              <a
+          </nav>
+            <div className="ewaves-mobile-actions mt-auto pt-6 flex flex-col gap-4">
+              <div className="grid grid-cols-2 gap-3">
+              <Button asChild variant="ghost" className="ewaves-icon ewaves-contact"><a
                 href={`tel:${content.company.phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-foreground/80 hover:bg-foreground/5"
               >
                 <Phone className="size-4" />
-                <span className="font-mono">{content.company.phone}</span>
-              </a>
-              <a
+                <span>Bel ons</span>
+              </a></Button>
+              <Button asChild variant="ghost" className="ewaves-icon ewaves-contact"><a
                 href={`whatsapp://send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-foreground/80 hover:bg-foreground/5"
               >
                 <MessageCircle className="size-4" />
-                <span>Stuur WhatsApp</span>
-              </a>
+                <span>WhatsApp</span>
+              </a></Button>
+              </div>
+              {content.nav.cta_label && <Button asChild variant="ghost" className="ewaves-header-cta ewaves-mobile-cta"><a href={content.nav.cta_to} onClick={() => setOpen(false)}><span>{content.nav.cta_label}</span><ArrowUpRight /></a></Button>}
             </div>
-          </div>
         </div>
       )}
     </header>

@@ -1,4 +1,5 @@
 # Architecture rules
+- Keep header-specific palette and motion scoped to `.ewaves-header` using global semantic tokens, so header redesigns do not restyle the rest of the webshop.
 - Serve brand favicons as small square files at stable public paths and declare their sizes in the root head, so search crawlers and fallback browser requests can retrieve them directly.
 - Keep assembly references in a typed, browser-safe reference module and expose them only through the authenticated admin route, so model applicability and source citations remain explicit without changing webshop products.
 - Only display numerical assembly torque values when a manufacturer document identifies the exact component and applicable model; show missing specifications explicitly rather than inferring from bolt size or another model, because incorrect torque can damage safety-critical parts.
