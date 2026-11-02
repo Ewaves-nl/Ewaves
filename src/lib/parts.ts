@@ -172,3 +172,28 @@ export function usePartCategoryBySlug(slug: string, brand?: string | null) {
   }, [slug, brand]);
   return state;
 }
+
+/** All visible parts (optionally one brand) for the client-side filtered overview. */
+export function useAllPartProducts(brand?: string | null) {
+  const [items, setItems] = useState<PartProduct[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    setItems(null);
+    (async () => {
+      let req = supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "onderdeel");
+      if (brand) req = req.eq("brand", brand);
+      const { data } = await req.order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
+      if (!cancelled) setItems((data ?? []) as any);
+    })();
+    return () => { cancelled = true; };
+  }, [brand]);
+  return items;
+}
+
+/** Case-insensitive match on name, brand, SKU, article number and short description. */
+export function partMatchesQuery(p: PartProduct, q: string) {
+  const needle = q.trim().toLowerCase();
+  if (!needle) return true;
+  return [p.name, p.brand, p.sku, p.article_number, p.short_description, ...(p.compatible_models ?? [])]
+    .some((v) => typeof v === "string" && v.toLowerCase().includes(needle));
+}

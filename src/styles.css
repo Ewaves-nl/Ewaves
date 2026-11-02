@@ -297,3 +297,37 @@
   .occasion-overview .ec-usps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .occasion-overview .occasion-empty-actions { flex-direction: column; }
 }
+
+/* Parts-only additions; shared overview rules above stay untouched. */
+.parts-overview .parts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.parts-overview .part-card .ec-model-image { aspect-ratio: 1 / 1; }
+.parts-overview .part-card .ec-model-image img { padding: 16px; }
+.parts-overview .part-card .ec-model-content { padding: 18px; }
+.parts-overview .part-card h3 { font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.parts-overview .part-compat { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.parts-overview .part-subline { margin-top: 6px; font-size: 13px; color: var(--header-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.parts-overview .part-card .ec-model-price { padding-block: 14px; }
+.parts-overview .part-card .ec-model-price strong { font-size: 24px; }
+.parts-overview .part-card .ec-action { padding-inline: 12px; height: 46px; }
+.parts-overview .part-card .ec-action svg { width: 16px; height: 16px; }
+.parts-overview .ec-action:disabled { background: var(--header-surface); color: var(--header-muted); box-shadow: none; opacity: 1; }
+.parts-overview .ec-usps svg { flex-shrink: 0; }
+.parts-overview .parts-empty h2 { font-size: 26px; color: var(--header-foreground); }
+.parts-overview .parts-empty p { max-width: 600px; margin: 16px auto 24px; font-size: 16px; line-height: 1.7; }
+.parts-overview .parts-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; padding-inline: 6px; }
+.parts-overview .parts-empty a.ec-action { color: var(--header-background); }
+.parts-overview .parts-empty a.ec-outline { color: var(--header-foreground); }
+@media (max-width: 1439px) { .parts-overview .parts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .parts-overview .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .parts-overview .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .parts-overview .part-card .ec-model-content { padding: 12px; }
+  .parts-overview .part-card h3 { font-size: 14px; }
+  .parts-overview .part-subline { display: none; }
+  .parts-overview .part-card .ec-model-price { flex-direction: column; align-items: flex-start; gap: 2px; padding-block: 10px; }
+  .parts-overview .part-card .ec-model-price strong { font-size: 19px; }
+  .parts-overview .part-card .ec-action { font-size: 10px; padding-inline: 6px; height: 44px; }
+  .parts-overview .part-card .ec-action > span { gap: 6px; }
+  .parts-overview .ec-usps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .parts-overview .parts-actions { flex-direction: column; }
+}
