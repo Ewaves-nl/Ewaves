@@ -1,0 +1,40 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, BatteryCharging, Gauge, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { formatPrice, type Product } from "@/lib/products";
+import { getProductImage } from "@/lib/images";
+
+/** Listing-only card: shared product cards elsewhere intentionally stay unchanged. */
+export function ECrosserModelCard({ product, eager = false }: { product: Product; eager?: boolean }) {
+  const image = product.imageUrl || getProductImage(product.slug, product.brand);
+  const specs = [
+    { icon: Zap, label: "Vermogen", value: product.power },
+    { icon: BatteryCharging, label: "Accu", value: product.battery },
+    { icon: Gauge, label: product.topSpeed ? "Topsnelheid" : "Bereik", value: product.topSpeed || product.range },
+  ];
+  return (
+    <article className="ec-model-card group">
+      <Link to="/e-crossers/$slug" params={{ slug: product.slug }} className="ec-model-image" aria-label={`Bekijk ${product.name}`}>
+        {image ? <img src={image} alt={`${product.name} elektrische crossmotor`} loading={eager ? "eager" : "lazy"} decoding="async" width={640} height={480} /> : <span className="ec-image-missing">{product.name}</span>}
+        <div className="ec-model-badges">
+          {product.badge && <span>{product.badge}</span>}
+          {product.status === "sold-out" ? <span className="is-neutral">Verkocht</span> : product.stock != null && product.stock > 0 ? <span>Uit voorraad</span> : product.status === "sale" && !product.badge ? <span>Sale</span> : null}
+          {(product.street === "L1e" || product.street === "L3e") && <span className="is-neutral">{product.street} kenteken</span>}
+        </div>
+      </Link>
+      <div className="ec-model-content">
+        <p className="ec-eyebrow">{product.brand}</p>
+        <h3><Link to="/e-crossers/$slug" params={{ slug: product.slug }}>{product.name}</Link></h3>
+        <p className="ec-model-description">{product.shortDescription}</p>
+        <dl className="ec-model-specs">
+          {specs.map(({ icon: Icon, label, value }) => <div key={label}><dt><Icon aria-hidden="true" />{label}</dt><dd>{value || "—"}</dd></div>)}
+        </dl>
+        <div className="ec-model-price">
+          <div>{product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}<strong>{formatPrice(product.price)}</strong></div>
+          <span>incl. BTW</span>
+        </div>
+        <Button asChild className="ec-action ec-model-action"><Link to="/e-crossers/$slug" params={{ slug: product.slug }}><span>Bekijk model <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+      </div>
+    </article>
+  );
+}
