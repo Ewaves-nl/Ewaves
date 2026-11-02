@@ -1,0 +1,142 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Award, MessageCircle, Search, Truck, Users, Wrench, X } from "lucide-react";
+import { Layout } from "@/components/site/Layout";
+import { PartModelCard } from "@/components/site/PartModelCard";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { useSiteContent } from "@/lib/site-content";
+import { partMatchesQuery, type PartProduct } from "@/lib/parts";
+
+type TuningSearch = { cat?: string; past?: string; merk?: string; q?: string };
+const FITS = ["Sur-Ron", "Talaria", "79Bike", "E-Ride Pro", "Altis"];
+
+export const Route = createFileRoute("/tuning")({
+  validateSearch: (s: Record<string, unknown>): TuningSearch => ({
+    cat: typeof s.cat === "string" ? s.cat : undefined,
+    past: typeof s.past === "string" ? s.past : undefined,
+    merk: typeof s.merk === "string" ? s.merk : undefined,
+    q: typeof s.q === "string" ? s.q : undefined,
+  }),
+  head: () => {
+    const url = "https://ewaves.nl/tuning";
+    const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
+    const DESC = "Aftermarket tuningonderdelen van externe topmerken voor Sur-Ron, Talaria, 79Bike, E-Ride Pro en meer: controllers, accu's, vering, wielen en styling. Montage in Heemstede.";
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{ type: "application/ld+json", children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+          { "@type": "ListItem", position: 2, name: "Tuning", item: url },
+        ],
+      }) }],
+    };
+  },
+  component: Tuning,
+});
+
+function useTuningProducts() {
+  const [items, setItems] = useState<PartProduct[] | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "accessoire")
+        .order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
+      if (!cancelled) setItems((data ?? []) as any);
+    })();
+    return () => { cancelled = true; };
+  }, []);
+  return items;
+}
+
+const fitsOn = (p: PartProduct, fit: string) => [p.name, ...(p.compatible_models ?? [])].some((v) => v?.toLowerCase().includes(fit.toLowerCase()));
+
+function Tuning() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const content = useSiteContent();
+  const all = useTuningProducts();
+  const cats = useMemo(() => Array.from(new Set((all ?? []).map((p) => p.subcategory).filter(Boolean) as string[])).sort(), [all]);
+  const makers = useMemo(() => Array.from(new Set((all ?? []).map((p) => p.brand).filter(Boolean))).sort(), [all]);
+  const filtered = useMemo(() => (all ?? []).filter((p) =>
+    (!search.cat || p.subcategory === search.cat) && (!search.merk || p.brand === search.merk) &&
+    (!search.past || fitsOn(p, search.past)) && partMatchesQuery(p, search.q ?? "")), [all, search]);
+  const update = (patch: Partial<TuningSearch>) => void navigate({ search: { ...search, ...patch }, replace: true });
+  const reset = () => void navigate({ search: {}, replace: true });
+  const hasFilters = !!(search.cat || search.past || search.merk || search.q);
+  const wa = `https://wa.me/${content.company.whatsapp}`;
+  const label = `${filtered.length} ${filtered.length === 1 ? "product" : "producten"}`;
+
+  return <Layout><div className="ewaves-theme ec-overview parts-overview tuning-overview">
+    <section className="ec-hero"><div className="ec-container relative">
+      <p className="ec-eyebrow">Tuning · aftermarket</p>
+      <h1>Tuning &amp; <span>upgrades</span></h1>
+      <p className="ec-hero-intro">Haal meer uit je e-crosser met aftermarket upgrades van topmerken — meer vermogen, betere vering, meer bereik en een eigen look. Desgewenst gemonteerd en afgesteld in onze werkplaats in Heemstede.</p>
+      <div className="ec-usps">
+        <span><Award aria-hidden="true" />Topmerken aftermarket</span>
+        <span><Wrench aria-hidden="true" />Montage &amp; afstelling in eigen werkplaats</span>
+        <span><Users aria-hidden="true" />Advies op maat</span>
+        <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
+      </div>
+    </div></section>
+    <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
+      <div className="ec-chip-row" role="group" aria-label="Filter op categorie">
+        <FilterChip active={!search.cat} onClick={() => update({ cat: undefined })}>Alle</FilterChip>
+        {cats.map((c) => <FilterChip key={c} active={search.cat === c} onClick={() => update({ cat: c })}>{c}</FilterChip>)}
+      </div>
+      <p className="ec-result-count" aria-live="polite"><strong>{filtered.length}</strong> producten</p>
+    </div></div>
+    <div className="ec-container">
+      <div className="ec-tools">
+        <div className="ec-brands"><span className="ec-tool-label">Past op</span><div className="ec-chip-row" role="group" aria-label="Filter op motor">
+          <FilterChip active={!search.past} onClick={() => update({ past: undefined })}>Alle modellen</FilterChip>
+          {FITS.map((f) => <FilterChip key={f} active={search.past === f} onClick={() => update({ past: f })}>{f}</FilterChip>)}
+        </div></div>
+        {makers.length > 1 && <div className="ec-brands"><span className="ec-tool-label">Merk</span><div className="ec-chip-row" role="group" aria-label="Filter op fabrikant">
+          <FilterChip active={!search.merk} onClick={() => update({ merk: undefined })}>Alle merken</FilterChip>
+          {makers.map((m) => <FilterChip key={m} active={search.merk === m} onClick={() => update({ merk: m })}>{m}</FilterChip>)}
+        </div></div>}
+        <div className="ec-search-row">
+          <div className="ec-search"><Search aria-hidden="true" /><input type="search" value={search.q ?? ""} onChange={(e) => update({ q: e.target.value || undefined })} placeholder="Zoek een upgrade…" aria-label="Zoek een tuningproduct" /></div>
+          <span className="ec-mobile-count" aria-live="polite">{label}</span>
+          {hasFilters && <Button variant="ghost" className="ec-reset" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
+        </div>
+      </div>
+      {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : filtered.length === 0 ? <section className="ec-empty parts-empty">
+        <h2>Geen tuningproducten gevonden</h2>
+        <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust — we bestellen vrijwel elk aftermarket onderdeel."}</p>
+        {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
+        <div className="parts-actions">
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
+        </div>
+      </section> : <section className="ec-category" aria-labelledby="tuning-offer">
+        <div className="ec-category-heading"><div><h2 id="tuning-offer">{search.cat ?? "Alle upgrades"}</h2><p>Aftermarket · topmerken</p></div><span>{label}</span></div>
+        <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i < 4} />)}</div>
+      </section>}
+      <section className="ec-help">
+        <div><p className="ec-eyebrow">Upgrades · Heemstede</p><h2 className="mt-3">Op zoek naar een specifieke upgrade?</h2><p>We kunnen vrijwel elk aftermarket onderdeel bestellen bij externe merken, en monteren en afstellen het in onze eigen werkplaats.</p></div>
+        <div className="ec-help-actions">
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
+          <Link to="/werkplaats" className="ec-compare">Plan montage in de werkplaats</Link>
+        </div>
+      </section>
+      <p className="tuning-disclaimer">Sommige performance-upgrades zijn alleen bedoeld voor gebruik op privéterrein of circuit en kunnen de typegoedkeuring (L1e/L3e) en je verzekering beïnvloeden.</p>
+    </div>
+  </div></Layout>;
+}
+
+function FilterChip({ children, active, onClick }: { children: React.ReactNode; active?: boolean; onClick: () => void }) {
+  return <Button variant="outline" className={`ec-chip${active ? " is-active" : ""}`} aria-pressed={!!active} onClick={onClick}><span>{children}</span></Button>;
+}
