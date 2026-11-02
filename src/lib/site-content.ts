@@ -100,7 +100,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { to: "/e-crossers", label: "E-Crossers" },
       { to: "/occasions", label: "Occasions" },
       { to: "/onderdelen", label: "Onderdelen" },
-      { to: "/accessoires", label: "Accessoires" },
+      { to: "/tuning", label: "Tuning" },
       { to: "/werkplaats", label: "Werkplaats" },
       { to: "/blog", label: "Blog" },
       { to: "/contact", label: "Contact" },
@@ -126,7 +126,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         title: "Shop",
         links: [
           { to: "/onderdelen", label: "Onderdelen" },
-          { to: "/accessoires", label: "Accessoires" },
+          { to: "/tuning", label: "Tuning" },
           { to: "/winkelwagen", label: "Winkelwagen" },
         ],
       },

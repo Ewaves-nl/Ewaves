@@ -31,7 +31,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/vergelijken/79bike-vs-e-ride-pro", changefreq: "monthly", priority: "0.7" },
           { path: "/occasions", changefreq: "weekly", priority: "0.8" },
           { path: "/onderdelen", changefreq: "weekly", priority: "0.7" },
-          { path: "/accessoires", changefreq: "weekly", priority: "0.7" },
+          { path: "/tuning", changefreq: "weekly", priority: "0.7" },
           { path: "/werkplaats", changefreq: "monthly", priority: "0.6" },
           { path: "/service", changefreq: "monthly", priority: "0.6" },
           { path: "/over-ons", changefreq: "monthly", priority: "0.5" },
