@@ -1,6 +1,6 @@
 # Architecture rules
 - Keep header-specific palette and motion scoped to `.ewaves-header` using global semantic tokens, so header redesigns do not restyle the rest of the webshop.
-- Scope the e-crossers, occasions and parts overviews to `.ewaves-theme.ec-overview` and reuse the same listing classes with dedicated model cards; occasion-only additions belong under `.occasion-overview` and parts-only under `.parts-overview`, leaving shared cards and detail pages unchanged to prevent visual regressions elsewhere.
+- Scope the e-crossers, occasions, parts and tuning overviews to `.ewaves-theme.ec-overview` and reuse the same listing classes with dedicated model cards; occasion-only additions belong under `.occasion-overview` and parts-only under `.parts-overview` (tuning reuses it plus `.tuning-overview`), leaving shared cards and detail pages unchanged to prevent visual regressions elsewhere.
 - Read occasion-specific year and mileage/hours from explicit custom specification labels and sort sold occasions last stably; avoid inferring vehicle history from descriptions or names.
 - Serve brand favicons as small square files at stable public paths and declare their sizes in the root head, so search crawlers and fallback browser requests can retrieve them directly.
 - Keep assembly references in a typed, browser-safe reference module and expose them only through the authenticated admin route, so model applicability and source citations remain explicit without changing webshop products.
