@@ -1,0 +1,2 @@
+UPDATE public.site_settings SET content = replace(replace(content::text, '"/accessoires"', '"/tuning"'), '"label": "Accessoires"', '"label": "Tuning"')::jsonb WHERE content::text ILIKE '%/accessoires%';
+UPDATE public.site_settings SET content = replace(content::text, '"label":"Accessoires"', '"label":"Tuning"')::jsonb WHERE content::text ILIKE '%"label":"Accessoires"%';

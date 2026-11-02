@@ -538,9 +538,9 @@ function ShopSection() {
       img: images.onderdelen,
     },
     {
-      to: "/accessoires" as const,
-      title: "Accessoires",
-      desc: "Helmen, kleding, beschermers, opladers en upgrades.",
+      to: "/tuning" as const,
+      title: "Tuning",
+      desc: "Aftermarket upgrades van topmerken: vermogen, vering, bereik en looks.",
       img: images.accessoires,
     },
     {
@@ -557,7 +557,7 @@ function ShopSection() {
         <div className="max-w-2xl mb-16">
           <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Shop</p>
           <h2 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-            Onderdelen, accessoires en occasions.
+            Onderdelen, tuning en occasions.
           </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">

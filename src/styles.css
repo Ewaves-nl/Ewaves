@@ -331,3 +331,7 @@
   .parts-overview .ec-usps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .parts-overview .parts-actions { flex-direction: column; }
 }
+
+/* Tuning-only additions. */
+.tuning-overview .tuning-disclaimer { margin-top: 24px; font-size: 12px; line-height: 1.6; color: var(--header-muted); max-width: 760px; }
+.tuning-overview .ec-tools .ec-brands + .ec-brands { margin-top: -6px; }

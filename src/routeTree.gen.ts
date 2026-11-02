@@ -27,6 +27,7 @@ import { Route as ServiceRouteImport } from './routes/service'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SurRonRouteImport } from './routes/sur-ron'
 import { Route as TalariaRouteImport } from './routes/talaria'
+import { Route as TuningRouteImport } from './routes/tuning'
 import { Route as WerkplaatsRouteImport } from './routes/werkplaats'
 import { Route as WinkelwagenRouteImport } from './routes/winkelwagen'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -157,6 +158,11 @@ const SurRonRoute = SurRonRouteImport.update({
 const TalariaRoute = TalariaRouteImport.update({
   id: '/talaria',
   path: '/talaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TuningRoute = TuningRouteImport.update({
+  id: '/tuning',
+  path: '/tuning',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WerkplaatsRoute = WerkplaatsRouteImport.update({
@@ -411,6 +417,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sur-ron': typeof SurRonRoute
   '/talaria': typeof TalariaRoute
+  '/tuning': typeof TuningRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -471,6 +478,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sur-ron': typeof SurRonRoute
   '/talaria': typeof TalariaRoute
+  '/tuning': typeof TuningRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/betaling/$orderNumber': typeof BetalingOrderNumberRoute
@@ -533,6 +541,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sur-ron': typeof SurRonRoute
   '/talaria': typeof TalariaRoute
+  '/tuning': typeof TuningRoute
   '/werkplaats': typeof WerkplaatsRoute
   '/winkelwagen': typeof WinkelwagenRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
@@ -596,6 +605,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sur-ron'
     | '/talaria'
+    | '/tuning'
     | '/werkplaats'
     | '/winkelwagen'
     | '/admin'
@@ -656,6 +666,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sur-ron'
     | '/talaria'
+    | '/tuning'
     | '/werkplaats'
     | '/winkelwagen'
     | '/betaling/$orderNumber'
@@ -717,6 +728,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sur-ron'
     | '/talaria'
+    | '/tuning'
     | '/werkplaats'
     | '/winkelwagen'
     | '/_authenticated/admin'
@@ -780,6 +792,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SurRonRoute: typeof SurRonRoute
   TalariaRoute: typeof TalariaRoute
+  TuningRoute: typeof TuningRoute
   WerkplaatsRoute: typeof WerkplaatsRoute
   WinkelwagenRoute: typeof WinkelwagenRoute
   BetalingOrderNumberRoute: typeof BetalingOrderNumberRoute
@@ -925,6 +938,13 @@ declare module '@tanstack/react-router' {
       path: '/talaria'
       fullPath: '/talaria'
       preLoaderRoute: typeof TalariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tuning': {
+      id: '/tuning'
+      path: '/tuning'
+      fullPath: '/tuning'
+      preLoaderRoute: typeof TuningRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/werkplaats': {
@@ -1344,6 +1364,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SurRonRoute: SurRonRoute,
   TalariaRoute: TalariaRoute,
+  TuningRoute: TuningRoute,
   WerkplaatsRoute: WerkplaatsRoute,
   WinkelwagenRoute: WinkelwagenRoute,
   BetalingOrderNumberRoute: BetalingOrderNumberRoute,
