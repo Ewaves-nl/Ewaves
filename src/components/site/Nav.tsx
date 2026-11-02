@@ -7,10 +7,10 @@ import {
   Phone,
   MessageCircle,
   ArrowUpRight,
-  Zap,
 } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
+import ewavesLogo from "@/assets/ewaves-logo.svg";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -52,24 +52,16 @@ export function Nav() {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-3 shrink-0 group"
-            aria-label={content.company.name}
+            className="flex items-center shrink-0"
+            aria-label="EWaves.nl"
           >
-            <span className="relative flex items-center justify-center size-10 rounded-xl bg-gradient-to-br from-brand to-brand/70 shadow-lg shadow-brand/25 group-hover:shadow-brand/45 group-hover:scale-[1.03] transition-all duration-300">
-              <Zap
-                className="size-5 text-brand-foreground fill-brand-foreground"
-                strokeWidth={2.5}
-              />
-              <span className="absolute inset-0 rounded-xl bg-brand/30 blur-md -z-10 animate-pulse-glow" />
-            </span>
-            <div className="flex flex-col leading-none">
-              <span className="font-display text-[17px] font-bold tracking-tight text-foreground">
-                {content.company.name.toUpperCase()}
-              </span>
-              <span className="mt-0.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-medium">
-                E-Cross · Heemstede
-              </span>
-            </div>
+            <img
+              src={ewavesLogo}
+              alt="EWaves.nl"
+              width={921}
+              height={417}
+              className="block h-[34px] lg:h-[44px] w-auto"
+            />
           </Link>
 
           {/* Nav pills */}
