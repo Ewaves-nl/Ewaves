@@ -13,3 +13,6 @@ test("non-storage URLs stay unchanged", () => {
 test("srcset includes widths", () => {
   ok(storageSrcSet(U, [400, 800])?.includes("width=400&quality=75&resize=contain 400w"));
 });
+test("shopify URLs get a width param and keep existing query", () => {
+  strictEqual(storageImg("https://cdn.shopify.com/s/x.jpg?v=12", 400), "https://cdn.shopify.com/s/x.jpg?v=12&width=400");
+});
