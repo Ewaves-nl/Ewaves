@@ -215,7 +215,7 @@
 .ec-usps { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 28px; color: var(--header-muted); font-size: 12px; }
 .ec-usps span { display: flex; align-items: center; gap: 8px; }
 .ec-usps svg { width: 16px; height: 16px; color: var(--header-accent); }
-.ec-filter-bar { position: sticky; top: 68px; z-index: 30; background: var(--header-background); }
+.ec-filter-bar { position: sticky; top: 106px; z-index: 30; background: var(--header-background); }
 .ec-filter-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 16px; }
 .ec-chip-row { display: flex; gap: 10px; overflow-x: auto; min-width: 0; padding: 5px; margin: -5px; scrollbar-width: thin; scrollbar-color: var(--header-border) var(--header-background); }
 .ec-overview .ec-chip { flex-shrink: 0; min-height: 44px; height: auto; padding: 0 18px; border-radius: 3px; border: 1px solid var(--header-border); background: var(--header-surface); color: var(--header-muted); font-size: 12px; font-weight: 800; text-transform: uppercase; transition: color 250ms, border-color 250ms, background 250ms; }
