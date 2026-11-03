@@ -166,7 +166,7 @@ function BlogPost() {
         )}
         {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
         <div
-          className="prose prose-invert mt-8 max-w-none text-foreground/80 leading-relaxed whitespace-pre-wrap"
+          className="blog-content prose prose-invert mt-8 max-w-none text-foreground/80 leading-relaxed whitespace-pre-wrap"
           dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content ?? "", {
             allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
             allowedAttributes: {
