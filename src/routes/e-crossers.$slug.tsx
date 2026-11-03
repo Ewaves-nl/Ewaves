@@ -5,10 +5,15 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage } from "@/lib/images";
-import { useCart } from "@/lib/cart";
+import { useCart, PLATE_FEE } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { trackEvent } from "@/lib/track";
+
+// Price with always-visible cents, e.g. € 149,99 (formatPrice hides decimals for round amounts).
+function formatPriceExact(n: number): string {
+  return new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(n);
+}
 
 type Faq = { q: string; a: string };
 
@@ -341,14 +346,16 @@ function ProductDetail() {
                 {product.name}
               </h1>
 
-              <div className="mt-6 flex items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 {product.oldPrice && (
                   <span className="text-foreground/40 line-through text-lg">
                     {formatPrice(product.oldPrice)}
                   </span>
                 )}
                 <span className="font-display text-3xl font-semibold">
-                  {formatPrice(product.price)}
+                  {supportsPlate && withPlate
+                    ? (Number.isInteger(product.price + PLATE_FEE) ? formatPrice(product.price + PLATE_FEE) : formatPriceExact(product.price + PLATE_FEE))
+                    : formatPrice(product.price)}
                 </span>
                 {product.badge && (
                   <span className="text-xs uppercase tracking-wider bg-brand text-brand-foreground rounded-full px-3 py-1 font-semibold">
@@ -356,6 +363,11 @@ function ProductDetail() {
                   </span>
                 )}
               </div>
+              {supportsPlate && withPlate && (
+                <div className="mt-1.5 text-xs text-foreground/60">
+                  Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})
+                </div>
+              )}
 
               {!soldOut && (
                 <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400">
@@ -401,7 +413,7 @@ function ProductDetail() {
                   <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
                   <div className="grid grid-cols-2 gap-2">
                     {[
-                      { v: true, label: "Mét kenteken", sub: "Direct rijklaar" },
+                      { v: true, label: "Mét kenteken", sub: `+ ${formatPriceExact(PLATE_FEE)} · Direct rijklaar` },
                       { v: false, label: "Zonder kenteken", sub: "Zelfstandig regelen" },
                     ].map((o) => {
                       const active = withPlate === o.v;
