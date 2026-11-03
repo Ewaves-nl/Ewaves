@@ -1,2 +1,3 @@
 - [x] Add Apexx to brand lists, brand page, breadcrumbs, blog links and sitemap.
-- [ ] Verify Apexx page and filtered overview render with the existing Maverick product.
+- [x] Verify /apexx and /e-crossers?brand=Apexx render, metadata and sitemap work, and build passes.
+- [ ] Verify Maverick product appears publicly: blocked because the existing product is marked hidden (is_visible=false); visibility left unchanged as requested.
