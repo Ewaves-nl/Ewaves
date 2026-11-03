@@ -23,6 +23,7 @@ export const brandImage: Record<Brand, string | undefined> = {
   Altis: undefined,
   Ventus: undefined,
   Stark: undefined,
+  Apexx: undefined,
 };
 
 // Per-product overrides (echte productfotografie)
