@@ -21,6 +21,8 @@ export type Product = {
   weight?: string;
   battery?: string;
   shortDescription: string;
+  seoTitle?: string;
+  metaDescription?: string;
   longDescription?: string;
   imageUrl?: string;
   gallery?: string[];
@@ -49,6 +51,8 @@ export function mapDbProduct(row: any): Product {
     weight: row.weight ?? undefined,
     battery: row.battery ?? undefined,
     shortDescription: row.short_description ?? "",
+    seoTitle: row.seo_title || undefined,
+    metaDescription: row.meta_description || undefined,
     longDescription: row.long_description ?? undefined,
     imageUrl: row.image_url ?? undefined,
     gallery: Array.isArray(row.gallery) ? row.gallery : [],

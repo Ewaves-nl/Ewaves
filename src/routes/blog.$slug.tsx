@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
+import { storageImg, storageSrcSet } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 
@@ -9,7 +10,7 @@ const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }>
   "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Light Bee X, Storm Bee en Ultra Bee — direct uit voorraad met kenteken, garantie en service via onze eigen werkplaats." },
   "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting R MX4, XXX en Dragon — scherp koppel en race-DNA, geleverd rijklaar met Nederlandse garantie." },
   "79bike": { label: "Bekijk alle 79Bike modellen", to: "/79bike", blurb: "Falcon Pro en Falcon M — premium afwerking, top-vering en de scherpste prijs-kwaliteit in het segment." },
-  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "SR, SS en X — high-power e-crossers met bewezen Duitse importkwaliteit." },
+  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "2.0 SE, 3.0, 4.0, SR en Mini R — leverbaar met L1e- of L3e-kenteken, met garantie en service via onze eigen werkplaats." },
 };
 
 function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
@@ -75,7 +76,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
-        ...(p.cover_image ? [{ property: "og:image", content: p.cover_image }, { name: "twitter:image", content: p.cover_image }] : []),
+        ...(p.cover_image ? [{ property: "og:image", content: storageImg(p.cover_image, 1200) }, { name: "twitter:image", content: storageImg(p.cover_image, 1200) }] : []),
         { property: "article:publisher", content: SITE_URL },
         ...(p.published_at ? [{ property: "article:published_time", content: new Date(p.published_at).toISOString() }] : []),
         ...(p.updated_at ? [{ property: "article:modified_time", content: new Date(p.updated_at).toISOString() }] : []),
@@ -161,7 +162,7 @@ function BlogPost() {
           </p>
         )}
         {post.cover_image && (
-          <SignedImg src={post.cover_image} alt={post.title} className="mt-8 w-full rounded-2xl object-cover aspect-[16/9]" />
+          <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 768px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="mt-8 w-full rounded-2xl object-cover aspect-[16/9]" />
         )}
         {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
         <div
@@ -199,7 +200,7 @@ function BlogPost() {
                 <li key={r.slug}>
                   <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-brand/40 hover:bg-white/[0.05] transition">
                     {r.cover_image && (
-                      <SignedImg src={r.cover_image} alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
+                      <SignedImg src={storageImg(r.cover_image, 800)} srcSet={storageSrcSet(r.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={450} loading="lazy" decoding="async" alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
                     )}
                     <h3 className="font-medium text-foreground group-hover:text-brand line-clamp-2">{r.title}</h3>
                     {r.excerpt && <p className="mt-2 text-sm text-foreground/60 line-clamp-2">{r.excerpt}</p>}

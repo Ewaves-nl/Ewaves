@@ -4,6 +4,7 @@ import { Layout, PageHeader } from "@/components/site/Layout";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Placeholder } from "@/components/site/Placeholder";
 import { SignedImg } from "@/components/SignedImg";
+import { storageImg, storageSrcSet } from "@/lib/images";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -118,7 +119,7 @@ function Blog() {
                 className="group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col"
               >
                 {p.cover_image ? (
-                  <SignedImg src={p.cover_image} alt={p.title} className="aspect-[16/10] w-full object-cover" />
+                  <SignedImg src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={500} loading="lazy" decoding="async" alt={p.title} className="aspect-[16/10] w-full object-cover" />
                 ) : (
                   <Placeholder aspect="aspect-[16/10]" label="Artikel" alt={p.title} />
                 )}
