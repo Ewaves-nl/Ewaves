@@ -1,0 +1,140 @@
+{
+ "/__l5e/assets-v1/ef892585-be31-4bfb-becb-9ceae80f79c3/79bike-falcon-pro.png": {
+  "w": 1536,
+  "h": 1024,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/3cd59abc-e470-4b96-89f8-6bef46574e4b/79bike-falcon-pro-640.webp"
+   },
+   {
+    "w": 1024,
+    "url": "/__l5e/assets-v1/21ce0313-6191-411f-a0cc-5ffd204b2e88/79bike-falcon-pro-1024.webp"
+   },
+   {
+    "w": 1536,
+    "url": "/__l5e/assets-v1/e75ed4db-8e17-41cd-b8f9-988df9fc1b83/79bike-falcon-pro-1536.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/c649da3e-75cb-4380-b13b-bd011fcae0e4/onderdelen-cover.png": {
+  "w": 823,
+  "h": 823,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/548cbb56-9ed2-47ba-aac3-c13265b6cb47/onderdelen-cover-640.webp"
+   },
+   {
+    "w": 823,
+    "url": "/__l5e/assets-v1/7784f7e3-5994-4ae3-bd6d-23d709827591/onderdelen-cover-823.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/cb123b58-55a4-4994-ac6d-f27e995b9edf/accessoires-cover.png": {
+  "w": 823,
+  "h": 823,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/5d17d0db-c0af-4dfe-a9fe-9a9df158e524/accessoires-cover-640.webp"
+   },
+   {
+    "w": 823,
+    "url": "/__l5e/assets-v1/bebed35b-3be9-450c-90b7-b93fac6bc451/accessoires-cover-823.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/b14cfd28-0c04-4b80-b563-5782fd3d3844/occasions-cover.webp": {
+  "w": 600,
+  "h": 600,
+  "variants": [
+   {
+    "w": 600,
+    "url": "/__l5e/assets-v1/67929ec7-6c6f-40ad-b54e-263a8707e950/occasions-cover-600.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/2d0e514b-1aa9-42fe-ad3c-ab2f6ea33d03/instap-falcon.png": {
+  "w": 823,
+  "h": 688,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/59f19b51-4068-4ac4-987c-2a6faeac1922/instap-falcon-640.webp"
+   },
+   {
+    "w": 823,
+    "url": "/__l5e/assets-v1/04c87f95-56b1-4c66-8c7c-35901a394bb6/instap-falcon-823.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/7379a14b-e9f4-470d-a8df-f2ed5b7d9528/gevorderd-cover.png": {
+  "w": 823,
+  "h": 823,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/c4597473-19c4-442a-aa8d-4c714f9d224e/gevorderd-cover-640.webp"
+   },
+   {
+    "w": 823,
+    "url": "/__l5e/assets-v1/6389e595-3791-4538-b356-04a36456eb57/gevorderd-cover-823.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/ec17edec-ec25-4c8a-91ac-da0b6cc64bc7/highend-cover.png": {
+  "w": 1335,
+  "h": 1335,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/c74c58c8-c0a1-4a9d-ba25-f01eb41fc56b/highend-cover-640.webp"
+   },
+   {
+    "w": 1024,
+    "url": "/__l5e/assets-v1/9e5b761d-06d3-4ca4-aace-7d7879289883/highend-cover-1024.webp"
+   },
+   {
+    "w": 1335,
+    "url": "/__l5e/assets-v1/eb234789-3b72-4963-aee2-2a220cd92167/highend-cover-1335.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/6ddf8580-9311-487b-9f26-20d8a5144a93/hero-varg.png": {
+  "w": 1080,
+  "h": 1080,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/7f673680-c9dd-48ad-b950-d53933773205/hero-varg-640.webp"
+   },
+   {
+    "w": 1024,
+    "url": "/__l5e/assets-v1/fc4660d5-95bb-4bba-b0ff-723693cbbbc5/hero-varg-1024.webp"
+   },
+   {
+    "w": 1080,
+    "url": "/__l5e/assets-v1/6c61d5a2-809f-4fb1-8d70-59367a079d45/hero-varg-1080.webp"
+   }
+  ]
+ },
+ "/__l5e/assets-v1/98560790-440e-42ef-8944-574f051726e7/hero-bg-bike.png": {
+  "w": 1080,
+  "h": 1080,
+  "variants": [
+   {
+    "w": 640,
+    "url": "/__l5e/assets-v1/febf51ac-849c-453e-ba91-3144656f1eac/hero-bg-bike-640.webp"
+   },
+   {
+    "w": 1024,
+    "url": "/__l5e/assets-v1/68c5d07e-5630-40d1-bcdb-d18d95c6c9e6/hero-bg-bike-1024.webp"
+   },
+   {
+    "w": 1080,
+    "url": "/__l5e/assets-v1/eb1bcbf5-515c-4e8f-a44c-4605608f3e19/hero-bg-bike-1080.webp"
+   }
+  ]
+ }
+}

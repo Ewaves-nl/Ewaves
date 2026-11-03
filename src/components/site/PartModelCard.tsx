@@ -4,13 +4,14 @@ import { ArrowUpRight, Check, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/products";
 import { useSignedSrc } from "@/lib/signed-image";
+import { storageImg, storageSrcSet } from "@/lib/images";
 import { useCart } from "@/lib/cart";
 import type { PartProduct } from "@/lib/parts";
 
 /** Parts overview card; styled by the shared .ec-model-card rules plus .parts-overview additions. */
 export function PartModelCard({ product, eager = false }: { product: PartProduct; eager?: boolean }) {
   const cart = useCart();
-  const src = useSignedSrc(product.image_url);
+  const src = useSignedSrc(storageImg(product.image_url, 800));
   const [added, setAdded] = useState(false);
   useEffect(() => { if (!added) return; const t = setTimeout(() => setAdded(false), 1800); return () => clearTimeout(t); }, [added]);
 
@@ -25,7 +26,7 @@ export function PartModelCard({ product, eager = false }: { product: PartProduct
 
   return <article className="ec-model-card part-card group">
     <Link {...detail} className="ec-model-image" aria-label={`Bekijk ${product.name}`}>
-      {src ? <img src={src} alt={`${product.name} onderdeel ${product.brand}`} loading={eager ? "eager" : "lazy"} decoding="async" width={480} height={480} /> : <span className="ec-image-missing">{product.name}</span>}
+      {src ? <img src={src} srcSet={storageSrcSet(product.image_url)} sizes="(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw" {...(eager ? { fetchPriority: "high" as const } : {})} alt={`${product.name} onderdeel ${product.brand}`} loading={eager ? "eager" : "lazy"} decoding="async" width={480} height={480} /> : <span className="ec-image-missing">{product.name}</span>}
       <div className="ec-model-badges">
         {soldOut ? <span className="is-neutral">Uitverkocht</span> : inStock ? <span>Op voorraad</span> : <span className="is-neutral">Op bestelling</span>}
         {sale && <span>Sale</span>}

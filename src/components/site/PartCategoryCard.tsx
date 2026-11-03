@@ -36,6 +36,8 @@ export function PartCategoryCard({ category, brandSlug }: Props) {
           <SignedImg
             src={image}
             alt={category.title}
+            width={800}
+            height={600}
             className="absolute inset-0 h-full w-full object-contain object-center p-6 sm:p-8"
             loading="lazy"
           />

@@ -11,6 +11,7 @@ import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroVarg from "@/assets/hero-varg.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
+import { storageImg, storageSrcSet } from "@/lib/images";
 import talariaStingVideo from "@/assets/talaria-sting.mp4.asset.json";
 import talariaKomodoVideo from "@/assets/talaria-komodo.mp4.asset.json";
 import altisSigmaVideo from "@/assets/altis-sigma.mp4.asset.json";
@@ -250,9 +251,18 @@ function Hero() {
   const { hero, usps } = useSiteContent();
   return (
     <section className="relative min-h-[78vh] lg:min-h-[92vh] flex items-end overflow-hidden bg-background">
-      <div
-        className="absolute inset-0 bg-no-repeat bg-center bg-cover opacity-60"
-        style={{ backgroundImage: `url(${heroBgBike.url})` }}
+      <img
+        src={storageImg(heroBgBike.url, 1024)}
+        srcSet={storageSrcSet(heroBgBike.url)}
+        sizes="100vw"
+        width={1080}
+        height={1080}
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 size-full object-cover object-center opacity-60"
       />
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background/70 to-background/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />

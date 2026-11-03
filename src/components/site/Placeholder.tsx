@@ -1,5 +1,6 @@
 import { ImageIcon } from "lucide-react";
 import { useSignedSrc } from "@/lib/signed-image";
+import { isResizable, staticImageSize, storageImg, storageSrcSet } from "@/lib/images";
 
 type Props = {
   label?: string;
@@ -33,20 +34,24 @@ export function Placeholder({
   width,
   height,
 }: Props) {
-  const signedSrc = useSignedSrc(src);
+  const auto = !srcSet && isResizable(src);
+  const signedSrc = useSignedSrc(auto ? storageImg(src, 800) : src);
+  const set = srcSet ?? (auto ? storageSrcSet(src) : undefined);
+  const dims = src ? staticImageSize(src) : undefined;
   if (src) {
     return (
       <div className={`relative ${aspect} ${className} overflow-hidden rounded-2xl bg-surface border border-border`}>
         {signedSrc && (
           <img
             src={signedSrc}
-            srcSet={srcSet}
-            sizes={srcSet ? sizes : undefined}
-            width={width}
-            height={height}
+            srcSet={set}
+            sizes={set ? sizes ?? "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" : undefined}
+            width={width ?? dims?.width ?? 800}
+            height={height ?? dims?.height ?? 600}
+            {...(priority ? { fetchPriority: "high" as const } : {})}
             alt={alt ?? label}
             loading={priority ? "eager" : "lazy"}
-            decoding={priority ? "sync" : "async"}
+            decoding="async"
             className={`absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`}
           />
         )}

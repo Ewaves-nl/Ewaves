@@ -65,6 +65,7 @@ function Winkelwagen() {
                     aspect="aspect-square"
                     src={img}
                     alt={i.product.name}
+                    sizes="112px"
                     imageClassName={img ? "object-cover" : "object-cover"}
                   />
                 </div>
