@@ -42,11 +42,12 @@ const SLUG_REDIRECTS: Record<string, string> = {
   "79bike-falcon-pro-l1e": "79bike-falcon-pro",
 };
 
-const BRAND_PAGES: Record<string, "/e-ride-pro" | "/sur-ron" | "/talaria" | "/79bike"> = {
+const BRAND_PAGES: Record<string, "/e-ride-pro" | "/sur-ron" | "/talaria" | "/79bike" | "/apexx"> = {
   "E-Ride Pro": "/e-ride-pro",
   "Sur-Ron": "/sur-ron",
   Talaria: "/talaria",
   "79Bike": "/79bike",
+  Apexx: "/apexx",
 };
 
 export const Route = createFileRoute("/e-crossers/$slug")({

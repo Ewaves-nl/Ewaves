@@ -1,4 +1,5 @@
 # Architecture rules
+- Brand pages reuse BrandHub; optional promotional claims default on for existing pages and can be omitted on new pages to keep supplied factual copy exact.
 - Keep header-specific palette and motion scoped to `.ewaves-header` using global semantic tokens, so header redesigns do not restyle the rest of the webshop.
 - Scope the e-crossers, occasions, parts and tuning overviews to `.ewaves-theme.ec-overview` and reuse the same listing classes with dedicated model cards; occasion-only additions belong under `.occasion-overview` and parts-only under `.parts-overview` (tuning reuses it plus `.tuning-overview`), leaving shared cards and detail pages unchanged to prevent visual regressions elsewhere.
 - Read occasion-specific year and mileage/hours from explicit custom specification labels and sort sold occasions last stably; avoid inferring vehicle history from descriptions or names.

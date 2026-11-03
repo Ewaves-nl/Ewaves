@@ -29,6 +29,7 @@ export type BrandHubProps = {
   faqs: BrandFaq[];
   relatedLinks: { label: string; to: string }[];
   spotlight?: BrandSpotlight;
+  showPromotionalClaims?: boolean;
 };
 
 
@@ -41,7 +42,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true }: BrandHubProps) {
   const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
@@ -142,7 +143,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         </section>
       )}
 
-      {brand.toLowerCase() !== "79bike" && (
+      {showPromotionalClaims && brand.toLowerCase() !== "79bike" && (
         <section className="py-14 bg-background border-b border-border">
           <div className="mx-auto max-w-5xl px-6 lg:px-10">
             <div className="rounded-2xl border border-brand/30 bg-surface/50 p-6 lg:p-8 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
@@ -195,7 +196,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-border bg-background p-8 text-center">
+          {showPromotionalClaims && <div className="mt-12 rounded-3xl border border-border bg-background p-8 text-center">
             <h3 className="font-display text-2xl font-semibold">Twijfel je tussen modellen?</h3>
             <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
               We rijden elk {brand} model zelf. Bel, mail of WhatsApp voor eerlijk advies.
@@ -203,7 +204,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
             <Link to="/contact" className="mt-6 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
               Persoonlijk advies
             </Link>
-          </div>
+          </div>}
         </div>
       </section>
     </Layout>

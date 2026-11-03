@@ -26,6 +26,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/sur-ron", changefreq: "weekly", priority: "0.9" },
           { path: "/79bike", changefreq: "weekly", priority: "0.9" },
           { path: "/e-ride-pro", changefreq: "weekly", priority: "0.9" },
+          { path: "/apexx", changefreq: "weekly", priority: "0.9" },
           { path: "/vergelijken", changefreq: "weekly", priority: "0.8" },
           { path: "/vergelijken/talaria-vs-sur-ron", changefreq: "monthly", priority: "0.7" },
           { path: "/vergelijken/talaria-vs-79bike", changefreq: "monthly", priority: "0.7" },
