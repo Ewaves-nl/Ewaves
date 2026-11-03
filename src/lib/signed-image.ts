@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Buckets that are private but readable by everyone via storage RLS.
 // We convert their "public URL" strings into short-lived signed URLs on the fly.
-const PRIVATE_BUCKETS = new Set(["product-images", "blog-images"]);
+const PRIVATE_BUCKETS = new Set<string>();
 
 const cache = new Map<string, string>();
 const inflight = new Map<string, Promise<string>>();

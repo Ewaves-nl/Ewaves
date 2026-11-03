@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Placeholder } from "./Placeholder";
 import { formatPrice, type Product } from "@/lib/products";
-import { getProductImage, productImage } from "@/lib/images";
+import { getProductImage, productImage, storageImg, storageSrcSet } from "@/lib/images";
 
 export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.status === "sold-out";
@@ -18,8 +18,12 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative">
         <Placeholder
           aspect="aspect-[4/3]"
-          src={image}
-          alt={product.name}
+          src={storageImg(image, 800)}
+          srcSet={storageSrcSet(image)}
+          sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+          width={800}
+          height={600}
+          alt={`${product.name} elektrische crossmotor`}
           imageClassName={hasProductPhoto ? "object-contain p-4" : "object-cover"}
         />
 

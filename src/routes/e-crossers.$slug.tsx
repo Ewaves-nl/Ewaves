@@ -4,7 +4,7 @@ import { Layout } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
-import { getProductImage } from "@/lib/images";
+import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
@@ -42,6 +42,13 @@ const SLUG_REDIRECTS: Record<string, string> = {
   "79bike-falcon-pro-l1e": "79bike-falcon-pro",
 };
 
+const BRAND_PAGES: Record<string, "/e-ride-pro" | "/sur-ron" | "/talaria" | "/79bike"> = {
+  "E-Ride Pro": "/e-ride-pro",
+  "Sur-Ron": "/sur-ron",
+  Talaria: "/talaria",
+  "79Bike": "/79bike",
+};
+
 export const Route = createFileRoute("/e-crossers/$slug")({
   beforeLoad: ({ params }) => {
     const target = SLUG_REDIRECTS[params.slug];
@@ -72,8 +79,10 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const p = loaderData.product;
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/e-crossers/${params.slug}`;
-    const title = `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
-    const desc = p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
+    const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
+    const ogImage = p.imageUrl ? storageImg(p.imageUrl, 1200) : "";
+    const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
+    const desc = p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
     const faqs = buildProductFaqs(p);
     const reviews = loaderData.reviews ?? [];
     const ratings = reviews.map((r) => r.rating as number);
@@ -88,7 +97,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
         { property: "og:description", content: desc },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
-        ...(p.imageUrl ? [{ property: "og:image", content: p.imageUrl }, { name: "twitter:image", content: p.imageUrl }] : []),
+        ...(ogImage ? [{ property: "og:image", content: ogImage }, { name: "twitter:image", content: ogImage }] : []),
         { property: "product:brand", content: p.brand ?? "" },
         { property: "product:availability", content: p.status === "sold-out" ? "out of stock" : "in stock" },
         { property: "product:condition", content: "new" },
@@ -106,7 +115,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                 "@type": "Product",
                 name: p.name,
                 description: desc,
-                ...(p.imageUrl ? { image: p.imageUrl } : {}),
+                ...(ldImages.length ? { image: ldImages } : {}),
                 ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
                 category: "Elektrische crossmotor",
                 sku: p.slug,
@@ -291,7 +300,11 @@ function ProductDetail() {
             <span className="mx-2">/</span>
             <Link to="/e-crossers" className="hover:text-brand">E-Crossers</Link>
             <span className="mx-2">/</span>
-            <span className="text-foreground/80">{product.brand}</span>
+            {BRAND_PAGES[product.brand] ? (
+              <Link to={BRAND_PAGES[product.brand]} className="text-foreground/80 hover:text-brand">{product.brand}</Link>
+            ) : (
+              <span className="text-foreground/80">{product.brand}</span>
+            )}
           </nav>
 
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
@@ -303,10 +316,15 @@ function ProductDetail() {
                 aria-label="Bekijk afbeelding op groot formaat"
               >
                 <SignedImg
-                  src={heroImg}
-                  alt={`${product.name}${hasColors && color ? ` — ${color.label.toLowerCase()}` : ""}`}
+                  src={storageImg(heroImg, 800)}
+                  srcSet={storageSrcSet(heroImg)}
+                  sizes="(min-width:1024px) 60vw, 100vw"
+                  width={1200}
+                  height={900}
+                  alt={`${product.name} – elektrische crossmotor van ${product.brand}`}
                   loading="eager"
-                  decoding="sync"
+                  fetchPriority="high"
+                  decoding="async"
                   className={`absolute inset-0 size-full ${hasColors ? "object-contain p-6" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
                 />
                 {hasColors && color && (
@@ -328,7 +346,7 @@ function ProductDetail() {
                         aria-label={`Toon afbeelding ${i + 1}`}
                         aria-pressed={active}
                       >
-                        <SignedImg src={src} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async"
+                        <SignedImg src={storageImg(src, 240)} srcSet={storageSrcSet(src, [120, 240])} sizes="120px" width={120} height={120} alt={`${product.name} – foto ${i + 1}`} loading="lazy" decoding="async"
                           className={`absolute inset-0 size-full ${hasColors ? "object-contain p-2" : "object-cover"}`} />
                       </button>
                     );

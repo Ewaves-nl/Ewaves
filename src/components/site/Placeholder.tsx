@@ -10,6 +10,10 @@ type Props = {
   src?: string;
   alt?: string;
   priority?: boolean;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
 };
 
 /**
@@ -24,6 +28,10 @@ export function Placeholder({
   src,
   alt,
   priority,
+  srcSet,
+  sizes,
+  width,
+  height,
 }: Props) {
   const signedSrc = useSignedSrc(src);
   if (src) {
@@ -32,6 +40,10 @@ export function Placeholder({
         {signedSrc && (
           <img
             src={signedSrc}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
+            width={width}
+            height={height}
             alt={alt ?? label}
             loading={priority ? "eager" : "lazy"}
             decoding={priority ? "sync" : "async"}

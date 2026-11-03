@@ -2,13 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BatteryCharging, Gauge, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, type Product } from "@/lib/products";
-import { getProductImage } from "@/lib/images";
+import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
 import { useSignedSrc } from "@/lib/signed-image";
 
 /** Listing-only card: shared product cards elsewhere intentionally stay unchanged. */
 export function ECrosserModelCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const image = product.imageUrl || getProductImage(product.slug, product.brand);
-  const signedImage = useSignedSrc(image);
+  const signedImage = useSignedSrc(storageImg(image, 800));
   const specs = [
     { icon: Zap, label: "Vermogen", value: product.power },
     { icon: BatteryCharging, label: "Accu", value: product.battery },
@@ -17,7 +17,7 @@ export function ECrosserModelCard({ product, eager = false }: { product: Product
   return (
     <article className="ec-model-card group">
       <Link to="/e-crossers/$slug" params={{ slug: product.slug }} className="ec-model-image" aria-label={`Bekijk ${product.name}`}>
-        {signedImage ? <img src={signedImage} alt={`${product.name} elektrische crossmotor`} loading={eager ? "eager" : "lazy"} decoding="async" width={640} height={480} /> : !image ? <span className="ec-image-missing">{product.name}</span> : null}
+        {signedImage ? <img src={signedImage} srcSet={storageSrcSet(image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" alt={`${product.name} elektrische crossmotor`} loading={eager ? "eager" : "lazy"} decoding="async" {...(eager ? { fetchPriority: "high" as const } : {})} width={640} height={480} /> : !image ? <span className="ec-image-missing">{product.name}</span> : null}
         <div className="ec-model-badges">
           {product.badge && <span>{product.badge}</span>}
           {product.status === "sold-out" ? <span className="is-neutral">Verkocht</span> : product.stock != null && product.stock > 0 && !product.badge ? <span>Uit voorraad</span> : product.status === "sale" && !product.badge ? <span>Sale</span> : null}

@@ -2,14 +2,35 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
-  { q: "Wat maakt E-Ride Pro uniek?", a: "E-Ride Pro is een Europees ontwikkeld merk dat zich richt op snelle, lichte e-crossers met merkbaar meer vermogen in piekstand dan de meeste concurrenten. De E-Ride Pro SR levert tot 25 kW piekvermogen — vergelijkbaar met een 250cc benzine-crosser." },
-  { q: "Welke E-Ride Pro modellen verkoopt EWaves?", a: "Wij voeren de E-Ride Pro 2.0 (instap), E-Ride Pro 3.0 (gevorderd) en het vlaggenschip E-Ride Pro SR. Alle modellen zijn door ons zelf maandenlang gereden en getest." },
-  { q: "Is E-Ride Pro geschikt voor beginners?", a: "De E-Ride Pro 2.0 is een prima instapper met genoeg vermogen om mee te groeien. De SR is uitdrukkelijk voor ervaren rijders — het vermogen is intens. Wij adviseren beginners de 2.0 of een Sur-Ron Light Bee." },
-  { q: "Hoe snel is een E-Ride Pro SR?", a: "De SR haalt afhankelijk van afstelling 95–110 km/u en heeft een acceleratie die met een 250cc benzine-crosser kan concurreren. Voor offroad gebruik is dit indrukwekkend bij een gewicht van rond de 70 kg." },
-  { q: "Wat is de actieradius van een E-Ride Pro?", a: "De 2.0 en 3.0 halen 60–100 km per lading; de SR ligt afhankelijk van rijstijl tussen 50 en 90 km. De SR's koppel maakt zuinig rijden wat lastig — wie elke krachtsexplosie gebruikt, ziet het bereik snel zakken." },
-  { q: "Mag een E-Ride Pro op de openbare weg?", a: "Niet zonder kentekenregistratie. Bepaalde E-Ride Pro modellen zijn in L1e uitvoering te bestellen voor de openbare weg; de pure offroad SR is bedoeld voor privéterrein en crosscircuit." },
-  { q: "Krijg ik garantie op E-Ride Pro via EWaves?", a: "Ja. EWaves regelt garantie, service en reparatie volledig in eigen werkplaats. Wij hebben deze modellen zelf duizenden kilometers gereden, dus we kennen de zwakke en sterke punten." },
-  { q: "Is E-Ride Pro duurder dan Sur-Ron?", a: "De E-Ride Pro 2.0 en 3.0 zitten in dezelfde prijsklasse als Sur-Ron Light Bee en Ultra Bee. De SR is duurder, maar levert ook merkbaar meer prestaties dan een standaard Ultra Bee." },
+  { q: "Welke E-Ride Pro modellen verkoopt EWaves?", a: "De E-Ride Pro 2.0 SE, 3.0, 4.0, SR en de Mini R. Bekijk hierboven welke modellen op dit moment leverbaar zijn." },
+  { q: "Mag een E-Ride Pro op de openbare weg?", a: "Ja, als hij een kenteken heeft. De 2.0 SE is leverbaar als L1e (brommer, 45 km/u); de 3.0, 4.0 en SR als L1e of L3e (motor). De Mini R is alleen voor offroad gebruik." },
+  { q: "Welk rijbewijs heb ik nodig voor een E-Ride Pro?", a: "Voor een L1e-uitvoering een bromfietsrijbewijs (AM), vanaf 16 jaar. Voor een L3e-uitvoering een motorrijbewijs; welke categorie hangt af van de registratie op het kentekenbewijs." },
+  { q: "Wat kost een kenteken via EWaves?", a: "Kies je op de productpagina voor \"Mét kenteken\", dan regelen wij kenteken en registratie voor € 149,99. Dat bedrag zie je direct in de prijs terug." },
+  { q: "Hoeveel vermogen heeft een E-Ride Pro?", a: "Van 8 kW piek (Mini R) en 10 kW (2.0 SE) via 15,8 kW (3.0) en 18 kW (4.0) tot 25 kW piekvermogen voor de SR." },
+  { q: "Wat is het bereik van een E-Ride Pro?", a: "De fabrikant geeft voor de 3.0, 4.0 en SR ongeveer 100 km op bij een constante 40 km/u. In de praktijk hangt het bereik af van rijstijl, gewicht, snelheid, temperatuur en ondergrond." },
+  { q: "Hoe lang duurt het opladen?", a: "Volgens fabrieksopgave ongeveer 3,5 uur van 20 naar 90% voor de 3.0, 4.0 en SR. De accu is uitneembaar, zodat je hem binnen kunt opladen." },
+  { q: "Kan ik een E-Ride Pro proefrijden?", a: "Ja, op afspraak in onze showroom in Heemstede. Neem contact op via het contactformulier of WhatsApp." },
+];
+
+const MODELS = [
+  ["Mini R", "8 kW", "72V 30Ah · 2.100 Wh", "53,5 kg", "Offroad"],
+  ["2.0 SE", "10 kW", "72V 40Ah · 2.880 Wh", "65 kg", "L1e"],
+  ["3.0", "15,8 kW", "72V 50Ah · 3.600 Wh", "76 kg", "L1e of L3e"],
+  ["4.0", "18 kW", "72V 50Ah · 3.600 Wh", "73 kg", "L1e of L3e"],
+  ["SR", "25 kW", "72V 50Ah · 3.600 Wh", "83 kg", "L1e of L3e"],
+];
+
+const BLOGS: Array<[string, string]> = [
+  ["e-ride-pro-kopen-nederland", "E-Ride Pro kopen in Nederland"],
+  ["e-ride-pro-modellen-vergeleken", "E-Ride Pro modellen vergeleken"],
+  ["e-ride-pro-sr-specificaties", "E-Ride Pro SR: specificaties"],
+  ["e-ride-pro-4-0-vs-3-0", "E-Ride Pro 4.0 vs 3.0"],
+  ["e-ride-pro-3-0-specificaties", "E-Ride Pro 3.0"],
+  ["e-ride-pro-2-0-se-straatlegaal", "E-Ride Pro 2.0 SE"],
+  ["e-ride-pro-mini-r-pitbike", "E-Ride Pro Mini R"],
+  ["e-ride-pro-kenteken-l1e-l3e-rijbewijs", "Kenteken: L1e of L3e"],
+  ["e-ride-pro-waar-mag-je-rijden", "Waar mag je rijden?"],
+  ["e-ride-pro-accu-opladen-bereik-opslaan", "Accu: opladen en opslaan"],
 ];
 
 export const Route = createFileRoute("/e-ride-pro")({
@@ -17,8 +38,8 @@ export const Route = createFileRoute("/e-ride-pro")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "e-ride-pro",
-    title: "E-Ride Pro kopen Nederland — 2.0, 3.0, SR | EWaves",
-    desc: "E-Ride Pro dealer Nederland. Pro 2.0, Pro 3.0 en de high-performance E-Ride Pro SR. Door ons zelf getest, met garantie en service uit eigen werkplaats.",
+    title: "E-Ride Pro kopen — 2.0 SE, 3.0, 4.0, SR & Mini R | EWaves",
+    desc: "E-Ride Pro e-crossers kopen in Nederland: 2.0 SE, 3.0, 4.0, SR en Mini R. Met L1e- of L3e-kenteken, garantie en service vanuit onze werkplaats in Heemstede.",
     breadcrumbName: "E-Ride Pro",
     faqs: FAQS,
   }),
@@ -30,86 +51,76 @@ function ERidePage() {
     <BrandHub
       brand="E-Ride Pro"
       eyebrow="Merk"
-      title="E-Ride Pro — Europees vermogen, race-DNA."
-      intro="E-Ride Pro bouwt snelle, lichte e-crossers die wedijveren met benzine 250cc-machines. Vooral de SR levert bizar piekvermogen voor zijn gewicht. Door ons maandenlang gereden, en met overtuiging in de line-up opgenomen."
+      title="E-Ride Pro — elektrische crossmotoren met kenteken"
+      intro="E-Ride Pro (E RIDE PRO) bouwt elektrische crossmotoren van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
       highlights={[
-        { icon: "battery", label: "Accu", value: "72V (config per model)" },
-        { icon: "gauge", label: "Vermogen", value: "tot 25 kW (SR piek)" },
-        { icon: "shield", label: "Homologatie", value: "Offroad / L1e" },
+        { icon: "battery", label: "Accu", value: "72V · 2.100–3.600 Wh" },
+        { icon: "gauge", label: "Vermogen", value: "8 tot 25 kW piek" },
+        { icon: "shield", label: "Homologatie", value: "L1e / L3e / offroad" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
         { icon: "truck", label: "Levering", value: "NL · BE · DE" },
         { icon: "map", label: "Showroom", value: "Heemstede" },
       ]}
       bullets={[
-        "Europees ontwikkeld — race-DNA",
-        "SR-model: 25 kW piek, vergelijkbaar met 250cc benzine",
-        "Lichtgewicht frame, perfect uitgebalanceerd",
-        "Door EWaves zelf 6+ maanden gereden vóór release",
-        "Onderdelen en service via onze werkplaats",
-        "Fabrieksgarantie via EWaves",
+        "Vijf modellen: Mini R, 2.0 SE, 3.0, 4.0 en SR",
+        "Van 8 kW (Mini R) tot 25 kW piekvermogen (SR)",
+        "Uitneembare 72V-accu's van 2.100 tot 3.600 Wh",
+        "Leverbaar met L1e- (brommer) of L3e-kenteken (motor); Mini R is offroad",
+        "Kenteken en registratie via EWaves voor € 149,99",
+        "Service en onderdelen via onze eigen werkplaats",
       ]}
       about={
         <>
           <p>
-            <strong>E-Ride Pro</strong> is een ander verhaal dan Sur-Ron of Talaria. Waar die merken zich richten op een breed publiek, mikt E-Ride Pro vol op rijders die maximale prestaties willen uit een lichte e-crosser. De <strong>E-Ride Pro SR</strong> is daarvan het beste voorbeeld: 25 kW piekvermogen op een frame van rond de 70 kg geeft een vermogen/gewicht-verhouding die je elders alleen vindt op duurdere race-machines.
+            <strong>E-Ride Pro</strong> heeft een duidelijke opbouw: hoe hoger het modelnummer, hoe meer vermogen. De <strong>Mini R</strong> is een compacte offroad-pitbike met 14"/12" wielen voor jongere en kleinere rijders. De <strong>2.0 SE</strong> is de lichte instapper met brommerkenteken (65 kg, 10 kW piek).
           </p>
           <p>
-            Voor wie minder extreem wil beginnen zijn er de <strong>E-Ride Pro 2.0</strong> en <strong>3.0</strong>. De 2.0 is een toegankelijke offroad e-crosser met genoeg power voor 90% van de rijders; de 3.0 zit qua karakter tussen 2.0 en SR in, met sterkere accu en betere vering.
+            De <strong>3.0</strong> en <strong>4.0</strong> delen een 72V 50Ah accu van 3.600 Wh; de 4.0 heeft 18 kW piekvermogen, een achteruitrijfunctie en regeneratief remmen. De <strong>SR</strong> is het vlaggenschip met tot 25 kW piekvermogen en volledig verstelbare FASTACE-vering.
           </p>
           <p>
-            <strong>E-Ride Pro in Nederland</strong> wint terrein onder ervaren motorcrossers die de overstap naar elektrisch maken. Het karakter is sportief en direct — niet de meest forgiving keuze voor pure beginners, maar wel een machine die je niet snel ontgroeit. Bij EWaves hebben we elk model zelf duizenden kilometers gereden voor we het in het assortiment opnamen. Die ervaring vertaalt zich naar realistisch advies over welk model bij welke rijstijl past.
-          </p>
-          <p>
-            <strong>Onderhoud:</strong> de SR vraagt door zijn hogere vermogen iets meer aandacht voor remmen, banden en ketting. Wij doen standaard service en upgrades vanuit onze werkplaats.
+            Kies je op de productpagina voor "Mét kenteken", dan regelen wij kenteken en registratie. Zo rijd je je E-Ride Pro direct legaal de weg op.
           </p>
         </>
       }
       extendedSections={
         <>
-          <h2>Het verhaal achter E-Ride Pro</h2>
-          <p>
-            <strong>E-Ride Pro</strong> is een van de weinige e-crossermerken met daadwerkelijke <strong>Europese R&amp;D-wortels</strong>. Het merk werd opgezet door een team met achtergrond in Europese enduro-racerij en zocht van meet af aan de grens op tussen "elektrische fiets met veel vermogen" en "volwaardige elektrische crossmotor". Die filosofie zie je terug in elk model: agressievere geometrie, sportievere afstelling en piekvermogens die veel groter zijn dan wat je gewend bent van Aziatische concurrenten.
-          </p>
-          <p>
-            Assemblage vindt plaats in Azië onder Europese kwaliteitscontrole. Elke E-Ride Pro die bij ons binnenkomt gaat eerst door onze werkplaats voor een uitgebreide pre-delivery inspectie — koppels, remleidingen, vering en accu-diagnose worden allemaal handmatig gecontroleerd.
-          </p>
+          <h2>E-Ride Pro modellen vergeleken</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-border text-left">
+                  {["Model", "Piekvermogen", "Accu", "Gewicht incl. accu", "Kenteken"].map((h) => <th key={h} className="py-2 pr-4 font-semibold">{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {MODELS.map((row) => (
+                  <tr key={row[0]} className="border-b border-border">
+                    {row.map((c, i) => <td key={i} className="py-2 pr-4">{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-foreground/60">Specificaties volgens fabrieksopgave. Bereik in de praktijk hangt af van rijstijl, gewicht, snelheid, temperatuur en ondergrond.</p>
 
-          <h2>E-Ride Pro modellen — 2.0, 3.0 en SR</h2>
-          <h3>E-Ride Pro 2.0</h3>
-          <p>
-            De <strong>2.0</strong> is het instapmodel: 72V-architectuur, betrouwbare offroad-vering, 60–100 km bereik en genoeg vermogen (~8 kW piek) om te leren en door te groeien. Ideaal voor rijders die serieuzer willen dan een Sur-Ron Light Bee maar de SR nog te veel vinden.
-          </p>
-          <h3>E-Ride Pro 3.0</h3>
-          <p>
-            De <strong>3.0</strong> is een upgrade op alle vlakken: grotere accu, sterkere controller, betere KKE-vering en verbeterde ergonomie. In onze werkplaats is dit vaak de meest gekozen "middle ground" — meer performance zonder de compromissen die de SR van beginners vraagt.
-          </p>
-          <h3>E-Ride Pro SR</h3>
-          <p>
-            De <strong>SR</strong> is de reden dat E-Ride Pro als merk internationaal opvalt. <strong>Tot 25 kW piekvermogen</strong> op een frame van ~70 kg geeft een acceleratie die vergelijkbaar is met een 250cc benzine-crosser. Dit is een motor voor ervaren rijders — zeker geen instapper. Onze werkplaats levert de SR standaard met sterkere remblokken en een geoptimaliseerde ketting-set voor het extra koppel.
-          </p>
+          <h2>Met kenteken: L1e of L3e</h2>
+          <p>Een L1e-uitvoering is een brommer: begrensd op 45 km/u, bromfietsrijbewijs (AM) vanaf 16 jaar, bromfietshelm, gele kentekenplaat en WA-verzekering. Een L3e-uitvoering is een motor; daarvoor heb je een motorrijbewijs nodig. De Mini R is alleen voor offroad gebruik.</p>
 
-          <h2>E-Ride Pro op de weg — wat kan er?</h2>
-          <p>
-            De pure SR is een <strong>offroad-machine</strong> en niet bedoeld voor de openbare weg — deze rijd je op eigen terrein of een crosscircuit. Voor de 2.0 en 3.0 zijn er per aanvraag <strong>L1e-uitvoeringen</strong> mogelijk (45 km/u, gele plaat, AM-rijbewijs). Wij bespreken per situatie welke route juridisch haalbaar is en verzorgen de kentekenprocedure via de RDW.
-          </p>
-
-          <h2>Onderhoud, upgrades en garantie</h2>
-          <p>
-            E-Ride Pro's — vooral de SR — vragen door hun hogere vermogen iets meer service dan een Sur-Ron Light Bee: <strong>vaker remblok-controle</strong>, aandacht voor ketting-slijtage en periodieke controle van de vering. Onze werkplaats voert de <strong>jaarlijkse service (vanaf €99)</strong> uit en installeert veelgevraagde upgrades zoals <strong>race-vering</strong>, <strong>zwaardere remschijven</strong> en <strong>protection kits</strong>. <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica — volledig via ons afgehandeld.
-          </p>
-
-          <h2>Voor wie is een E-Ride Pro?</h2>
-          <p>
-            Kies E-Ride Pro als je een <strong>race-DNA</strong> zoekt en je niet laat afschrikken door meer vermogen dan strikt nodig. De 2.0 en 3.0 zijn breed inzetbaar; de SR is voor ervaren rijders die de overstap maken vanaf een benzine 250cc. Twijfel je? Vergelijk direct met <Link to="/vergelijken/sur-ron-vs-e-ride-pro" className="text-brand hover:underline">Sur-Ron</Link> of <Link to="/vergelijken/talaria-vs-e-ride-pro" className="text-brand hover:underline">Talaria</Link>, of neem <Link to="/contact" className="text-brand hover:underline">contact op</Link> voor een testrit in Heemstede.
-          </p>
+          <h2>Meer lezen over E-Ride Pro</h2>
+          <ul>
+            {BLOGS.map(([slug, label]) => (
+              <li key={slug}><Link to="/blog/$slug" params={{ slug }} className="text-brand hover:underline">{label}</Link></li>
+            ))}
+          </ul>
         </>
       }
       faqs={FAQS}
-
       relatedLinks={[
         { label: "E-Ride Pro vs Talaria", to: "/vergelijken/talaria-vs-e-ride-pro" },
         { label: "E-Ride Pro vs Sur-Ron", to: "/vergelijken/sur-ron-vs-e-ride-pro" },
         { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "E-Ride Pro kopen in Nederland", to: "/blog/e-ride-pro-kopen-nederland" },
+        { label: "Kenteken: L1e of L3e", to: "/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Werkplaats", to: "/werkplaats" },
         { label: "Onze blog", to: "/blog" },
