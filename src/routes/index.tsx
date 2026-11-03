@@ -348,6 +348,7 @@ function BrandsSection() {
               "Talaria": "/talaria",
               "E-Ride Pro": "/e-ride-pro",
               "79Bike": "/79bike",
+              "Apexx": "/apexx",
             };
             const hubHref = hubMap[b.name];
             const className =
@@ -442,7 +443,7 @@ function CategoriesSection({ products, loading }: { products: import("@/lib/prod
 }
 
 function DealerStrip() {
-  const brands = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Altis", "Ventus", "Stark"];
+  const brands = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Altis", "Ventus", "Stark", "Apexx"];
   const payments = ["iDEAL", "Klarna", "Creditcard", "Overboeking"];
   return (
     <section className="py-10 border-y border-border bg-background">

@@ -82,7 +82,7 @@ export function useDbProducts(productType: string | string[] = "e-crosser") {
 }
 
 
-export type Brand = "Sur-Ron" | "Talaria" | "E-Ride Pro" | "79Bike" | "Altis" | "Ventus" | "Stark";
+export type Brand = "Sur-Ron" | "Talaria" | "E-Ride Pro" | "79Bike" | "Altis" | "Ventus" | "Stark" | "Apexx";
 
 export const brands: { name: Brand; tagline: string }[] = [
   { name: "Sur-Ron", tagline: "De oorsprong van de e-crosser." },
@@ -92,6 +92,7 @@ export const brands: { name: Brand; tagline: string }[] = [
   { name: "Altis", tagline: "Robuust en serieus." },
   { name: "Ventus", tagline: "Hoger segment, hoge afwerking." },
   { name: "Stark", tagline: "High-end racemachines." },
+  { name: "Apexx", tagline: "Brits ontworpen, licht en wendbaar." },
 ];
 
 export const products: Product[] = [
