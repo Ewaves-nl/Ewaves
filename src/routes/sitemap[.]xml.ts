@@ -9,7 +9,11 @@ interface SitemapEntry {
   lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
+  images?: string[];
 }
+
+const xmlEscape = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+const absImages = (list: unknown[]) => Array.from(new Set(list.filter((u): u is string => typeof u === "string" && /^https?:\/\//i.test(u)))).slice(0, 10);
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
@@ -43,11 +47,14 @@ export const Route = createFileRoute("/sitemap.xml")({
         try {
           const { data: products } = await supabaseAdmin
             .from("products")
-            .select("slug, updated_at")
+            .select("slug, updated_at, product_type, image_url, gallery")
             .eq("is_visible", true);
           for (const p of products ?? []) {
-            if (p.slug) entries.push({
-              path: `/e-crossers/${p.slug}`,
+            if (!p.slug) continue;
+            const isBike = p.product_type === "e-crosser" || p.product_type === "occasion";
+            entries.push({
+              path: isBike ? `/e-crossers/${p.slug}` : `/onderdeel/${p.slug}`,
+              images: absImages([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])]),
               lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
               changefreq: "weekly",
               priority: "0.8",
@@ -58,10 +65,11 @@ export const Route = createFileRoute("/sitemap.xml")({
         try {
           const { data: posts } = await supabaseAdmin
             .from("blog_posts")
-            .select("slug, updated_at")
+            .select("slug, updated_at, cover_image")
             .eq("is_published", true);
           for (const p of posts ?? []) {
             if (p.slug) entries.push({
+              images: absImages([p.cover_image]),
               path: `/blog/${p.slug}`,
               lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
               changefreq: "monthly",
@@ -92,13 +100,14 @@ export const Route = createFileRoute("/sitemap.xml")({
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
+            ...(e.images ?? []).map((u) => `    <image:image><image:loc>${xmlEscape(u)}</image:loc></image:image>`),
             `  </url>`,
           ].filter(Boolean).join("\n"),
         );
 
         const xml = [
           `<?xml version="1.0" encoding="UTF-8"?>`,
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">`,
           ...urls,
           `</urlset>`,
         ].join("\n");
