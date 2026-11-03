@@ -65,6 +65,12 @@ export function Nav() {
   }, [open]);
 
   const links = content.nav.items;
+  const subnavRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const active = subnavRef.current?.querySelector<HTMLElement>(".is-active");
+    active?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [pathname]);
 
   return (
     <header ref={headerRef} className={`ewaves-header fixed top-0 inset-x-0 z-50 ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
@@ -101,14 +107,14 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2 xl:gap-1.5 2xl:gap-2">
-            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden xl:inline-flex"><a
+            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden min-[360px]:inline-flex"><a
               href={`tel:${content.company.phone.replace(/\s/g, "")}`}
               aria-label="Bel ons"
               title="Bel ons"
             >
               <Phone className="size-[15px]" />
             </a></Button>
-            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden xl:inline-flex"><a
+            <Button asChild variant="ghost" size="icon" className="ewaves-icon hidden min-[360px]:inline-flex"><a
               href={`whatsapp://send?phone=${content.company.whatsapp.replace(/\D/g, "")}`}
               aria-label="WhatsApp ons"
               title="WhatsApp ons"
@@ -149,6 +155,24 @@ export function Nav() {
             </Button>
           </div>
         </div>
+
+      {!open && (
+        <nav ref={subnavRef} aria-label="Navigatie" className="ewaves-subnav xl:hidden flex items-center gap-5 px-5 overflow-x-auto whitespace-nowrap">
+          {links.map((l) => {
+            const active = pathname === l.to || pathname.startsWith(l.to + "/");
+            return (
+              <a
+                key={l.to + l.label}
+                href={l.to}
+                aria-current={active ? "page" : undefined}
+                className={`ewaves-nav-link relative py-2.5 text-[11px] font-bold uppercase shrink-0 ${active ? "is-active" : ""}`}
+              >
+                {l.label}
+              </a>
+            );
+          })}
+        </nav>
+      )}
 
       {/* Mobile menu */}
       {open && (

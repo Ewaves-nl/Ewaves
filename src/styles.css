@@ -175,6 +175,9 @@
 }
 .ewaves-header-cta > * { transform: skewX(10deg); }
 .ewaves-header .ewaves-header-cta:hover { background: var(--header-accent); color: var(--header-background); box-shadow: var(--header-glow); }
+.ewaves-subnav { height: 38px; border-top: 1px solid var(--header-border); scrollbar-width: none; -ms-overflow-style: none; }
+.ewaves-subnav::-webkit-scrollbar { display: none; }
+.ewaves-subnav .ewaves-nav-link::after { bottom: 2px; }
 .ewaves-header.is-open { height: 100dvh; display: flex; flex-direction: column; }
 .ewaves-mobile-menu { flex: 1; min-height: 0; animation: ewaves-menu-in 250ms ease both; }
 .ewaves-mobile-link { color: var(--header-foreground); border-bottom: 1px solid var(--header-border); font-style: italic; letter-spacing: 0; transition: color 250ms ease; }
