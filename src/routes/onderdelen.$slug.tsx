@@ -125,7 +125,7 @@ function PartCategoryPage() {
     <Layout>
       {cat.banner_url ? (
         <section className="relative h-64 md:h-80 overflow-hidden border-b border-border">
-          <SignedImg src={cat.banner_url} alt={cat.title} className="absolute inset-0 h-full w-full object-cover" />
+          <SignedImg src={cat.banner_url} alt={cat.title} sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
           <div className="relative h-full mx-auto max-w-7xl px-6 lg:px-10 flex flex-col justify-end pb-8">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">

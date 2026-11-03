@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
+import { storageImg, storageSrcSet } from "@/lib/images";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
@@ -169,7 +170,7 @@ function PartDetailPage() {
           <div>
             <div className="relative aspect-square rounded-2xl border border-border bg-muted/20 overflow-hidden">
               {activeImg ? (
-                <SignedImg src={activeImg} alt={product.name} className="absolute inset-0 h-full w-full object-contain p-6" />
+                <SignedImg src={activeImg} alt={product.name} sizes="(min-width:1024px) 50vw, 100vw" width={1000} height={1000} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain p-6" />
               ) : (
                 <div className="absolute inset-0 grid place-items-center text-foreground/30 text-sm">Geen foto</div>
               )}
@@ -184,7 +185,7 @@ function PartDetailPage() {
                       activeImg === img ? "border-brand" : "border-border hover:border-brand/50"
                     }`}
                   >
-                    <SignedImg src={img} alt="" className="absolute inset-0 h-full w-full object-contain p-2" loading="lazy" />
+                    <SignedImg src={storageImg(img, 240)} srcSet={storageSrcSet(img, [120, 240])} sizes="120px" width={120} height={120} alt="" className="absolute inset-0 h-full w-full object-contain p-2" loading="lazy" />
                   </button>
                 ))}
               </div>

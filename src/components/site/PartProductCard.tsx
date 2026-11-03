@@ -19,6 +19,9 @@ export function PartProductCard({ product, onOrder }: { product: PartProduct; on
           <SignedImg
             src={product.image_url}
             alt={product.name}
+            sizes="(min-width:1280px) 25vw, (min-width:1024px) 33vw, 50vw"
+            width={480}
+            height={480}
             className="absolute inset-0 h-full w-full object-contain p-4"
             loading="lazy"
           />

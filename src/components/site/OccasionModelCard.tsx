@@ -4,16 +4,18 @@ import { Button } from "@/components/ui/button";
 import { formatPrice, type Product } from "@/lib/products";
 import { getProductImage } from "@/lib/images";
 import { useSignedSrc } from "@/lib/signed-image";
+import { storageImg, storageSrcSet } from "@/lib/images";
+
 import { occasionSpecs } from "@/lib/occasion-display";
 
 export function OccasionModelCard({ product, eager = false }: { product: Product; eager?: boolean }) {
   const image = product.imageUrl || getProductImage(product.slug, product.brand);
-  const signedImage = useSignedSrc(image);
+  const signedImage = useSignedSrc(storageImg(image, 800));
   const sold = product.status === "sold-out";
   const icons = [CalendarDays, Gauge, Zap];
   return <article className={`ec-model-card group${sold ? " occasion-sold" : ""}`}>
     <Link to="/e-crossers/$slug" params={{ slug: product.slug }} className="ec-model-image" aria-label={`Bekijk occasion ${product.name}`}>
-      {signedImage ? <img src={signedImage} alt={`${product.name} occasion elektrische crossmotor`} loading={eager ? "eager" : "lazy"} decoding="async" width={640} height={480} /> : !image ? <span className="ec-image-missing">{product.name}</span> : null}
+      {signedImage ? <img src={signedImage} srcSet={storageSrcSet(image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" {...(eager ? { fetchPriority: "high" as const } : {})} alt={`${product.name} occasion elektrische crossmotor`} loading={eager ? "eager" : "lazy"} decoding="async" width={640} height={480} /> : !image ? <span className="ec-image-missing">{product.name}</span> : null}
       <div className="ec-model-badges">
         <span>Occasion</span>
         {product.badge && !["occasion", "verkocht"].includes(product.badge.toLowerCase()) && <span>{product.badge}</span>}
