@@ -32,3 +32,18 @@ export const productImage: Record<string, string> = {
 export function getProductImage(slug: string, brand: Brand | string): string {
   return productImage[slug] ?? brandImage[brand as Brand] ?? "";
 }
+
+const STORAGE_PUBLIC_RE = /^(https?:\/\/[^/]+)\/storage\/v1\/object\/public\/([^/]+)\/([^?#]+)/;
+
+/** Resized Supabase storage rendition; non-storage URLs are returned unchanged. */
+export function storageImg(url: string | undefined | null, width: number, quality = 75): string {
+  if (!url) return "";
+  const m = url.match(STORAGE_PUBLIC_RE);
+  if (!m) return url;
+  return `${m[1]}/storage/v1/render/image/public/${m[2]}/${m[3]}?width=${width}&quality=${quality}&resize=contain`;
+}
+
+export function storageSrcSet(url: string | undefined | null, widths: number[] = [400, 800, 1200, 1600]): string | undefined {
+  if (!url || !STORAGE_PUBLIC_RE.test(url)) return undefined;
+  return widths.map((w) => `${storageImg(url, w)} ${w}w`).join(", ");
+}
