@@ -39,7 +39,7 @@ export function ReviewsSection({ initial }: { initial?: Testimonial[] | null } =
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Wat klanten zeggen</p>
-            <h2 id="reviews-heading" className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
+            <h2 id="reviews-heading" className="font-display text-3xl lg:text-5xl font-semibold leading-tight text-balance">
               Echte reviews van klanten op Google.
             </h2>
           </div>
