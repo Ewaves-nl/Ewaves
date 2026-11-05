@@ -40,7 +40,7 @@ const plateLabel = (p: Product) => {
   return fmtStreet(p.street);
 };
 /** Brand-card photo overrides: gallery shots on a dark background where the main photo is on white. */
-const BRAND_PHOTO_MATCH: Record<string, string> = { Apexx: "maverick-1-" };
+const BRAND_PHOTO_MATCH: Record<string, string> = {};
 const priced = (list: Product[]) => list.map((p) => p.price).filter((n) => n > 0);
 
 function brandSummaries(products: Product[]) {
@@ -305,9 +305,9 @@ function ERideSection({ products }: { products: Product[] }) {
               <Placeholder aspect="aspect-[4/3]" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} imageClassName="object-contain p-4" />
               <div className="p-5 flex flex-col flex-1">
                 <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{p.name}</h3>
-                <dl className="mt-4 space-y-2 text-sm flex-1">
+                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm flex-1">
                   {[["Piekvermogen", p.power], ["Accu", p.battery], ["Gewicht", p.weight], ["Kenteken", plateLabel(p)]].map(([k, v]) => (
-                    <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-border/60 pb-2 last:border-0"><dt className="text-foreground/55">{k}</dt><dd className="font-medium break-words text-right">{v || "—"}</dd></div>
+                    <div key={k} className="min-w-0"><dt className="text-xs text-foreground/55">{k}</dt><dd className="mt-0.5 font-medium leading-snug break-words">{v || "—"}</dd></div>
                   ))}
                 </dl>
                 <div className="mt-5 pt-4 border-t border-border flex items-center justify-between">
