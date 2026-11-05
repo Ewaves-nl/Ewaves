@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
   { q: "Wat is de Apexx Maverick?", a: "Een elektrische crossmotor van het Britse merk Apexx, met 7,5 kW piekvermogen, een Samsung 72V 25Ah accu en Fast Ace-vering. Hij weegt 63 kg." },
@@ -24,7 +24,7 @@ const SPECIFICATIONS = [
 ];
 
 export const Route = createFileRoute("/apexx")({
-  loader: () => loadBrandProducts("Apexx").then((productList) => ({ productList })),
+  loader: () => loadBrandHubData("Apexx"),
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "apexx",

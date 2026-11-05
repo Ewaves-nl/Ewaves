@@ -5,7 +5,7 @@ import { Layout } from "@/components/site/Layout";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/lib/site-content";
-import { useActivePartCategories, useAllPartProducts, partMatchesQuery, PART_BRANDS, brandFromSlug } from "@/lib/parts";
+import { fetchActivePartCategories, fetchAllPartProducts, useActivePartCategories, useAllPartProducts, partMatchesQuery, PART_BRANDS, brandFromSlug } from "@/lib/parts";
 
 type PartsSearch = { merk?: string; cat?: string; q?: string };
 
@@ -15,6 +15,12 @@ export const Route = createFileRoute("/onderdelen/")({
     cat: typeof s.cat === "string" ? s.cat : undefined,
     q: typeof s.q === "string" ? s.q : undefined,
   }),
+  loaderDeps: ({ search }) => ({ merk: search.merk }),
+  loader: async ({ deps }) => {
+    const brand = brandFromSlug(deps.merk)?.id ?? null;
+    const [cats, parts] = await Promise.all([fetchActivePartCategories(brand), fetchAllPartProducts(brand)]);
+    return { cats, parts };
+  },
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
     const TITLE = "Onderdelen e-crossers — 79Bike & Altis Sigma | EWaves";
@@ -44,6 +50,8 @@ export const Route = createFileRoute("/onderdelen/")({
     };
   },
   component: Onderdelen,
+  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
+  notFoundComponent: () => <Layout><div className="py-32 text-center">Niet gevonden</div></Layout>,
 });
 
 function Onderdelen() {
@@ -51,9 +59,10 @@ function Onderdelen() {
   const navigate = Route.useNavigate();
   const content = useSiteContent();
   const brand = brandFromSlug(search.merk);
-  const allCats = useActivePartCategories(brand?.id ?? null);
+  const initial = Route.useLoaderData();
+  const allCats = useActivePartCategories(brand?.id ?? null, initial?.cats);
   const cats = allCats?.filter((c) => c.productCount > 0) ?? null;
-  const all = useAllPartProducts(brand?.id ?? null);
+  const all = useAllPartProducts(brand?.id ?? null, initial?.parts);
   const activeCat = cats?.find((c) => c.slug === search.cat);
   const filtered = useMemo(() => (all ?? []).filter((p) => (!activeCat || p.part_category_id === activeCat.id) && partMatchesQuery(p, search.q ?? "")), [all, activeCat, search.q]);
   const update = (patch: Partial<PartsSearch>) => void navigate({ search: { ...search, ...patch }, replace: true });

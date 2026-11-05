@@ -19,6 +19,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
 import { Route as ERideProRouteImport } from './routes/e-ride-pro'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OccasionsRouteImport } from './routes/occasions'
 import { Route as OnderdelenRouteImport } from './routes/onderdelen'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
@@ -119,6 +120,11 @@ const ECrossersRoute = ECrossersRouteImport.update({
 const ERideProRoute = ERideProRouteImport.update({
   id: '/e-ride-pro',
   path: '/e-ride-pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OccasionsRoute = OccasionsRouteImport.update({
@@ -415,6 +421,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
@@ -478,6 +485,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/over-ons': typeof OverOnsRoute
   '/privacy': typeof PrivacyRoute
@@ -541,6 +549,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRouteWithChildren
   '/over-ons': typeof OverOnsRoute
@@ -606,6 +615,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/llms.txt'
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
@@ -669,6 +679,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/llms.txt'
     | '/occasions'
     | '/over-ons'
     | '/privacy'
@@ -731,6 +742,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/llms.txt'
     | '/occasions'
     | '/onderdelen'
     | '/over-ons'
@@ -796,6 +808,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
   ERideProRoute: typeof ERideProRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   OccasionsRoute: typeof OccasionsRoute
   OnderdelenRoute: typeof OnderdelenRouteWithChildren
   OverOnsRoute: typeof OverOnsRoute
@@ -895,6 +908,13 @@ declare module '@tanstack/react-router' {
       path: '/e-ride-pro'
       fullPath: '/e-ride-pro'
       preLoaderRoute: typeof ERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/occasions': {
@@ -1376,6 +1396,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
   ERideProRoute: ERideProRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   OccasionsRoute: OccasionsRoute,
   OnderdelenRoute: OnderdelenRouteWithChildren,
   OverOnsRoute: OverOnsRoute,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export type PartCategory = {
@@ -114,9 +114,52 @@ export function useSearchPartProducts(query: string, brand?: string | null) {
   return results;
 }
 
-export function useActivePartCategories(brand?: string | null) {
-  const [items, setItems] = useState<(PartCategory & { productCount: number; minPrice: number | null })[] | null>(null);
+export type PartCategoryWithStats = PartCategory & { productCount: number; minPrice: number | null };
+
+/** Server-safe loader: active categories with product count/min price (optionally one brand). */
+export async function fetchActivePartCategories(brand?: string | null): Promise<PartCategoryWithStats[]> {
+  const { data: cats } = await supabase.from("part_categories").select("*").eq("is_active", true).order("sort_order");
+  let req = supabase.from("products").select("part_category_id, price").eq("is_visible", true).eq("product_type", "onderdeel");
+  if (brand) req = req.eq("brand", brand);
+  const { data: prods } = await req;
+  const map = new Map<string, { count: number; min: number | null }>();
+  (prods ?? []).forEach((p: any) => {
+    if (!p.part_category_id) return;
+    const cur = map.get(p.part_category_id) ?? { count: 0, min: null };
+    cur.count++;
+    const price = Number(p.price);
+    if (price > 0 && (cur.min == null || price < cur.min)) cur.min = price;
+    map.set(p.part_category_id, cur);
+  });
+  return (cats ?? [])
+    .map((c: any) => ({ ...c, productCount: map.get(c.id)?.count ?? 0, minPrice: map.get(c.id)?.min ?? null }))
+    .filter((c) => !brand || c.productCount > 0);
+}
+
+/** Server-safe loader: all visible parts (optionally one brand). */
+export async function fetchAllPartProducts(brand?: string | null): Promise<PartProduct[]> {
+  let req = supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "onderdeel");
+  if (brand) req = req.eq("brand", brand);
+  const { data } = await req.order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
+  return (data ?? []) as any;
+}
+
+/** Server-safe loader: one category + its products. */
+export async function fetchPartCategoryBySlug(slug: string, brand?: string | null) {
+  const { data: cat } = await supabase.from("part_categories").select("*").eq("slug", slug).eq("is_active", true).maybeSingle();
+  if (!cat) return { category: null as PartCategory | null, products: [] as PartProduct[] };
+  let req = supabase.from("products").select("*").eq("is_visible", true).eq("part_category_id", cat.id);
+  if (brand) req = req.eq("brand", brand);
+  const { data: prods } = await req.order("sort_order").order("name");
+  return { category: cat as any as PartCategory, products: (prods ?? []) as any as PartProduct[] };
+}
+
+export function useActivePartCategories(brand?: string | null, initial?: PartCategoryWithStats[] | null) {
+  const [items, setItems] = useState<PartCategoryWithStats[] | null>(initial ?? null);
+  const [skip] = useState(() => !!initial);
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; if (skip) return; }
     let cancelled = false;
     (async () => {
       const { data: cats } = await supabase
@@ -149,9 +192,12 @@ export function useActivePartCategories(brand?: string | null) {
   return items;
 }
 
-export function usePartCategoryBySlug(slug: string, brand?: string | null) {
-  const [state, setState] = useState<{ category: PartCategory | null; products: PartProduct[] } | null>(null);
+export function usePartCategoryBySlug(slug: string, brand?: string | null, initial?: { category: PartCategory | null; products: PartProduct[] } | null) {
+  const [state, setState] = useState<{ category: PartCategory | null; products: PartProduct[] } | null>(initial ?? null);
+  const [skip] = useState(() => !!initial);
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; if (skip) return; }
     let cancelled = false;
     setState(null);
     (async () => {
@@ -174,9 +220,12 @@ export function usePartCategoryBySlug(slug: string, brand?: string | null) {
 }
 
 /** All visible parts (optionally one brand) for the client-side filtered overview. */
-export function useAllPartProducts(brand?: string | null) {
-  const [items, setItems] = useState<PartProduct[] | null>(null);
+export function useAllPartProducts(brand?: string | null, initial?: PartProduct[] | null) {
+  const [items, setItems] = useState<PartProduct[] | null>(initial ?? null);
+  const [skip] = useState(() => !!initial);
+  const firstRun = useRef(true);
   useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; if (skip) return; }
     let cancelled = false;
     setItems(null);
     (async () => {

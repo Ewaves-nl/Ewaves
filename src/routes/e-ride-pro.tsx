@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
 const FAQS: BrandFaq[] = [
   { q: "Welke E-Ride Pro modellen verkoopt EWaves?", a: "De E-Ride Pro 2.0 SE, 3.0, 4.0, SR en de Mini R. Bekijk hierboven welke modellen op dit moment leverbaar zijn." },
@@ -34,7 +34,7 @@ const BLOGS: Array<[string, string]> = [
 ];
 
 export const Route = createFileRoute("/e-ride-pro")({
-  loader: () => loadBrandProducts("E-Ride Pro").then((productList) => ({ productList })),
+  loader: () => loadBrandHubData("E-Ride Pro"),
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "e-ride-pro",

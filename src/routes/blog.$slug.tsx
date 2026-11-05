@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { blogTitle } from "@/lib/seo-text";
 import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
@@ -71,7 +72,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const wordCount = plainBody ? plainBody.split(" ").filter(Boolean).length : 0;
     return {
       meta: [
-        { title: `${p.title} — EWaves Blog` },
+        { title: blogTitle(p.title) },
         { name: "description", content: desc },
         { property: "og:title", content: p.title },
         { property: "og:description", content: desc },

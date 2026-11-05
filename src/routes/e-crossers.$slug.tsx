@@ -1,10 +1,11 @@
-import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
+import { truncateWords } from "@/lib/seo-text";
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
@@ -72,7 +73,19 @@ export const Route = createFileRoute("/e-crossers/$slug")({
       .eq("is_visible", true)
       .order("sort_order", { ascending: true });
     const reviews = (reviewsData ?? []).filter((r) => typeof r.rating === "number" && r.quote);
-    return { product: mapDbProduct(data), reviews };
+    const brandSlug = String(data.brand ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    let brandPosts: { slug: string; title: string }[] = [];
+    if (brandSlug) {
+      const { data: posts } = await supabase
+        .from("blog_posts")
+        .select("slug,title")
+        .eq("is_published", true)
+        .ilike("slug", `%${brandSlug}%`)
+        .order("published_at", { ascending: false })
+        .limit(3);
+      brandPosts = posts ?? [];
+    }
+    return { product: mapDbProduct(data), reviews, brandPosts };
   },
 
   head: ({ loaderData, params }) => {
@@ -83,7 +96,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const ogImage = p.imageUrl ? storageImg(p.imageUrl, 1200) : "";
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
-    const desc = p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`;
+    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`, 158);
     const faqs = buildProductFaqs(p);
     const reviews = loaderData.reviews ?? [];
     const ratings = reviews.map((r) => r.rating as number);
@@ -119,7 +132,16 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                 ...(ldImages.length ? { image: ldImages } : {}),
                 ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
                 category: "Elektrische crossmotor",
-                sku: p.slug,
+                sku: p.sku || p.slug,
+                itemCondition: p.productType === "occasion" || p.isOccasion ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+                additionalProperty: [
+                  ...([["Vermogen", p.power], ["Accu", p.battery], ["Topsnelheid", p.topSpeed], ["Gewicht", p.weight]] as const)
+                    .filter(([, v]) => !!v)
+                    .map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+                  ...(p.specs ?? [])
+                    .filter((s) => s?.label && s?.value)
+                    .map((s) => ({ "@type": "PropertyValue", name: s.label, value: s.value })),
+                ],
                 mpn: p.slug,
                 offers: {
                   "@type": "Offer",
@@ -236,8 +258,10 @@ export const Route = createFileRoute("/e-crossers/$slug")({
 });
 
 function ProductDetail() {
-  const { product } = Route.useLoaderData();
-  const dbList = useDbProducts();
+  const { product, brandPosts } = Route.useLoaderData();
+  const parentData = useLoaderData({ from: "/e-crossers" });
+  const dbList = useDbProducts("e-crosser", parentData?.products);
+  const brandPage = BRAND_PAGES[product.brand];
   const { add } = useCart();
   const navigate = useNavigate();
   const [notify, setNotify] = useState(false);
@@ -567,6 +591,23 @@ function ProductDetail() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {related.map((p) => <ProductCard key={p.slug} product={p} />)}
             </div>
+            {brandPage && (
+              <div className="mt-8">
+                <Link to={brandPage} className="text-sm font-semibold text-brand hover:underline">Alle {product.brand} modellen →</Link>
+              </div>
+            )}
+            {brandPosts.length > 0 && (
+              <div className="mt-12">
+                <h3 className="font-display text-xl font-semibold mb-4">Lees meer over {product.brand}</h3>
+                <ul className="space-y-2">
+                  {brandPosts.map((b) => (
+                    <li key={b.slug}>
+                      <Link to="/blog/$slug" params={{ slug: b.slug }} className="text-foreground/80 hover:text-brand">{b.title} →</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </section>
       )}

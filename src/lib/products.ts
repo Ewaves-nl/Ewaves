@@ -32,6 +32,8 @@ export type Product = {
   supportsPlate?: boolean;
   isOccasion?: boolean;
   isFeatured?: boolean;
+  sku?: string;
+  productType?: string;
 };
 
 export function mapDbProduct(row: any): Product {
@@ -62,13 +64,24 @@ export function mapDbProduct(row: any): Product {
     supportsPlate: row.supports_plate ?? false,
     isOccasion: row.is_occasion ?? false,
     isFeatured: row.is_featured ?? false,
+    sku: row.sku || row.article_number || undefined,
+    productType: row.product_type ?? undefined,
   };
 }
 
-export function useDbProducts(productType: string | string[] = "e-crosser") {
-  const [items, setItems] = useState<Product[] | null>(null);
+/** Server-safe loader for visible products of the given type(s). */
+export async function fetchDbProducts(productType: string | string[] = "e-crosser"): Promise<Product[]> {
+  const types = Array.isArray(productType) ? productType : [productType];
+  const { data } = await supabase.from("products").select("*").eq("is_visible", true).in("product_type", types).order("sort_order");
+  return (data ?? []).map(mapDbProduct);
+}
+
+export function useDbProducts(productType: string | string[] = "e-crosser", initial?: Product[] | null) {
+  const [items, setItems] = useState<Product[] | null>(initial ?? null);
   const key = Array.isArray(productType) ? productType.join(",") : productType;
+  const [skip] = useState(() => !!initial);
   useEffect(() => {
+    if (skip) return;
     const types = Array.isArray(productType) ? productType : [productType];
     supabase
       .from("products")

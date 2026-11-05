@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeftRight, ArrowUpRight, MessageCircle, Search, ShieldCheck, Truck, Wrench, X } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { sortOccasions } from "@/lib/occasion-display";
-import { brands, categories, useDbProducts } from "@/lib/products";
+import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 
 type OccasionSearch = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string; q?: string };
@@ -26,7 +26,8 @@ export const Route = createFileRoute("/occasions")({
       .order("is_featured", { ascending: false })
       .order("price", { ascending: true })
       .limit(30);
-    return { occasionList: data ?? [] };
+    const products = await fetchDbProducts(["e-crosser", "occasion"]);
+    return { occasionList: data ?? [], products };
   },
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/occasions";
@@ -77,7 +78,7 @@ export const Route = createFileRoute("/occasions")({
 
 
 function Occasions() {
-  const all = useDbProducts(["e-crosser", "occasion"]);
+  const all = useDbProducts(["e-crosser", "occasion"], Route.useLoaderData()?.products);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const content = useSiteContent();

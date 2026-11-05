@@ -4,7 +4,7 @@ import { TrustStrip } from "@/components/site/TrustStrip";
 import { ReviewsSection } from "@/components/site/ReviewsSection";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ProductCard } from "@/components/site/ProductCard";
-import { brands, categories, useDbProducts } from "@/lib/products";
+import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { images, brandImage } from "@/lib/images";
 import instapImg from "@/assets/instap-falcon.png.asset.json";
 import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
@@ -42,6 +42,7 @@ const HOME_FAQS = [
 ];
 
 export const Route = createFileRoute("/")({
+  loader: async () => ({ products: await fetchDbProducts(["e-crosser", "occasion"]) }),
   head: () => {
     const TITLE = "Elektrische crossmotor kopen — Sur-Ron, Talaria, 79Bike | EWaves";
     const DESC = "Elektrische crossmotor kopen bij EWaves — Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Ventus. Met kenteken (L1e/L3e), eigen werkplaats in Heemstede, garantie en snelle bezorging in NL, BE en DE.";
@@ -97,7 +98,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const dbProducts = useDbProducts(["e-crosser", "occasion"]);
+  const dbProducts = useDbProducts(["e-crosser", "occasion"], Route.useLoaderData()?.products);
   const products = dbProducts ?? [];
   const loading = dbProducts === null;
   const featuredProducts = products.filter((p) => p.isFeatured);

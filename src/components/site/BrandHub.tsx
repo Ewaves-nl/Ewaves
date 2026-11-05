@@ -1,8 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
-import { useDbProducts, type Brand } from "@/lib/products";
+import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
 import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -43,7 +43,8 @@ const ICONS = {
 };
 
 export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true }: BrandHubProps) {
-  const products = useDbProducts(["e-crosser", "occasion"]) ?? [];
+  const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
+  const products = useDbProducts(["e-crosser", "occasion"], loaderData?.products) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
 
   return (
@@ -308,3 +309,9 @@ export async function loadBrandProducts(brand: string): Promise<BrandProductForS
 }
 
 
+
+/** Brand route loader: schema list for head() plus full product rows for server-rendered cards. */
+export async function loadBrandHubData(brand: string) {
+  const [productList, products] = await Promise.all([loadBrandProducts(brand), fetchDbProducts(["e-crosser", "occasion"])]);
+  return { productList, products };
+}
