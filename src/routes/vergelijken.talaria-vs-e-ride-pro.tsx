@@ -30,7 +30,6 @@ function Page() {
       leftBrand="Talaria Sting MX5"
       rightBrand="E-Ride Pro 3.0"
       rows={[
-        { label: "Piekvermogen", left: "—", right: "15,8 kW" },
         { label: "Accu", left: "72V 40Ah", right: "72V 50Ah (3.600 Wh)" },
         { label: "Gewicht incl. accu", left: "76 kg", right: "76 kg" },
         { label: "Kenteken", left: "L1e", right: "L1e of L3e" },
