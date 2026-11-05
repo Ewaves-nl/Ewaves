@@ -5,7 +5,7 @@ import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, MessageCircle, PackageCheck, Search as SearchIcon, ShieldCheck, Truck, Wrench, X } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
-import { brands, categories, useDbProducts } from "@/lib/products";
+import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
@@ -37,7 +37,8 @@ export const Route = createFileRoute("/e-crossers")({
       .order("is_featured", { ascending: false })
       .order("price", { ascending: true })
       .limit(30);
-    return { productList: data ?? [] };
+    const products = await fetchDbProducts();
+    return { productList: data ?? [], products };
   },
   head: ({ loaderData, matches }) => {
     // This route is also the parent of /e-crossers/$slug: only emit listing
@@ -125,7 +126,7 @@ function ECrossersOverview() {
   const cat = search.cat ?? anchorCat;
   const brand = search.brand;
   const [query, setQuery] = useState("");
-  const dbProducts = useDbProducts();
+  const dbProducts = useDbProducts("e-crosser", Route.useLoaderData()?.products);
   const products = dbProducts ?? [];
   const content = useSiteContent();
 

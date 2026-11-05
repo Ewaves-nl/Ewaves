@@ -1,8 +1,8 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { PartProductCard } from "@/components/site/PartProductCard";
-import { usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
+import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -11,23 +11,14 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/onderdelen/$slug")({
   validateSearch: (search: Record<string, unknown>): { merk?: string } =>
     typeof search.merk === "string" ? { merk: search.merk } : {},
-  loader: async ({ params }) => {
-    const { data: cat } = await supabase
-      .from("part_categories")
-      .select("id,title,short_description,seo_title,meta_description,og_image")
-      .eq("slug", params.slug)
-      .eq("is_active", true)
-      .maybeSingle();
-    if (!cat) return { cat: null, prodList: [] };
-    const { data: prods } = await supabase
-      .from("products")
-      .select("slug,name")
-      .eq("is_visible", true)
-      .eq("part_category_id", cat.id)
-      .order("sort_order")
-      .order("name")
-      .limit(50);
-    return { cat, prodList: prods ?? [] };
+  loaderDeps: ({ search }) => ({ merk: search.merk }),
+  loader: async ({ params, deps }) => {
+    const brand = brandFromSlug(deps.merk)?.id ?? null;
+    const full = await fetchPartCategoryBySlug(params.slug, brand);
+    if (!full.category) throw notFound();
+    const cat = full.category;
+    const prodList = full.products.slice(0, 50).map((p) => ({ slug: p.slug, name: p.name }));
+    return { cat, prodList, full };
   },
 
   head: ({ params, loaderData }) => {
@@ -73,7 +64,8 @@ export const Route = createFileRoute("/onderdelen/$slug")({
               itemListElement: list.map((p: any, i: number) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                item: { "@type": "Product", name: p.name },
+                url: `https://ewaves.nl/onderdeel/${p.slug}`,
+                name: p.name,
               })),
             }] : []),
 
@@ -83,6 +75,15 @@ export const Route = createFileRoute("/onderdelen/$slug")({
     };
   },
   component: PartCategoryPage,
+  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
+  notFoundComponent: () => (
+    <Layout>
+      <div className="py-32 text-center">
+        <h1 className="font-display text-3xl font-semibold mb-3">Categorie niet gevonden</h1>
+        <Link to="/onderdelen" search={{}} className="text-brand">← Terug naar onderdelen</Link>
+      </div>
+    </Layout>
+  ),
 });
 
 
@@ -90,7 +91,7 @@ function PartCategoryPage() {
   const { slug } = Route.useParams();
   const { merk } = Route.useSearch();
   const brand = brandFromSlug(merk);
-  const data = usePartCategoryBySlug(slug, brand?.id ?? null);
+  const data = usePartCategoryBySlug(slug, brand?.id ?? null, Route.useLoaderData()?.full);
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
