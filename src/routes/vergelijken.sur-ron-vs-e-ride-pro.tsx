@@ -2,18 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
-  { q: "Wat is sneller: Sur-Ron of E-Ride Pro?", a: "E-Ride Pro SR is significant sneller dan elke standaard Sur-Ron — 25 kW piekvermogen op een lichter frame. Sur-Ron Ultra Bee komt in de buurt van E-Ride Pro 3.0 qua prestaties." },
-  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron — geen discussie. De aftermarket voor E-Ride Pro is veel kleiner en gerichter op race-toepassing." },
-  { q: "Welke is geschikter voor beginners?", a: "Sur-Ron Light Bee X. E-Ride Pro 2.0 is acceptabel; SR is uitdrukkelijk niet voor beginners." },
-  { q: "Welke houdt z'n waarde beter?", a: "Sur-Ron. De resale is uitstekend door grote vraag op de tweedehands markt. E-Ride Pro houdt waarde redelijk, vooral de SR onder ervaren rijders." },
-  { q: "Welke kan op kenteken?", a: "Beide bieden L1e-uitvoeringen. Sur-Ron Ultra Bee HP is in bepaalde uitvoeringen L3e leverbaar. E-Ride Pro SR is offroad-only." },
+  { q: "Wat is krachtiger: Sur-Ron of E-Ride Pro?", a: "De E-Ride Pro SR heeft 25 kW piekvermogen. De Sur-Ron Ultra Bee HP 2025 levert 18 kW, met 21 kW in turbostand. De E-Ride Pro 4.0 heeft 18 kW piek en de 3.0 15,8 kW." },
+  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron — geen discussie. De aftermarket voor E-Ride Pro is veel kleiner." },
+  { q: "Welke is geschikter voor beginners?", a: "Sur-Ron Light Bee X of de E-Ride Pro 2.0 SE (10 kW piek). De SR met 25 kW piek is uitdrukkelijk niet voor beginners." },
+  { q: "Welke is lichter?", a: "Sur-Ron Ultra Bee HP 2025: 85 kg. E-Ride Pro SR: 83 kg, 4.0: 73 kg, 3.0: 76 kg, 2.0 SE: 65 kg (alle gewichten incl. accu)." },
+  { q: "Welke kan op kenteken?", a: "Beide. De Sur-Ron Ultra Bee HP 2025 is leverbaar met L3e-kenteken. De E-Ride Pro SR, 3.0 en 4.0 zijn leverbaar als L1e of L3e, de 2.0 SE als L1e (45 km/u). Alleen de Mini R is offroad." },
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-e-ride-pro")({
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-e-ride-pro",
-    title: "Sur-Ron vs E-Ride Pro — bewezen of race-vermogen | EWaves",
-    desc: "Sur-Ron Light Bee en Ultra Bee vergeleken met E-Ride Pro 2.0, 3.0 en SR. Vermogen, aftermarket, kenteken en wederverkoopwaarde.",
+    title: "Sur-Ron vs E-Ride Pro — Ultra Bee HP of SR? | EWaves",
+    desc: "Sur-Ron Light Bee en Ultra Bee vergeleken met E-Ride Pro 2.0 SE, 3.0, 4.0 en SR. Vermogen, accu, gewicht, kenteken en aftermarket.",
     leftBrand: "Sur-Ron",
     rightBrand: "E-Ride Pro",
     faqs: FAQS,
@@ -25,42 +25,36 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Sur-Ron vs E-Ride Pro — community of race?"
-      intro="Sur-Ron is de bewezen klassieker met enorme aftermarket. E-Ride Pro biedt Europees race-DNA en piekvermogen tot 25 kW. Welke past bij jou?"
-      leftBrand="Sur-Ron Ultra Bee HP"
+      title="Sur-Ron vs E-Ride Pro — community of vermogen?"
+      intro="Sur-Ron is de bewezen klassieker met enorme aftermarket. E-Ride Pro biedt piekvermogen tot 25 kW bij de SR. Welke past bij jou?"
+      leftBrand="Sur-Ron Ultra Bee HP 2025"
       rightBrand="E-Ride Pro SR"
       rows={[
-        { label: "Vermogen (continu)", left: "13 kW", right: "12 kW" },
-        { label: "Piekvermogen", left: "22 kW", right: "25 kW" },
-        { label: "Accu", left: "74V 55Ah", right: "72V (race-config)" },
-        { label: "Topsnelheid", left: "110 km/u", right: "110 km/u" },
-        { label: "Actieradius", left: "80–120 km", right: "50–90 km" },
-        { label: "Gewicht", left: "~95 kg", right: "~70 kg" },
-        { label: "Kenteken", left: "L3e mogelijk", right: "Offroad-only" },
-        { label: "Geschikt beginner", left: "Met begeleiding", right: "Nee" },
-        { label: "Aftermarket", left: "Ruim", right: "Beperkt" },
-        { label: "Prijsindicatie", left: "€7.200+", right: "€7.450+" },
+        { label: "Piekvermogen", left: "18 kW (21 kW turbo)", right: "25 kW" },
+        { label: "Accu", left: "74V 60Ah", right: "72V 50Ah (3.600 Wh)" },
+        { label: "Gewicht incl. accu", left: "85 kg", right: "83 kg" },
+        { label: "Kenteken", left: "L3e", right: "L1e of L3e" },
       ]}
       intro2={
         <p>
-          Beide vlaggenschepen mikken op ervaren rijders, maar het karakter verschilt sterk. <strong>Sur-Ron Ultra Bee HP</strong> is een complete, allround machine met grote accu en optioneel L3e-kenteken voor de openbare weg. <strong>E-Ride Pro SR</strong> is een race-instrument: 25 kg lichter, agressiever afgesteld en met een piekvermogen dat doet denken aan een 250cc benzine-crosser.
+          Beide vlaggenschepen mikken op ervaren rijders. <strong>Sur-Ron Ultra Bee HP 2025</strong> levert 18 kW (21 kW turbo) met een 74V 60Ah accu, weegt 85 kg en is leverbaar met L3e-kenteken. <strong>E-Ride Pro SR</strong> heeft 25 kW piekvermogen, een 72V 50Ah accu (3.600 Wh), FASTACE-vering, weegt 83 kg en is leverbaar als L1e of L3e.
         </p>
       }
       whoLeft={[
         "Je wilt openbare weg gebruik (L3e)",
-        "Grotere actieradius is belangrijk",
         "Allround karakter — recreatief én sportief",
         "Aftermarket en community zwaarwegend",
+        "Grootste accu (74V 60Ah)",
       ]}
       whoRight={[
-        "Pure offroad / circuit gebruik",
-        "Maximaal power-to-weight",
-        "Race-georiënteerde afstelling",
+        "Maximaal piekvermogen (25 kW)",
+        "Keuze tussen L1e en L3e",
+        "FASTACE-vering",
         "Komt uit benzine motorcross",
       ]}
       verdict={
         <p>
-          Voor <strong>wie ook op de weg wil rijden</strong>: Sur-Ron Ultra Bee HP met L3e-kenteken. Voor <strong>pure offroad en maximale prestaties</strong>: E-Ride Pro SR. Beide doen wat ze beloven, maar mikken op verschillende rijders. Twijfel? Bij EWaves heb je beide platforms gereden — vraag advies.
+          Voor <strong>community, aftermarket en de grootste accu</strong>: Sur-Ron Ultra Bee HP 2025. Voor <strong>het hoogste piekvermogen</strong>: E-Ride Pro SR. Beide zijn leverbaar met kenteken. Twijfel? Vraag advies bij EWaves.
         </p>
       }
       faqs={FAQS}

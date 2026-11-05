@@ -2,18 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
-  { q: "Wat is sneller: Talaria of E-Ride Pro?", a: "In het mid-segment trekken Talaria Sting en E-Ride Pro 3.0 vrijwel gelijk op. Maar E-Ride Pro SR (high-end) is significant sneller dan elke standaard Talaria — 25 kW piek op 70 kg is een ander verhaal." },
-  { q: "Welke is geschikter voor beginners?", a: "Talaria Sting. E-Ride Pro 2.0 kan, maar de SR is uitdrukkelijk niet voor beginners — het vermogen overweldigt onervaren rijders snel." },
-  { q: "Welke is lichter?", a: "E-Ride Pro modellen zijn doorgaans lichter (~70 kg vs Talaria ~75–80 kg). Dat scheelt merkbaar op single-track en in scherpe bochten." },
-  { q: "Welke heeft betere vering?", a: "E-Ride Pro SR heeft een race-georiënteerde vering die op losse ondergrond beter werkt. Talaria's vering is comfortabeler voor recreatief rijden." },
-  { q: "Welke kan op kenteken?", a: "Talaria Sting L1e — direct leverbaar. E-Ride Pro biedt L1e voor bepaalde modellen; SR is offroad-only zonder kenteken." },
+  { q: "Wat is krachtiger: Talaria of E-Ride Pro?", a: "In het high-end segment heeft de Talaria Komodo 32 kW en de E-Ride Pro SR 25 kW piekvermogen. De E-Ride Pro 3.0 heeft 15,8 kW piek." },
+  { q: "Welke is geschikter voor beginners?", a: "Talaria Sting MX5 of E-Ride Pro 2.0 SE (10 kW piek). De SR (25 kW) en Komodo (32 kW) zijn uitdrukkelijk niet voor beginners." },
+  { q: "Welke is lichter?", a: "Talaria Sting MX5: 76 kg, Talaria Komodo: 98 kg. E-Ride Pro 2.0 SE: 65 kg, 4.0: 73 kg, 3.0: 76 kg, SR: 83 kg (incl. accu)." },
+  { q: "Welke accu is groter?", a: "Talaria Sting MX5: 72V 40Ah. Talaria Komodo: 97V 45Ah. E-Ride Pro 3.0, 4.0 en SR: 72V 50Ah; 2.0 SE: 72V 40Ah (2.880 Wh)." },
+  { q: "Welke kan op kenteken?", a: "Beide. Talaria Sting MX5 is leverbaar met L1e-kenteken, de Komodo als L3e. E-Ride Pro 3.0, 4.0 en SR zijn leverbaar als L1e of L3e, de 2.0 SE als L1e." },
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-e-ride-pro")({
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-e-ride-pro",
-    title: "Talaria vs E-Ride Pro — mid-range vs race-DNA | EWaves",
-    desc: "Talaria Sting vs E-Ride Pro 3.0 én Talaria Komodo vs E-Ride Pro SR. Eerlijke vergelijking van Europees race-DNA tegenover Aziatisch mid-segment.",
+    title: "Talaria vs E-Ride Pro — Sting MX5 of 3.0? | EWaves",
+    desc: "Talaria Sting MX5 vs E-Ride Pro 3.0 én Talaria Komodo vs E-Ride Pro SR. Vermogen, accu, gewicht en kenteken eerlijk vergeleken.",
     leftBrand: "Talaria",
     rightBrand: "E-Ride Pro",
     faqs: FAQS,
@@ -25,24 +25,18 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Talaria vs E-Ride Pro — recreatief of race?"
-      intro="Talaria mikt op allround offroad-rijden; E-Ride Pro op maximale prestaties. Hier de directe vergelijking."
+      title="Talaria vs E-Ride Pro — welke past bij jou?"
+      intro="Talaria mikt op allround offroad-rijden; E-Ride Pro biedt modellen van 10 tot 25 kW piek. Hier de directe vergelijking."
       leftBrand="Talaria Sting MX5"
       rightBrand="E-Ride Pro 3.0"
       rows={[
-        { label: "Vermogen (continu)", left: "8 kW", right: "10 kW" },
-        { label: "Piekvermogen", left: "11 kW", right: "15 kW" },
-        { label: "Topsnelheid", left: "85 km/u", right: "95 km/u" },
-        { label: "Actieradius", left: "60–110 km", right: "60–100 km" },
-        { label: "Gewicht", left: "~75 kg", right: "~70 kg" },
-        { label: "Vering karakter", left: "Comfortabel", right: "Sportief / strak" },
-        { label: "Kenteken (L1e)", left: "Ja", right: "Ja" },
-        { label: "Geschikt beginner", left: "Ja", right: "Ja (basis), Nee (SR)" },
-        { label: "Prijsindicatie", left: "€5.400+", right: "€6.500+" },
+        { label: "Accu", left: "72V 40Ah", right: "72V 50Ah (3.600 Wh)" },
+        { label: "Gewicht incl. accu", left: "76 kg", right: "76 kg" },
+        { label: "Kenteken", left: "L1e", right: "L1e of L3e" },
       ]}
       intro2={
         <p>
-          <strong>Talaria</strong> komt uit het Aziatische mass-market segment en is allround afgesteld. <strong>E-Ride Pro</strong> is Europees ontwikkeld met race-DNA: stuggere vering, directer gas en bij de SR een vermogen dat met benzine 250cc kan wedijveren. Voor recreatieve riders is Talaria comfortabeler; voor wie maximale prestaties zoekt is E-Ride Pro (en zeker de SR) de keuze.
+          <strong>Talaria Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg, haalt ca. 80 km (fabrieksopgave) en is leverbaar met L1e-kenteken. <strong>E-Ride Pro 3.0</strong> levert 15,8 kW piek / 6 kW nominaal, heeft een 72V 50Ah accu (3.600 Wh), weegt eveneens 76 kg en is leverbaar als L1e of L3e. In het high-end segment staan de Talaria Komodo (32 kW, 97V 45Ah, 98 kg, L3e) en de E-Ride Pro SR (25 kW, 72V 50Ah, 83 kg, L1e of L3e) tegenover elkaar.
         </p>
       }
       whoLeft={[
@@ -53,13 +47,13 @@ function Page() {
       ]}
       whoRight={[
         "Je komt uit benzine motorcross",
-        "Je wilt race-georiënteerde afstelling",
-        "Je waardeert Europees ontwikkeld merk",
-        "Maximum power-to-weight is je doel",
+        "Je wilt een grotere accu (72V 50Ah)",
+        "Je wilt kunnen kiezen tussen L1e en L3e",
+        "Je wilt later kunnen doorgroeien naar 4.0 of SR",
       ]}
       verdict={
         <p>
-          Voor <strong>recreatief gebruik en beginners</strong>: Talaria Sting MX5. Voor <strong>ervaren rijders die maximaal vermogen willen</strong>: E-Ride Pro SR. De E-Ride Pro 3.0 is een prima middenweg. Bij EWaves hebben we beide platforms zelf duizenden kilometers gereden.
+          Voor <strong>recreatief gebruik en beginners</strong>: Talaria Sting MX5. Voor <strong>ervaren rijders die maximaal vermogen willen</strong>: Talaria Komodo of E-Ride Pro SR. De E-Ride Pro 3.0 is een prima middenweg.
         </p>
       }
       faqs={FAQS}

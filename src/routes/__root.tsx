@@ -200,13 +200,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   longitude: 4.6236,
                 },
                 hasMap: "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: "5.0",
-                  reviewCount: "2",
-                  bestRating: "5",
-                  worstRating: "1",
-                },
                 ...(hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
               },
 
