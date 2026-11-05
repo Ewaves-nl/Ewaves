@@ -32,6 +32,8 @@ export type Product = {
   supportsPlate?: boolean;
   isOccasion?: boolean;
   isFeatured?: boolean;
+  sku?: string;
+  productType?: string;
 };
 
 export function mapDbProduct(row: any): Product {
@@ -62,6 +64,8 @@ export function mapDbProduct(row: any): Product {
     supportsPlate: row.supports_plate ?? false,
     isOccasion: row.is_occasion ?? false,
     isFeatured: row.is_featured ?? false,
+    sku: row.sku || row.article_number || undefined,
+    productType: row.product_type ?? undefined,
   };
 }
 

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
 import { storageImg, storageSrcSet } from "@/lib/images";
+import { truncateWords } from "@/lib/seo-text";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
@@ -12,14 +13,6 @@ import { toast } from "sonner";
 import { ArrowLeft, Phone, ShoppingCart, Check } from "lucide-react";
 
 const PHONE_TEL = "+31613793079";
-
-function truncateWords(text: string, max: number) {
-  const t = text.replace(/\s+/g, " ").trim();
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max - 1);
-  const sp = cut.lastIndexOf(" ");
-  return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,.;:—–-]+$/, "") + "…";
-}
 
 const AVAILABILITY: Record<string, string> = {
   in_stock: "https://schema.org/InStock",
