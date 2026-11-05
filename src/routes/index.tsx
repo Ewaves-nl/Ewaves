@@ -33,6 +33,14 @@ const fmtStreet = (s?: string) => {
   if (v === "OFFROAD") return "Offroad";
   return s || "—";
 };
+/** Prefer the "Kenteken" specs row when it lists both classes; the street field stays a single exact value. */
+const plateLabel = (p: Product) => {
+  const row = p.specs?.find((r) => r.label.toLowerCase() === "kenteken")?.value ?? "";
+  if (/L1e/i.test(row) && /L3e/i.test(row)) return "L1e of L3e";
+  return fmtStreet(p.street);
+};
+/** Brand-card photo overrides: gallery shots on a dark background where the main photo is on white. */
+const BRAND_PHOTO_MATCH: Record<string, string> = { Apexx: "maverick-1-" };
 const priced = (list: Product[]) => list.map((p) => p.price).filter((n) => n > 0);
 
 function brandSummaries(products: Product[]) {
@@ -46,7 +54,9 @@ function brandSummaries(products: Product[]) {
       const models = new Set(list.map((p) => p.name)).size;
       const prices = priced(list);
       const photo = list.find((p) => p.imageUrl && isNew(p)) ?? list.find((p) => p.imageUrl) ?? list[0];
-      return { brand, models, from: prices.length ? Math.min(...prices) : 0, photo };
+      const match = BRAND_PHOTO_MATCH[brand];
+      const override = match ? list.flatMap((p) => p.gallery ?? []).find((u) => u.includes(match)) : undefined;
+      return { brand, models, from: prices.length ? Math.min(...prices) : 0, photo, photoUrl: override };
     })
     .sort((a, b) => b.models - a.models || a.brand.localeCompare(b.brand));
 }
@@ -221,7 +231,7 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
       <div className={`relative ${WRAP} py-20 lg:py-32`}>
         <p className={EYEBROW}>E-crosser dealer in Heemstede</p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-balance max-w-4xl animate-fade-up motion-reduce:animate-none">
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-balance max-w-4xl">
           Elektrische crossmotor kopen — <span className="text-brand">met kenteken</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-foreground/70 leading-relaxed">
@@ -260,7 +270,7 @@ function BrandsSection({ products }: { products: Product[] }) {
         <div className={`${SNAP} sm:grid-cols-2 lg:grid-cols-3`}>
           {list.map((b) => (
             <a key={b.brand} href={brandHref(b.brand)} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition`}>
-              <Placeholder aspect="aspect-[4/3]" src={b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} imageClassName="object-contain p-4" />
+              <Placeholder aspect="aspect-[4/3]" src={b.photoUrl || b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} className="!bg-background" imageClassName="object-contain p-6" />
               <div className="p-6">
                 <h3 className="font-display text-xl font-semibold group-hover:text-brand transition">{b.brand}</h3>
                 <div className="mt-3 flex items-center justify-between text-sm text-foreground/60">
@@ -293,9 +303,9 @@ function ERideSection({ products }: { products: Product[] }) {
               <Placeholder aspect="aspect-[4/3]" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} imageClassName="object-contain p-4" />
               <div className="p-5 flex flex-col flex-1">
                 <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{p.name}</h3>
-                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm flex-1">
-                  {[["Piekvermogen", p.power], ["Accu", p.battery], ["Gewicht", p.weight], ["Kenteken", fmtStreet(p.street)]].map(([k, v]) => (
-                    <div key={k} className="min-w-0"><dt className="text-xs uppercase tracking-[0.15em] text-foreground/50">{k}</dt><dd className="mt-1 font-medium break-words">{v || "—"}</dd></div>
+                <dl className="mt-4 space-y-2 text-sm flex-1">
+                  {[["Piekvermogen", p.power], ["Accu", p.battery], ["Gewicht", p.weight], ["Kenteken", plateLabel(p)]].map(([k, v]) => (
+                    <div key={k} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-border/60 pb-2 last:border-0"><dt className="text-foreground/55">{k}</dt><dd className="font-medium break-words text-right">{v || "—"}</dd></div>
                   ))}
                 </dl>
                 <div className="mt-5 pt-4 border-t border-border flex items-center justify-between">
@@ -309,6 +319,21 @@ function ERideSection({ products }: { products: Product[] }) {
       </div>
     </section>
   );
+}
+
+/** Peak kW range from the products' power field (e.g. "16.000 W", "15,8 kW piek"); omitted when none parse. */
+function kwRange(list: Product[]) {
+  const kws = list.flatMap((p) => {
+    const m = (p.power ?? "").match(/(\d+(?:[.,]\d+)*)\s*(k?w)/i);
+    if (!m) return [];
+    const unit = m[2].toLowerCase();
+    const n = unit === "kw" ? Number(m[1].replace(",", ".")) : Number(m[1].replace(/[.,]/g, "")) / 1000;
+    return Number.isFinite(n) && n > 0 ? [n] : [];
+  });
+  if (!kws.length) return "";
+  const f = (n: number) => `${Math.round(n * 10) / 10}`.replace(".", ",");
+  const lo = Math.min(...kws), hi = Math.max(...kws);
+  return lo === hi ? `${f(lo)} kW` : `${f(lo)} — ${f(hi)} kW piek`;
 }
 
 function CategoriesSection({ products }: { products: Product[] }) {
@@ -325,7 +350,7 @@ function CategoriesSection({ products }: { products: Product[] }) {
               <Link key={c.id} to="/e-crossers" search={{ cat: c.id }} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition`} aria-label={`Bekijk ${c.label}`}>
                 <Placeholder aspect="aspect-[4/3]" src={[instapImg.url, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} imageClassName="object-contain p-4" />
                 <div className="p-6">
-                  <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{c.power}</div>
+                  {kwRange(inCat) && <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{kwRange(inCat)}</div>}
                   <h3 className="font-display text-xl font-semibold mt-2 group-hover:text-brand transition">{c.label}</h3>
                   <div className="mt-3 flex items-center justify-between text-sm text-foreground/60">
                     <span>{count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}${prices.length ? ` · vanaf ${formatPrice(Math.min(...prices))}` : ""}` : "Op aanvraag"}</span>
@@ -349,9 +374,9 @@ function PopularSection({ products }: { products: Product[] }) {
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-12">
           <div className="max-w-2xl">
             <p className={EYEBROW}>Populair & nieuw binnen</p>
-            <h2 id="popular-heading" className={H2}>Uit onze showroom.</h2>
+            <h2 id="popular-heading" className={`${H2} home-h2`}>Uit onze showroom.</h2>
           </div>
-          <MoreLink href="/e-crossers">Bekijk alle modellen</MoreLink>
+          <MoreLink href="/e-crossers">Alle e-crossers</MoreLink>
         </div>
         <div className="ec-model-grid">
           {products.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
