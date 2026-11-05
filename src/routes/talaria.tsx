@@ -35,6 +35,8 @@ export const Route = createFileRoute("/talaria")({
 });
 
 function TalariaPage() {
+  const { productList } = Route.useLoaderData();
+  const faqs = withModelFaq(FAQS, productList.map((p) => p.name));
   return (
     <BrandHub
       brand="Talaria"

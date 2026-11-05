@@ -60,9 +60,9 @@ export const Route = createFileRoute("/vergelijken/")({
 const COMPARES = [
   { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "De twee grootste namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
   { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria's premium vs 79Bike's prijs/kwaliteit — wie wint per categorie?" },
-  { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Mid-range allrounder tegenover Europees race-DNA." },
+  { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Talaria Sting MX5 en Komodo tegenover E-Ride Pro 3.0 en SR." },
   { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "De gevestigde naam tegen de uitdager. Aftermarket, specs en wederverkoopwaarde." },
-  { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Light Bee en Ultra Bee tegen E-Ride Pro 2.0, 3.0 en SR." },
+  { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Light Bee en Ultra Bee tegen E-Ride Pro 2.0 SE, 3.0, 4.0 en SR." },
   { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee outsiders in een door Sur-Ron gedomineerde markt." },
 ];
 
@@ -70,7 +70,7 @@ const RANKING = [
   { tier: "Beste instap (< €5.500)", winner: "Sur-Ron Light Bee X", reason: "Bewezen techniek, grootste aftermarket, lichtgewicht en speels. 79Bike Falcon is een sterk alternatief voor wie meer specs zoekt." },
   { tier: "Beste prijs/kwaliteit", winner: "79Bike Falcon Pro", reason: "10 kW, 72V/35Ah LG-accu en L1e mogelijk — voor honderden euro's minder dan vergelijkbare merken." },
   { tier: "Beste gevorderden", winner: "Talaria Sting MX5", reason: "Doorontwikkeld platform, 40Ah accu, sterker uit lage snelheden dan Sur-Ron Ultra Bee in dezelfde prijsklasse." },
-  { tier: "Beste high-end offroad", winner: "E-Ride Pro SR", reason: "25 kW piekvermogen op 70 kg. Voelt als een 250cc benzine-crosser. Voor ervaren rijders die maximaal vermogen willen." },
+  { tier: "Beste high-end offroad", winner: "E-Ride Pro SR", reason: "25 kW piekvermogen, 72V 50Ah accu, 83 kg, leverbaar als L1e of L3e. Voor ervaren rijders die maximaal vermogen willen." },
   { tier: "Beste op kenteken (L1e)", winner: "Sur-Ron Light Bee Z / Talaria Sting L1e", reason: "Beide breed leverbaar, beproefde homologatie, gemakkelijk te verzekeren via standaard bromfietsverzekering." },
   { tier: "Beste op kenteken (L3e — openbare weg motor)", winner: "Sur-Ron Ultra Bee HP 2025", reason: "L3e-uitvoering met motorfiets-rijbewijs, snelheden tot 110+ km/u." },
 ];
