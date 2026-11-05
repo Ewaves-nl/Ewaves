@@ -5,9 +5,9 @@ import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/compo
 const FAQS: BrandFaq[] = [
   { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de meest geteste e-crossers ter wereld, met een bewezen track record." },
   { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
-  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel (circa 60 kg, 6 kW). De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
+  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel; de Hyper Bee (50,4V 25Ah, 5 kW, 39 kg, L1e) is nog lichter. De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
   { q: "Mag een Sur-Ron op de openbare weg?", a: "Alleen met geldige typegoedkeuring (L1e of L3e), kenteken en bijpassend rijbewijs. De Ultra Bee HP is in bepaalde uitvoeringen als L3e te leveren. Vraag ons naar de actuele status per model." },
-  { q: "Wat is de actieradius van een Sur-Ron?", a: "De Light Bee X rijdt 40–80 km per lading. De Ultra Bee haalt 80–120 km afhankelijk van rijstijl. Met sport-stand en zwaar offroad-gebruik daalt het bereik aanzienlijk; in eco-stand op vlakke ondergrond haal je het maximum." },
+  { q: "Wat is de actieradius van een Sur-Ron?", a: "Het bereik hangt af van model en rijstijl. De Ultra Bee haalt 80–120 km afhankelijk van rijstijl. Met sport-stand en zwaar offroad-gebruik daalt het bereik aanzienlijk; in eco-stand op vlakke ondergrond haal je het maximum." },
   { q: "Wat kost het onderhoud van een Sur-Ron?", a: "Beduidend lager dan een benzinecrosser. Geen olie, geen versnellingsbak, geen luchtfilter. Standaard service in onze werkplaats kost vanaf circa €99,- voor een check-up; remmen, banden en ketting zijn de grootste slijtdelen." },
   { q: "Krijg ik garantie op een Sur-Ron via EWaves?", a: "Ja. Officiële fabrieksgarantie, afgehandeld door ons — niet door een buitenlandse partij. Daardoor heb je geen verzendgedoe en zijn reparaties snel geregeld." },
   { q: "Kan ik mijn oude motor inruilen voor een Sur-Ron?", a: "Inruil is bespreekbaar. Stuur foto's, kilometerstand en uitvoering via WhatsApp of het contactformulier en wij doen een vrijblijvende taxatie." },
@@ -63,7 +63,7 @@ function SurRonPage() {
       about={
         <>
           <p>
-            <strong>Sur-Ron</strong> is de naam die de elektrische crossmotor op de kaart heeft gezet. Wat begon als een lichtgewicht offroad-bike voor de Aziatische markt, groeide uit tot een wereldwijd fenomeen waar nu vrijwel elke andere fabrikant zich aan probeert te meten. De Sur-Ron <strong>Light Bee X</strong> blijft het meest verkochte model: licht (rond de 60 kg), wendbaar en met genoeg vermogen om serieuze offroad ritten te maken — ideaal voor wie net begint of een speelse trail-bike zoekt.
+            <strong>Sur-Ron</strong> is de naam die de elektrische crossmotor op de kaart heeft gezet. Wat begon als een lichtgewicht offroad-bike voor de Aziatische markt, groeide uit tot een wereldwijd fenomeen waar nu vrijwel elke andere fabrikant zich aan probeert te meten. De Sur-Ron <strong>Light Bee X</strong> blijft het meest verkochte model: licht, wendbaar en met genoeg vermogen om serieuze offroad ritten te maken — ideaal voor wie net begint of een speelse trail-bike zoekt.
           </p>
           <p>
             Voor wie meer wil, zijn er de zwaardere modellen. De <strong>Sur-Ron Storm Bee</strong> en met name de <strong>Ultra Bee</strong> en <strong>Ultra Bee HP 2025</strong> zijn volwaardige offroad-motoren met USD-vering en grote 19/21" wielen. De Ultra Bee HP 2025 levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg en is leverbaar als L3e. Onze werkplaats heeft de Ultra Bee HP uitgebreid getest en concludeert: dit is de meest complete Sur-Ron tot nu toe.
@@ -87,13 +87,13 @@ function SurRonPage() {
           </p>
 
           <h2>Sur-Ron modellen — welke past bij jou?</h2>
-          <h3>Sur-Ron Light Bee X (60V · 6 kW · ~60 kg)</h3>
+          <h3>Sur-Ron Light Bee X &amp; Hyper Bee</h3>
           <p>
-            De <strong>Light Bee X</strong> is het instapmodel en direct het populairste model van EWaves. Met een gewicht van slechts 60 kg voelt hij eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. De <strong>60V/32Ah accu</strong> levert 40–80 km bereik afhankelijk van rijstijl. In eco-stand haal je richting 80 km, in sport-stand met veel volle acceleratie kom je rond de 40 km uit.
+            De <strong>Light Bee X</strong> is het instapmodel en direct het populairste model van EWaves. Hij voelt eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. Voor de actuele specificaties: zie het actuele aanbod hierboven. De <strong>Hyper Bee</strong> heeft een 50,4V 25Ah accu, 5 kW vermogen, weegt 39 kg en is leverbaar met L1e-kenteken.
           </p>
           <h3>Sur-Ron Storm Bee (F / S)</h3>
           <p>
-            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron: 22 pk, 45 Nm koppel op de motoras (~380 Nm op het achterwiel), 105 km/u top. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag.
+            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag.
           </p>
           <h3>Sur-Ron Ultra Bee &amp; Ultra Bee HP 2025</h3>
           <p>

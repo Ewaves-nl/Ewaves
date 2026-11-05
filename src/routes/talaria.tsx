@@ -65,7 +65,7 @@ function TalariaPage() {
             <strong>Talaria</strong> is het Chinese merk dat sinds 2020 razendsnel terrein wint in het Europese e-crosser-segment. Waar Sur-Ron pioneer was, heeft Talaria die formule verder doorontwikkeld: meer koppel, grotere accu en een stuggere geometrie die op losse ondergrond beter grip houdt. Het merk richt zich uitdrukkelijk op offroad-rijders die een serieuze opvolger zoeken van een benzine 125cc.
           </p>
           <p>
-            De populairste modellen in onze showroom zijn de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 40Ah accu en circa 8 kW vermogen), de <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong> — een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers.
+            De populairste modellen in onze showroom zijn de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 72V 40Ah accu), de <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong> — een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers.
           </p>
           <p>
             <strong>Talaria in Nederland</strong> betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede ziet inmiddels honderden Talaria's per jaar — die ervaring vertaalt zich naar betere setup-tips, betrouwbare reparaties en realistisch advies over welk model bij jouw rijstijl past.
@@ -92,7 +92,7 @@ function TalariaPage() {
           </p>
           <h3>Talaria XXX</h3>
           <p>
-            De <strong>XXX</strong> is de sportieve upgrade: 10–11 kW, KKE USD-voorvork, remklauwen met grotere zuigers en een geoptimaliseerde koeling. De XXX is beschikbaar in verschillende homologatie-uitvoeringen — inclusief L1e voor de openbare weg.
+            De <strong>XXX</strong> is de sportieve upgrade met doorgewerkte vering. Voor de actuele specificaties en beschikbaarheid: zie het actuele aanbod hierboven.
           </p>
           <h3>Talaria X3 &amp; Komodo</h3>
           <p>
