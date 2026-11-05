@@ -1,9 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
-import { useLoaderData } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 

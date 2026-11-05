@@ -18,6 +18,11 @@ export const Route = createFileRoute("/tuning")({
     merk: typeof s.merk === "string" ? s.merk : undefined,
     q: typeof s.q === "string" ? s.q : undefined,
   }),
+  loader: async () => {
+    const { data } = await supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "accessoire")
+      .order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
+    return { products: (data ?? []) as any as PartProduct[] };
+  },
   head: () => {
     const url = "https://ewaves.nl/tuning";
     const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
@@ -43,11 +48,14 @@ export const Route = createFileRoute("/tuning")({
     };
   },
   component: Tuning,
+  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
+  notFoundComponent: () => <Layout><div className="py-32 text-center">Niet gevonden</div></Layout>,
 });
 
-function useTuningProducts() {
-  const [items, setItems] = useState<PartProduct[] | null>(null);
+function useTuningProducts(initial?: PartProduct[]) {
+  const [items, setItems] = useState<PartProduct[] | null>(initial ?? null);
   useEffect(() => {
+    if (initial) return;
     let cancelled = false;
     (async () => {
       const { data } = await supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "accessoire")
@@ -55,7 +63,7 @@ function useTuningProducts() {
       if (!cancelled) setItems((data ?? []) as any);
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return items;
 }
 
@@ -65,7 +73,7 @@ function Tuning() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const content = useSiteContent();
-  const all = useTuningProducts();
+  const all = useTuningProducts(Route.useLoaderData()?.products);
   const cats = useMemo(() => Array.from(new Set((all ?? []).map((p) => p.subcategory).filter(Boolean) as string[])).sort(), [all]);
   const makers = useMemo(() => Array.from(new Set((all ?? []).map((p) => p.brand).filter(Boolean))).sort(), [all]);
   const filtered = useMemo(() => (all ?? []).filter((p) =>
