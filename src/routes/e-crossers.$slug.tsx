@@ -1,10 +1,11 @@
-import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
+import { truncateWords } from "@/lib/seo-text";
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
