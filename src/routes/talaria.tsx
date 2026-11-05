@@ -109,7 +109,7 @@ function TalariaPage() {
             Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
           </p>
           <p>
-            <strong>Garantie:</strong> garantie volgens de voorwaarden van de fabrikant. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
+            <strong>Garantie:</strong> volgens de voorwaarden van de fabrikant. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
           </p>
 
           <h2>Voor wie is een Talaria?</h2>
