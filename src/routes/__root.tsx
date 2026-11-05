@@ -10,6 +10,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
+import { businessAddress, parseOpeningHours, socialLinks, telE164 } from "@/lib/business-schema";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -73,7 +75,25 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => {
+  loader: async () => {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { data } = await supabase.rpc("get_public_site_settings");
+      const content = ((Array.isArray(data) ? data[0] : data)?.content ?? {}) as Partial<SiteContent>;
+      return {
+        company: { ...DEFAULT_CONTENT.company, ...(content.company ?? {}) },
+        socials: content.socials ?? DEFAULT_CONTENT.socials,
+      };
+    } catch {
+      return { company: DEFAULT_CONTENT.company, socials: DEFAULT_CONTENT.socials };
+    }
+  },
+  staleTime: Infinity,
+  head: ({ loaderData }) => {
+    const company = loaderData?.company ?? DEFAULT_CONTENT.company;
+    const socials = socialLinks(loaderData?.socials ?? DEFAULT_CONTENT.socials);
+    const hoursSpec = parseOpeningHours(company.hours);
+    const tel = telE164(company.phone);
     const SITE_URL = "https://ewaves.nl";
     const TITLE = "EWaves — Dé #1 e-crosser dealer van Nederland";
     const DESC = "Dé Nederlandse specialist in elektrische crossmotoren: Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
@@ -126,8 +146,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 logo: OG_IMAGE,
                 image: OG_IMAGE,
                 description: DESC,
-                email: "info@ewaves.nl",
-                telephone: "+31613793079",
+                email: company.email,
+                telephone: tel,
                 areaServed: ["NL", "BE", "DE"],
                 slogan: "Dé e-crosser dealer van Nederland",
                 foundingLocation: { "@type": "Place", name: "Heemstede, Nederland" },
@@ -150,16 +170,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   propertyID: "Google Knowledge Graph",
                   value: "kg:/g/11nqxmbjth",
                 },
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "Cruquiusweg",
-                  addressLocality: "Heemstede",
-                  postalCode: "2103 LS",
-                  addressRegion: "Noord-Holland",
-                  addressCountry: "NL",
-                },
+                address: businessAddress(company),
                 sameAs: [
-                  "https://www.instagram.com/ewaves.nl",
+                  ...socials,
                   "https://www.google.com/search?kgmid=/g/11nqxmbjth",
                   "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
                 ],
@@ -173,20 +186,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 url: SITE_URL,
                 image: OG_IMAGE,
                 logo: OG_IMAGE,
-                telephone: "+31613793079",
-                email: "info@ewaves.nl",
+                telephone: tel,
+                email: company.email,
+                sameAs: socials,
                 priceRange: "€2.500 - €12.000",
                 currenciesAccepted: "EUR",
                 paymentAccepted: "iDEAL, Klarna, Creditcard, Overboeking",
                 areaServed: ["NL", "BE", "DE"],
-                address: {
-                  "@type": "PostalAddress",
-                  streetAddress: "Cruquiusweg",
-                  addressLocality: "Heemstede",
-                  postalCode: "2103 LS",
-                  addressRegion: "Noord-Holland",
-                  addressCountry: "NL",
-                },
+                address: businessAddress(company),
                 geo: {
                   "@type": "GeoCoordinates",
                   latitude: 52.3508,
@@ -200,14 +207,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   bestRating: "5",
                   worstRating: "1",
                 },
-                openingHoursSpecification: [
-                  {
-                    "@type": "OpeningHoursSpecification",
-                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                    opens: "09:30",
-                    closes: "17:00",
-                  },
-                ],
+                ...(hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
               },
 
               {
