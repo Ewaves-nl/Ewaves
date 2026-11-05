@@ -3,7 +3,7 @@ import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/compo
 
 const FAQS: BrandFaq[] = [
   { q: "Wat maakt Talaria anders dan Sur-Ron?", a: "Talaria-modellen hebben doorgaans meer koppel, een grotere accu en een agressievere geometrie dan vergelijkbare Sur-Ron-modellen. Sur-Ron is iets lichter en speelser; Talaria voelt steviger en heeft meer trekkracht op losse ondergrond." },
-  { q: "Welke Talaria modellen verkoopt EWaves?", a: "EWaves levert de volledige Talaria line-up zoals de Sting MX4 / MX5, XXX, X3 en het nieuwe high-end model Talaria Komodo. Alle modellen worden vóór levering door onze eigen werkplaats in Heemstede gecontroleerd en afgesteld." },
+  { q: "Welke Talaria modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
   { q: "Is een Talaria geschikt voor de openbare weg?", a: "Bepaalde Talaria-uitvoeringen zijn als L1e (45 km/u) gehomologeerd en mogen met kentekenplaat en bromfietsrijbewijs (AM) op de openbare weg. Vraag voor het bestellen altijd naar de actuele homologatiestatus per model." },
   { q: "Wat is de actieradius van een Talaria?", a: "Afhankelijk van model en rijstijl ligt het bereik tussen 50 en 110 km. De grotere accu's (40Ah+) en zuinige eco-stand verlengen de actieradius merkbaar. Voor lange tochten kun je een reserve-accu meenemen." },
   { q: "Hoeveel onderhoud heeft een Talaria?", a: "Veel minder dan een benzine-crossmotor. Geen olie verversen, geen versnellingsbak, geen luchtfilter. Wel periodiek controleren: ketting, remmen, banden, vering en accu. EWaves voert standaardonderhoud uit in eigen werkplaats." },
@@ -11,6 +11,15 @@ const FAQS: BrandFaq[] = [
   { q: "Kan ik een Talaria proefrijden?", a: "Op afspraak in onze showroom in Heemstede. Bij serieuze interesse kun je verschillende Talaria modellen testen vóór aankoop." },
   { q: "Levert EWaves Talaria ook in België of Duitsland?", a: "Ja, EWaves bezorgt Talaria persoonlijk in heel Nederland, België en Duitsland. Levering wordt in overleg ingepland." },
 ];
+
+
+function withModelFaq(faqs: BrandFaq[], names: string[] | undefined): BrandFaq[] {
+  const list = Array.from(new Set(names ?? []));
+  const a = list.length
+    ? `Actueel in ons aanbod: ${list.join(", ")}. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.`
+    : "Zie het actuele aanbod hierboven. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.";
+  return faqs.map((f) => (f.q === "Welke Talaria modellen verkoopt EWaves?" ? { ...f, a } : f));
+}
 
 export const Route = createFileRoute("/talaria")({
   loader: () => loadBrandHubData("Talaria"),
@@ -20,7 +29,7 @@ export const Route = createFileRoute("/talaria")({
     title: "Talaria kopen Nederland — alle modellen | EWaves",
     desc: "Talaria officiële dealer Nederland. Sting, XXX, X3 en Komodo direct uit voorraad. Eigen werkplaats, garantie en levering in NL, BE en DE.",
     breadcrumbName: "Talaria",
-    faqs: FAQS,
+    faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
   }),
   component: TalariaPage,
 });
@@ -33,9 +42,9 @@ function TalariaPage() {
       title="Talaria — krachtig, lichtgewicht, no-nonsense."
       intro="Talaria is uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
       highlights={[
-        { icon: "battery", label: "Accu", value: "60V — 72V (tot 45Ah)" },
-        { icon: "gauge", label: "Vermogen", value: "8 — 14 kW" },
-        { icon: "shield", label: "Homologatie", value: "L1e beschikbaar" },
+        { icon: "battery", label: "Accu", value: "72V — 97V (tot 45Ah)" },
+        { icon: "gauge", label: "Vermogen", value: "tot 32 kW (Komodo)" },
+        { icon: "shield", label: "Homologatie", value: "L1e / L3e" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
         { icon: "truck", label: "Levering", value: "NL · BE · DE" },
         { icon: "map", label: "Showroom", value: "Heemstede" },
@@ -77,7 +86,7 @@ function TalariaPage() {
           <h2>Talaria modellen — de volledige line-up</h2>
           <h3>Talaria Sting MX4 &amp; MX5</h3>
           <p>
-            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De <strong>MX5</strong> heeft een 60V/45Ah accu, ~8 kW piekvermogen en 90–110 km bereik in eco-stand. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
+            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De <strong>Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
           </p>
           <h3>Talaria XXX</h3>
           <p>
@@ -85,7 +94,7 @@ function TalariaPage() {
           </p>
           <h3>Talaria X3 &amp; Komodo</h3>
           <p>
-            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. Vermogen tot 14 kW, 72V-architectuur, geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
+            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. De Komodo: 32 kW, 97V 45Ah accu (ca. 4.374 Wh), 98 kg, L3e. Verder geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
           </p>
 
           <h2>Talaria met kenteken — L1e uitvoeringen</h2>
@@ -107,7 +116,7 @@ function TalariaPage() {
           </p>
         </>
       }
-      faqs={FAQS}
+      faqs={faqs}
 
       relatedLinks={[
         { label: "Talaria vs Sur-Ron — welke kies je?", to: "/vergelijken/talaria-vs-sur-ron" },

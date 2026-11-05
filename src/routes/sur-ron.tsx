@@ -4,14 +4,23 @@ import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/compo
 
 const FAQS: BrandFaq[] = [
   { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de meest geteste e-crossers ter wereld, met een bewezen track record." },
-  { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "EWaves levert de Sur-Ron Light Bee X, Storm Bee, Ultra Bee en Ultra Bee HP 2025. Alle modellen worden vóór levering volledig gecontroleerd in onze eigen werkplaats in Heemstede." },
-  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel (circa 60 kg, 6 kW). De Ultra Bee is fors zwaarder (~95 kg), heeft 12-13 kW vermogen, een grotere 74V/55Ah accu en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
+  { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
+  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel (circa 60 kg, 6 kW). De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
   { q: "Mag een Sur-Ron op de openbare weg?", a: "Alleen met geldige typegoedkeuring (L1e of L3e), kenteken en bijpassend rijbewijs. De Ultra Bee HP is in bepaalde uitvoeringen als L3e te leveren. Vraag ons naar de actuele status per model." },
   { q: "Wat is de actieradius van een Sur-Ron?", a: "De Light Bee X rijdt 40–80 km per lading. De Ultra Bee haalt 80–120 km afhankelijk van rijstijl. Met sport-stand en zwaar offroad-gebruik daalt het bereik aanzienlijk; in eco-stand op vlakke ondergrond haal je het maximum." },
   { q: "Wat kost het onderhoud van een Sur-Ron?", a: "Beduidend lager dan een benzinecrosser. Geen olie, geen versnellingsbak, geen luchtfilter. Standaard service in onze werkplaats kost vanaf circa €99,- voor een check-up; remmen, banden en ketting zijn de grootste slijtdelen." },
   { q: "Krijg ik garantie op een Sur-Ron via EWaves?", a: "Ja. Officiële fabrieksgarantie, afgehandeld door ons — niet door een buitenlandse partij. Daardoor heb je geen verzendgedoe en zijn reparaties snel geregeld." },
   { q: "Kan ik mijn oude motor inruilen voor een Sur-Ron?", a: "Inruil is bespreekbaar. Stuur foto's, kilometerstand en uitvoering via WhatsApp of het contactformulier en wij doen een vrijblijvende taxatie." },
 ];
+
+
+function withModelFaq(faqs: BrandFaq[], names: string[] | undefined): BrandFaq[] {
+  const list = Array.from(new Set(names ?? []));
+  const a = list.length
+    ? `Actueel in ons aanbod: ${list.join(", ")}. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.`
+    : "Zie het actuele aanbod hierboven. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.";
+  return faqs.map((f) => (f.q === "Welke Sur-Ron modellen verkoopt EWaves?" ? { ...f, a } : f));
+}
 
 export const Route = createFileRoute("/sur-ron")({
   loader: () => loadBrandHubData("Sur-Ron"),
@@ -21,12 +30,14 @@ export const Route = createFileRoute("/sur-ron")({
     title: "Sur-Ron kopen Nederland — Light Bee, Ultra Bee | EWaves",
     desc: "Sur-Ron dealer Nederland. Light Bee X, Storm Bee, Ultra Bee en Ultra Bee HP 2025 direct uit voorraad. Eigen werkplaats, garantie, levering NL/BE/DE.",
     breadcrumbName: "Sur-Ron",
-    faqs: FAQS,
+    faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
   }),
   component: SurRonPage,
 });
 
 function SurRonPage() {
+  const { productList } = Route.useLoaderData();
+  const faqs = withModelFaq(FAQS, productList.map((p) => p.name));
   return (
     <BrandHub
       brand="Sur-Ron"
@@ -34,8 +45,8 @@ function SurRonPage() {
       title="Sur-Ron — de pionier van de elektrische crosser."
       intro="Sur-Ron is sinds 2018 dé naam binnen de e-crosser scene. Bewezen techniek, breed onderdelennetwerk en een aftermarket waar je vrijwel alles voor kunt vinden. Van compacte Light Bee tot zware Ultra Bee."
       highlights={[
-        { icon: "battery", label: "Accu", value: "60V — 74V (tot 55Ah)" },
-        { icon: "gauge", label: "Vermogen", value: "6 — 13 kW" },
+        { icon: "battery", label: "Accu", value: "50V — 74V (tot 60Ah)" },
+        { icon: "gauge", label: "Vermogen", value: "5 — 18 kW (21 kW turbo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e (per model)" },
         { icon: "wrench", label: "Onderdelen", value: "Ruim op voorraad" },
         { icon: "truck", label: "Levering", value: "NL · BE · DE" },
@@ -55,7 +66,7 @@ function SurRonPage() {
             <strong>Sur-Ron</strong> is de naam die de elektrische crossmotor op de kaart heeft gezet. Wat begon als een lichtgewicht offroad-bike voor de Aziatische markt, groeide uit tot een wereldwijd fenomeen waar nu vrijwel elke andere fabrikant zich aan probeert te meten. De Sur-Ron <strong>Light Bee X</strong> blijft het meest verkochte model: licht (rond de 60 kg), wendbaar en met genoeg vermogen om serieuze offroad ritten te maken — ideaal voor wie net begint of een speelse trail-bike zoekt.
           </p>
           <p>
-            Voor wie meer wil, zijn er de zwaardere modellen. De <strong>Sur-Ron Storm Bee</strong> en met name de <strong>Ultra Bee</strong> en <strong>Ultra Bee HP 2025</strong> zijn volwaardige offroad-motoren met 12–13 kW vermogen, USD-vering, grote 19/21" wielen en accu's tot 55Ah bij 74V. Onze werkplaats heeft de Ultra Bee HP uitgebreid getest en concludeert: dit is de meest complete Sur-Ron tot nu toe.
+            Voor wie meer wil, zijn er de zwaardere modellen. De <strong>Sur-Ron Storm Bee</strong> en met name de <strong>Ultra Bee</strong> en <strong>Ultra Bee HP 2025</strong> zijn volwaardige offroad-motoren met USD-vering en grote 19/21" wielen. De Ultra Bee HP 2025 levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg en is leverbaar als L3e. Onze werkplaats heeft de Ultra Bee HP uitgebreid getest en concludeert: dit is de meest complete Sur-Ron tot nu toe.
           </p>
           <p>
             <strong>Sur-Ron in Nederland</strong> wordt vaak gekocht door rijders die zekerheid willen. Het merk bestaat lang, parts zijn overal te krijgen, en de community deelt actief kennis. Bij EWaves regelen we kenteken, garantie, ombouw en service onder één dak. Of je nu een Light Bee als trail-speeltje wilt of een Ultra Bee HP met L3e-kenteken — we leveren rijklaar.
@@ -86,7 +97,7 @@ function SurRonPage() {
           </p>
           <h3>Sur-Ron Ultra Bee &amp; Ultra Bee HP 2025</h3>
           <p>
-            De <strong>Ultra Bee</strong> is Sur-Ron's antwoord op de Talaria XXX en E-Ride Pro SR. 12,5 kW piekvermogen, 74V/55Ah accu, 90–120 km bereik en een volwaardig crossmotor-frame met 19"/21" wielen en KKE USD-voorvork. De nieuwe <strong>Ultra Bee HP 2025</strong> voegt een sterkere controller, verbeterde koeling en een herzien remsysteem toe — voor onze werkplaats de meest complete Sur-Ron ooit.
+            De <strong>Ultra Bee</strong> is Sur-Ron's antwoord op de Talaria XXX en E-Ride Pro SR. Een volwaardig crossmotor-frame met 19"/21" wielen en KKE USD-voorvork. De nieuwe <strong>Ultra Bee HP 2025</strong> levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg, is leverbaar als L3e en voegt een sterkere controller, verbeterde koeling en een herzien remsysteem toe — voor onze werkplaats de meest complete Sur-Ron ooit.
           </p>
 
           <h2>Sur-Ron met kenteken in Nederland</h2>
@@ -115,7 +126,7 @@ function SurRonPage() {
           </p>
         </>
       }
-      faqs={FAQS}
+      faqs={faqs}
 
       relatedLinks={[
         { label: "Sur-Ron vs Talaria — vergelijking", to: "/vergelijken/talaria-vs-sur-ron" },
