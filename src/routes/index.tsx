@@ -213,23 +213,25 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
   const avg = reviews.length ? Math.round((reviews.reduce((a, r) => a + (r.rating || 0), 0) / reviews.length) * 10) / 10 : 0;
   const trust = ["Eigen werkplaats Heemstede", "Bezorging NL/BE/DE", "Fabrieksgarantie", "14 dagen bedenktijd"];
   return (
-    <section className="relative overflow-hidden bg-background border-b border-border">
+    <section className="relative overflow-hidden bg-background border-b border-border flex flex-col-reverse lg:block">
+      <div className="relative lg:static">
       <img
-        src={storageImg(heroBgBike.url, 1024)}
-        srcSet={storageSrcSet(heroBgBike.url)}
-        sizes="100vw"
-        width={1080}
-        height={1080}
-        alt=""
-        aria-hidden="true"
-        loading="eager"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 size-full object-cover object-center opacity-50"
-      />
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background/30" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-      <div className={`relative ${WRAP} py-20 lg:py-32`}>
+          src={storageImg(heroBgBike.url, 1024)}
+          srcSet={storageSrcSet(heroBgBike.url)}
+          sizes="100vw"
+          width={1080}
+          height={1080}
+          alt="Elektrische crossmotor in de EWaves showroom"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="block w-full aspect-[4/3] object-cover object-center lg:absolute lg:inset-0 lg:size-full lg:aspect-auto lg:opacity-50"
+        />
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background/30" />
+        <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent lg:hidden" />
+      </div>
+      <div className={`relative ${WRAP} pt-14 pb-8 lg:py-32`}>
         <p className={EYEBROW}>E-crosser dealer in Heemstede</p>
         <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-balance max-w-4xl">
           Elektrische crossmotor kopen — <span className="text-brand">met kenteken</span>
