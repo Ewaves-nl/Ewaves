@@ -65,10 +65,19 @@ export function mapDbProduct(row: any): Product {
   };
 }
 
-export function useDbProducts(productType: string | string[] = "e-crosser") {
-  const [items, setItems] = useState<Product[] | null>(null);
+/** Server-safe loader for visible products of the given type(s). */
+export async function fetchDbProducts(productType: string | string[] = "e-crosser"): Promise<Product[]> {
+  const types = Array.isArray(productType) ? productType : [productType];
+  const { data } = await supabase.from("products").select("*").eq("is_visible", true).in("product_type", types).order("sort_order");
+  return (data ?? []).map(mapDbProduct);
+}
+
+export function useDbProducts(productType: string | string[] = "e-crosser", initial?: Product[] | null) {
+  const [items, setItems] = useState<Product[] | null>(initial ?? null);
   const key = Array.isArray(productType) ? productType.join(",") : productType;
+  const [skip] = useState(() => !!initial);
   useEffect(() => {
+    if (skip) return;
     const types = Array.isArray(productType) ? productType : [productType];
     supabase
       .from("products")
