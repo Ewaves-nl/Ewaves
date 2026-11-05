@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Star, Quote } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-type Testimonial = {
+export type Testimonial = {
   id: string;
   name: string;
   location: string | null;
@@ -13,10 +13,11 @@ type Testimonial = {
 
 const GOOGLE_URL = "https://www.google.com/search?q=ewaves+heemstede";
 
-export function ReviewsSection() {
-  const [items, setItems] = useState<Testimonial[] | null>(null);
+export function ReviewsSection({ initial }: { initial?: Testimonial[] | null } = {}) {
+  const [items, setItems] = useState<Testimonial[] | null>(initial ?? null);
 
   useEffect(() => {
+    if (initial) return;
     supabase
       .from("testimonials")
       .select("id,name,location,rating,quote,product_ref")
@@ -24,7 +25,7 @@ export function ReviewsSection() {
       .order("sort_order")
       .limit(6)
       .then(({ data }) => setItems((data as Testimonial[]) ?? []));
-  }, []);
+  }, [initial]);
 
   // Only real, imported Google reviews are shown — never placeholders.
   if (!items || items.length === 0) return null;
@@ -33,12 +34,12 @@ export function ReviewsSection() {
     Math.round((items.reduce((a, r) => a + (r.rating || 0), 0) / items.length) * 10) / 10;
 
   return (
-    <section className="py-24 lg:py-32 bg-background border-y border-border" aria-labelledby="reviews-heading">
+    <section className="py-16 lg:py-20 bg-background border-b border-border" aria-labelledby="reviews-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
           <div className="max-w-2xl">
             <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">Wat klanten zeggen</p>
-            <h2 id="reviews-heading" className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
+            <h2 id="reviews-heading" className="font-display text-3xl lg:text-5xl font-semibold leading-tight text-balance">
               Echte reviews van klanten op Google.
             </h2>
           </div>
