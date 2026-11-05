@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
-  { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is 79Bike Falcon Pro een serieuze optie. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor honderden euro's minder." },
+  { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is 79Bike Falcon Pro een serieuze optie. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor minder geld." },
   { q: "Welke heeft betere aftermarket?", a: "Talaria heeft een grotere aftermarket, vooral voor vering en accu-upgrades. 79Bike groeit, maar voor specifieke tuning-onderdelen is Talaria nog leverbaarder." },
   { q: "Welke is sneller?", a: "Talaria Sting trekt in de praktijk iets sterker uit lage snelheden. Topsnelheid is vergelijkbaar (~85–95 km/u). Op rechte stukken voelen ze gelijkwaardig." },
   { q: "Welke krijgt makkelijker een kenteken?", a: "Beide leverbaar in L1e uitvoering. EWaves regelt registratie voor zowel Talaria Sting L1e als 79Bike Falcon Pro L1e." },

@@ -125,7 +125,7 @@ export const products: Product[] = [
     weight: "59 kg",
     battery: "72V 35Ah (LG)",
     shortDescription:
-      "Krachtige elektrische crosser met perfecte balans tussen performance en controle. Beste prijs-kwaliteit keuze in onze line-up.",
+      "Krachtige elektrische crosser met perfecte balans tussen performance en controle.",
   },
   {
     slug: "79bike-gt",
@@ -190,7 +190,7 @@ export const products: Product[] = [
     category: "high-end",
     street: "L3e",
     shortDescription:
-      "Nieuwste Ultra Bee HP met motor­kenteken. Door ons uitgebreid getest.",
+      "Nieuwste Ultra Bee HP met motor­kenteken.",
   },
   {
     slug: "e-ride-pro-2-0",

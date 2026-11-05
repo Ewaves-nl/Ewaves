@@ -103,7 +103,7 @@ function Blog() {
       <PageHeader
         eyebrow="Blog & nieuws"
         title="Tests, reviews en updates."
-        description="Wij rijden elk model dat wij verkopen. Hier delen wij onze eerlijke ervaringen en de laatste updates uit onze werkplaats."
+        description="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
       />
       <section className="py-16 bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">

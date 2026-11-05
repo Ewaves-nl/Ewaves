@@ -96,7 +96,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const ogImage = p.imageUrl ? storageImg(p.imageUrl, 1200) : "";
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
-    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van dé #1 e-crosser dealer van Nederland.`, 158);
+    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van EWaves in Heemstede.`, 158);
     const faqs = buildProductFaqs(p);
     const reviews = loaderData.reviews ?? [];
     const ratings = reviews.map((r) => r.rating as number);
@@ -544,7 +544,6 @@ function ProductDetail() {
               <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-4 text-xs text-foreground/70 space-y-1.5">
                 <div className="font-semibold text-foreground/90 text-sm mb-1">Geen risico bij EWaves</div>
                 <div>✓ 14 dagen bedenktijd — niet goed, geld terug</div>
-                <div>✓ 4.8/5 klantenoordeel · 100+ tevreden riders</div>
                 <div>✓ Vragen? Bel of WhatsApp direct met een monteur</div>
               </div>
             </div>

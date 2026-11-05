@@ -137,7 +137,7 @@ function FalconProSpotlight() {
               79Bike Falcon Pro — <span className="text-brand text-glow-brand">de e-crosser die alles wint op prijs/kwaliteit.</span>
             </h2>
             <p className="mt-6 text-lg text-foreground/75 leading-relaxed max-w-xl">
-              10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e uitvoering met kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in onze showroom.
+              10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e uitvoering met kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor minder geld. Direct uit voorraad in onze showroom.
             </p>
             <div className="mt-8 grid sm:grid-cols-2 gap-3 max-w-lg">
               {[
@@ -204,7 +204,7 @@ function IntroSection() {
         </h2>
         <div className="space-y-4 text-foreground/70 leading-relaxed">
           <p>
-            EWaves is dé E-Crosser dealer van Nederland, gespecialiseerd in Sur-Ron, Talaria,
+            EWaves is een E-Crosser dealer in Heemstede, gespecialiseerd in Sur-Ron, Talaria,
             E-Ride Pro en 79Bike. Bij ons draait alles om elektrisch crossen op het hoogste niveau,
             mét kenteken voor gebruik op de openbare weg. Een moderne e-crosser levert direct
             koppel, vrijwel geen onderhoud en stille kracht — en is met L1e- of L3e-typegoedkeuring
@@ -213,9 +213,8 @@ function IntroSection() {
             dealer leveren wij elke serieuze elektrische crossmotor uit voorraad.
           </p>
           <p>
-            Als gespecialiseerde Sur-Ron en Talaria dealer in Nederland kennen wij elk model van
-            binnen en buiten. Elke e-crosser wordt door onze eigen monteurs in Heemstede
-            gecontroleerd, voorzien van Europese garantie en waar gewenst voorzien van L1e- of
+            Als gespecialiseerde Sur-Ron en Talaria dealer in Nederland Elke e-crosser wordt door onze eigen monteurs in Heemstede
+            gecontroleerd, voorzien van garantie volgens de voorwaarden van de fabrikant en waar gewenst voorzien van L1e- of
             L3e-kenteken voor gebruik op de openbare weg. Onze werkplaats regelt onderhoud,
             reparatie en tuning voor Sur-Ron, Talaria, E-Ride Pro en 79Bike — zodat jij zonder
             zorgen kan blijven rijden, of je nu woont in Amsterdam, Rotterdam, Utrecht of elders
@@ -330,7 +329,7 @@ function BrandsSection() {
               De merken die wij verkopen.
             </h2>
             <p className="mt-3 text-sm text-foreground/60 max-w-md">
-              Allemaal zelf gereden en gecontroleerd. Geleverd met garantie en
+              Gecontroleerd vóór levering. Geleverd met garantie en
               service uit onze eigen werkplaats.
             </p>
           </div>

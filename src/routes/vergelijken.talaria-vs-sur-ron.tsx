@@ -3,11 +3,11 @@ import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/C
 
 const FAQS: CompareFaq[] = [
   { q: "Wat is sneller: Talaria of Sur-Ron?", a: "In het instapsegment is Talaria Sting MX5 iets sterker uit lage snelheden dan Sur-Ron Light Bee. In het high-end segment trekken Sur-Ron Ultra Bee HP en Talaria XXX vrijwel gelijk op. Topsnelheid is grotendeels gelijk (95–110 km/u afhankelijk van afstelling)." },
-  { q: "Welke is betrouwbaarder: Talaria of Sur-Ron?", a: "Sur-Ron heeft langere staat van dienst (vanaf 2018) en de grootste aftermarket. Talaria is sinds 2020 in Europa actief en de bouwkwaliteit is hoog. Beide krijgen bij EWaves fabrieksgarantie." },
-  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, ruimschoots. Voor Sur-Ron Light Bee vind je honderden upgrades; voor Talaria groeit de aftermarket, maar is kleiner." },
+  { q: "Welke is betrouwbaarder: Talaria of Sur-Ron?", a: "Sur-Ron heeft langere staat van dienst (vanaf 2018) en een grote aftermarket. Talaria is sinds 2020 in Europa actief en de bouwkwaliteit is hoog. Beide krijgen bij EWaves fabrieksgarantie." },
+  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, ruimschoots. Voor Sur-Ron Light Bee vind je veel upgrades; voor Talaria groeit de aftermarket, maar is kleiner." },
   { q: "Welke is goedkoper?", a: "Per prijsklasse zijn ze vergelijkbaar. Talaria Sting is iets goedkoper dan Sur-Ron Ultra Bee bij vergelijkbare accu. Light Bee X blijft de goedkoopste serieuze e-crosser." },
   { q: "Welke kan op kenteken?", a: "Beide. Talaria Sting L1e en Sur-Ron Light Bee Z zijn allebei L1e-gehomologeerd (45 km/u). Sur-Ron Ultra Bee HP is in bepaalde uitvoeringen L3e leverbaar." },
-  { q: "Welke kies ik als beginner?", a: "Sur-Ron Light Bee X — voorspelbaarder, lichter (~60 kg) en met de grootste community om mee te sparren. Talaria Sting is een prima alternatief voor wie meer koppel wil." },
+  { q: "Welke kies ik als beginner?", a: "Sur-Ron Light Bee X — voorspelbaarder, lichter (~60 kg) en met de grote community om mee te sparren. Talaria Sting is een prima alternatief voor wie meer koppel wil." },
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-sur-ron")({
@@ -27,7 +27,7 @@ function Page() {
     <CompareHub
       eyebrow="Vergelijking"
       title="Talaria vs Sur-Ron — eerlijke vergelijking."
-      intro="De twee meest verkochte e-crosser merken in Nederland. Beide goed, beide anders. Wij verkopen ze allebei en kennen de verschillen uit dagelijkse praktijk."
+      intro="Twee van de bekendste e-crosser merken. Beide goed, beide anders. Wij verkopen ze allebei en kennen de verschillen uit dagelijkse praktijk."
       leftBrand="Talaria Sting MX5"
       rightBrand="Sur-Ron Light Bee X"
       rows={[
@@ -61,7 +61,7 @@ function Page() {
       whoRight={[
         "Je bent beginner — voorspelbaar gedrag",
         "Je wilt het lichtste model voor single-track",
-        "Je wilt de grootste keuze in upgrades en parts",
+        "Je wilt veel keuze in upgrades en parts",
         "Je gaat op termijn tunen — community-support",
       ]}
       verdict={

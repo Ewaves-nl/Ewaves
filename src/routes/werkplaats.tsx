@@ -71,7 +71,7 @@ export const Route = createFileRoute("/werkplaats")({
               "@type": "FAQPage",
               "@id": `${url}#faq`,
               mainEntity: [
-                { "@type": "Question", name: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", acceptedAnswer: { "@type": "Answer", text: "Een standaard onderhoudsbeurt kost vanaf €99. Hierin zit een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." } },
+                { "@type": "Question", name: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", acceptedAnswer: { "@type": "Answer", text: "Een standaard onderhoudsbeurt omvat een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." } },
                 { "@type": "Question", name: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", acceptedAnswer: { "@type": "Answer", text: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer) — ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." } },
                 { "@type": "Question", name: "Hoe lang duurt een reparatie gemiddeld?", acceptedAnswer: { "@type": "Answer", text: "Kleine reparaties zijn vaak dezelfde dag klaar. Complexe diagnose of onderdelen op bestelling kan 3-10 werkdagen duren; we koppelen altijd een verwachte einddatum terug." } },
                 { "@type": "Question", name: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", acceptedAnswer: { "@type": "Answer", text: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit — inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." } },

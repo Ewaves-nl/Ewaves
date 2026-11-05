@@ -7,7 +7,7 @@ const FAQS: BrandFaq[] = [
   { q: "Is 79Bike net zo betrouwbaar als Sur-Ron?", a: "Op specs is 79Bike opvallend concurrerend en de bouwkwaliteit van de Falcon-serie is hoog. Het merk is jonger dan Sur-Ron en de aftermarket is kleiner, maar onderdelen zijn via ons gewoon leverbaar." },
   { q: "Wat is de actieradius van een 79Bike Falcon?", a: "Met de 72V/35Ah LG-accu haalt de Falcon Pro circa 70–120 km, afhankelijk van rijmodus en terrein. In eco-stand op vlakke ondergrond zit je richting het maximum; offroad in sport-stand zakt het bereik richting 50–60 km." },
   { q: "Heeft 79Bike Falcon een kenteken?", a: "De Falcon Pro is leverbaar in een L1e uitvoering (45 km/u) die met kenteken en AM-rijbewijs de openbare weg op mag. EWaves regelt de kentekenregistratie indien gewenst." },
-  { q: "Wat is de prijs van een 79Bike?", a: "De Falcon-serie zit afhankelijk van uitvoering tussen circa €4.500 en €6.000. Daarmee is 79Bike vaak honderden tot duizenden euro's voordeliger dan een vergelijkbaar uitgeruste Talaria of Sur-Ron Ultra Bee." },
+  { q: "Wat is de prijs van een 79Bike?", a: "De Falcon-serie zit afhankelijk van uitvoering tussen circa €4.500 en €6.000. Daarmee is 79Bike vaak voordeliger dan een vergelijkbaar uitgeruste Talaria of Sur-Ron Ultra Bee." },
   { q: "Krijg ik garantie op een 79Bike?", a: "Ja. EWaves levert fabrieksgarantie en verzorgt service en reparatie volledig in eigen huis." },
   { q: "Voor wie is 79Bike geschikt?", a: "Voor wie maximale specs voor zijn geld zoekt en geen merkfetisj heeft. Beginners en gevorderden die graag een complete machine willen zonder de premie van het Sur-Ron of Talaria label." },
 ];
@@ -31,7 +31,7 @@ function BikePage79() {
       brand="79Bike"
       eyebrow="Merk"
       title="79Bike — meeste specs voor je geld."
-      intro="79Bike is de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs die honderden tot duizenden euro's onder vergelijkbare Sur-Ron en Talaria modellen ligt."
+      intro="79Bike is de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V 35Ah (LG)" },
         { icon: "gauge", label: "Vermogen", value: "tot 10 kW" },
@@ -57,7 +57,7 @@ function BikePage79() {
             De nieuwste <strong>79Bike Falcon GT</strong> is sportiever afgesteld, met een agressievere geometrie en upgrade-bare vering. Voor wie minder budget heeft is er de standaard <strong>79Bike Falcon</strong> als instap. Alle Falcon-modellen delen dezelfde basis en zijn dus eenvoudig door te ontwikkelen met aftermarket-onderdelen.
           </p>
           <p>
-            <strong>79Bike in Nederland</strong> is nog een nichemerk, maar groeit hard. Onze ervaring na honderden ritten met diverse Falcon-uitvoeringen: deze bikes verdienen meer aandacht dan ze nu krijgen. Vooral kopers die geen badge-snobisme hebben en gewoon de meeste e-crosser voor hun geld willen, komen na een testrit met een glimlach naar buiten.
+            <strong>79Bike in Nederland</strong> is nog een nichemerk, maar groeit hard. Deze bikes verdienen meer aandacht dan ze nu krijgen. Vooral kopers die geen badge-snobisme hebben en gewoon de meeste e-crosser voor hun geld willen, komen na een testrit met een glimlach naar buiten.
           </p>
           <p>
             <strong>Kenteken?</strong> Ja — de Falcon Pro is leverbaar in L1e uitvoering, met geldige typegoedkeuring voor de openbare weg. Wij regelen de kentekenregistratie en leveren rijklaar inclusief verzekeringsadvies.
@@ -81,7 +81,7 @@ function BikePage79() {
           </p>
           <h3>79Bike Falcon Pro</h3>
           <p>
-            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, Fast ACE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting — maar voor honderden euro's minder.
+            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, Fast ACE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting — maar voor minder geld.
           </p>
           <h3>79Bike Falcon GT (nieuw)</h3>
           <p>
@@ -95,7 +95,7 @@ function BikePage79() {
 
           <h2>Onderhoud, service en garantie</h2>
           <p>
-            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria — jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica. Directe afhandeling zonder buitenlandse RMA.
+            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria — jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> garantie volgens de voorwaarden van de fabrikant. Directe afhandeling zonder buitenlandse RMA.
           </p>
 
           <h2>Voor wie is een 79Bike?</h2>
@@ -109,7 +109,7 @@ function BikePage79() {
       spotlight={{
         eyebrow: "Onze topper 2026",
         title: "79Bike Falcon Pro — de e-crosser die alles wint op prijs/kwaliteit.",
-        subtitle: "10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor honderden euro's minder. Direct uit voorraad in Heemstede.",
+        subtitle: "10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting — voor minder geld. Direct uit voorraad in Heemstede.",
         bullets: [
           "72V · 35Ah LG-accu — 70 tot 120 km bereik",
           "10 kW piek — 0-50 km/u in ~3 sec",

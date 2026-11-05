@@ -89,7 +89,7 @@ function Service() {
       <PageHeader
         eyebrow="Service & garantie"
         title="Service staat bij ons voorop."
-        description="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning. Wij hebben elk model uitgebreid getest."
+        description="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
       />
       <section className="py-20 bg-background">
         <div className="mx-auto max-w-5xl px-6 lg:px-10 space-y-12">

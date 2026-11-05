@@ -44,7 +44,7 @@ function Page() {
         "Je wilt openbare weg gebruik (L3e)",
         "Allround karakter — recreatief én sportief",
         "Aftermarket en community zwaarwegend",
-        "Grootste accu (74V 60Ah)",
+        "Accu 74V 60Ah",
       ]}
       whoRight={[
         "Maximaal piekvermogen (25 kW)",
@@ -54,7 +54,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Voor <strong>community, aftermarket en de grootste accu</strong>: Sur-Ron Ultra Bee HP 2025. Voor <strong>het hoogste piekvermogen</strong>: E-Ride Pro SR. Beide zijn leverbaar met kenteken. Twijfel? Vraag advies bij EWaves.
+          Voor <strong>community, aftermarket en een 74V 60Ah accu</strong>: Sur-Ron Ultra Bee HP 2025. Voor <strong>het hoogste piekvermogen</strong>: E-Ride Pro SR. Beide zijn leverbaar met kenteken. Twijfel? Vraag advies bij EWaves.
         </p>
       }
       faqs={FAQS}

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contact")({
   head: () => {
     const url = "https://ewaves.nl/contact";
     const TITLE = "Contact EWaves — bel, app of plan een proefrit";
-    const DESC = "Direct contact met dé #1 e-crosser dealer van Nederland. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede.";
+    const DESC = "Direct contact met EWaves in Heemstede. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede.";
     return {
       meta: [
         { title: TITLE },
@@ -152,7 +152,7 @@ function Contact() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
           <TrustItem icon={Zap} text="Specialist in elektrische crossmotoren" />
           <TrustItem icon={Wrench} text="Eigen werkplaats & service" />
-          <TrustItem icon={ShieldCheck} text="Garantie op elk model" />
+          <TrustItem icon={ShieldCheck} text="Garantie volgens fabrikant" />
           <TrustItem icon={Clock} text="Reactie binnen 1 werkdag" />
         </div>
       </section>
