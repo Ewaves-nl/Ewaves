@@ -211,7 +211,7 @@ function Home() {
 
 function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] }) {
   const avg = reviews.length ? Math.round((reviews.reduce((a, r) => a + (r.rating || 0), 0) / reviews.length) * 10) / 10 : 0;
-  const trust = ["Eigen werkplaats Heemstede", "Bezorging NL/BE/DE", "Fabrieksgarantie", "14 dagen bedenktijd"];
+  const trust = ["Eigen werkplaats Heemstede", "Bezorging NL/BE/DE", "Fabrieksgarantie"];
   return (
     <section className="relative overflow-hidden bg-background border-b border-border flex flex-col-reverse lg:block">
       <div className="relative lg:static">
@@ -253,7 +253,7 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
           ))}
           {avg > 0 && (
             <li className="flex items-center gap-2">
-              <Star className="size-4 fill-brand text-brand" aria-hidden="true" />Google {avg.toFixed(1).replace(".", ",")}/5 ({reviews.length} reviews)
+              <Star className="size-4 fill-brand text-brand" aria-hidden="true" />Google {avg.toFixed(1).replace(".", ",")}/5
             </li>
           )}
         </ul>
