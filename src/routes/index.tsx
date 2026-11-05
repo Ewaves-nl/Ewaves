@@ -213,7 +213,7 @@ function IntroSection() {
             dealer leveren wij elke serieuze elektrische crossmotor uit voorraad.
           </p>
           <p>
-            Als gespecialiseerde Sur-Ron en Talaria dealer zorgen wij dat elke e-crosser wordt door onze eigen monteurs in Heemstede
+            Als gespecialiseerde Sur-Ron en Talaria dealer zorgen wij dat elke e-crosser door onze eigen monteurs in Heemstede wordt
             gecontroleerd, voorzien van garantie volgens de voorwaarden van de fabrikant en waar gewenst voorzien van L1e- of
             L3e-kenteken voor gebruik op de openbare weg. Onze werkplaats regelt onderhoud,
             reparatie en tuning voor Sur-Ron, Talaria, E-Ride Pro en 79Bike — zodat jij zonder
