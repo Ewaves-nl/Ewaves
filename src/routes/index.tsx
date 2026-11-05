@@ -44,7 +44,7 @@ const HOME_FAQS = [
 export const Route = createFileRoute("/")({
   loader: async () => ({ products: await fetchDbProducts(["e-crosser", "occasion"]) }),
   head: () => {
-    const TITLE = "Elektrische crossmotor kopen — Sur-Ron, Talaria, 79Bike | EWaves";
+    const TITLE = "E-crosser kopen: Sur-Ron, Talaria, E-Ride Pro | EWaves";
     const DESC = "Elektrische crossmotor kopen bij EWaves — Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Ventus. Met kenteken (L1e/L3e), eigen werkplaats in Heemstede, garantie en snelle bezorging in NL, BE en DE.";
     return {
       meta: [
