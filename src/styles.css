@@ -355,3 +355,4 @@
 .home-popular .ec-model-card { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; }
 @media (max-width: 1023px) { .home-popular .ec-model-card { flex-basis: calc((100% - 20px) / 2); } }
 @media (max-width: 639px) { .home-popular .ec-model-grid { margin-inline: -24px; padding: 0 24px 8px; } .home-popular .ec-model-card { flex-basis: 82%; } }
+.ec-overview .home-eyebrow { letter-spacing: 0.3em; font-size: 12px; }

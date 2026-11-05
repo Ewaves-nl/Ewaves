@@ -375,7 +375,7 @@ function PopularSection({ products }: { products: Product[] }) {
       <div className={WRAP}>
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-12">
           <div className="max-w-2xl">
-            <p className={EYEBROW}>Populair & nieuw binnen</p>
+            <p className={`${EYEBROW} home-eyebrow`}>Populair & nieuw binnen</p>
             <h2 id="popular-heading" className={`${H2} home-h2`}>Uit onze showroom.</h2>
           </div>
           <MoreLink href="/e-crossers">Alle e-crossers</MoreLink>
