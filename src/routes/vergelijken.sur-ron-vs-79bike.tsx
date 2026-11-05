@@ -6,7 +6,7 @@ const FAQS: CompareFaq[] = [
   { q: "Welke is sneller?", a: "Op papier 79Bike Falcon Pro (10 kW, 72V, 95 km/u) tegen Sur-Ron Light Bee X (6 kW, 60V, 75 km/u). 79Bike trekt sneller weg en haalt hogere topsnelheid. Sur-Ron Ultra Bee zit dichter bij 79Bike Falcon Pro qua prestaties." },
   { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, met grote afstand. Voor 79Bike vind je standaard onderdelen via EWaves, maar tuning-aftermarket is beperkt." },
   { q: "Wat is de wederverkoopwaarde?", a: "Sur-Ron Light Bee X houdt waarde uitstekend. 79Bike is jonger op de markt; de wederverkoopwaarde is redelijk maar lager dan Sur-Ron." },
-  { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X — voorspelbaarder gedrag, lichter (~60 kg) en grootste community om mee te leren." },
+  { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X — voorspelbaarder gedrag, lichter (~60 kg) en grote community om mee te leren." },
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-79bike")({

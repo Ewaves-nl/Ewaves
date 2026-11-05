@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const hoursSpec = parseOpeningHours(company.hours);
     const tel = telE164(company.phone);
     const SITE_URL = "https://ewaves.nl";
-    const TITLE = "EWaves — Dé #1 e-crosser dealer van Nederland";
+    const TITLE = "EWaves — E-crosser dealer in Heemstede";
     const DESC = "Dé Nederlandse specialist in elektrische crossmotoren: Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
     const OG_IMAGE = `${SITE_URL}/og-default.jpg`;
     return {
@@ -149,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 email: company.email,
                 telephone: tel,
                 areaServed: ["NL", "BE", "DE"],
-                slogan: "Dé e-crosser dealer van Nederland",
+                slogan: "E-crosser dealer in Heemstede",
                 foundingLocation: { "@type": "Place", name: "Heemstede, Nederland" },
                 knowsAbout: [
                   "Elektrische crossmotor",

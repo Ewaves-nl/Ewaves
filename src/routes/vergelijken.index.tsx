@@ -8,7 +8,7 @@ const DESC = "Welke e-crosser past bij jou? Vergelijking van Sur-Ron, Talaria, 7
 
 const FAQS = [
   { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste' — de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },
-  { q: "Wat is het verschil tussen Sur-Ron en Talaria?", a: "Sur-Ron is voorspelbaarder en heeft de grootste aftermarket. Talaria heeft meer koppel en grotere accu's. In het instapsegment voelt Sur-Ron speelser; in het mid-segment trekt Talaria sterker uit lage snelheden." },
+  { q: "Wat is het verschil tussen Sur-Ron en Talaria?", a: "Sur-Ron is voorspelbaarder en heeft een grote aftermarket. Talaria heeft meer koppel en grotere accu's. In het instapsegment voelt Sur-Ron speelser; in het mid-segment trekt Talaria sterker uit lage snelheden." },
   { q: "Is 79Bike net zo goed als Sur-Ron of Talaria?", a: "Op specs concurrerend en bouwkwaliteit hoog. Aftermarket is kleiner, maar onderdelen leverbaar via EWaves. Vooral interessant als prijs/kwaliteit voor jou zwaarder weegt dan badge-prestige." },
   { q: "Welke e-crosser kan op kenteken?", a: "L1e-uitvoeringen (45 km/u): Sur-Ron Light Bee Z, Talaria Sting/XXX L1e, 79Bike Falcon Pro L1e. L3e (motor): bepaalde Sur-Ron Ultra Bee HP uitvoeringen. EWaves regelt registratie." },
   { q: "Wat is de gemiddelde levensduur van een e-crosser accu?", a: "Bij normaal gebruik tussen 500 en 1.000 volledige laadcycli — vergelijkbaar met 30.000–60.000 km. Vermijd langdurig op 100% laten staan en lage temperaturen om de levensduur te verlengen." },
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/vergelijken/")({
 });
 
 const COMPARES = [
-  { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "De twee grootste namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
+  { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "Twee bekende namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
   { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria's premium vs 79Bike's prijs/kwaliteit — wie wint per categorie?" },
   { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Talaria Sting MX5 en Komodo tegenover E-Ride Pro 3.0 en SR." },
   { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "De gevestigde naam tegen de uitdager. Aftermarket, specs en wederverkoopwaarde." },
@@ -68,7 +68,7 @@ const COMPARES = [
 
 const RANKING = [
   { tier: "Beste instap (< €5.500)", winner: "Sur-Ron Light Bee X", reason: "Bewezen techniek, grootste aftermarket, lichtgewicht en speels. 79Bike Falcon is een sterk alternatief voor wie meer specs zoekt." },
-  { tier: "Beste prijs/kwaliteit", winner: "79Bike Falcon Pro", reason: "10 kW, 72V/35Ah LG-accu en L1e mogelijk — voor honderden euro's minder dan vergelijkbare merken." },
+  { tier: "Beste prijs/kwaliteit", winner: "79Bike Falcon Pro", reason: "10 kW, 72V/35Ah LG-accu en L1e mogelijk — voordeliger dan vergelijkbare merken." },
   { tier: "Beste gevorderden", winner: "Talaria Sting MX5", reason: "Doorontwikkeld platform, 40Ah accu, sterker uit lage snelheden dan Sur-Ron Ultra Bee in dezelfde prijsklasse." },
   { tier: "Beste high-end offroad", winner: "E-Ride Pro SR", reason: "25 kW piekvermogen, 72V 50Ah accu, 83 kg, leverbaar als L1e of L3e. Voor ervaren rijders die maximaal vermogen willen." },
   { tier: "Beste op kenteken (L1e)", winner: "Sur-Ron Light Bee Z / Talaria Sting L1e", reason: "Beide breed leverbaar, beproefde homologatie, gemakkelijk te verzekeren via standaard bromfietsverzekering." },
@@ -90,7 +90,7 @@ function Page() {
             De Nederlandse e-crosser markt is in 2026 volwassen geworden. Waar je vijf jaar geleden vrijwel alleen Sur-Ron Light Bee zag, kun je nu kiezen uit tientallen modellen verdeeld over Sur-Ron, Talaria, 79Bike, E-Ride Pro en kleinere merken. Tegelijk is de keuze daardoor moeilijker geworden: de specs lijken op papier sterk op elkaar, de prijsverschillen zijn klein, en marketingclaims geven geen eerlijk beeld van het daadwerkelijke rijgedrag.
           </p>
           <p>
-            Onderstaande ranglijst is gebaseerd op wat we in onze showroom in Heemstede dagelijks zien. We hebben elke bike zelf gereden, weten waar de zwakke punten zitten en kennen de retourcijfers per model. Dit is geen affiliate-content — het is ons advies aan iemand die binnen wil lopen en vraagt: <em>"welke moet ik kopen?"</em>
+            Onderstaande ranglijst is gebaseerd op wat we in onze showroom in Heemstede dagelijks zien. Dit is geen affiliate-content — het is ons advies aan iemand die binnen wil lopen en vraagt: <em>"welke moet ik kopen?"</em>
           </p>
         </div>
       </section>

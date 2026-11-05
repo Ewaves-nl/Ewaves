@@ -68,7 +68,7 @@ function TalariaPage() {
             De populairste modellen in onze showroom zijn de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 72V 40Ah accu), de <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong> — een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers.
           </p>
           <p>
-            <strong>Talaria in Nederland</strong> betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede ziet inmiddels honderden Talaria's per jaar — die ervaring vertaalt zich naar betere setup-tips, betrouwbare reparaties en realistisch advies over welk model bij jouw rijstijl past.
+            <strong>Talaria in Nederland</strong> betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede helpt met setup-tips, reparaties en advies over welk model bij jouw rijstijl past.
           </p>
           <p>
             <strong>Geschikt voor de openbare weg?</strong> Bepaalde Talaria-uitvoeringen zijn als L1e (45 km/u) gehomologeerd en mogen met kenteken en AM-rijbewijs op de weg. Niet-gehomologeerde modellen rijd je op privéterrein of een crosscircuit. Wij adviseren je per model wat in jouw situatie kan.
@@ -106,10 +106,10 @@ function TalariaPage() {
 
           <h2>Onderhoud, tuning en garantie</h2>
           <p>
-            Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up (vanaf €99)</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
+            Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
           </p>
           <p>
-            <strong>Garantie:</strong> 12 maanden fabrieksgarantie op frame, accu en elektronica. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
+            <strong>Garantie:</strong> volgens de voorwaarden van de fabrikant. Alle garantieclaims lopen rechtstreeks via EWaves — geen buitenlandse RMA-procedures.
           </p>
 
           <h2>Voor wie is een Talaria?</h2>

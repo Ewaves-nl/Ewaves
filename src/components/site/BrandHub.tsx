@@ -154,7 +154,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
                   Zoek je vergelijkbare specs voor minder geld?
                 </h3>
                 <p className="mt-2 text-foreground/70 max-w-2xl">
-                  De <strong>79Bike Falcon Pro</strong> levert 10 kW, 72V/35Ah LG-accu en L1e-kenteken — vaak honderden euro's voordeliger dan een vergelijkbare {brand}. Onze bestseller van 2026.
+                  De <strong>79Bike Falcon Pro</strong> levert 10 kW, 72V/35Ah LG-accu en L1e-kenteken — vaak voordeliger dan een vergelijkbare {brand}. Onze bestseller van 2026.
                 </p>
               </div>
               <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="shrink-0 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
