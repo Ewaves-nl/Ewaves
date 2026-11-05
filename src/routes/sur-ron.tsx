@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BrandHub, brandHubHead, loadBrandProducts, type BrandFaq } from "@/components/site/BrandHub";
+import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
 
 const FAQS: BrandFaq[] = [
@@ -14,7 +14,7 @@ const FAQS: BrandFaq[] = [
 ];
 
 export const Route = createFileRoute("/sur-ron")({
-  loader: () => loadBrandProducts("Sur-Ron").then((productList) => ({ productList })),
+  loader: () => loadBrandHubData("Sur-Ron"),
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "sur-ron",
