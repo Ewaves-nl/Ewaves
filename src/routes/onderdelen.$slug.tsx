@@ -6,7 +6,6 @@ import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRA
 import { SignedImg } from "@/components/SignedImg";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
   validateSearch: (search: Record<string, unknown>): { merk?: string } =>

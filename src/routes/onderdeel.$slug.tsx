@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { SignedImg } from "@/components/SignedImg";
@@ -13,82 +13,147 @@ import { ArrowLeft, Phone, ShoppingCart, Check } from "lucide-react";
 
 const PHONE_TEL = "+31613793079";
 
+function truncateWords(text: string, max: number) {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > max * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,.;:—–-]+$/, "") + "…";
+}
+
+const AVAILABILITY: Record<string, string> = {
+  in_stock: "https://schema.org/InStock",
+  out_of_stock: "https://schema.org/OutOfStock",
+  backorder: "https://schema.org/BackOrder",
+  preorder: "https://schema.org/PreOrder",
+  on_request: "https://schema.org/PreOrder",
+};
+
 export const Route = createFileRoute("/onderdeel/$slug")({
   loader: async ({ params }) => {
     const { data } = await supabase
       .from("products")
-      .select("name,short_description,meta_description,seo_title,image_url,part_category_id")
+      .select("*")
       .eq("slug", params.slug)
       .eq("is_visible", true)
       .maybeSingle();
-    return { p: data };
+    if (!data) throw notFound();
+    let category: { slug: string; title: string } | null = null;
+    if (data.part_category_id) {
+      const { data: cat } = await supabase
+        .from("part_categories")
+        .select("slug,title")
+        .eq("id", data.part_category_id)
+        .maybeSingle();
+      category = cat ?? null;
+    }
+    return { product: data as any as PartProduct & { colors?: unknown }, category };
   },
   head: ({ params, loaderData }) => {
-    const p = loaderData?.p;
+    const p = loaderData?.product;
+    const cat = loaderData?.category;
     const url = `https://ewaves.nl/onderdeel/${params.slug}`;
-    const TITLE = p?.seo_title || (p?.name ? `${p.name} kopen | EWaves onderdelen` : "Onderdeel | EWaves");
-    const DESC =
+    const TITLE = truncateWords(p?.seo_title || (p?.name ? `${p.name} kopen | EWaves onderdelen` : "Onderdeel | EWaves"), 60);
+    const DESC = truncateWords(
       p?.meta_description ||
-      p?.short_description ||
-      "Onderdelen en upgrades voor Sur-Ron, Talaria, 79Bike en E-Ride Pro. Snelle levering vanuit Heemstede.";
+        p?.short_description ||
+        "Onderdelen en upgrades voor Sur-Ron, Talaria, 79Bike en E-Ride Pro. Snelle levering vanuit Heemstede.",
+      158,
+    );
+    const imgs = p
+      ? Array.from(new Set([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u): u is string => !!u && u.startsWith("https://"))))
+      : [];
+    const ogImage = imgs[0] ? storageImg(imgs[0], 1200) : null;
+    const schema = p
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Product",
+              name: p.name,
+              description: p.long_description || p.short_description || DESC,
+              image: imgs.slice(0, 10).map((u) => storageImg(u, 1200)),
+              ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+              sku: p.sku || p.article_number || p.slug,
+              ...(cat?.title ? { category: cat.title } : {}),
+              url,
+              ...(Number(p.price) > 0
+                ? {
+                    offers: {
+                      "@type": "Offer",
+                      price: Number(p.price).toFixed(2),
+                      priceCurrency: "EUR",
+                      availability: AVAILABILITY[p.stock_status] ?? "https://schema.org/PreOrder",
+                      url,
+                      seller: { "@type": "Organization", name: "EWaves" },
+                    },
+                  }
+                : {}),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+                { "@type": "ListItem", position: 2, name: "Onderdelen", item: "https://ewaves.nl/onderdelen" },
+                ...(cat
+                  ? [{ "@type": "ListItem", position: 3, name: cat.title, item: `https://ewaves.nl/onderdelen/${cat.slug}` }]
+                  : []),
+                { "@type": "ListItem", position: cat ? 4 : 3, name: p.name, item: url },
+              ],
+            },
+          ],
+        }
+      : null;
     return {
       meta: [
-        { title: TITLE.slice(0, 60) },
-        { name: "description", content: DESC.slice(0, 158) },
-        { property: "og:title", content: TITLE.slice(0, 60) },
-        { property: "og:description", content: DESC.slice(0, 158) },
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
         { property: "og:type", content: "product" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(p?.image_url?.startsWith("https://")
+        ...(ogImage
           ? [
-              { property: "og:image", content: p.image_url },
-              { name: "twitter:image", content: p.image_url },
+              { property: "og:image", content: ogImage },
+              { name: "twitter:image", content: ogImage },
             ]
           : []),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: schema ? [{ type: "application/ld+json", children: JSON.stringify(schema) }] : [],
     };
   },
   component: PartDetailPage,
+  errorComponent: ({ error }) => (
+    <Layout>
+      <div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div>
+    </Layout>
+  ),
+  notFoundComponent: () => (
+    <Layout>
+      <div className="py-32 text-center">
+        <h1 className="font-display text-3xl font-semibold mb-3">Product niet gevonden</h1>
+        <Link to="/onderdelen" search={{}} className="text-brand">
+          ← Terug naar onderdelen
+        </Link>
+      </div>
+    </Layout>
+  ),
 });
 
 function PartDetailPage() {
-  const { slug } = Route.useParams();
+  const { product, category } = Route.useLoaderData();
   const navigate = useNavigate();
   const cart = useCart();
-  const [product, setProduct] = useState<PartProduct | null | undefined>(undefined);
-  const [category, setCategory] = useState<{ slug: string; title: string } | null>(null);
   const [colorId, setColorId] = useState<string | undefined>();
   const [qty, setQty] = useState(1);
-  const [activeImg, setActiveImg] = useState<string | null>(null);
-
+  const [activeImg, setActiveImg] = useState<string | null>(product.image_url ?? null);
   useEffect(() => {
-    let alive = true;
-    (async () => {
-      const { data } = await supabase
-        .from("products")
-        .select("*")
-        .eq("slug", slug)
-        .eq("is_visible", true)
-        .maybeSingle();
-      if (!alive) return;
-      const p = (data ?? null) as any as PartProduct | null;
-      setProduct(p);
-      setActiveImg(p?.image_url ?? null);
-      if (p?.part_category_id) {
-        const { data: cat } = await supabase
-          .from("part_categories")
-          .select("slug,title")
-          .eq("id", p.part_category_id)
-          .maybeSingle();
-        if (alive) setCategory((cat as any) ?? null);
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [slug]);
+    setActiveImg(product.image_url ?? null);
+    setColorId(undefined);
+    setQty(1);
+  }, [product.slug, product.image_url]);
 
   const colors = useMemo(() => {
     const raw = (product as any)?.colors;
@@ -108,26 +173,6 @@ function PartDetailPage() {
     const all = [product?.image_url, ...g, ...colors.map((c) => c.image)].filter(Boolean) as string[];
     return Array.from(new Set(all));
   }, [product, colors]);
-
-  if (product === undefined) {
-    return (
-      <Layout>
-        <div className="py-32 text-center text-foreground/60">Laden…</div>
-      </Layout>
-    );
-  }
-  if (!product) {
-    return (
-      <Layout>
-        <div className="py-32 text-center">
-          <h1 className="font-display text-3xl font-semibold mb-3">Product niet gevonden</h1>
-          <Link to="/onderdelen" search={{}} className="text-brand">
-            ← Terug naar onderdelen
-          </Link>
-        </div>
-      </Layout>
-    );
-  }
 
   const inStock = product.stock_status === "in_stock";
   const selectedColor = colors.find((c) => c.id === colorId);
