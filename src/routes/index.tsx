@@ -549,7 +549,7 @@ function VisitCTA() {
   const wa = (company.whatsapp || "31613793079").replace(/\D/g, "");
   return (
     <div className="ec-container">
-      <section className="ec-help ec-detail-help" aria-labelledby="visit-heading">
+      <section className="ec-help ec-detail-help home-visit" aria-labelledby="visit-heading">
         <div>
           <p className="ec-eyebrow">Bezoek op afspraak</p>
           <h2 id="visit-heading" className="mt-3"><AccentTitle text="Eerst zelf zien? Kom langs." accent="Kom langs" /></h2>
