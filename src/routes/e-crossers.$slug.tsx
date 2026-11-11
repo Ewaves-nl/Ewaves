@@ -455,7 +455,7 @@ function ProductDetail() {
               </DetailSection>
             ) : null}
             <DetailSection title="Specificaties" sub={product.name} className={product.longDescription ? "" : "lg:col-span-2"}>
-              <DetailSpecTable rows={specs} />
+              <DetailSpecTable rows={specs} wide={!product.longDescription} />
             </DetailSection>
           </div>
 

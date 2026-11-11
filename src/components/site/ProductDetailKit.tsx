@@ -177,9 +177,9 @@ export function DetailSection({ title, sub, aside, children, className = "" }: {
   );
 }
 
-export function DetailSpecTable({ rows }: { rows: [string, string][] }) {
+export function DetailSpecTable({ rows, wide = false }: { rows: [string, string][]; wide?: boolean }) {
   return (
-    <dl className="ec-detail-specs">
+    <dl className={`ec-detail-specs${wide ? " is-wide" : ""}`}>
       {rows.map(([k, v], i) => (
         <div key={`${k}-${i}`}><dt>{k}</dt><dd>{v}</dd></div>
       ))}

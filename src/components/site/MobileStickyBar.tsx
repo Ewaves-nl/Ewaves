@@ -29,7 +29,9 @@ export function MobileStickyBar() {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/auth") ||
     pathname.startsWith("/checkout") ||
-    pathname.startsWith("/reset-password");
+    pathname.startsWith("/reset-password") ||
+    // Product detail pages show their own price + buy bar instead.
+    /^\/(e-crossers|onderdeel)\/[^/]+\/?$/.test(pathname);
 
   if (hide) return null;
 
