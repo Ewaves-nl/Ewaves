@@ -292,14 +292,14 @@ function QuickCard({
       rel={external ? "noreferrer" : undefined}
       className={`ec-link-tile${primary ? " is-primary" : ""}`}
     >
-      <span className="ec-tile-head">
+      <div className="ec-tile-head">
         <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
-        <span className="min-w-0">
-          <span className="ec-eyebrow block">{label}</span>
+        <div className="min-w-0">
+          <p className="ec-eyebrow">{label}</p>
           <h3>{value}</h3>
           <p>{sub}</p>
-        </span>
-      </span>
+        </div>
+      </div>
     </a>
   );
 }
