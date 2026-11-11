@@ -36,7 +36,7 @@ export function CompareHub({
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]}
           eyebrow={eyebrow}
           title={title}
-          accent={title.includes(" vs ") ? title.slice(title.indexOf(" vs ") + 1, title.indexOf(" vs ") + 3) : undefined}
+          accent={title.includes(" vs ") ? "vs" : undefined}
           intro={intro}
         />
 

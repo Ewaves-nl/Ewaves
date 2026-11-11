@@ -1,10 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 
 const SITE = "https://ewaves.nl";
 const TITLE = "Beste elektrische crosser 2026 — vergelijking & koopadvies | EWaves";
