@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
+import { EcVideo } from "@/components/site/EcMedia";
+import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
 import {
   Mail,
@@ -125,7 +127,8 @@ function Contact() {
 
         {/* QUICK CONTACT CARDS */}
         <section className="pt-10">
-          <div className="ec-container ec-card-grid cols-3">
+          <div className="ec-container ec-contact-top">
+            <div className="ec-card-grid is-single">
             <QuickCard icon={Phone} label="Bel direct" value={PHONE_DISPLAY} sub="Ma–za bereikbaar" href={`tel:${PHONE_TEL}`} primary />
             <QuickCard
               icon={MessageCircle}
@@ -135,6 +138,11 @@ function Contact() {
               href={`whatsapp://send?phone=${WHATSAPP}&text=${encodeURIComponent("Hi EWaves, ik heb een vraag over")}`}
             />
             <QuickCard icon={Calendar} label="Plan een proefrit" value="Boek een tijdslot" sub="Gratis & vrijblijvend" href="#contactform" />
+            </div>
+            <div className="ec-contact-media">
+              <EcVideo src={showroomVideo.url} label="Video uit de EWaves showroom in Heemstede" />
+              <span className="ec-contact-media-tag"><MapPin aria-hidden="true" />Showroom &amp; werkplaats · Heemstede</span>
+            </div>
           </div>
           <div className="ec-container mt-4">
             <div className="ec-trust-row">

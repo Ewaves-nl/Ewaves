@@ -95,6 +95,8 @@ function Service() {
           title="Service staat bij ons voorop."
           accent="voorop"
           intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
+          media={<EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />}
+          mediaMode="background"
         />
         <section className="ec-section">
           <div className="ec-container ec-narrow">
