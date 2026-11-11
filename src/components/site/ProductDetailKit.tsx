@@ -102,7 +102,7 @@ export function DetailGallery({
               <button type="button" className="ec-detail-lb-btn is-next" onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) + 1) % images.length); }} aria-label="Volgende"><ChevronRight /></button>
             </>
           )}
-          <SignedImg src={images[lightbox]} alt={alt} onClick={(e) => e.stopPropagation()} />
+          <SignedImg src={storageImg(images[lightbox], 1600)} srcSet={storageSrcSet(images[lightbox])} sizes="100vw" alt={alt} onClick={(e) => e.stopPropagation()} />
           {images.length > 1 && <div className="ec-detail-lb-count">{lightbox + 1} / {images.length}</div>}
         </div>
       )}
