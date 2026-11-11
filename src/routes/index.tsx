@@ -6,6 +6,7 @@ import { Placeholder } from "@/components/site/Placeholder";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { AccentTitle } from "@/components/site/EcPageHero";
+import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { categories, fetchDbProducts, formatPrice, useDbProducts, type Product } from "@/lib/products";
 import { storageImg, storageSrcSet, getProductImage } from "@/lib/images";
 import { useSiteContent } from "@/lib/site-content";
@@ -162,27 +163,6 @@ export const Route = createFileRoute("/")({
 
 const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:gap-6 sm:overflow-visible";
 const SNAP_ITEM = "snap-start shrink-0 w-[82%] sm:w-auto";
-
-function SectionHead({ eyebrow, title, accent, intro, action, id }: { eyebrow: string; title: string; accent?: string; intro?: string; action?: React.ReactNode; id?: string }) {
-  return (
-    <div className="ec-section-head">
-      <div>
-        <p className="ec-eyebrow">{eyebrow}</p>
-        <h2 id={id}><AccentTitle text={title} accent={accent} /></h2>
-        {intro && <p>{intro}</p>}
-      </div>
-      {action && <div className="ec-section-links">{action}</div>}
-    </div>
-  );
-}
-
-function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} className="ec-more">
-      {children} <ArrowRight aria-hidden="true" />
-    </a>
-  );
-}
 
 function CardCta({ children = "Bekijk" }: { children?: React.ReactNode }) {
   return <span className="ec-card-cta">{children} <ArrowUpRight aria-hidden="true" /></span>;

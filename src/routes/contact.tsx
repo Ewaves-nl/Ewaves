@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { SectionHead } from "@/components/site/EcSection";
 import { submitContactMessage } from "@/lib/contact.functions";
 import {
   Mail,
@@ -13,6 +15,9 @@ import {
   Wrench,
   ShieldCheck,
   Zap,
+  Navigation,
+  Send,
+  type LucideIcon,
 } from "lucide-react";
 
 
@@ -20,6 +25,8 @@ const PHONE_DISPLAY = "+31 6 13793079";
 const PHONE_TEL = "+31613793079";
 const WHATSAPP = "31613793079";
 const EMAIL = "info@ewaves.nl";
+const ADDRESS = "Cruquiusweg 114A-04, 2103 LT Heemstede";
+const ROUTE_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
 export const Route = createFileRoute("/contact")({
   head: () => {
@@ -107,208 +114,156 @@ function Contact() {
 
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
-        eyebrow="Contact"
-        title="Even contact opnemen?"
-        description="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
-      />
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
+          eyebrow="Contact"
+          title="Even contact opnemen?"
+          accent="contact"
+          intro="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
+        />
 
-      {/* QUICK CONTACT CARDS — direct trust + actie */}
-      <section className="py-14 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid md:grid-cols-3 gap-4">
-          <QuickCard
-            icon={Phone}
-            label="Bel direct"
-            value={PHONE_DISPLAY}
-            sub="Ma–za bereikbaar"
-            href={`tel:${PHONE_TEL}`}
-            primary
-          />
-          <QuickCard
-            icon={MessageCircle}
-            label="WhatsApp"
-            value="Stuur een appje"
-            sub="Antwoord binnen 30 min"
-            href={`whatsapp://send?phone=${WHATSAPP}&text=${encodeURIComponent(
-              "Hi EWaves, ik heb een vraag over"
-            )}`}
-          />
-          <QuickCard
-            icon={Calendar}
-            label="Plan een proefrit"
-            value="Boek een tijdslot"
-            sub="Gratis & vrijblijvend"
-            href="#contactform"
-          />
-        </div>
-      </section>
-
-      {/* TRUST STRIP */}
-      <section className="py-6 border-y border-border bg-surface/50">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
-          <TrustItem icon={Zap} text="Specialist in elektrische crossmotoren" />
-          <TrustItem icon={Wrench} text="Eigen werkplaats & service" />
-          <TrustItem icon={ShieldCheck} text="Garantie volgens fabrikant" />
-          <TrustItem icon={Clock} text="Reactie binnen 1 werkdag" />
-        </div>
-      </section>
-
-      {/* MAIN — info + form */}
-      <section className="py-20 bg-background" id="contactform">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12">
-          {/* LEFT: details */}
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
-              Showroom & werkplaats
-            </p>
-            <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-8 leading-tight">
-              Kom langs in Heemstede.
-            </h2>
-
-            <ul className="space-y-5 text-foreground/80">
-              <Info icon={MapPin} title="Adres">
-                Cruquiusweg 114A-04<br />2103 LT Heemstede
-                <div className="text-sm text-foreground/50 mt-1">Bezoek uitsluitend op afspraak</div>
-              </Info>
-              <Info icon={Phone} title="Telefoon">
-                <a href={`tel:${PHONE_TEL}`} className="hover:text-brand font-semibold text-foreground">
-                  {PHONE_DISPLAY}
-                </a>
-              </Info>
-              <Info icon={MessageCircle} title="WhatsApp">
-                <a
-                  href={`whatsapp://send?phone=${WHATSAPP}`}
-                  className="hover:text-brand font-semibold text-foreground"
-                >
-                  Chat met een specialist
-                </a>
-              </Info>
-              <Info icon={Mail} title="E-mail">
-                <a href={`mailto:${EMAIL}`} className="hover:text-brand font-semibold text-foreground">
-                  {EMAIL}
-                </a>
-              </Info>
-              <Info icon={Clock} title="Openingstijden (op afspraak)">
-                Maandag t/m vrijdag — 09:00 – 18:00<br />
-                Zaterdag — 10:00 – 17:00<br />
-                Zondag — gesloten
-              </Info>
-            </ul>
-
-            <div className="mt-10 pt-8 border-t border-border">
-              <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-4">
-                Volg EWaves
-              </div>
-              <div className="flex gap-3">
-                <Social href="https://instagram.com/ewaves.nl" label="Instagram" icon={Instagram} />
-                <Social href="https://tiktok.com/@ewaves.nl" label="TikTok" />
-                <Social href="https://youtube.com/@ewaves" label="YouTube" />
-              </div>
+        {/* QUICK CONTACT CARDS */}
+        <section className="pt-10">
+          <div className="ec-container ec-card-grid cols-3">
+            <QuickCard icon={Phone} label="Bel direct" value={PHONE_DISPLAY} sub="Ma–za bereikbaar" href={`tel:${PHONE_TEL}`} primary />
+            <QuickCard
+              icon={MessageCircle}
+              label="WhatsApp"
+              value="Stuur een appje"
+              sub="Antwoord binnen 30 min"
+              href={`whatsapp://send?phone=${WHATSAPP}&text=${encodeURIComponent("Hi EWaves, ik heb een vraag over")}`}
+            />
+            <QuickCard icon={Calendar} label="Plan een proefrit" value="Boek een tijdslot" sub="Gratis & vrijblijvend" href="#contactform" />
+          </div>
+          <div className="ec-container mt-4">
+            <div className="ec-trust-row">
+              <TrustItem icon={Zap} text="Specialist in elektrische crossmotoren" />
+              <TrustItem icon={Wrench} text="Eigen werkplaats & service" />
+              <TrustItem icon={ShieldCheck} text="Garantie volgens fabrikant" />
+              <TrustItem icon={Clock} text="Reactie binnen 1 werkdag" />
             </div>
           </div>
+        </section>
 
-          {/* RIGHT: form */}
-          <form
-            onSubmit={handleSubmit}
-            className="rounded-3xl border border-border bg-surface p-8 lg:p-10 space-y-5 h-fit"
-          >
+        {/* MAIN — info + form */}
+        <section className="ec-section mt-16 scroll-mt-28" id="contactform">
+          <div className="ec-container ec-split is-top">
+            {/* LEFT: details */}
             <div>
-              <h2 className="font-display text-2xl font-semibold">Stuur ons een bericht</h2>
-              <p className="text-sm text-foreground/60 mt-2">
-                Laat hieronder een bericht achter — we komen er snel op terug.
-              </p>
+              <SectionHead eyebrow="Showroom & werkplaats" title="Kom langs in Heemstede." accent="Heemstede" />
+              <ul className="ec-contact-list">
+                <Info icon={MapPin} title="Adres">
+                  Cruquiusweg 114A-04<br />2103 LT Heemstede
+                  <span className="ec-contact-note">Bezoek uitsluitend op afspraak</span>
+                </Info>
+                <Info icon={Phone} title="Telefoon">
+                  <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
+                </Info>
+                <Info icon={MessageCircle} title="WhatsApp">
+                  <a href={`whatsapp://send?phone=${WHATSAPP}`}>Chat met een specialist</a>
+                </Info>
+                <Info icon={Mail} title="E-mail">
+                  <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                </Info>
+                <Info icon={Clock} title="Openingstijden (op afspraak)">
+                  Maandag t/m vrijdag — 09:00 – 18:00<br />
+                  Zaterdag — 10:00 – 17:00<br />
+                  Zondag — gesloten
+                </Info>
+              </ul>
+
+              <div className="ec-panel is-accent mt-6">
+                <p className="ec-eyebrow">Route</p>
+                <h3 className="mt-2.5">{ADDRESS}</h3>
+                <p>Bezoek uitsluitend op afspraak. Open de route in Google Maps.</p>
+                <div className="ec-panel-actions !mt-5">
+                  <a href={ROUTE_URL} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline">
+                    <span><Navigation aria-hidden="true" />Plan je route</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-8 pt-8 border-t border-[var(--header-border)]">
+                <p className="ec-eyebrow !text-[var(--header-muted)] mb-4">Volg EWaves</p>
+                <div className="ec-chip-wrap">
+                  <Social href="https://instagram.com/ewaves.nl" label="Instagram" icon={Instagram} />
+                  <Social href="https://tiktok.com/@ewaves.nl" label="TikTok" />
+                  <Social href="https://youtube.com/@ewaves" label="YouTube" />
+                </div>
+              </div>
             </div>
 
-            <div>
-              <span className="block text-xs uppercase tracking-wider text-foreground/60 mb-2">
-                Onderwerp
-              </span>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {(["Proefrit", "Modeladvies", "Service & reparatie", "Onderdelen", "Anders"] as Topic[]).map(
-                  (t) => (
+            {/* RIGHT: form */}
+            <form onSubmit={handleSubmit} className="ec-panel is-outline ec-form-grid h-fit" data-testid="contact-form">
+              <div>
+                <h2 className="ec-bar-heading text-[24px]">Stuur ons een bericht</h2>
+                <p className="mt-2 text-sm text-[var(--header-muted)]">
+                  Laat hieronder een bericht achter — we komen er snel op terug.
+                </p>
+              </div>
+
+              <div>
+                <span className="ec-label">Onderwerp</span>
+                <div className="ec-chip-wrap" role="group" aria-label="Onderwerp">
+                  {(["Proefrit", "Modeladvies", "Service & reparatie", "Onderdelen", "Anders"] as Topic[]).map((t) => (
                     <button
                       key={t}
                       type="button"
                       onClick={() => setTopic(t)}
-                      className={`h-10 px-3 rounded-full text-xs font-medium border transition ${
-                        topic === t
-                          ? "bg-brand text-brand-foreground border-brand"
-                          : "border-border text-foreground/70 hover:border-brand/60 hover:text-foreground"
-                      }`}
+                      aria-pressed={topic === t}
+                      className={`ec-chip${topic === t ? " is-active" : ""}`}
                     >
-                      {t}
+                      <span>{t}</span>
                     </button>
-                  )
-                )}
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              <Field label="Naam" required>
-                <input
+              <div className="ec-form-grid cols-2">
+                <Field label="Naam" required>
+                  <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={100} autoComplete="name" className="ec-field" />
+                </Field>
+                <Field label="Telefoon" required>
+                  <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} autoComplete="tel" className="ec-field" />
+                </Field>
+              </div>
+
+              <Field label="E-mailadres" required>
+                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={255} autoComplete="email" className="ec-field" />
+              </Field>
+
+              <Field label={`Bericht — ${topic.toLowerCase()}`} required>
+                <textarea
                   required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  maxLength={100}
-                  className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
+                  rows={5}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  maxLength={1000}
+                  placeholder={
+                    topic === "Proefrit"
+                      ? "Welk model wil je proefrijden en wanneer komt het je uit?"
+                      : "Vertel waar we je mee kunnen helpen."
+                  }
+                  className="ec-field"
                 />
               </Field>
-              <Field label="Telefoon" required>
-                <input
-                  required
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  maxLength={20}
-                  className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
-                />
-              </Field>
-            </div>
 
-            <Field label="E-mailadres" required>
-              <input
-                required
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                maxLength={255}
-                className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
-              />
-            </Field>
+              <button type="submit" disabled={sent || sending} className="ec-action ec-submit ec-full">
+                <span>
+                  {!sent && !sending && <Send aria-hidden="true" />}
+                  {sent ? "Bericht verstuurd — we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
+                </span>
+              </button>
 
-            <Field label={`Bericht — ${topic.toLowerCase()}`} required>
-              <textarea
-                required
-                rows={5}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                maxLength={1000}
-                placeholder={
-                  topic === "Proefrit"
-                    ? "Welk model wil je proefrijden en wanneer komt het je uit?"
-                    : "Vertel waar we je mee kunnen helpen."
-                }
-                className="w-full bg-background border border-border rounded-xl p-4 focus:border-brand outline-none resize-none"
-              />
-            </Field>
-
-            <button
-              type="submit"
-              disabled={sent || sending}
-              className="w-full h-14 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand text-base disabled:opacity-70"
-            >
-              {sent ? "Bericht verstuurd — we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
-            </button>
-
-            <div className="flex items-center justify-center gap-2 text-xs text-foreground/50">
-              <ShieldCheck className="size-3.5" />
-              Reactie binnen 1 werkdag — meestal sneller.
-            </div>
-          </form>
-
-        </div>
-      </section>
+              <p className="ec-summary-note !mt-0 inline-flex items-center justify-center gap-2">
+                <ShieldCheck className="size-3.5 text-[var(--header-accent)]" aria-hidden="true" />
+                Reactie binnen 1 werkdag — meestal sneller.
+              </p>
+            </form>
+          </div>
+        </section>
+      </div>
     </Layout>
   );
 }
@@ -322,7 +277,7 @@ function QuickCard({
   external,
   primary,
 }: {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   label: string;
   value: string;
   sub: string;
@@ -335,104 +290,55 @@ function QuickCard({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
-      className={`group relative rounded-2xl border p-6 transition-all hover:-translate-y-0.5 ${
-        primary
-          ? "border-brand/50 bg-brand/5 hover:border-brand glow-brand"
-          : "border-border bg-surface hover:border-brand/60"
-      }`}
+      className={`ec-link-tile${primary ? " is-primary" : ""}`}
     >
-      <div className="flex items-start gap-4">
-        <span
-          className={`size-12 rounded-full flex items-center justify-center shrink-0 transition ${
-            primary
-              ? "bg-brand text-brand-foreground"
-              : "bg-background text-brand border border-border group-hover:border-brand/60"
-          }`}
-        >
-          <Icon className="size-5" />
-        </span>
+      <div className="ec-tile-head">
+        <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
         <div className="min-w-0">
-          <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{label}</div>
-          <div className="mt-1 font-display text-xl font-semibold truncate">{value}</div>
-          <div className="text-xs text-foreground/60 mt-1">{sub}</div>
+          <p className="ec-eyebrow">{label}</p>
+          <h3>{value}</h3>
+          <p>{sub}</p>
         </div>
       </div>
     </a>
   );
 }
 
-function TrustItem({
-  icon: Icon,
-  text,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  text: string;
-}) {
+function TrustItem({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
   return (
-    <div className="flex items-center gap-3 text-foreground/70">
-      <Icon className="size-4 text-brand shrink-0" />
-      <span>{text}</span>
-    </div>
+    <span>
+      <Icon aria-hidden="true" />
+      {text}
+    </span>
   );
 }
 
-function Info({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  children: React.ReactNode;
-}) {
+function Info({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
-    <li className="flex gap-4">
-      <span className="size-10 rounded-full border border-border flex items-center justify-center text-brand shrink-0">
-        <Icon className="size-4" />
-      </span>
-      <div>
-        <div className="text-xs uppercase tracking-wider text-foreground/50">{title}</div>
-        <div className="mt-1">{children}</div>
+    <li className="ec-contact-item">
+      <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
+      <div className="min-w-0">
+        <small>{title}</small>
+        <div className="ec-contact-value">{children}</div>
       </div>
     </li>
   );
 }
 
-function Social({
-  href,
-  label,
-  icon: Icon,
-}: {
-  href: string;
-  label: string;
-  icon?: React.ComponentType<{ className?: string }>;
-}) {
+function Social({ href, label, icon: Icon }: { href: string; label: string; icon?: LucideIcon }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm hover:border-brand hover:text-brand transition"
-    >
-      {Icon && <Icon className="size-4" />}
+    <a href={href} target="_blank" rel="noreferrer" className="ec-chip gap-2">
+      {Icon && <Icon className="size-4" aria-hidden="true" />}
       {label}
     </a>
   );
 }
 
-function Field({
-  label,
-  required,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
+function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <label className="block">
-      <span className="block text-xs uppercase tracking-wider text-foreground/60 mb-2">
-        {label} {required && <span className="text-brand">*</span>}
+    <label className="block min-w-0">
+      <span className="ec-label">
+        {label} {required && <b>*</b>}
       </span>
       {children}
     </label>

@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { SectionHead } from "@/components/site/EcSection";
+import { ArrowUpRight, MessageCircle, Truck, Wrench } from "lucide-react";
 import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
@@ -9,7 +12,7 @@ const showroomVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, bik
 
 function VideoGrid() {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="ec-video-grid">
       {showroomVideos.map((src) => (
         <video
           key={src}
@@ -18,7 +21,6 @@ function VideoGrid() {
           muted
           loop
           playsInline
-          className="w-full aspect-[9/16] rounded-2xl object-cover bg-surface border border-border"
         />
       ))}
     </div>
@@ -57,70 +59,62 @@ export const Route = createFileRoute("/over-ons")({
 });
 
 function OverOns() {
+  const points = [
+    { icon: Wrench, t: "Eigen werkplaats", d: "Onderhoud, reparatie en tuning onder één dak. Snelle doorlooptijden." },
+    { icon: MessageCircle, t: "Eerlijk advies", d: "Eerlijk advies over de merken die wij verkopen." },
+    { icon: Truck, t: "Persoonlijke bezorging", d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE." },
+  ];
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Over ons" }]}
-        eyebrow="Over ons"
-        title="Specialist in elektrische crossmotoren."
-        description="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."
-      />
-      <section className="py-20 bg-background">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-          <VideoGrid />
-          <div className="space-y-6 text-foreground/80 leading-relaxed">
-            <p>
-              EWaves is volledig gericht op elektrische crossmotoren en offroad
-              voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis — de
-              modellen die we verkopen rijden we zelf.
-            </p>
-            <p>
-              In onze showroom en werkplaats in Heemstede combineren we eerlijk
-              advies met technische kennis en snelle service.
-            </p>
-            <p className="text-foreground">
-              Stiller, slimmer en sneller — elektrisch rijden zoals het hoort.
-            </p>
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Over ons" }]}
+          eyebrow="Over ons"
+          title="Specialist in elektrische crossmotoren."
+          accent="elektrische crossmotoren"
+          intro="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."
+        />
+        <section className="ec-section">
+          <div className="ec-container ec-split">
+            <VideoGrid />
+            <div>
+              <SectionHead eyebrow="Showroom & werkplaats · Heemstede" title="Wie is EWaves?" accent="EWaves" />
+              <p className="ec-lead -mt-4">
+                EWaves is volledig gericht op elektrische crossmotoren en offroad
+                voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis — de
+                modellen die we verkopen rijden we zelf.
+              </p>
+              <p className="ec-lead">
+                In onze showroom en werkplaats in Heemstede combineren we eerlijk
+                advies met technische kennis en snelle service.
+              </p>
+              <p className="ec-lead is-strong">
+                Stiller, slimmer en sneller — elektrisch rijden zoals het hoort.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-20 bg-surface border-y border-border">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">
-            Wat ons onderscheidt
-          </h2>
-          <div className="grid md:grid-cols-3 gap-5">
-            {[
-              {
-                t: "Eigen werkplaats",
-                d: "Onderhoud, reparatie en tuning onder één dak. Snelle doorlooptijden.",
-              },
-              {
-                t: "Eerlijk advies",
-                d: "Eerlijk advies over de merken die wij verkopen.",
-              },
-              {
-                t: "Persoonlijke bezorging",
-                d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE.",
-              },
-            ].map((b) => (
-              <div key={b.t} className="rounded-2xl border border-border bg-background p-7">
-                <div className="font-display text-xl font-semibold">{b.t}</div>
-                <p className="mt-2 text-sm text-foreground/60 leading-relaxed">{b.d}</p>
-              </div>
-            ))}
+        <section className="ec-section is-band">
+          <div className="ec-container">
+            <SectionHead eyebrow="Waarom EWaves" title="Wat ons onderscheidt" accent="onderscheidt" />
+            <div className="ec-card-grid cols-3">
+              {points.map(({ icon: Icon, t, d }) => (
+                <div key={t} className="ec-panel">
+                  <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </div>
+              ))}
+            </div>
+            <div className="ec-panel-actions">
+              <Link to="/contact" className="ec-action">
+                <span>Kom langs op afspraak <ArrowUpRight aria-hidden="true" /></span>
+              </Link>
+            </div>
           </div>
-          <div className="mt-12">
-            <Link
-              to="/contact"
-              className="inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Kom langs op afspraak
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </Layout>
   );
 }

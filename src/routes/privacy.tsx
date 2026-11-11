@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
 import { useSiteContent } from "@/lib/site-content";
 
 export const Route = createFileRoute("/privacy")({
@@ -28,15 +29,18 @@ function PrivacyPage() {
 
   return (
     <Layout>
-      <PageHeader
+      <div className="ewaves-theme ec-overview">
+      <EcPageHero
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Privacy" }]}
         eyebrow="Privacy & beveiliging"
         title="Helder over jouw gegevens."
-        description={`Deze pagina wordt onderhouden door ${company.name} en beschrijft hoe wij omgaan met persoonsgegevens en beveiliging van onze website en bestellingen. Geen certificering of onafhankelijke audit — gewoon transparant uitgelegd.`}
+        accent="jouw gegevens"
+        intro={`Deze pagina wordt onderhouden door ${company.name} en beschrijft hoe wij omgaan met persoonsgegevens en beveiliging van onze website en bestellingen. Geen certificering of onafhankelijke audit — gewoon transparant uitgelegd.`}
       />
 
-      <section className="py-20 bg-background">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10 space-y-12">
-          <p className="text-xs uppercase tracking-[0.25em] text-foreground/50">
+      <section className="ec-container">
+        <div className="ec-article prose ec-legal">
+          <p className="ec-article-meta">
             Laatst bijgewerkt: {updated}
           </p>
 
@@ -45,11 +49,11 @@ function PrivacyPage() {
               {company.name} ({company.address_line1}, {company.postal_code} {company.city},{" "}
               {company.country}) is verwerkingsverantwoordelijke voor de gegevens die je via deze
               website met ons deelt. Vragen? Mail{" "}
-              <a className="text-brand hover:underline" href={`mailto:${company.email}`}>
+              <a href={`mailto:${company.email}`}>
                 {company.email}
               </a>{" "}
               of bel{" "}
-              <a className="text-brand hover:underline" href={`tel:${company.phone.replace(/\s/g, "")}`}>
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`}>
                 {company.phone}
               </a>
               .
@@ -57,7 +61,7 @@ function PrivacyPage() {
           </Section>
 
           <Section title="Welke gegevens verzamelen wij">
-            <ul className="list-disc pl-5 space-y-2">
+            <ul>
               <li>
                 <strong>Account & bestellingen:</strong> naam, e-mailadres, telefoonnummer,
                 bezorg- en factuuradres, bestelhistorie en factuurgegevens.
@@ -74,7 +78,7 @@ function PrivacyPage() {
           </Section>
 
           <Section title="Waarvoor gebruiken wij die gegevens">
-            <ul className="list-disc pl-5 space-y-2">
+            <ul>
               <li>Het uitvoeren en bezorgen van je bestelling en bijbehorende service.</li>
               <li>Het beantwoorden van vragen en het maken van afspraken in de werkplaats.</li>
               <li>Het opstellen van facturen en het voldoen aan onze wettelijke (fiscale) bewaarplicht.</li>
@@ -84,7 +88,7 @@ function PrivacyPage() {
           </Section>
 
           <Section title="Beveiliging">
-            <ul className="list-disc pl-5 space-y-2">
+            <ul>
               <li>De website draait volledig over HTTPS.</li>
               <li>
                 Toegang tot het admin- en factuursysteem is afgeschermd met inloggen en
@@ -107,14 +111,14 @@ function PrivacyPage() {
               Voor het laten functioneren van de webshop schakelen wij een aantal verwerkers in.
               Met elk van deze partijen hebben wij waar nodig een verwerkersovereenkomst.
             </p>
-            <ul className="list-disc pl-5 space-y-2">
+            <ul>
               <li>Hosting & database: Supabase / Cloudflare (EU-regio waar mogelijk).</li>
               <li>Bezorging: door {company.name} zelf of een transportpartner die wij selecteren.</li>
               <li>E-mail: onze e-mailprovider voor bestel- en contactberichten.</li>
             </ul>
-            <p className="text-sm text-foreground/60">
+            <p className="text-sm">
               Een actuele lijst van betaaldiensten en koeriers ontvang je op verzoek via{" "}
-              <a className="text-brand hover:underline" href={`mailto:${company.email}`}>
+              <a href={`mailto:${company.email}`}>
                 {company.email}
               </a>
               .
@@ -141,7 +145,7 @@ function PrivacyPage() {
             <p>
               Je hebt het recht om jouw gegevens in te zien, te corrigeren of te laten
               verwijderen, en om bezwaar te maken tegen de verwerking. Stuur een verzoek naar{" "}
-              <a className="text-brand hover:underline" href={`mailto:${company.email}`}>
+              <a href={`mailto:${company.email}`}>
                 {company.email}
               </a>
               ; wij reageren binnen 30 dagen.
@@ -152,7 +156,7 @@ function PrivacyPage() {
             <p>
               Denk je dat je een kwetsbaarheid hebt gevonden in onze website of webshop? Mail
               ons via{" "}
-              <a className="text-brand hover:underline" href={`mailto:${company.email}`}>
+              <a href={`mailto:${company.email}`}>
                 {company.email}
               </a>{" "}
               met details. Wij vragen je om de kwetsbaarheid niet te misbruiken en niet te
@@ -167,28 +171,29 @@ function PrivacyPage() {
             </p>
           </Section>
 
-          <div className="pt-8 border-t border-border text-sm text-foreground/60">
+          <p className="!mt-12 pt-8 border-t border-[var(--header-border)] text-sm">
             Meer weten over service, garantie en levering? Bekijk{" "}
-            <Link to="/service" className="text-brand hover:underline">
+            <Link to="/service">
               Service & garantie
             </Link>{" "}
             of neem{" "}
-            <Link to="/contact" className="text-brand hover:underline">
+            <Link to="/contact">
               contact
             </Link>{" "}
             op.
-          </div>
+          </p>
         </div>
       </section>
+      </div>
     </Layout>
   );
 }
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="space-y-3">
-      <h2 className="font-display text-2xl font-semibold">{title}</h2>
-      <div className="text-foreground/80 leading-relaxed space-y-3">{children}</div>
-    </div>
+    <>
+      <h2>{title}</h2>
+      {children}
+    </>
   );
 }

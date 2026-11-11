@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { ArrowUpRight } from "lucide-react";
 import { Placeholder } from "@/components/site/Placeholder";
 import { SignedImg } from "@/components/SignedImg";
 import { storageImg, storageSrcSet } from "@/lib/images";
@@ -96,44 +98,49 @@ function Blog() {
 
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog" }]}
-        eyebrow="Blog & nieuws"
-        title="Tests, reviews en updates."
-        description="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
-      />
-      <section className="py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog" }]}
+          eyebrow="Blog & nieuws"
+          title="Tests, reviews en updates."
+          accent="updates"
+          intro="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
+        />
+        <section className="ec-container pt-10">
           {list.length === 0 && posts !== null && (
-            <p className="text-center text-foreground/60 py-16">Nog geen artikelen.</p>
+            <p className="ec-empty">Nog geen artikelen.</p>
           )}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="ec-model-grid">
             {list.map((p: any) => (
               <Link
                 key={p.slug ?? p.title}
                 to="/blog/$slug"
                 params={{ slug: p.slug ?? "" }}
-                className="group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col"
+                className="ec-model-card is-link"
               >
-                {p.cover_image ? (
-                  <SignedImg src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={500} loading="lazy" decoding="async" alt={p.title} className="aspect-[16/10] w-full object-cover" />
-                ) : (
-                  <Placeholder aspect="aspect-[16/10]" label="Artikel" alt={p.title} />
-                )}
-                <div className="p-7 flex-1 flex flex-col">
-                  <h2 className="font-display text-xl font-semibold group-hover:text-brand transition">
-                    {p.title}
-                  </h2>
-                  <p className="mt-3 text-sm text-foreground/60 leading-relaxed flex-1">
-                    {p.excerpt}
-                  </p>
-                  <div className="mt-5 text-sm text-brand font-semibold">Lees meer →</div>
+                <div className="ec-model-image ec-card-cover">
+                  {p.cover_image ? (
+                    <SignedImg src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={500} loading="lazy" decoding="async" alt={p.title} />
+                  ) : (
+                    <Placeholder aspect="size-full" className="ec-card-photo" label="Artikel" alt={p.title} />
+                  )}
+                </div>
+                <div className="ec-model-content">
+                  {p.published_at && (
+                    <p className="ec-eyebrow">{new Date(p.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}</p>
+                  )}
+                  <h2 className="text-[20px] leading-snug">{p.title}</h2>
+                  {p.excerpt && <p className="ec-model-description">{p.excerpt}</p>}
+                  <div className="ec-card-meta">
+                    <span>Artikel</span>
+                    <span className="ec-card-cta">Lees meer <ArrowUpRight aria-hidden="true" /></span>
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </Layout>
   );
 }

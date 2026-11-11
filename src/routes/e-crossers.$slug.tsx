@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
+import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
@@ -248,19 +249,22 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     };
   },
   notFoundComponent: () => (
-    <Layout>
-      <div className="py-40 text-center">
-        <h1 className="font-display text-4xl">Product niet gevonden</h1>
-        <Link to="/e-crossers" className="mt-6 inline-block text-brand">
-          ← Bekijk alle modellen
-        </Link>
-      </div>
-    </Layout>
+    <EcMessagePage
+      eyebrow="E-crossers"
+      title="Product niet gevonden"
+      accent="niet gevonden"
+      actions={<Link to="/e-crossers" className="ec-action"><span>← Bekijk alle modellen</span></Link>}
+    />
   ),
   errorComponent: () => (
-    <Layout>
-      <div className="py-40 text-center text-foreground/60">Er ging iets mis.</div>
-    </Layout>
+    <EcMessagePage
+      eyebrow="E-crossers"
+      title="Er ging iets mis."
+      accent="mis"
+      alert
+      text="Er ging iets mis."
+      actions={<Link to="/e-crossers" className="ec-action"><span>← Bekijk alle modellen</span></Link>}
+    />
   ),
   component: ProductDetail,
 });

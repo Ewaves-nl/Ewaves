@@ -28,6 +28,7 @@ export function EcPageHero({
   intro,
   usps,
   breadcrumbs,
+  className,
   children,
 }: {
   eyebrow?: string;
@@ -36,10 +37,12 @@ export function EcPageHero({
   intro?: string;
   usps?: EcUsp[];
   breadcrumbs?: BreadcrumbItem[];
+  /** Extra modifier, e.g. "is-article" for long article titles. */
+  className?: string;
   children?: ReactNode;
 }) {
   return (
-    <section className="ec-overview ec-hero ec-page-hero">
+    <section className={`ec-overview ec-hero ec-page-hero${className ? ` ${className}` : ""}`}>
       <div className="ec-container relative">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="ec-page-crumbs" />}
         {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}

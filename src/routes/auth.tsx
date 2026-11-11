@@ -2,13 +2,23 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/site/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { ArrowLeft, Loader2, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Inloggen beheer | EWaves" },
+      { name: "description", content: "Inloggen op het EWaves beheerpaneel." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Inloggen beheer | EWaves" },
+      { property: "og:description", content: "Inloggen op het EWaves beheerpaneel." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AuthPage,
 });
 
@@ -51,45 +61,50 @@ function AuthPage() {
 
   return (
     <Layout>
-      <div className="mx-auto max-w-md px-6 py-16">
-        <h1 className="font-display text-3xl font-semibold mb-2">
-          {mode === "signin" ? "Inloggen" : "Wachtwoord vergeten"}
-        </h1>
-        <p className="text-sm text-foreground/60 mb-8">
-          {mode === "signin"
-            ? "Toegang tot het beheerpaneel."
-            : "Vul je e-mail in, dan sturen we een herstellink."}
-        </p>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="email">E-mail</Label>
-            <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          </div>
-          {mode === "signin" && (
-            <div>
-              <Label htmlFor="password">Wachtwoord</Label>
-              <Input id="password" type="password" minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+      <div className="ewaves-theme ec-overview ec-shop">
+        <EcPageHero
+          eyebrow="Beheer"
+          title={mode === "signin" ? "Inloggen" : "Wachtwoord vergeten"}
+          accent={mode === "signin" ? "Inloggen" : "vergeten"}
+          intro={mode === "signin" ? "Toegang tot het beheerpaneel." : "Vul je e-mail in, dan sturen we een herstellink."}
+        />
+        <div className="ec-container">
+          <div className="ec-panel is-outline ec-auth">
+            <form onSubmit={handleSubmit}>
+              <div>
+                <label htmlFor="email" className="ec-label">E-mail</label>
+                <input id="email" type="email" autoComplete="email" className="ec-field" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              </div>
+              {mode === "signin" && (
+                <div>
+                  <label htmlFor="password" className="ec-label">Wachtwoord</label>
+                  <input id="password" type="password" autoComplete="current-password" minLength={8} className="ec-field" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                </div>
+              )}
+              <button type="submit" disabled={loading} className="ec-action ec-full">
+                <span>
+                  {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : mode === "signin" ? <LogIn aria-hidden="true" /> : <Mail aria-hidden="true" />}
+                  {loading
+                    ? "Even geduld..."
+                    : mode === "signin"
+                      ? "Inloggen"
+                      : "Verstuur herstellink"}
+                </span>
+              </button>
+            </form>
+            <div className="ec-auth-links">
+              <button
+                type="button"
+                onClick={() => setMode(mode === "signin" ? "forgot" : "signin")}
+                className="ec-text-btn"
+              >
+                {mode === "signin" ? "Wachtwoord vergeten?" : "← Terug naar inloggen"}
+              </button>
+              <Link to="/" className="ec-text-btn">
+                <ArrowLeft className="size-4" aria-hidden="true" /> Terug naar website
+              </Link>
             </div>
-          )}
-          <Button type="submit" disabled={loading} className="w-full">
-            {loading
-              ? "Even geduld..."
-              : mode === "signin"
-                ? "Inloggen"
-                : "Verstuur herstellink"}
-          </Button>
-        </form>
-        <button
-          type="button"
-          onClick={() => setMode(mode === "signin" ? "forgot" : "signin")}
-          className="mt-6 text-sm text-foreground/60 hover:text-foreground underline"
-        >
-          {mode === "signin" ? "Wachtwoord vergeten?" : "← Terug naar inloggen"}
-        </button>
-        <div className="mt-8">
-          <Link to="/" className="text-sm text-foreground/50 hover:text-foreground">
-            ← Terug naar website
-          </Link>
+          </div>
         </div>
       </div>
     </Layout>

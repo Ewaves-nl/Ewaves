@@ -1,6 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
-import { ArrowRight } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { SectionHead } from "@/components/site/EcSection";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 
 const SITE = "https://ewaves.nl";
 const TITLE = "Beste elektrische crosser 2026 — vergelijking & koopadvies | EWaves";
@@ -78,71 +81,66 @@ const RANKING = [
 function Page() {
   return (
     <Layout>
-      <PageHeader
-        eyebrow="Koopgids 2026"
-        title="Beste elektrische crosser 2026 — onze ranglijst."
-        description="Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
-      />
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken" }]}
+          eyebrow="Koopgids 2026"
+          title="Beste elektrische crosser 2026 — onze ranglijst."
+          accent="onze ranglijst"
+          intro="Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
+        />
 
-      <section className="py-12 lg:py-16 bg-background border-b border-border">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10 prose prose-invert max-w-none text-foreground/80 leading-relaxed">
-          <p>
-            De Nederlandse e-crosser markt is in 2026 volwassen geworden. Waar je vijf jaar geleden vrijwel alleen Sur-Ron Light Bee zag, kun je nu kiezen uit tientallen modellen verdeeld over Sur-Ron, Talaria, 79Bike, E-Ride Pro en kleinere merken. Tegelijk is de keuze daardoor moeilijker geworden: de specs lijken op papier sterk op elkaar, de prijsverschillen zijn klein, en marketingclaims geven geen eerlijk beeld van het daadwerkelijke rijgedrag.
-          </p>
-          <p>
-            Onderstaande ranglijst is gebaseerd op wat we in onze showroom in Heemstede dagelijks zien. Dit is geen affiliate-content — het is ons advies aan iemand die binnen wil lopen en vraagt: <em>"welke moet ik kopen?"</em>
-          </p>
-        </div>
-      </section>
-
-      <section className="py-16 bg-surface border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">De winnaars per categorie</h2>
-          <div className="grid gap-4">
-            {RANKING.map((r) => (
-              <div key={r.tier} className="rounded-2xl border border-border bg-background p-6">
-                <div className="text-xs uppercase tracking-[0.25em] text-brand mb-2">{r.tier}</div>
-                <h3 className="font-display text-xl font-semibold">{r.winner}</h3>
-                <p className="mt-2 text-foreground/70 text-sm leading-relaxed">{r.reason}</p>
-              </div>
-            ))}
+        <section className="ec-container">
+          <div className="ec-article prose">
+            <p>
+              De Nederlandse e-crosser markt is in 2026 volwassen geworden. Waar je vijf jaar geleden vrijwel alleen Sur-Ron Light Bee zag, kun je nu kiezen uit tientallen modellen verdeeld over Sur-Ron, Talaria, 79Bike, E-Ride Pro en kleinere merken. Tegelijk is de keuze daardoor moeilijker geworden: de specs lijken op papier sterk op elkaar, de prijsverschillen zijn klein, en marketingclaims geven geen eerlijk beeld van het daadwerkelijke rijgedrag.
+            </p>
+            <p>
+              Onderstaande ranglijst is gebaseerd op wat we in onze showroom in Heemstede dagelijks zien. Dit is geen affiliate-content — het is ons advies aan iemand die binnen wil lopen en vraagt: <em>"welke moet ik kopen?"</em>
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-16 bg-background border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">Directe vergelijkingen</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {COMPARES.map((c) => (
-              <a key={c.slug} href={`/vergelijken/${c.slug}`} className="group rounded-2xl border border-border bg-surface p-6 hover:border-brand/50 transition">
-                <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{c.title}</h3>
-                <p className="mt-2 text-sm text-foreground/60 leading-relaxed">{c.desc}</p>
-                <div className="mt-4 inline-flex items-center gap-2 text-sm text-brand font-semibold">
-                  Vergelijk <ArrowRight className="size-4" />
+        <section className="ec-section is-band mt-16">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="Ranglijst" title="De winnaars per categorie" accent="winnaars" />
+            <div className="ec-card-grid">
+              {RANKING.map((r) => (
+                <div key={r.tier} className="ec-panel">
+                  <p className="ec-eyebrow">{r.tier}</p>
+                  <h3 className="flex items-start gap-2.5"><Trophy className="size-5 mt-0.5 shrink-0 text-[var(--header-accent)]" aria-hidden="true" />{r.winner}</h3>
+                  <p>{r.reason}</p>
                 </div>
-              </a>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-16 bg-surface">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
-          <div className="divide-y divide-border border-y border-border">
-            {FAQS.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
-                  <span className="font-semibold text-foreground/90">{f.q}</span>
-                  <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
+        <section className="ec-section">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="Vergelijken" title="Directe vergelijkingen" accent="vergelijkingen" />
+            <div className="ec-card-grid cols-3">
+              {COMPARES.map((c) => (
+                <a key={c.slug} href={`/vergelijken/${c.slug}`} className="ec-link-tile is-stack">
+                  <h3 className="!mt-0">{c.title}</h3>
+                  <p>{c.desc}</p>
+                  <span className="ec-card-cta mt-auto pt-5">Vergelijk <ArrowRight aria-hidden="true" /></span>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="ec-section is-band">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="FAQ" title="Veelgestelde vragen" accent="vragen" />
+            <DetailFaq faqs={FAQS} />
+            <div className="ec-center-cta">
+              <Link to="/contact" className="ec-action"><span>Vraag persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link>
+            </div>
+          </div>
+        </section>
+      </div>
     </Layout>
   );
 }
