@@ -63,8 +63,8 @@ function Winkelwagen() {
                   i.product.gallery?.[0] ||
                   getProductImage(i.product.slug, i.product.brand);
                 return (
-              <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-4 items-center">
-                <div className="w-28 shrink-0">
+              <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-3 sm:gap-4 items-center">
+                <div className="w-20 sm:w-28 shrink-0">
                   <Placeholder
                     aspect="aspect-square"
                     src={img}
