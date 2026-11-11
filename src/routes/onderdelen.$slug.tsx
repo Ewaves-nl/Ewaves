@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, MessageCircle, Search, X } from "lucide-react";
 import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
+import { useSiteContent } from "@/lib/site-content";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
@@ -95,6 +96,7 @@ function PartCategoryPage() {
   const data = usePartCategoryBySlug(slug, brand?.id ?? null, Route.useLoaderData()?.full);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
+  const content = useSiteContent();
 
   if (data === null) {
     return <Layout><div className="py-32 text-center text-foreground/60">Laden…</div></Layout>;
@@ -119,7 +121,7 @@ function PartCategoryPage() {
   if (sort === "name") products = [...products].sort((a, b) => a.name.localeCompare(b.name));
 
   const label = `${products.length} ${products.length === 1 ? "onderdeel" : "onderdelen"}`;
-  const wa = "https://wa.me/31613793079";
+  const wa = `https://wa.me/${content.company.whatsapp}`;
 
   return (
     <Layout>

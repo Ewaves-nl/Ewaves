@@ -389,3 +389,12 @@
 .ec-bar-heading { display: flex; align-items: center; gap: 14px; }
 .ec-bar-heading::before { content: ""; height: 0.9em; width: 4px; background: var(--header-accent); transform: skewX(-12deg); flex-shrink: 0; }
 @media (max-width: 639px) { .ec-page-hero { padding-block: 32px 28px; } .ec-page-crumbs { margin-bottom: 18px; } }
+/* Parts category hero: optional banner photo faded behind the shared overview hero. */
+.parts-overview .parts-cat-hero { padding-block: 56px 44px; }
+.parts-overview .parts-cat-banner { position: absolute; inset: 0; opacity: .35; }
+.parts-overview .parts-cat-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--header-background) 25%, color-mix(in oklab, var(--header-background) 55%, transparent)), linear-gradient(0deg, var(--header-background), transparent 60%); }
+.parts-overview a.ec-chip { min-height: 44px; padding: 0 18px; border-radius: 3px; border: 1px solid var(--header-border); background: var(--header-surface); color: var(--header-muted); font-size: 12px; font-weight: 800; text-transform: uppercase; transition: color 250ms, border-color 250ms; }
+.parts-overview a.ec-chip:hover { border-color: var(--header-accent); color: var(--header-accent); }
+.parts-overview a.ec-chip.is-active { background: var(--header-accent); color: var(--header-background); border-color: var(--header-accent); transform: skewX(-8deg); }
+.parts-overview .parts-sort { width: 220px; height: 46px; background: var(--header-surface); border-color: var(--header-border); border-radius: 4px; }
+@media (max-width: 639px) { .parts-overview .parts-sort { width: 100%; } }
