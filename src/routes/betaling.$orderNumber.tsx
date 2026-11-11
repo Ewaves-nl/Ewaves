@@ -161,6 +161,9 @@ function PaymentStatus() {
                         : "—"
                     }
                   />
+                  {order.discount_code && order.discount_amount > 0 && (
+                    <InfoRow label={`Korting (${order.discount_code})`} value={`−${formatPrice(order.discount_amount)}`} />
+                  )}
                   <InfoRow label="Totaal" value={formatPrice(order.total)} />
                 </div>
 

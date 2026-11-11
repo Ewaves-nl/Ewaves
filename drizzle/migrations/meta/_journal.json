@@ -29,6 +29,13 @@
       "when": 1793628012638,
       "tag": "0003_rename_accessoires_links_to_tuning",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1794387159181,
+      "tag": "0004_discount_codes_full",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { products as staticProducts } from "./products";
 
 const OptionsSchema = z
   .object({
@@ -40,6 +39,7 @@ const PlaceOrderSchema = z.object({
   ]),
   items: z.array(ItemInputSchema).min(1).max(100),
   notes: z.string().max(2000).optional().nullable(),
+  discount_code: z.string().trim().max(60).optional().nullable(),
 });
 
 export const placeOrder = createServerFn({ method: "POST" })
@@ -47,52 +47,17 @@ export const placeOrder = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const slugs = Array.from(new Set(data.items.map((i) => i.slug)));
-    const { data: dbProducts, error: prodErr } = await supabaseAdmin
-      .from("products")
-      .select("slug, name, brand, price, is_visible")
-      .in("slug", slugs);
-    if (prodErr) throw new Error("Kon producten niet verifiëren.");
-
-    const productMap = new Map<string, { name: string; brand: string; price: number }>();
-    for (const p of dbProducts ?? []) {
-      if (p.is_visible) {
-        productMap.set(p.slug, { name: p.name, brand: p.brand, price: Number(p.price) });
-      }
+    const { buildPricedLines } = await import("./pricing.server");
+    const { evaluateDiscount } = await import("./discount.server");
+    const { validatedItems, discountLines, subtotal } = await buildPricedLines(supabaseAdmin, data.items);
+    let discount: { code: string; type: string; value: number; amount: number } | null = null;
+    if (data.discount_code) {
+      const res = await evaluateDiscount(supabaseAdmin, data.discount_code, discountLines, data.customer.email);
+      if (!res.ok) throw new Error(`KORTING:${res.error}`);
+      discount = { code: res.code, type: res.type, value: res.value, amount: res.amount };
     }
-    // Fallback to server-side static catalog (trusted source).
-    for (const p of staticProducts) {
-      if (!productMap.has(p.slug)) {
-        productMap.set(p.slug, { name: p.name, brand: String(p.brand), price: p.price });
-      }
-    }
-
-    const validatedItems: Array<{
-      slug: string;
-      name: string;
-      brand: string;
-      qty: number;
-      price: number;
-      options: unknown;
-    }> = [];
-    const PLATE_FEE = 149.99;
-    let subtotal = 0;
-    for (const item of data.items) {
-      const p = productMap.get(item.slug);
-      if (!p) throw new Error(`Onbekend product: ${item.slug}`);
-      const withPlate = item.options?.withPlate === true;
-      const unit = p.price + (withPlate ? PLATE_FEE : 0);
-      subtotal += unit * item.qty;
-      validatedItems.push({
-        slug: item.slug,
-        name: p.name,
-        brand: p.brand,
-        qty: item.qty,
-        price: unit,
-        options: item.options ?? null,
-      });
-    }
-    const total = subtotal;
+    const discountAmount = discount?.amount ?? 0;
+    const total = Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100);
 
     const { data: inserted, error: insErr } = await supabaseAdmin
       .from("orders")
@@ -108,6 +73,10 @@ export const placeOrder = createServerFn({ method: "POST" })
         items: validatedItems as unknown as never,
         subtotal,
         total,
+        discount_code: discount?.code ?? null,
+        discount_type: discount?.type ?? null,
+        discount_value: discount?.value ?? null,
+        discount_amount: discountAmount,
         notes: data.notes || null,
       })
       .select("order_number")

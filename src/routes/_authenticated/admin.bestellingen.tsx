@@ -153,7 +153,7 @@ function OrderRow({
     <>
       <tr className="border-t border-border hover:bg-accent/30 cursor-pointer" onClick={onToggle}>
         <td className="px-4 py-3 font-mono text-xs">{o.order_number}</td>
-        <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div></td>
+        <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div>{o.discount_code && <div className="text-[10px] font-mono text-brand">{o.discount_code}</div>}</td>
         <td className="px-4 py-3">{formatPrice(Number(o.total))}</td>
         <td className="px-4 py-3">
           <div className="capitalize">{formatPaymentMethod(o.payment_method)}</div>
@@ -207,13 +207,22 @@ function OrderRow({
                 <ul className="space-y-1">
                   {(Array.isArray(o.items) ? o.items : []).map((it: any, i: number) => (
                     <li key={i} className="flex justify-between gap-4">
-                      <span>{it.quantity}× {it.name}</span>
-                      <span className="text-foreground/70">{formatPrice(Number(it.price) * Number(it.quantity))}</span>
+                      <span>{it.quantity ?? it.qty}× {it.name}</span>
+                      <span className="text-foreground/70">{formatPrice(Number(it.price) * Number(it.quantity ?? it.qty))}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-3 flex justify-between border-t border-border pt-2">
                   <span>Subtotaal</span><span>{formatPrice(Number(o.subtotal))}</span>
+                </div>
+                {o.discount_code && (
+                  <div className="flex justify-between text-brand">
+                    <span>Kortingscode {o.discount_code} ({o.discount_type === "percentage" ? `${Number(o.discount_value)}%` : `€ ${Number(o.discount_value).toFixed(2)}`})</span>
+                    <span>−{formatPrice(Number(o.discount_amount))}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-foreground/70">
+                  <span>Verzendkosten</span><span>{Number(o.shipping_cost) > 0 ? formatPrice(Number(o.shipping_cost)) : "Op afspraak"}</span>
                 </div>
                 <div className="flex justify-between font-semibold">
                   <span>Totaal</span><span>{formatPrice(Number(o.total))}</span>
@@ -259,7 +268,7 @@ function EditOrderDialog({ order, onClose, onSaved }: { order: any; onClose: () 
       ...form,
       items: items as any,
       subtotal,
-      total: subtotal,
+      total: Math.max(0, Math.round((subtotal - Number(order.discount_amount || 0)) * 100) / 100),
     }).eq("id", order.id);
     setSaving(false);
     if (error) toast.error(error.message);

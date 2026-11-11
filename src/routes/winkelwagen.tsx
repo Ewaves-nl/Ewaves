@@ -6,6 +6,8 @@ import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
+import { DiscountBox } from "@/components/site/DiscountBox";
+import { useDiscount } from "@/lib/use-discount";
 
 export const Route = createFileRoute("/winkelwagen")({
   head: () => ({
@@ -19,6 +21,8 @@ export const Route = createFileRoute("/winkelwagen")({
 
 function Winkelwagen() {
   const { detailed, total, setQty, remove, clear, count } = useCart();
+  const discount = useDiscount();
+  const finalTotal = Math.max(0, Math.round((total - (discount.applied?.amount ?? 0)) * 100) / 100);
 
   if (count === 0) {
     return (
@@ -47,8 +51,8 @@ function Winkelwagen() {
     <Layout>
       <PageHeader eyebrow="Winkelwagen" title="Jouw bestelling." />
       <section className="py-16 lg:py-20 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2 space-y-4">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div className="lg:col-span-2 space-y-4 min-w-0">
               {detailed.map((i) => {
                 const colorImg = i.options?.colorId
                   ? i.product.colors?.find((c) => c.id === i.options?.colorId)?.image
@@ -59,8 +63,8 @@ function Winkelwagen() {
                   i.product.gallery?.[0] ||
                   getProductImage(i.product.slug, i.product.brand);
                 return (
-              <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-4 items-center">
-                <div className="w-28 shrink-0">
+              <div key={i.slug} className="rounded-2xl border border-border bg-surface p-4 flex gap-3 sm:gap-4 items-center">
+                <div className="w-20 sm:w-28 shrink-0">
                   <Placeholder
                     aspect="aspect-square"
                     src={img}
@@ -119,12 +123,17 @@ function Winkelwagen() {
             <h2 className="font-display text-xl font-semibold">Overzicht</h2>
             <dl className="mt-6 space-y-3 text-sm">
               <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
-              <div className="flex justify-between"><dt className="text-foreground/60">Bezorging</dt><dd className="text-brand">Op afspraak</dd></div>
+              {discount.applied && (
+                <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
+              )}
+              <div className="flex justify-between"><dt className="text-foreground/60">Verzendkosten</dt><dd className="text-brand">Op afspraak</dd></div>
             </dl>
             <div className="mt-6 pt-6 border-t border-border flex justify-between items-end">
-              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
-              <span className="font-display text-2xl font-semibold">{formatPrice(total)}</span>
+              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal incl. BTW</span>
+              <span className="font-display text-2xl font-semibold" data-testid="cart-total">{formatPrice(finalTotal)}</span>
             </div>
+            <p className="mt-1 text-right text-[11px] text-foreground/50">Incl. BTW</p>
+            <DiscountBox applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
             <Link
               to="/checkout"
               className="mt-6 w-full inline-flex items-center justify-center h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
@@ -144,4 +153,8 @@ function Winkelwagen() {
       </section>
     </Layout>
   );
+}
+
+function formatEur(n: number) {
+  return new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(n);
 }
