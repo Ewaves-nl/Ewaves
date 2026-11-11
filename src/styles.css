@@ -952,6 +952,7 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 @media (max-width: 1023px) {
   .ec-split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .ec-card-grid.cols-3, .ec-card-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ec-card-grid.cols-3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ec-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ec-page-hero.is-article h1 { font-size: 36px; }
 }
