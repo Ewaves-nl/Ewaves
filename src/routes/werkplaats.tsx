@@ -145,7 +145,7 @@ function Werkplaats() {
 
         <section className="ec-section is-band" aria-labelledby="tarieven-heading">
           <div className="ec-container ec-narrow">
-            <SectionHead id="tarieven-heading" eyebrow="Tarieven" title="Wat kost de werkplaats?" accent="werkplaats" intro="Werkzaamheden rekenen we af op basis van de werktijd. Vooraf weet je waar je aan toe bent." />
+            <SectionHead id="tarieven-heading" eyebrow="Tarieven" title="Wat kost de werkplaats?" accent="werkplaats" intro="Werkzaamheden rekenen we af op basis van de werktijd." />
             <div className="ec-table-wrap">
               <table className="ec-table">
                 <thead><tr><th scope="col">Onderdeel</th><th scope="col">Tarief</th></tr></thead>
