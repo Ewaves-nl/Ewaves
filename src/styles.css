@@ -429,7 +429,7 @@
    palette, headings, chips and buttons apply; everything below is detail-only and reusable via the ec-detail-* classes. */
 .ec-detail { --detail-success: oklch(0.76 0.15 152); }
 .ec-detail .ec-container { max-width: 1440px; }
-.ec-detail-crumbs { padding-top: 32px; }
+.ec-detail-crumbs { padding-top: 44px; }
 .ec-detail-crumbs ol { row-gap: 4px; }
 .ec-detail-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-bottom: 56px; }
 .ec-detail-hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--header-accent), transparent); pointer-events: none; }
