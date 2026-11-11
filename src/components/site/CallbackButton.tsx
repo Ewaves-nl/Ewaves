@@ -17,21 +17,11 @@ export function CallbackButton({
   label?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const base =
-    variant === "solid"
-      ? "bg-brand text-brand-foreground hover:opacity-90 glow-brand"
-      : variant === "ghost"
-      ? "text-foreground/70 hover:text-brand"
-      : "border border-border hover:border-brand hover:text-brand";
+  const base = variant === "solid" ? "ec-action" : variant === "ghost" ? "ec-text-btn" : "ec-action ec-outline";
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={`inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-semibold transition ${base} ${className}`}
-      >
-        <Phone className="size-4" />
-        {label}
+      <button type="button" onClick={() => setOpen(true)} className={`${base} ${className}`}>
+        <span><Phone className="size-4" aria-hidden="true" />{label}</span>
       </button>
       {open && <CallbackModal source={source} onClose={() => setOpen(false)} />}
     </>
@@ -94,110 +84,53 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-md rounded-3xl border border-border bg-surface p-7 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-4 right-4 size-9 rounded-full border border-border hover:border-brand hover:text-brand flex items-center justify-center"
-          aria-label="Sluiten"
-        >
-          <X className="size-4" />
+    <div className="ec-overview ec-modal-backdrop" onClick={onClose}>
+      <div className="ec-modal" role="dialog" aria-modal="true" aria-labelledby="callback-title" onClick={(e) => e.stopPropagation()}>
+        <button type="button" onClick={onClose} className="ec-icon-btn" aria-label="Sluiten">
+          <X />
         </button>
 
         {done ? (
           <div className="text-center py-4">
-            <div className="mx-auto size-14 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-5">
-              <Check className="size-6" />
-            </div>
-            <h2 className="font-display text-2xl font-semibold">Bedankt!</h2>
-            <p className="mt-3 text-foreground/70 text-sm">
+            <div className="ec-status-icon"><Check /></div>
+            <h2 id="callback-title" className="!pr-0">Bedankt!</h2>
+            <p className="ec-modal-intro">
               We bellen je binnen één werkdag terug om alles persoonlijk door te nemen — geen
               verplichting, geen aanbetaling.
             </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 inline-flex items-center h-11 px-5 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Sluiten
+            <button type="button" onClick={onClose} className="ec-action">
+              <span>Sluiten</span>
             </button>
           </div>
         ) : (
           <>
-            <div className="flex items-center gap-3 mb-1">
-              <div className="size-10 rounded-full bg-brand/15 text-brand flex items-center justify-center">
-                <Phone className="size-5" />
-              </div>
-              <h2 className="font-display text-2xl font-semibold">We bellen je terug</h2>
-            </div>
-            <p className="text-sm text-foreground/60 mb-5">
+            <h2 id="callback-title">We bellen je terug</h2>
+            <p className="ec-modal-intro">
               Laat je nummer achter, dan bellen we je binnen één werkdag. Geen aanbetaling, geen
               verplichting.
             </p>
 
-            <div className="space-y-4">
+            <div className="ec-form-grid">
               <Row label="Naam" required>
-                <input
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  maxLength={100}
-                  className="w-full bg-background border border-border rounded-xl h-11 px-4 focus:border-brand outline-none"
-                />
+                <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={100} className="ec-field" />
               </Row>
               <Row label="Telefoon" required>
-                <input
-                  type="tel"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  maxLength={20}
-                  className="w-full bg-background border border-border rounded-xl h-11 px-4 focus:border-brand outline-none"
-                />
+                <input type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} maxLength={20} className="ec-field" />
               </Row>
               <Row label="E-mail (optioneel)">
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  maxLength={200}
-                  className="w-full bg-background border border-border rounded-xl h-11 px-4 focus:border-brand outline-none"
-                />
+                <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={200} className="ec-field" />
               </Row>
               <Row label="Wanneer kunnen we je het beste bereiken? (optioneel)">
-                <input
-                  value={form.preferred_time}
-                  onChange={(e) => setForm({ ...form, preferred_time: e.target.value })}
-                  placeholder="Bijv. doordeweeks na 17:00"
-                  maxLength={120}
-                  className="w-full bg-background border border-border rounded-xl h-11 px-4 focus:border-brand outline-none"
-                />
+                <input value={form.preferred_time} onChange={(e) => setForm({ ...form, preferred_time: e.target.value })} placeholder="Bijv. doordeweeks na 17:00" maxLength={120} className="ec-field" />
               </Row>
               <Row label="Opmerking (optioneel)">
-                <textarea
-                  value={form.note}
-                  onChange={(e) => setForm({ ...form, note: e.target.value })}
-                  rows={2}
-                  maxLength={500}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 focus:border-brand outline-none resize-none"
-                />
+                <textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} rows={2} maxLength={500} className="ec-field" />
               </Row>
-              {error && <p className="text-sm text-red-500">{error}</p>}
-              <button
-                type="button"
-                disabled={!canSubmit}
-                onClick={send}
-                className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submitting ? <Loader2 className="size-4 animate-spin" /> : <Phone className="size-4" />}
-                Stuur terugbelverzoek
+              {error && <p className="ec-alert">{error}</p>}
+              <button type="button" disabled={!canSubmit} onClick={send} className="ec-action ec-full">
+                <span>{submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Phone aria-hidden="true" />}Stuur terugbelverzoek</span>
               </button>
-              <p className="text-[11px] text-foreground/50 text-center">
+              <p className="ec-summary-note">
                 Door te versturen ga je akkoord dat we eenmalig contact opnemen over je interesse.
               </p>
             </div>
@@ -219,8 +152,8 @@ function Row({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs uppercase tracking-wider text-foreground/60 mb-1.5">
-        {label} {required && <span className="text-brand">*</span>}
+      <span className="ec-label">
+        {label} {required && <b>*</b>}
       </span>
       {children}
     </label>

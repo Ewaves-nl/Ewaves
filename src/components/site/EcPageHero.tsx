@@ -1,0 +1,59 @@
+import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
+
+/** Renders `text` with the (last) occurrence of `accent` in the header accent colour. */
+export function AccentTitle({ text, accent }: { text: string; accent?: string }) {
+  const at = accent ? text.lastIndexOf(accent) : -1;
+  if (!accent || at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="ec-hero-title-accent">{accent}</span>
+      {text.slice(at + accent.length)}
+    </>
+  );
+}
+
+export type EcUsp = { icon: LucideIcon; label: string };
+
+/**
+ * Shared page header in the e-crossers style: orange eyebrow, italic uppercase H1 with one accent word,
+ * intro, optional USP row and the orange gradient line. Replaces the old PageHeader.
+ */
+export function EcPageHero({
+  eyebrow,
+  title,
+  accent,
+  intro,
+  usps,
+  breadcrumbs,
+  children,
+}: {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  intro?: string;
+  usps?: EcUsp[];
+  breadcrumbs?: BreadcrumbItem[];
+  children?: ReactNode;
+}) {
+  return (
+    <section className="ec-overview ec-hero ec-page-hero">
+      <div className="ec-container relative">
+        {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="ec-page-crumbs" />}
+        {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
+        <h1><AccentTitle text={title} accent={accent} /></h1>
+        {intro && <p className="ec-hero-intro">{intro}</p>}
+        {usps && usps.length > 0 && (
+          <ul className="ec-usps">
+            {usps.map(({ icon: Icon, label }) => (
+              <li key={label}><Icon aria-hidden="true" />{label}</li>
+            ))}
+          </ul>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}

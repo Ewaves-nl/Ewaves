@@ -1,14 +1,15 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
 import { useCart, lineUnitPrice } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
 import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
 import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
-import { Check, CreditCard, Loader2, ShieldCheck, Zap } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, CreditCard, Loader2, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
 import { DiscountBox } from "@/components/site/DiscountBox";
 import { useDiscount } from "@/lib/use-discount";
@@ -64,17 +65,18 @@ function Checkout() {
   if (count === 0 && !orderNumber) {
     return (
       <Layout>
-        <PageHeader eyebrow="Checkout" title="Je winkelwagen is leeg." />
-        <section className="py-20 bg-background">
-          <div className="mx-auto max-w-2xl px-6 lg:px-10 text-center">
-            <Link
-              to="/e-crossers"
-              className="inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Bekijk e-crossers
-            </Link>
+        <div className="ewaves-theme ec-overview ec-shop">
+          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg." accent="leeg" />
+          <div className="ec-container">
+            <div className="ec-empty">
+              <div className="ec-status-icon"><ShoppingCart /></div>
+              <p>Voeg eerst een product toe om af te rekenen.</p>
+              <div className="ec-empty-actions">
+                <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers <ArrowUpRight aria-hidden="true" /></span></Link>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
       </Layout>
     );
   }
@@ -82,30 +84,27 @@ function Checkout() {
   if (orderNumber) {
     return (
       <Layout>
-        <PageHeader eyebrow="Bedankt" title="Bestelling geplaatst." />
-        <section className="py-20 bg-background">
-          <div className="mx-auto max-w-2xl px-6 lg:px-10 text-center rounded-3xl border border-border bg-surface p-12">
-            <div className="mx-auto size-14 rounded-full bg-brand/15 text-brand flex items-center justify-center mb-6">
-              <Check className="size-6" />
-            </div>
-            <p className="text-foreground/70">
-              Bedankt voor je bestelling. Je ordernummer is{" "}
-              <span className="font-semibold text-foreground">{orderNumber}</span>. We nemen
-              binnen één werkdag persoonlijk contact op om de levering en betaling af te stemmen.
-            </p>
-            {paidDiscount && (
-              <p className="mt-4 text-sm text-foreground/70">
-                Kortingscode <strong className="font-mono">{paidDiscount.code}</strong>: <span className="text-brand font-semibold">−{formatEur(paidDiscount.amount)}</span> · Totaal {formatEur(paidDiscount.total)}
+        <div className="ewaves-theme ec-overview ec-shop">
+          <EcPageHero breadcrumbs={[{ label: "Home", to: "/" }, { label: "Bedankt" }]} eyebrow="Bedankt" title="Bestelling geplaatst." accent="geplaatst" />
+          <div className="ec-container">
+            <div className="ec-status" data-testid="order-thanks">
+              <div className="ec-status-icon is-success"><Check /></div>
+              <p className="ec-status-text">
+                Bedankt voor je bestelling. Je ordernummer is{" "}
+                <strong>{orderNumber}</strong>. We nemen
+                binnen één werkdag persoonlijk contact op om de levering en betaling af te stemmen.
               </p>
-            )}
-            <Link
-              to="/"
-              className="mt-8 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Terug naar home
-            </Link>
+              {paidDiscount && (
+                <p className="ec-status-text mt-4 !text-sm">
+                  Kortingscode <strong className="font-mono">{paidDiscount.code}</strong>: <span className="is-accent">−{formatEur(paidDiscount.amount)}</span> · Totaal {formatEur(paidDiscount.total)}
+                </p>
+              )}
+              <div className="ec-actions-row">
+                <Link to="/" className="ec-action"><span>Terug naar home</span></Link>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
       </Layout>
     );
   }
@@ -128,8 +127,12 @@ function Checkout() {
     if (submittingRef.current) return;
     if (!canSubmit) {
       setShowErrors(true);
-      const firstError = document.querySelector("[data-field-error='true']");
-      firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Wait for the error messages to render before jumping to the first one.
+      window.setTimeout(() => {
+        const firstError = document.querySelector<HTMLElement>("[data-field-error='true']");
+        firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstError?.querySelector<HTMLElement>("input, textarea, select")?.focus({ preventScroll: true });
+      }, 50);
       return;
     }
     submittingRef.current = true;
@@ -252,177 +255,158 @@ function Checkout() {
 
   return (
     <Layout>
-      <PageHeader eyebrow="Checkout" title="Bestelling afronden." />
-      <section className="py-12 lg:py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-x-10 lg:gap-y-6">
-          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 space-y-6 min-w-0">
-            <button
-              type="button"
-              onClick={() => navigate({ to: "/winkelwagen" })}
-              className="text-sm text-foreground/60 hover:text-brand uppercase tracking-wider"
-            >
-              ← Terug naar winkelwagen
-            </button>
+      <div className="ewaves-theme ec-overview ec-shop">
+        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Bestelling afronden." accent="afronden" />
+        <div className="ec-container">
+          <div className="ec-shop-grid">
+            <div className="ec-shop-main">
+              <button type="button" onClick={() => navigate({ to: "/winkelwagen" })} className="ec-detail-back !mt-0 !px-0 justify-self-start">
+                <ArrowLeft aria-hidden="true" /> Terug naar winkelwagen
+              </button>
 
-            {/* Klant + adres */}
-            <div className="rounded-3xl border border-border bg-surface p-7 lg:p-9 space-y-5">
-              <h2 className="font-display text-2xl font-semibold">Jouw gegevens</h2>
-              <Field label="Naam" required error={showErrors ? errors.name : null}>
-                <Input value={form.name} onChange={(v) => set("name", v)} maxLength={100} />
-              </Field>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <Field label="E-mail" required error={showErrors ? errors.email : null}>
-                  <Input type="email" value={form.email} onChange={(v) => set("email", v)} onBlur={() => set("email", normalizeEmail(form.email))} maxLength={255} />
-                </Field>
-                <Field label="Telefoon" required error={showErrors ? errors.phone : null}>
-                  <Input type="tel" value={form.phone} onChange={(v) => set("phone", v)} onBlur={() => set("phone", cleanPhone(form.phone, cc))} maxLength={30} placeholder="06 12345678" />
-                </Field>
+              {/* Klant + adres */}
+              <div className="ec-panel is-outline">
+                <h2 className="ec-bar-heading">Jouw gegevens</h2>
+                <div className="ec-form-grid">
+                  <Field label="Naam" required error={showErrors ? errors.name : null}>
+                    <Input value={form.name} onChange={(v) => set("name", v)} maxLength={100} autoComplete="name" invalid={showErrors && !!errors.name} />
+                  </Field>
+                  <div className="ec-form-grid cols-2">
+                    <Field label="E-mail" required error={showErrors ? errors.email : null}>
+                      <Input type="email" value={form.email} onChange={(v) => set("email", v)} onBlur={() => set("email", normalizeEmail(form.email))} maxLength={255} autoComplete="email" invalid={showErrors && !!errors.email} />
+                    </Field>
+                    <Field label="Telefoon" required error={showErrors ? errors.phone : null}>
+                      <Input type="tel" value={form.phone} onChange={(v) => set("phone", v)} onBlur={() => set("phone", cleanPhone(form.phone, cc))} maxLength={30} placeholder="06 12345678" autoComplete="tel" invalid={showErrors && !!errors.phone} />
+                    </Field>
+                  </div>
+                  <Field label="Adres + huisnummer" required error={showErrors ? errors.address : null}>
+                    <Input value={form.address} onChange={(v) => set("address", v)} maxLength={200} autoComplete="street-address" invalid={showErrors && !!errors.address} />
+                  </Field>
+                  <div className="ec-form-grid cols-3">
+                    <Field label="Postcode" required error={showErrors ? errors.postal : null}>
+                      <Input value={form.postal} onChange={(v) => set("postal", v)} onBlur={() => set("postal", normalizePostal(form.postal, cc))} maxLength={10} autoComplete="postal-code" invalid={showErrors && !!errors.postal} />
+                    </Field>
+                    <Field label="Plaats" required error={showErrors ? errors.city : null}>
+                      <Input value={form.city} onChange={(v) => set("city", v)} maxLength={100} autoComplete="address-level2" invalid={showErrors && !!errors.city} />
+                    </Field>
+                    <Field label="Land">
+                      <Input value={form.country} onChange={(v) => set("country", v)} maxLength={60} autoComplete="country-name" />
+                    </Field>
+                  </div>
+                </div>
               </div>
-              <Field label="Adres + huisnummer" required error={showErrors ? errors.address : null}>
-                <Input value={form.address} onChange={(v) => set("address", v)} maxLength={200} />
-              </Field>
-              <div className="grid sm:grid-cols-3 gap-4">
-                <Field label="Postcode" required error={showErrors ? errors.postal : null}>
-                  <Input value={form.postal} onChange={(v) => set("postal", v)} onBlur={() => set("postal", normalizePostal(form.postal, cc))} maxLength={10} />
-                </Field>
-                <Field label="Plaats" required error={showErrors ? errors.city : null}>
-                  <Input value={form.city} onChange={(v) => set("city", v)} maxLength={100} />
-                </Field>
-                <Field label="Land">
-                  <Input value={form.country} onChange={(v) => set("country", v)} maxLength={60} />
-                </Field>
-              </div>
-            </div>
 
-            {/* Betaling */}
-            <div className="rounded-3xl border border-border bg-surface p-7 lg:p-9 space-y-5">
-              <h2 className="font-display text-2xl font-semibold">Betaling</h2>
-
-              <div className="space-y-3">
-                <h3 className="font-display text-lg font-semibold">Betaalmethode</h3>
-                <div className="grid sm:grid-cols-2 gap-3">
+              {/* Betaling */}
+              <div className="ec-panel is-outline">
+                <h2 className="ec-bar-heading">Betaling</h2>
+                <h3 className="ec-subhead">Betaalmethode</h3>
+                <div className="ec-pay-grid" role="group" aria-label="Betaalmethode">
                   {[
                     { id: "mollie", label: "Online betalen — inclusief Klarna", sub: "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie", featured: true },
                     { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
                     { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                     { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
                     { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
-                  ].map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => set("payment", p.id as Payment)}
-                      className={`text-left rounded-2xl border p-4 transition ${
-                        form.payment === p.id
-                          ? "border-brand bg-brand/5 glow-brand"
-                          : "border-border bg-background hover:border-brand/60"
-                      } ${p.featured ? "sm:col-span-2" : ""}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        {p.id === "mollie" ? <Zap className="size-5 text-brand" /> : <CreditCard className="size-5 text-brand" />}
-                        <div>
-                          <div className="font-semibold flex items-center gap-2">
+                  ].map((p) => {
+                    const active = form.payment === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => set("payment", p.id as Payment)}
+                        aria-pressed={active}
+                        className={`ec-pay-option${active ? " is-active" : ""}${p.featured ? " is-featured" : ""}`}
+                      >
+                        <span className="ec-pay-radio" aria-hidden="true">{active && <Check />}</span>
+                        <span className="ec-pay-icon" aria-hidden="true">{p.id === "mollie" ? <Zap /> : <CreditCard />}</span>
+                        <span className="min-w-0">
+                          <span className="ec-pay-title">
                             {p.label}
-                            {p.featured && <span className="text-[10px] uppercase tracking-wider bg-brand/15 text-brand px-2 py-0.5 rounded-full">Aanbevolen</span>}
-                          </div>
-                          <div className="text-xs text-foreground/60">{p.sub}</div>
-                        </div>
-                      </div>
-                    </button>
-                  ))}
+                            {p.featured && <span className="ec-badge">Aanbevolen</span>}
+                          </span>
+                          <span className="ec-pay-sub">{p.sub}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-6">
+                  <Field label="Opmerkingen (optioneel)">
+                    <textarea value={form.notes} onChange={(e) => set("notes", e.target.value)} rows={3} maxLength={500} className="ec-field" />
+                  </Field>
                 </div>
               </div>
-
-
-              <Field label="Opmerkingen (optioneel)">
-                <textarea
-                  value={form.notes}
-                  onChange={(e) => set("notes", e.target.value)}
-                  rows={3}
-                  maxLength={500}
-                  className="w-full bg-background border border-border rounded-xl p-4 focus:border-brand outline-none resize-none"
-                />
-              </Field>
             </div>
-          </div>
 
-          <aside className="min-w-0 rounded-3xl border border-border bg-surface p-6 lg:p-7 h-fit lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:self-start lg:sticky lg:top-24" data-testid="checkout-summary">
-            <h2 className="font-display text-xl font-semibold"><span className="lg:hidden">Jouw bestelling</span><span className="hidden lg:inline">Overzicht</span></h2>
-            <ul className="mt-5 space-y-3 text-sm">
-              {detailed.map((i) => (
-                <li key={i.slug} className="flex justify-between gap-3">
-                  <span className="text-foreground/70 truncate">
-                    {i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}
-                  </span>
-                  <span className="font-semibold shrink-0">{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
-                </li>
-              ))}
-            </ul>
-            <DiscountBox className="mt-5 pt-5 border-t border-border" applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
-            <dl className="mt-5 space-y-2 text-sm border-t border-border pt-5">
-              <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
-              {discount.applied && (
-                <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
-              )}
-              <div className="flex justify-between"><dt className="text-foreground/60">Verzendkosten</dt><dd className="text-brand">Op afspraak</dd></div>
-
-            </dl>
-            <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
-              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal incl. BTW</span>
-              <span className="font-display text-2xl font-semibold" data-testid="checkout-total">{formatPrice(finalTotal)}</span>
-            </div>
-            <div className="mt-6 flex items-center gap-2 text-xs text-foreground/50">
-              <ShieldCheck className="size-3.5" /> Veilig afrekenen — gegevens versleuteld.
-            </div>
-            <div className="hidden lg:block mt-6 pt-6 border-t border-border">
-              <p className="text-xs text-foreground/60 mb-3">
-                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
-              </p>
-              <CallbackButton source="checkout" variant="outline" className="w-full" />
-            </div>
-          </aside>
-
-          {/* Staat in de code ná het overzicht, zodat op mobiel producten, kortingscode en totaal vóór de bestelknop komen. */}
-          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 space-y-6 min-w-0">
-            {error && (
-              <div className="rounded-2xl border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-500">
-                {error}
+            <aside className="ec-shop-aside ec-summary ec-sticky lg:self-start" data-testid="checkout-summary" aria-labelledby="checkout-summary-title">
+              <h2 id="checkout-summary-title" className="ec-bar-heading"><span className="lg:hidden">Jouw bestelling</span><span className="hidden lg:inline">Overzicht</span></h2>
+              <ul className="ec-summary-items">
+                {detailed.map((i) => (
+                  <li key={i.slug}>
+                    <span>{i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}</span>
+                    <span>{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
+                  </li>
+                ))}
+              </ul>
+              <DiscountBox className="ec-summary-block" applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
+              <dl className="ec-summary-rows ec-summary-block">
+                <div><dt>Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
+                {discount.applied && (
+                  <div data-testid="discount-row"><dt>Korting ({discount.applied.code})</dt><dd className="is-accent">−{formatEur(discount.applied.amount)}</dd></div>
+                )}
+                <div><dt>Verzendkosten</dt><dd className="is-accent">Op afspraak</dd></div>
+              </dl>
+              <div className="ec-summary-total ec-summary-block">
+                <span>Totaal incl. BTW</span>
+                <strong data-testid="checkout-total">{formatPrice(finalTotal)}</strong>
               </div>
-            )}
-
-            <div className="rounded-2xl border border-border bg-surface/60 p-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/70">
-              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-brand" /> Veilig betalen via iDEAL</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FFA8CD] bg-[#FFA8CD]/10 px-2 py-0.5 rounded-full">Klarna — achteraf of in 3× betalen</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 14 dagen bedenktijd</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> Fabrieksgarantie</span>
-            </div>
-
-
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={submit}
-              className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
-            >
-              {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
-              Bestelling plaatsen — {formatPrice(finalTotal)}
-
-            </button>
-            <p className="text-xs text-foreground/50 text-center -mt-2">
-              We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
-            </p>
-            <div className="lg:hidden rounded-2xl border border-border bg-surface p-5">
-              <p className="text-xs text-foreground/60 mb-3">
-                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+              <p className="ec-summary-note is-left mt-5">
+                <ShieldCheck aria-hidden="true" /> Veilig afrekenen — gegevens versleuteld.
               </p>
-              <CallbackButton source="checkout" variant="outline" className="w-full" />
+              <div className="hidden lg:block ec-summary-block">
+                <p className="ec-summary-note !text-left !mt-0 mb-3">
+                  Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+                </p>
+                <CallbackButton source="checkout" variant="outline" className="ec-full" />
+              </div>
+            </aside>
+
+            {/* Staat in de code ná het overzicht, zodat op mobiel producten, kortingscode en totaal vóór de bestelknop komen. */}
+            <div className="ec-shop-after">
+              {error && <div className="ec-alert" role="alert">{error}</div>}
+
+              <div className="ec-trust-row">
+                <span><ShieldCheck aria-hidden="true" /> Veilig betalen via iDEAL</span>
+                <span className="is-tag">Klarna — achteraf of in 3× betalen</span>
+                <span><Check aria-hidden="true" /> 14 dagen bedenktijd</span>
+                <span><Check aria-hidden="true" /> Fabrieksgarantie</span>
+              </div>
+
+              <button type="button" disabled={submitting} onClick={submit} className="ec-action ec-submit ec-full" data-testid="place-order">
+                <span>
+                  {submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
+                  Bestelling plaatsen — {formatPrice(finalTotal)}
+                </span>
+              </button>
+              <p className="ec-summary-note !mt-0">
+                We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
+              </p>
+              <div className="lg:hidden ec-panel">
+                <p className="ec-summary-note !text-left !mt-0 mb-3">
+                  Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+                </p>
+                <CallbackButton source="checkout" variant="outline" className="ec-full" />
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
     </Layout>
   );
 }
+
+const CRUMBS = [{ label: "Home", to: "/" }, { label: "Winkelwagen", to: "/winkelwagen" }, { label: "Checkout" }];
 
 function Field({
   label,
@@ -436,12 +420,12 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <label className="block" data-field-error={error ? "true" : "false"}>
-      <span className="block text-xs uppercase tracking-wider text-foreground/60 mb-2">
-        {label} {required && <span className="text-brand">*</span>}
+    <label className="block min-w-0" data-field-error={error ? "true" : "false"}>
+      <span className="ec-label">
+        {label} {required && <b>*</b>}
       </span>
       {children}
-      {error && <span className="block mt-1.5 text-xs text-red-500">{error}</span>}
+      {error && <span className="ec-field-error">{error}</span>}
     </label>
   );
 }
@@ -453,6 +437,8 @@ function Input(props: {
   maxLength?: number;
   onBlur?: () => void;
   placeholder?: string;
+  autoComplete?: string;
+  invalid?: boolean;
 }) {
   return (
     <input
@@ -462,7 +448,9 @@ function Input(props: {
       value={props.value}
       onChange={(e) => props.onChange(e.target.value)}
       maxLength={props.maxLength}
-      className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
+      autoComplete={props.autoComplete}
+      aria-invalid={props.invalid ? true : undefined}
+      className="ec-field"
     />
   );
 }
