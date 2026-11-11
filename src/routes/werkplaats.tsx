@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
