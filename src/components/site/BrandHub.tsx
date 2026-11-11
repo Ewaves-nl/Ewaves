@@ -1,6 +1,6 @@
 import { Link, useLoaderData } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { ProductCard } from "@/components/site/ProductCard";
+import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
 import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -126,15 +126,15 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         <section className="py-16 lg:py-20 bg-surface border-b border-border">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-              <h2 className="font-display text-3xl lg:text-4xl font-semibold">
+              <h2 className="ec-bar-heading font-display text-3xl lg:text-4xl font-semibold">
                 {brand} modellen bij EWaves
               </h2>
               <Link to="/e-crossers" search={{ brand }} className="text-sm text-foreground/70 hover:text-brand">
                 Alle {brand} modellen →
               </Link>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {brandProducts.map((p) => <ProductCard key={p.slug} product={p} />)}
+            <div className="ec-overview ec-model-grid">
+              {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
             </div>
           </div>
         </section>
