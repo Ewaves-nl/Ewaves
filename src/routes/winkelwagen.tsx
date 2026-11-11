@@ -51,7 +51,7 @@ function Winkelwagen() {
     <Layout>
       <PageHeader eyebrow="Winkelwagen" title="Jouw bestelling." />
       <section className="py-16 lg:py-20 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-3 gap-10">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-4">
               {detailed.map((i) => {
                 const colorImg = i.options?.colorId

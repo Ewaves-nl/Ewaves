@@ -254,8 +254,8 @@ function Checkout() {
     <Layout>
       <PageHeader eyebrow="Checkout" title="Bestelling afronden." />
       <section className="py-12 lg:py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2 space-y-6">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div className="lg:col-span-2 space-y-6 min-w-0">
             <button
               type="button"
               onClick={() => navigate({ to: "/winkelwagen" })}
@@ -374,7 +374,7 @@ function Checkout() {
             </p>
           </div>
 
-          <aside className="rounded-3xl border border-border bg-surface p-7 h-fit lg:sticky lg:top-24">
+          <aside className="min-w-0 rounded-3xl border border-border bg-surface p-7 h-fit lg:sticky lg:top-24">
             <h2 className="font-display text-xl font-semibold">Overzicht</h2>
             <ul className="mt-5 space-y-3 text-sm">
               {detailed.map((i) => (
