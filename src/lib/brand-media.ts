@@ -56,10 +56,10 @@ export function pickModel(products: Product[], name: string, brand: string): Pro
 
 /** Extra gallery photos (not the main card photo) of a brand's models, alternating between models. */
 export function brandGallery(products: Product[], brand: string, max = 8): string[] {
-  const lists = products
-    .filter((p) => same(p.brand, brand))
-    .sort((a, b) => Number(isNewModel(b)) - Number(isNewModel(a)))
-    .map((p) => (p.gallery ?? []).filter((u) => u && u !== p.imageUrl));
+  // Occasion listings often re-use the photos of the new model (uploaded again), so they only fill in when no new model has a gallery.
+  const ofBrand = products.filter((p) => same(p.brand, brand) && (p.gallery ?? []).length > 0);
+  const fresh = ofBrand.filter(isNewModel);
+  const lists = (fresh.length ? fresh : ofBrand).map((p) => (p.gallery ?? []).filter((u) => u && u !== p.imageUrl));
   const seen = new Set<string>();
   const out: string[] = [];
   for (let i = 0; out.length < max && lists.some((l) => l.length > i); i++) {
