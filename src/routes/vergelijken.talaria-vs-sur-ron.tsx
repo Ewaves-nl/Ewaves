@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Wat is sneller: Talaria of Sur-Ron?", a: "In het instapsegment is Talaria Sting MX5 iets sterker uit lage snelheden dan Sur-Ron Light Bee. In het high-end segment trekken Sur-Ron Ultra Bee HP en Talaria XXX vrijwel gelijk op. Topsnelheid is grotendeels gelijk (95–110 km/u afhankelijk van afstelling)." },
@@ -11,6 +11,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-sur-ron")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-sur-ron",
     title: "Talaria vs Sur-Ron — welke e-crosser kies je? | EWaves",

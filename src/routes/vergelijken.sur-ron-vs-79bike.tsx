@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Is 79Bike net zo betrouwbaar als Sur-Ron?", a: "De bouwkwaliteit van de Falcon-serie is hoog en LG-accucellen zijn bewezen. Sur-Ron heeft langere staat van dienst (sinds 2018) en grotere aftermarket. Bij EWaves krijgen beide dezelfde garantie." },
@@ -10,6 +10,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-79bike")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-79bike",
     title: "Sur-Ron vs 79Bike — gevestigd vs uitdager | EWaves",
