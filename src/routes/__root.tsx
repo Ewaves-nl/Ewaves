@@ -24,8 +24,9 @@ function NotFoundComponent() {
       text="De pagina die je zoekt bestaat niet of is verplaatst."
       actions={
         <>
-          <Link to="/" className="ec-action"><span>Naar de homepage</span></Link>
-          <Link to="/e-crossers" className="ec-action ec-outline"><span>Bekijk e-crossers</span></Link>
+          <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers</span></Link>
+          <Link to="/onderdelen" className="ec-action ec-outline"><span>Onderdelen</span></Link>
+          <Link to="/contact" className="ec-action ec-outline"><span>Contact</span></Link>
         </>
       }
     />
@@ -80,7 +81,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     }
   },
   staleTime: Infinity,
-  head: ({ loaderData }) => {
+  head: ({ loaderData, matches }) => {
+    // Unknown URLs (and loaders that throw notFound) get their own title and stay out of the index.
+    const notFound = (matches ?? []).some((m) => {
+      const x = m as { status?: string; _notFound?: boolean; globalNotFound?: boolean };
+      return x.status === "notFound" || !!x._notFound || !!x.globalNotFound;
+    });
     const company = loaderData?.company ?? DEFAULT_CONTENT.company;
     const socials = socialLinks(loaderData?.socials ?? DEFAULT_CONTENT.socials);
     const hoursSpec = parseOpeningHours(company.hours);
@@ -93,12 +99,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: TITLE },
+        { title: notFound ? "Pagina niet gevonden | EWaves" : TITLE },
         { name: "description", content: DESC },
         { name: "author", content: "EWaves" },
         { name: "google-site-verification", content: "5HxW85WWI0yQ5Qv0scBNF8Pu63-cY5gEz5EjT73dUtY" },
-        { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-        { name: "googlebot", content: "index, follow" },
+        { name: "robots", content: notFound ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1" },
+        { name: "googlebot", content: notFound ? "noindex, follow" : "index, follow" },
         { name: "keywords", content: "e crosser, elektrische crossmotor, elektrische dirt bike, e cross motor, elektrische motorcross, elektrische offroad motor, Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis, elektrische crossmotor kopen, e-crosser Nederland" },
         { name: "language", content: "nl" },
         { name: "geo.region", content: "NL" },
