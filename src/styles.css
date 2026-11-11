@@ -920,7 +920,7 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-link-tile.is-primary .ec-icon-box { background: var(--header-accent); border-color: var(--header-accent); color: var(--header-background); }
 .ec-link-tile .ec-tile-head { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .ec-link-tile .ec-tile-head h3 { margin-top: 4px; overflow-wrap: anywhere; }
-.ec-link-tile .ec-tile-head p { margin-top: 2px; color: var(--header-muted); font-size: 13px; }
+.ec-link-tile .ec-tile-head p:not(.ec-eyebrow) { margin-top: 2px; color: var(--header-muted); font-size: 13px; }
 .ec-contact-list { display: grid; gap: 12px; }
 .ec-contact-item { display: flex; align-items: flex-start; gap: 16px; min-width: 0; padding: 18px 20px; background: var(--header-surface); border: 1px solid var(--header-border); border-radius: 4px; }
 .ec-contact-item small { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--header-muted); }
