@@ -1,5 +1,4 @@
-import { computeDiscount, scopeForProduct, type DiscountLine, type DiscountResult, type DiscountCodeRow } from "./discount-calc";
-import { products as staticProducts } from "./products";
+import { computeDiscount, type DiscountLine, type DiscountResult, type DiscountCodeRow } from "./discount-calc";
 
 type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 
@@ -8,15 +7,6 @@ export function normalizeCode(code: string) {
 }
 
 /** Look up product scopes for slugs (trusted, server-side). */
-export async function scopesForSlugs(admin: Admin, slugs: string[]) {
-  const map = new Map<string, ReturnType<typeof scopeForProduct>>();
-  if (slugs.length) {
-    const { data } = await admin.from("products").select("slug, product_type, is_occasion").in("slug", slugs);
-    for (const p of data ?? []) map.set(p.slug, scopeForProduct(p.product_type, p.is_occasion));
-  }
-  for (const p of staticProducts) if (!map.has(p.slug)) map.set(p.slug, scopeForProduct(p.productType, p.isOccasion));
-  return map;
-}
 
 export async function evaluateDiscount(
   admin: Admin,
