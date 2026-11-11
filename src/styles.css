@@ -1131,3 +1131,5 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
   .ec-page-hero.has-bg { padding-block: 44px 32px; }
 }
 @media (min-width: 1024px) { .ec-brand .ec-split.is-top > .ec-media-grid { position: sticky; top: 110px; } }
+.ec-versus.is-compact .ec-versus-photo img { padding: 6px; }
+.tuning-soon-copy .parts-actions { justify-content: flex-start; }
