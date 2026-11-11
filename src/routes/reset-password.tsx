@@ -2,9 +2,8 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/site/Layout";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
@@ -48,34 +47,45 @@ function ResetPasswordPage() {
 
   return (
     <Layout>
-      <div className="mx-auto max-w-md px-6 py-16">
-        <h1 className="font-display text-3xl font-semibold mb-2">Nieuw wachtwoord</h1>
-        <p className="text-sm text-foreground/60 mb-8">
-          Kies een nieuw wachtwoord voor je beheerdersaccount.
-        </p>
-        {!ready ? (
-          <p className="text-sm text-foreground/60">
-            Deze pagina werkt alleen via de link in je herstel-e-mail. Vraag eerst een nieuwe link
-            aan via <Link to="/auth" className="underline">de inlogpagina</Link>.
-          </p>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <Label htmlFor="password">Nieuw wachtwoord</Label>
-              <Input
-                id="password"
-                type="password"
-                minLength={8}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            <Button type="submit" disabled={loading} className="w-full">
-              {loading ? "Bezig..." : "Wachtwoord opslaan"}
-            </Button>
-          </form>
-        )}
+      <div className="ewaves-theme ec-overview ec-shop">
+        <EcPageHero
+          eyebrow="Beheer"
+          title="Nieuw wachtwoord"
+          accent="wachtwoord"
+          intro="Kies een nieuw wachtwoord voor je beheerdersaccount."
+        />
+        <div className="ec-container">
+          <div className="ec-panel is-outline ec-auth">
+            {!ready ? (
+              <p className="text-sm leading-relaxed text-[var(--header-muted)]">
+                Deze pagina werkt alleen via de link in je herstel-e-mail. Vraag eerst een nieuwe link
+                aan via <Link to="/auth" className="text-[var(--header-accent)] underline underline-offset-4">de inlogpagina</Link>.
+              </p>
+            ) : (
+              <form onSubmit={handleSubmit}>
+                <div>
+                  <label htmlFor="password" className="ec-label">Nieuw wachtwoord</label>
+                  <input
+                    id="password"
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={8}
+                    className="ec-field"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                  />
+                </div>
+                <button type="submit" disabled={loading} className="ec-action ec-full">
+                  <span>
+                    {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : <KeyRound aria-hidden="true" />}
+                    {loading ? "Bezig..." : "Wachtwoord opslaan"}
+                  </span>
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
       </div>
     </Layout>
   );
