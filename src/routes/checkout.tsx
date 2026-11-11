@@ -254,8 +254,8 @@ function Checkout() {
     <Layout>
       <PageHeader eyebrow="Checkout" title="Bestelling afronden." />
       <section className="py-12 lg:py-16 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2 space-y-6 min-w-0">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-x-10 lg:gap-y-6">
+          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-1 space-y-6 min-w-0">
             <button
               type="button"
               onClick={() => navigate({ to: "/winkelwagen" })}
@@ -344,7 +344,46 @@ function Checkout() {
                 />
               </Field>
             </div>
+          </div>
 
+          <aside className="min-w-0 rounded-3xl border border-border bg-surface p-6 lg:p-7 h-fit lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:self-start lg:sticky lg:top-24" data-testid="checkout-summary">
+            <h2 className="font-display text-xl font-semibold"><span className="lg:hidden">Jouw bestelling</span><span className="hidden lg:inline">Overzicht</span></h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {detailed.map((i) => (
+                <li key={i.slug} className="flex justify-between gap-3">
+                  <span className="text-foreground/70 truncate">
+                    {i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}
+                  </span>
+                  <span className="font-semibold shrink-0">{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
+                </li>
+              ))}
+            </ul>
+            <DiscountBox className="mt-5 pt-5 border-t border-border" applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
+            <dl className="mt-5 space-y-2 text-sm border-t border-border pt-5">
+              <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
+              {discount.applied && (
+                <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
+              )}
+              <div className="flex justify-between"><dt className="text-foreground/60">Verzendkosten</dt><dd className="text-brand">Op afspraak</dd></div>
+
+            </dl>
+            <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
+              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal incl. BTW</span>
+              <span className="font-display text-2xl font-semibold" data-testid="checkout-total">{formatPrice(finalTotal)}</span>
+            </div>
+            <div className="mt-6 flex items-center gap-2 text-xs text-foreground/50">
+              <ShieldCheck className="size-3.5" /> Veilig afrekenen — gegevens versleuteld.
+            </div>
+            <div className="hidden lg:block mt-6 pt-6 border-t border-border">
+              <p className="text-xs text-foreground/60 mb-3">
+                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+              </p>
+              <CallbackButton source="checkout" variant="outline" className="w-full" />
+            </div>
+          </aside>
+
+          {/* Staat in de code ná het overzicht, zodat op mobiel producten, kortingscode en totaal vóór de bestelknop komen. */}
+          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 space-y-6 min-w-0">
             {error && (
               <div className="rounded-2xl border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-500">
                 {error}
@@ -372,43 +411,13 @@ function Checkout() {
             <p className="text-xs text-foreground/50 text-center -mt-2">
               We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
             </p>
-          </div>
-
-          <aside className="min-w-0 rounded-3xl border border-border bg-surface p-7 h-fit lg:sticky lg:top-24">
-            <h2 className="font-display text-xl font-semibold">Overzicht</h2>
-            <ul className="mt-5 space-y-3 text-sm">
-              {detailed.map((i) => (
-                <li key={i.slug} className="flex justify-between gap-3">
-                  <span className="text-foreground/70 truncate">
-                    {i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}
-                  </span>
-                  <span className="font-semibold shrink-0">{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
-                </li>
-              ))}
-            </ul>
-            <dl className="mt-6 space-y-2 text-sm border-t border-border pt-5">
-              <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
-              {discount.applied && (
-                <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
-              )}
-              <div className="flex justify-between"><dt className="text-foreground/60">Verzendkosten</dt><dd className="text-brand">Op afspraak</dd></div>
-
-            </dl>
-            <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
-              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal incl. BTW</span>
-              <span className="font-display text-2xl font-semibold" data-testid="checkout-total">{formatPrice(finalTotal)}</span>
-            </div>
-            <DiscountBox applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
-            <div className="mt-6 flex items-center gap-2 text-xs text-foreground/50">
-              <ShieldCheck className="size-3.5" /> Veilig afrekenen — gegevens versleuteld.
-            </div>
-            <div className="mt-6 pt-6 border-t border-border">
+            <div className="lg:hidden rounded-2xl border border-border bg-surface p-5">
               <p className="text-xs text-foreground/60 mb-3">
                 Liever eerst even bellen? Geen aanbetaling, geen verplichting.
               </p>
               <CallbackButton source="checkout" variant="outline" className="w-full" />
             </div>
-          </aside>
+          </div>
         </div>
       </section>
     </Layout>
