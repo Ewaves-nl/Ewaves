@@ -1,5 +1,9 @@
 # Roadmap
 
+## One style everywhere (e-crossers look)
+- [x] Step 1: product detail pages (/e-crossers/$slug incl. occasions, /onderdeel/$slug) on shared ec-detail kit
+- [ ] Next steps: remaining pages, waiting for the user's choice of order
+
 ## Black-orange restyle of every page (done)
 - [x] Shared site skin (`.ec-page`) + PageHeader in e-crossers hero style with breadcrumbs inside
 - [x] Winkelwagen, checkout, bedankt, betaling
