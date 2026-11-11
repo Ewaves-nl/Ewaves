@@ -160,7 +160,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:gap-6 sm:overflow-visible";
+const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5 px-5 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:gap-6 sm:overflow-visible";
 const SNAP_ITEM = "snap-start shrink-0 w-[82%] sm:w-auto";
 
 function SectionHead({ eyebrow, title, accent, intro, action, id }: { eyebrow: string; title: string; accent?: string; intro?: string; action?: React.ReactNode; id?: string }) {
