@@ -3,6 +3,8 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { EcVideo } from "@/components/site/EcMedia";
+import werkplaatsVideo from "@/assets/werkplaats-2.mp4.asset.json";
 import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
 
 const SERVICE_FAQS = [
