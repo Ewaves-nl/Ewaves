@@ -965,3 +965,6 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 }
 .ec-model-content > h2 { margin-top: 6px; overflow-wrap: anywhere; transition: color 250ms; }
 .ec-model-card.is-link:hover .ec-model-content > h2 { color: var(--header-accent); }
+/* Content pages: the page header lines up with the full-width content below it (shop pages keep 1280px). */
+.ewaves-theme.ec-overview:not(.ec-shop) .ec-page-hero .ec-container { max-width: 1600px; }
+@media (min-width: 1800px) { .ewaves-theme.ec-overview:not(.ec-shop) .ec-page-hero .ec-container { max-width: 1800px; } }
