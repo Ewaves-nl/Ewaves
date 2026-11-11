@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { blogTitle } from "@/lib/seo-text";
 import sanitizeHtml from "sanitize-html";
-import { Layout, PageHeader } from "@/components/site/Layout";
-import { Button } from "@/components/ui/button";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { EcMessagePage } from "@/components/site/EcMessagePage";
+import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { ArrowUpRight } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { storageImg, storageSrcSet } from "@/lib/images";
@@ -134,14 +136,23 @@ export const Route = createFileRoute("/blog/$slug")({
 
   component: BlogPost,
   notFoundComponent: () => (
-    <Layout>
-      <div className="py-40 text-center text-foreground/60">Artikel niet gevonden.</div>
-    </Layout>
+    <EcMessagePage
+      eyebrow="Blog"
+      title="Artikel niet gevonden."
+      accent="niet gevonden"
+      text="Artikel niet gevonden."
+      actions={<Link to="/blog" className="ec-action"><span>Naar de blog <ArrowUpRight aria-hidden="true" /></span></Link>}
+    />
   ),
   errorComponent: () => (
-    <Layout>
-      <div className="py-40 text-center text-foreground/60">Er ging iets mis.</div>
-    </Layout>
+    <EcMessagePage
+      eyebrow="Blog"
+      title="Er ging iets mis."
+      accent="mis"
+      alert
+      text="Er ging iets mis."
+      actions={<Link to="/blog" className="ec-action"><span>Naar de blog <ArrowUpRight aria-hidden="true" /></span></Link>}
+    />
   ),
 });
 
@@ -151,57 +162,69 @@ function BlogPost() {
 
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
-        eyebrow={`Blog${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
-        title={post.title}
-      />
-      <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-10 pb-20">
-        {post.cover_image && (
-          <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 768px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="w-full rounded-2xl border border-border object-cover aspect-[16/9]" />
-        )}
-        {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
-        <div
-          className="blog-content prose prose-invert mt-8 max-w-none text-foreground/80 leading-relaxed whitespace-pre-wrap"
-          dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content ?? "", {
-            allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
-            allowedAttributes: {
-              ...sanitizeHtml.defaults.allowedAttributes,
-              img: ["src", "alt", "title", "width", "height", "loading"],
-              a: ["href", "name", "target", "rel"],
-            },
-            allowedSchemes: ["http", "https", "mailto"],
-          }) }}
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          className="is-article"
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
+          eyebrow={`Blog${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
+          title={post.title}
         />
+        <div className="ec-container">
+          <article className="ec-article">
+            {post.cover_image && (
+              <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 760px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="ec-article-cover" />
+            )}
+            {post.excerpt && <p className="ec-article-lead">{post.excerpt}</p>}
+            <div
+              className="blog-content prose whitespace-pre-wrap"
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content ?? "", {
+                allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
+                allowedAttributes: {
+                  ...sanitizeHtml.defaults.allowedAttributes,
+                  img: ["src", "alt", "title", "width", "height", "loading"],
+                  a: ["href", "name", "target", "rel"],
+                },
+                allowedSchemes: ["http", "https", "mailto"],
+              }) }}
+            />
 
-        {brandCta && (
-          <aside className="ec-overview ec-help blog-cta">
-            <div><p className="ec-eyebrow">Direct kopen</p><h2 className="mt-3">{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
-            <div className="ec-help-actions">
-              <Button asChild className="ec-action"><Link to={brandCta.to}><span>{brandCta.label} <ArrowUpRight aria-hidden="true" /></span></Link></Button>
-            </div>
-          </aside>
-        )}
+            {brandCta && (
+              <aside className="ec-help blog-cta">
+                <div><p className="ec-eyebrow">Direct kopen</p><h2 className="mt-3">{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
+                <div className="ec-help-actions">
+                  <Link to={brandCta.to} className="ec-action"><span>{brandCta.label} <ArrowUpRight aria-hidden="true" /></span></Link>
+                </div>
+              </aside>
+            )}
+          </article>
+        </div>
 
         {related.length > 0 && (
-          <section className="mt-16">
-            <h2 className="ec-bar-heading font-display text-2xl font-semibold">Lees ook</h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
-                <li key={r.slug}>
-                  <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block h-full rounded-xl border border-border bg-surface p-4 hover:border-brand transition">
-                    {r.cover_image && (
-                      <SignedImg src={storageImg(r.cover_image, 800)} srcSet={storageSrcSet(r.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={450} loading="lazy" decoding="async" alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
-                    )}
-                    <h3 className="text-base leading-snug text-foreground group-hover:text-brand line-clamp-3">{r.title}</h3>
-                    {r.excerpt && <p className="mt-2 text-sm text-foreground/60 line-clamp-2">{r.excerpt}</p>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <section className="ec-section mt-16" aria-labelledby="related-heading">
+            <div className="ec-container">
+              <SectionHead id="related-heading" eyebrow="Blog" title="Lees ook" accent="ook" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
+              <ul className="ec-model-grid">
+                {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
+                  <li key={r.slug} className="flex">
+                    <Link to="/blog/$slug" params={{ slug: r.slug }} className="ec-model-card is-link w-full">
+                      <div className="ec-model-image ec-card-cover">
+                        {r.cover_image && (
+                          <SignedImg src={storageImg(r.cover_image, 800)} srcSet={storageSrcSet(r.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={450} loading="lazy" decoding="async" alt={r.title} />
+                        )}
+                      </div>
+                      <div className="ec-model-content">
+                        <h3 className="text-[18px] leading-snug">{r.title}</h3>
+                        {r.excerpt && <p className="ec-model-description">{r.excerpt}</p>}
+                        <div className="ec-card-meta"><span>Artikel</span><span className="ec-card-cta">Lees <ArrowUpRight aria-hidden="true" /></span></div>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
         )}
-      </article>
+      </div>
     </Layout>
   );
 }

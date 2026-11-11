@@ -963,3 +963,5 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
   .ec-article { padding-top: 28px; } .ec-article-lead { font-size: 17px; }
   .ec-panel-actions { flex-direction: column; }
 }
+.ec-model-content > h2 { margin-top: 6px; overflow-wrap: anywhere; transition: color 250ms; }
+.ec-model-card.is-link:hover .ec-model-content > h2 { color: var(--header-accent); }
