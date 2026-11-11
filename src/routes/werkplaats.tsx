@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { SectionHead } from "@/components/site/EcSection";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { ArrowUpRight, Gauge, MessageCircle, ShieldCheck, Wrench, Zap } from "lucide-react";
 import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
@@ -9,7 +13,7 @@ const werkplaatsVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, b
 
 function VideoGrid() {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="ec-video-grid">
       {werkplaatsVideos.map((src) => (
         <video
           key={src}
@@ -18,13 +22,20 @@ function VideoGrid() {
           muted
           loop
           playsInline
-          className="w-full aspect-[9/16] rounded-2xl object-cover bg-surface border border-border"
         />
       ))}
     </div>
   );
 }
 
+
+const WERKPLAATS_FAQS = [
+  { q: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", a: "Een standaard onderhoudsbeurt omvat een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." },
+  { q: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", a: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer) — ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." },
+  { q: "Hoe lang duurt een reparatie gemiddeld?", a: "Kleine reparaties zijn vaak dezelfde dag klaar. Complexe diagnose of onderdelen op bestelling kan 3-10 werkdagen duren; we koppelen altijd een verwachte einddatum terug." },
+  { q: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", a: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit — inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." },
+  { q: "Krijg ik een vervangende motor tijdens de reparatie?", a: "Op aanvraag en afhankelijk van beschikbaarheid kunnen we een leen-e-crosser regelen bij grote reparaties of langere garantietrajecten." },
+];
 
 export const Route = createFileRoute("/werkplaats")({
   head: () => {
@@ -69,13 +80,7 @@ export const Route = createFileRoute("/werkplaats")({
             {
               "@type": "FAQPage",
               "@id": `${url}#faq`,
-              mainEntity: [
-                { "@type": "Question", name: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", acceptedAnswer: { "@type": "Answer", text: "Een standaard onderhoudsbeurt omvat een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." } },
-                { "@type": "Question", name: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", acceptedAnswer: { "@type": "Answer", text: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer) — ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." } },
-                { "@type": "Question", name: "Hoe lang duurt een reparatie gemiddeld?", acceptedAnswer: { "@type": "Answer", text: "Kleine reparaties zijn vaak dezelfde dag klaar. Complexe diagnose of onderdelen op bestelling kan 3-10 werkdagen duren; we koppelen altijd een verwachte einddatum terug." } },
-                { "@type": "Question", name: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", acceptedAnswer: { "@type": "Answer", text: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit — inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." } },
-                { "@type": "Question", name: "Krijg ik een vervangende motor tijdens de reparatie?", acceptedAnswer: { "@type": "Answer", text: "Op aanvraag en afhankelijk van beschikbaarheid kunnen we een leen-e-crosser regelen bij grote reparaties of langere garantietrajecten." } },
-              ],
+              mainEntity: WERKPLAATS_FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
             },
           ],
         }),
@@ -85,53 +90,92 @@ export const Route = createFileRoute("/werkplaats")({
   component: Werkplaats,
 });
 
+/** Labour rate as agreed for the service price list (work time × hourly rate). */
+const RATES = [
+  { label: "Uurtarief werkplaats", value: "€ 100 excl. BTW (€ 121 incl. BTW)" },
+  { label: "Prijsberekening", value: "Werktijd × uurtarief, afgerond op € 5" },
+  { label: "Minimumbedrag", value: "€ 20" },
+  { label: "Onderdelen", value: "Niet inbegrepen — apart berekend" },
+];
+
 function Werkplaats() {
   const services = [
-    { title: "Onderhoud", desc: "Periodiek onderhoud volgens specificatie van het merk." },
-    { title: "Reparatie", desc: "Diagnose en reparatie van elektrische en mechanische storingen." },
-    { title: "Tuning", desc: "Performance upgrades en setup naar jouw rijstijl." },
-    { title: "Garantie", desc: "Garantieafhandeling voor alle bij ons gekochte nieuwe modellen." },
+    { icon: Wrench, title: "Onderhoud", desc: "Periodiek onderhoud volgens specificatie van het merk." },
+    { icon: Zap, title: "Reparatie", desc: "Diagnose en reparatie van elektrische en mechanische storingen." },
+    { icon: Gauge, title: "Tuning", desc: "Performance upgrades en setup naar jouw rijstijl." },
+    { icon: ShieldCheck, title: "Garantie", desc: "Garantieafhandeling voor alle bij ons gekochte nieuwe modellen." },
   ];
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]}
-        eyebrow="Werkplaats"
-        title="Eigen werkplaats voor jouw e-crosser."
-        description="In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers. Van klein onderhoud tot complete tuning."
-      />
-      <section className="py-20 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
-          <VideoGrid />
-          <div>
-            <h2 className="font-display text-3xl lg:text-4xl font-semibold leading-tight">
-              Service zoals het hoort.
-            </h2>
-            <p className="mt-5 text-foreground/70 leading-relaxed">
-              Wij combineren technische kennis uit 6+ jaar tweewielerervaring met
-              specialisatie in elektrische aandrijflijnen. Snelle doorlooptijden,
-              eerlijk advies, scherpe prijzen.
-            </p>
-            <div className="mt-8 grid sm:grid-cols-2 gap-3">
-              {services.map((s) => (
-                <div
-                  key={s.title}
-                  className="rounded-2xl border border-border bg-surface p-5"
-                >
-                  <div className="font-display text-lg font-semibold">{s.title}</div>
-                  <p className="mt-1 text-sm text-foreground/60">{s.desc}</p>
-                </div>
-              ))}
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]}
+          eyebrow="Werkplaats"
+          title="Eigen werkplaats voor jouw e-crosser."
+          accent="werkplaats"
+          intro="In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers. Van klein onderhoud tot complete tuning."
+        />
+        <section className="ec-section">
+          <div className="ec-container ec-split">
+            <VideoGrid />
+            <div>
+              <SectionHead eyebrow="Werkplaats Heemstede" title="Service zoals het hoort." accent="zoals het hoort" />
+              <p className="ec-lead -mt-4">
+                Wij combineren technische kennis uit 6+ jaar tweewielerervaring met
+                specialisatie in elektrische aandrijflijnen. Snelle doorlooptijden,
+                eerlijk advies, scherpe prijzen.
+              </p>
+              <div className="ec-card-grid mt-8">
+                {services.map(({ icon: Icon, title, desc }) => (
+                  <div key={title} className="ec-panel">
+                    <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
+                    <h3>{title}</h3>
+                    <p>{desc}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="ec-panel-actions">
+                <Link to="/contact" className="ec-action">
+                  <span>Maak een afspraak <ArrowUpRight aria-hidden="true" /></span>
+                </Link>
+              </div>
             </div>
-            <Link
-              to="/contact"
-              className="mt-8 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Maak een afspraak
-            </Link>
           </div>
+        </section>
+
+        <section className="ec-section is-band" aria-labelledby="tarieven-heading">
+          <div className="ec-container ec-narrow">
+            <SectionHead id="tarieven-heading" eyebrow="Tarieven" title="Wat kost de werkplaats?" accent="werkplaats" intro="Werkzaamheden rekenen we af op basis van de werktijd. Vooraf weet je waar je aan toe bent." />
+            <div className="ec-table-wrap">
+              <table className="ec-table">
+                <thead><tr><th scope="col">Onderdeel</th><th scope="col">Tarief</th></tr></thead>
+                <tbody>
+                  {RATES.map((r) => (
+                    <tr key={r.label}><td>{r.label}</td><td className={r.label === "Uurtarief werkplaats" ? "is-price" : undefined}>{r.value}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section className="ec-section">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over de werkplaats." accent="werkplaats" />
+            <DetailFaq faqs={WERKPLAATS_FAQS} />
+          </div>
+        </section>
+
+        <div className="ec-container">
+          <section className="ec-help">
+            <div><p className="ec-eyebrow">Afspraak maken</p><h2 className="mt-3">Plan je onderhoud of reparatie.</h2><p>Van klein onderhoud tot complete tuning — bel, app of stuur een bericht en we plannen je e-crosser in.</p></div>
+            <div className="ec-help-actions">
+              <Link to="/contact" className="ec-action"><span>Maak een afspraak <ArrowUpRight aria-hidden="true" /></span></Link>
+              <a href="https://wa.me/31613793079" target="_blank" rel="noopener noreferrer" className="ec-action ec-outline"><span><MessageCircle aria-hidden="true" />WhatsApp</span></a>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </Layout>
   );
 }
