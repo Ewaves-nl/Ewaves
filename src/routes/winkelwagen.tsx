@@ -121,7 +121,8 @@ function Winkelwagen() {
 
           <aside className="rounded-3xl border border-border bg-surface p-7 h-fit">
             <h2 className="font-display text-xl font-semibold">Overzicht</h2>
-            <dl className="mt-6 space-y-3 text-sm">
+            <DiscountBox className="mt-5" applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
+            <dl className="mt-5 space-y-3 text-sm border-t border-border pt-5">
               <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
               {discount.applied && (
                 <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
@@ -133,7 +134,6 @@ function Winkelwagen() {
               <span className="font-display text-2xl font-semibold" data-testid="cart-total">{formatPrice(finalTotal)}</span>
             </div>
             <p className="mt-1 text-right text-[11px] text-foreground/50">Incl. BTW</p>
-            <DiscountBox applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
             <Link
               to="/checkout"
               className="mt-6 w-full inline-flex items-center justify-center h-12 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
