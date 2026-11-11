@@ -128,8 +128,27 @@ export type Database = {
         }
         Relationships: []
       }
+      discount_attempts: {
+        Row: {
+          created_at: string
+          id: number
+          key: string
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          key: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          key?: string
+        }
+        Relationships: []
+      }
       discount_codes: {
         Row: {
+          applies_to: string[]
           code: string
           created_at: string
           description: string | null
@@ -138,6 +157,7 @@ export type Database = {
           id: string
           is_active: boolean
           max_uses: number | null
+          max_uses_per_customer: number | null
           minimum_order: number
           updated_at: string
           uses: number
@@ -145,6 +165,7 @@ export type Database = {
           valid_until: string | null
         }
         Insert: {
+          applies_to?: string[]
           code: string
           created_at?: string
           description?: string | null
@@ -153,6 +174,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           max_uses?: number | null
+          max_uses_per_customer?: number | null
           minimum_order?: number
           updated_at?: string
           uses?: number
@@ -160,6 +182,7 @@ export type Database = {
           valid_until?: string | null
         }
         Update: {
+          applies_to?: string[]
           code?: string
           created_at?: string
           description?: string | null
@@ -168,6 +191,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           max_uses?: number | null
+          max_uses_per_customer?: number | null
           minimum_order?: number
           updated_at?: string
           uses?: number
@@ -531,6 +555,11 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          discount_amount: number
+          discount_code: string | null
+          discount_counted: boolean
+          discount_type: string | null
+          discount_value: number | null
           id: string
           idempotency_key: string | null
           items: Json
@@ -539,6 +568,7 @@ export type Database = {
           order_number: string
           payment_method: string
           payment_status: string | null
+          shipping_cost: number
           status: string
           subtotal: number
           total: number
@@ -553,6 +583,11 @@ export type Database = {
           customer_email: string
           customer_name: string
           customer_phone: string
+          discount_amount?: number
+          discount_code?: string | null
+          discount_counted?: boolean
+          discount_type?: string | null
+          discount_value?: number | null
           id?: string
           idempotency_key?: string | null
           items: Json
@@ -561,6 +596,7 @@ export type Database = {
           order_number?: string
           payment_method: string
           payment_status?: string | null
+          shipping_cost?: number
           status?: string
           subtotal: number
           total: number
@@ -575,6 +611,11 @@ export type Database = {
           customer_email?: string
           customer_name?: string
           customer_phone?: string
+          discount_amount?: number
+          discount_code?: string | null
+          discount_counted?: boolean
+          discount_type?: string | null
+          discount_value?: number | null
           id?: string
           idempotency_key?: string | null
           items?: Json
@@ -583,6 +624,7 @@ export type Database = {
           order_number?: string
           payment_method?: string
           payment_status?: string | null
+          shipping_cost?: number
           status?: string
           subtotal?: number
           total?: number
