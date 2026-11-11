@@ -69,7 +69,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
           media={flagship ? <EcProductShot product={flagship} eager /> : undefined}
         >
           <div className="home-hero-actions">
-            <a href="#modellen" className="ec-action"><span>Bekijk modellen <ArrowRight aria-hidden="true" /></span></a>
+            {brandProducts.length > 0 && <a href="#modellen" className="ec-action"><span>Bekijk modellen <ArrowRight aria-hidden="true" /></span></a>}
             <Link to="/contact" className="ec-action ec-outline"><span>Persoonlijk advies</span></Link>
           </div>
         </EcPageHero>
