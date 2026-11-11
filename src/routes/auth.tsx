@@ -8,6 +8,17 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Inloggen beheer | EWaves" },
+      { name: "description", content: "Inloggen op het EWaves beheerpaneel." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Inloggen beheer | EWaves" },
+      { property: "og:description", content: "Inloggen op het EWaves beheerpaneel." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: AuthPage,
 });
 

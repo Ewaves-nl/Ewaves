@@ -8,6 +8,17 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Nieuw wachtwoord | EWaves" },
+      { name: "description", content: "Stel een nieuw wachtwoord in voor je EWaves beheerdersaccount." },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Nieuw wachtwoord | EWaves" },
+      { property: "og:description", content: "Stel een nieuw wachtwoord in voor je EWaves beheerdersaccount." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: ResetPasswordPage,
 });
 
