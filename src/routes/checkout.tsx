@@ -346,43 +346,6 @@ function Checkout() {
             </div>
           </div>
 
-          {/* Mobiel: dit blok staat ná het overzicht, zodat producten, kortingscode en totaal vóór de bestelknop staan. */}
-          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 space-y-6 min-w-0">
-            {error && (
-              <div className="rounded-2xl border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-500">
-                {error}
-              </div>
-            )}
-
-            <div className="rounded-2xl border border-border bg-surface/60 p-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/70">
-              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-brand" /> Veilig betalen via iDEAL</span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FFA8CD] bg-[#FFA8CD]/10 px-2 py-0.5 rounded-full">Klarna — achteraf of in 3× betalen</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 14 dagen bedenktijd</span>
-              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> Fabrieksgarantie</span>
-            </div>
-
-
-            <button
-              type="button"
-              disabled={submitting}
-              onClick={submit}
-              className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
-            >
-              {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
-              Bestelling plaatsen — {formatPrice(finalTotal)}
-
-            </button>
-            <p className="text-xs text-foreground/50 text-center -mt-2">
-              We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
-            </p>
-            <div className="lg:hidden rounded-2xl border border-border bg-surface p-5">
-              <p className="text-xs text-foreground/60 mb-3">
-                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
-              </p>
-              <CallbackButton source="checkout" variant="outline" className="w-full" />
-            </div>
-          </div>
-
           <aside className="min-w-0 rounded-3xl border border-border bg-surface p-6 lg:p-7 h-fit lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:self-start lg:sticky lg:top-24" data-testid="checkout-summary">
             <h2 className="font-display text-xl font-semibold"><span className="lg:hidden">Jouw bestelling</span><span className="hidden lg:inline">Overzicht</span></h2>
             <ul className="mt-5 space-y-3 text-sm">
@@ -418,6 +381,43 @@ function Checkout() {
               <CallbackButton source="checkout" variant="outline" className="w-full" />
             </div>
           </aside>
+
+          {/* Staat in de code ná het overzicht, zodat op mobiel producten, kortingscode en totaal vóór de bestelknop komen. */}
+          <div className="lg:col-span-2 lg:col-start-1 lg:row-start-2 space-y-6 min-w-0">
+            {error && (
+              <div className="rounded-2xl border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-500">
+                {error}
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-border bg-surface/60 p-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-foreground/70">
+              <span className="inline-flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-brand" /> Veilig betalen via iDEAL</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#FFA8CD] bg-[#FFA8CD]/10 px-2 py-0.5 rounded-full">Klarna — achteraf of in 3× betalen</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> 14 dagen bedenktijd</span>
+              <span className="inline-flex items-center gap-1.5"><Check className="size-3.5 text-brand" /> Fabrieksgarantie</span>
+            </div>
+
+
+            <button
+              type="button"
+              disabled={submitting}
+              onClick={submit}
+              className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
+            >
+              {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
+              Bestelling plaatsen — {formatPrice(finalTotal)}
+
+            </button>
+            <p className="text-xs text-foreground/50 text-center -mt-2">
+              We nemen binnen 1 werkdag persoonlijk contact op om levering af te stemmen.
+            </p>
+            <div className="lg:hidden rounded-2xl border border-border bg-surface p-5">
+              <p className="text-xs text-foreground/60 mb-3">
+                Liever eerst even bellen? Geen aanbetaling, geen verplichting.
+              </p>
+              <CallbackButton source="checkout" variant="outline" className="w-full" />
+            </div>
+          </div>
         </div>
       </section>
     </Layout>
