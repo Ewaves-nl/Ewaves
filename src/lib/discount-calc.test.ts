@@ -1,4 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it } from "node:test";
+import assert from "node:assert";
+const expect = (v: unknown) => ({ toBe: (x: unknown) => assert.strictEqual(v, x), toEqual: (x: unknown) => assert.deepStrictEqual(v, x) });
 import { computeDiscount, type DiscountCodeRow } from "./discount-calc";
 
 const base: DiscountCodeRow = { code: "T", discount_type: "percentage", discount_value: 10, is_active: true, valid_from: null, valid_until: null, minimum_order: 0, max_uses: null, uses: 0, max_uses_per_customer: null, applies_to: [] };
