@@ -23,8 +23,8 @@ export function DiscountBox(props: {
       {props.applied ? (
         <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm" data-testid="discount-applied">
           <span className="flex items-center gap-2 text-green-600 dark:text-green-400 min-w-0">
-            <Check className="size-4 shrink-0" />
-            <span className="truncate"><strong className="font-mono">{props.applied.code}</strong> toegepast – {props.applied.label}</span>
+            <Check className="size-4 shrink-0 self-start mt-0.5" />
+            <span className="min-w-0 break-words leading-snug"><strong className="font-mono">{props.applied.code}</strong> toegepast – {props.applied.label}</span>
           </span>
           <button type="button" onClick={() => { setValue(""); props.onRemove(); }} aria-label="Kortingscode verwijderen" className="shrink-0 text-foreground/60 hover:text-brand">
             <X className="size-4" />
