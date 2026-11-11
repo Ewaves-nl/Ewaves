@@ -2,7 +2,8 @@
 
 ## One style everywhere (e-crossers look)
 - [x] Step 1: product detail pages (/e-crossers/$slug incl. occasions, /onderdeel/$slug) on shared ec-detail kit
-- [ ] Next steps: remaining pages, waiting for the user's choice of order
+- [x] Step 2: footer, reviews, trust row, mobile bar, callback pop-up, home, winkelwagen, checkout + bedankt, betaling (EcPageHero)
+- [ ] Step 3: werkplaats, service, over ons, contact, privacy, blog, vergelijken, brand pages, login/wachtwoord — waiting for the user's go-ahead
 
 ## Black-orange restyle of every page (done)
 - [x] Shared site skin (`.ec-page`) + PageHeader in e-crossers hero style with breadcrumbs inside
