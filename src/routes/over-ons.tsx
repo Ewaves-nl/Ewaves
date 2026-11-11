@@ -60,10 +60,8 @@ export const Route = createFileRoute("/over-ons")({
 function OverOns() {
   return (
     <Layout>
-      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Over ons" }]} />
-      </div>
       <PageHeader
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Over ons" }]}
         eyebrow="Over ons"
         title="Specialist in elektrische crossmotoren."
         description="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."

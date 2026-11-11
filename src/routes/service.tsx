@@ -83,10 +83,8 @@ export const Route = createFileRoute("/service")({
 function Service() {
   return (
     <Layout>
-      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]} />
-      </div>
       <PageHeader
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
         eyebrow="Service & garantie"
         title="Service staat bij ons voorop."
         description="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."

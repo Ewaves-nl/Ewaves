@@ -1,7 +1,6 @@
 import { Link, useLoaderData } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
 import { ProductCard } from "@/components/site/ProductCard";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
 import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -49,10 +48,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
   return (
     <Layout>
-      <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} />
-      </div>
-      <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+      <PageHeader breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} eyebrow={eyebrow} title={title} description={intro} />
 
       {spotlight && (
         <section className="py-14 lg:py-20 bg-gradient-to-br from-surface via-background to-surface border-b border-border">

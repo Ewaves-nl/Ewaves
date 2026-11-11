@@ -95,10 +95,8 @@ function Werkplaats() {
   ];
   return (
     <Layout>
-      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]} />
-      </div>
       <PageHeader
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]}
         eyebrow="Werkplaats"
         title="Eigen werkplaats voor jouw e-crosser."
         description="In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers. Van klein onderhoud tot complete tuning."

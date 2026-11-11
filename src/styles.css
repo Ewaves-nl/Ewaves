@@ -356,3 +356,36 @@
 @media (max-width: 1023px) { .home-popular .ec-model-card { flex-basis: calc((100% - 20px) / 2); } }
 @media (max-width: 639px) { .home-popular .ec-model-grid { margin-inline: -24px; padding: 0 24px 8px; } .home-popular .ec-model-card { flex-basis: 82%; } }
 .ec-overview .home-eyebrow { letter-spacing: 0.3em; font-size: 12px; }
+
+/* Site-wide skin for every Layout page: e-crossers black-orange palette, headings, corners and buttons.
+   Admin pages do not use Layout and stay unchanged; the header keeps its own `.ewaves-header` scope. */
+.ewaves-theme.ec-page {
+  --background: var(--header-background); --foreground: var(--header-foreground);
+  --surface: var(--header-surface); --card: var(--header-surface); --popover: var(--header-surface);
+  --border: var(--header-border); --input: var(--header-border);
+  --primary: var(--header-accent); --primary-foreground: var(--header-background); --ring: var(--header-accent);
+  --muted: var(--header-surface); --muted-foreground: var(--header-muted);
+}
+.ec-page :is(main, footer) :is(h1, h2, h3):not(:where(.prose *, .blog-content *)) { font-family: var(--font-display); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0; }
+.ec-page main :is(.prose, .blog-content) :is(h2, h3) { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+.ec-page main p.text-brand.uppercase[class*="tracking-["] { letter-spacing: 0.04em; font-weight: 800; font-size: 11px; }
+.ec-page :is(main, footer) :is(.rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg) { border-radius: 4px; }
+.ec-page :is(main, footer) :is(a, button).rounded-full:not([class*="size-"]) { border-radius: 2px; }
+.ec-page main span.rounded-full:not([class*="size-"]):not([class*=" w-"]):not([class^="w-"]):not([class*=" h-"]):not([class^="h-"]) { border-radius: 2px; }
+.ec-page main :is(a, button):is(.h-10, .h-11, .h-12, .h-14):is(.bg-brand, .rounded-full, .border) { text-transform: uppercase; font-weight: 800; font-size: 13px; letter-spacing: 0.02em; }
+.ec-page main :is(a, button).h-14:is(.bg-brand, .rounded-full, .border) { font-size: 15px; }
+.ec-page main :is(a, button).bg-brand:is(.h-10, .h-11, .h-12, .h-14) { border-radius: 2px; transition: box-shadow 250ms, opacity 250ms; }
+.ec-page main :is(a, button).bg-brand:is(.h-10, .h-11, .h-12, .h-14):hover { box-shadow: var(--header-glow); opacity: 1; }
+.ec-page main section.bg-surface { background: color-mix(in oklab, var(--header-surface) 45%, var(--header-background)); }
+.ec-page main :is(input, textarea, select):focus { border-color: var(--header-accent); }
+.ec-page-hero { position: relative; padding-block: 48px 44px; }
+.ec-page-hero .ec-container { max-width: 1280px; }
+.ec-page-crumbs { margin-bottom: 26px; font-size: 12px; text-transform: uppercase; color: var(--header-muted); }
+.ec-page-crumbs a:hover { color: var(--header-accent); }
+.ec-page-hero h1 { max-width: 980px; overflow-wrap: anywhere; }
+.ec-overview .home-h2 { font-style: italic; text-transform: uppercase; font-weight: 800; }
+.ec-overview .home-eyebrow { letter-spacing: 0; font-size: 11px; font-weight: 800; }
+/* Section heading with the skewed orange bar used on the e-crossers category headings. */
+.ec-bar-heading { display: flex; align-items: center; gap: 14px; }
+.ec-bar-heading::before { content: ""; height: 0.9em; width: 4px; background: var(--header-accent); transform: skewX(-12deg); flex-shrink: 0; }
+@media (max-width: 639px) { .ec-page-hero { padding-block: 32px 28px; } .ec-page-crumbs { margin-bottom: 18px; } }
