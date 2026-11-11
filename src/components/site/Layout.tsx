@@ -3,7 +3,8 @@ import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { SiteBanner } from "./SiteBanner";
 import { MobileStickyBar } from "./MobileStickyBar";
-import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
+import type { BreadcrumbItem } from "./Breadcrumbs";
+import { EcPageHero } from "./EcPageHero";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
+/** Legacy name kept for pages that have not moved to EcPageHero yet; renders the same shared header. */
 export function PageHeader({
   eyebrow,
   title,
@@ -31,14 +33,8 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="ec-overview ec-hero ec-page-hero">
-      <div className="ec-container relative">
-        {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="ec-page-crumbs" />}
-        {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
-        {description && <p className="ec-hero-intro">{description}</p>}
-        {children}
-      </div>
-    </section>
+    <EcPageHero eyebrow={eyebrow} title={title} intro={description} breadcrumbs={breadcrumbs}>
+      {children}
+    </EcPageHero>
   );
 }
