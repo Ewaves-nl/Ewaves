@@ -10,6 +10,8 @@ import { trackEvent } from "@/lib/track";
 import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
 import { Check, CreditCard, Loader2, ShieldCheck, Zap } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
+import { DiscountBox } from "@/components/site/DiscountBox";
+import { useDiscount } from "@/lib/use-discount";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -52,6 +54,10 @@ function Checkout() {
   });
 
 
+  const discount = useDiscount(form.email.includes("@") && form.email.includes(".") ? normalizeEmail(form.email) : undefined);
+  const finalTotal = Math.max(0, Math.round((total - (discount.applied?.amount ?? 0)) * 100) / 100);
+  const [paidDiscount, setPaidDiscount] = useState<{ code: string; amount: number; total: number } | null>(null);
+
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
@@ -87,6 +93,11 @@ function Checkout() {
               <span className="font-semibold text-foreground">{orderNumber}</span>. We nemen
               binnen één werkdag persoonlijk contact op om de levering en betaling af te stemmen.
             </p>
+            {paidDiscount && (
+              <p className="mt-4 text-sm text-foreground/70">
+                Kortingscode <strong className="font-mono">{paidDiscount.code}</strong>: <span className="text-brand font-semibold">−{formatEur(paidDiscount.amount)}</span> · Totaal {formatEur(paidDiscount.total)}
+              </p>
+            )}
             <Link
               to="/"
               className="mt-8 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
@@ -126,7 +137,8 @@ function Checkout() {
     setError(null);
     const combinedNotes = form.notes;
 
-    const amountToPay = total;
+    const amountToPay = finalTotal;
+    const discountCode = discount.applied?.code ?? null;
 
     // One idempotency key per checkout attempt — reused across retries so the
     // server never creates a second order for the same click.
@@ -155,16 +167,27 @@ function Checkout() {
             notes: combinedNotes || null,
             amount_to_pay: amountToPay,
             idempotency_key: idempotencyKey,
+            discount_code: discountCode,
           },
         });
         trackEvent("checkout_complete", { value: amountToPay, meta: { order_number: mollieRes.order_number, provider: "mollie" } });
         clear();
+        discount.clearStored();
         window.location.href = mollieRes.checkout_url;
         return;
       } catch (err) {
         // eslint-disable-next-line no-console
         console.error("[checkout] mollie failed", err);
-        setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
+        const msg = err instanceof Error ? err.message : "";
+        if (msg.includes("KORTING:")) {
+          const m = msg.slice(msg.indexOf("KORTING:") + 8);
+          discount.remove();
+          discount.setError(m);
+          setError(`${m}. Controleer je overzicht en probeer opnieuw.`);
+          idempotencyRef.current = null;
+        } else {
+          setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
+        }
         setSubmitting(false);
         submittingRef.current = false;
         return;
@@ -189,14 +212,25 @@ function Checkout() {
       payment_method: paymentMap[paymentKey],
       items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
       notes: combinedNotes || null,
+      discount_code: discountCode,
     };
 
     try {
       const result = await submitOrder({ data: payload });
+      if (discount.applied) setPaidDiscount({ code: discount.applied.code, amount: discount.applied.amount, total: finalTotal });
+      discount.clearStored();
       setOrderNumber(result.order_number);
       trackEvent("checkout_complete", { value: total, meta: { order_number: result.order_number } });
       clear();
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.includes("KORTING:")) {
+        const m = msg.slice(msg.indexOf("KORTING:") + 8);
+        discount.remove();
+        discount.setError(m);
+        setError(`${m}. Controleer je overzicht en probeer opnieuw.`);
+        return;
+      }
       const fallbackRef = `EW-${Date.now().toString(36).toUpperCase()}`;
       try {
         const prev = JSON.parse(localStorage.getItem("ewaves_pending_orders") || "[]");
@@ -332,7 +366,7 @@ function Checkout() {
               className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-brand text-brand-foreground font-semibold text-lg hover:opacity-90 transition glow-brand disabled:opacity-60"
             >
               {submitting ? <Loader2 className="size-5 animate-spin" /> : <Check className="size-5" />}
-              Bestelling plaatsen — {formatPrice(total)}
+              Bestelling plaatsen — {formatPrice(finalTotal)}
 
             </button>
             <p className="text-xs text-foreground/50 text-center -mt-2">
@@ -354,13 +388,17 @@ function Checkout() {
             </ul>
             <dl className="mt-6 space-y-2 text-sm border-t border-border pt-5">
               <div className="flex justify-between"><dt className="text-foreground/60">Subtotaal</dt><dd>{formatPrice(total)}</dd></div>
-              <div className="flex justify-between"><dt className="text-foreground/60">Bezorging</dt><dd className="text-brand">Op afspraak</dd></div>
+              {discount.applied && (
+                <div className="flex justify-between" data-testid="discount-row"><dt className="text-foreground/60">Korting ({discount.applied.code})</dt><dd className="text-brand font-semibold">−{formatEur(discount.applied.amount)}</dd></div>
+              )}
+              <div className="flex justify-between"><dt className="text-foreground/60">Verzendkosten</dt><dd className="text-brand">Op afspraak</dd></div>
 
             </dl>
             <div className="mt-5 pt-5 border-t border-border flex justify-between items-end">
-              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal</span>
-              <span className="font-display text-2xl font-semibold">{formatPrice(total)}</span>
+              <span className="text-xs uppercase tracking-wider text-foreground/60">Totaal incl. BTW</span>
+              <span className="font-display text-2xl font-semibold" data-testid="checkout-total">{formatPrice(finalTotal)}</span>
             </div>
+            <DiscountBox applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
             <div className="mt-6 flex items-center gap-2 text-xs text-foreground/50">
               <ShieldCheck className="size-3.5" /> Veilig afrekenen — gegevens versleuteld.
             </div>
@@ -418,4 +456,8 @@ function Input(props: {
       className="w-full bg-background border border-border rounded-xl h-12 px-4 focus:border-brand outline-none"
     />
   );
+}
+
+function formatEur(n: number) {
+  return new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(n);
 }
