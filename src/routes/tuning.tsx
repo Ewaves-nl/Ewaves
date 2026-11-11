@@ -109,15 +109,15 @@ function Tuning() {
         <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
       </div>
     </div></section>
-    <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
+    {all?.length !== 0 && <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
       <div className="ec-chip-row" role="group" aria-label="Filter op categorie">
         <FilterChip active={!search.cat} onClick={() => update({ cat: undefined })}>Alle</FilterChip>
         {cats.map((c) => <FilterChip key={c} active={search.cat === c} onClick={() => update({ cat: c })}>{c}</FilterChip>)}
       </div>
       <p className="ec-result-count" aria-live="polite"><strong>{filtered.length}</strong> producten</p>
-    </div></div>
+    </div></div>}
     <div className="ec-container">
-      <div className="ec-tools">
+      {all?.length !== 0 && <div className="ec-tools">
         <div className="ec-brands"><span className="ec-tool-label">Past op</span><div className="ec-chip-row" role="group" aria-label="Filter op motor">
           <FilterChip active={!search.past} onClick={() => update({ past: undefined })}>Alle modellen</FilterChip>
           {FITS.map((f) => <FilterChip key={f} active={search.past === f} onClick={() => update({ past: f })}>{f}</FilterChip>)}
@@ -131,7 +131,7 @@ function Tuning() {
           <span className="ec-mobile-count" aria-live="polite">{label}</span>
           {hasFilters && <Button variant="ghost" className="ec-reset" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         </div>
-      </div>
+      </div>}
       {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : all.length === 0 ? <TuningComingSoon wa={wa} /> : filtered.length === 0 ? <section className="ec-empty parts-empty">
         <h2>Geen tuningproducten gevonden</h2>
         <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust — we bestellen vrijwel elk aftermarket onderdeel."}</p>
