@@ -86,14 +86,14 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
       <section className="py-16 lg:py-20 bg-background border-b border-border">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {highlights.map((h) => {
               const Icon = ICONS[h.icon];
               return (
-                <div key={h.label} className="rounded-2xl border border-border bg-surface p-5">
+                <div key={h.label} className="rounded-2xl border border-border bg-surface p-4 sm:p-5 min-w-0">
                   <Icon className="size-5 text-brand mb-3" />
-                  <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{h.label}</div>
-                  <div className="mt-1 font-display text-lg font-semibold">{h.value}</div>
+                  <div className="text-[11px] font-extrabold uppercase text-foreground/50">{h.label}</div>
+                  <div className="mt-1 font-display text-base sm:text-lg font-semibold break-words">{h.value}</div>
                 </div>
               );
             })}
