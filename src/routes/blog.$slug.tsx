@@ -153,7 +153,7 @@ function BlogPost() {
     <Layout>
       <PageHeader
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
-        eyebrow={`Blog${brand ? ` · ${brand}` : ""}${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
+        eyebrow={`Blog${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
         title={post.title}
       />
       <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-10 pb-20">
