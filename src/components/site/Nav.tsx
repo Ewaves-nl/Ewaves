@@ -65,12 +65,6 @@ export function Nav() {
   }, [open]);
 
   const links = content.nav.items;
-  const subnavRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const active = subnavRef.current?.querySelector<HTMLElement>(".is-active");
-    active?.scrollIntoView({ inline: "center", block: "nearest" });
-  }, [pathname]);
 
   return (
     <header ref={headerRef} className={`ewaves-header fixed top-0 inset-x-0 z-50 ${scrolled ? "is-scrolled" : ""} ${open ? "is-open" : ""}`}>
@@ -155,24 +149,6 @@ export function Nav() {
             </Button>
           </div>
         </div>
-
-      {!open && (
-        <nav ref={subnavRef} aria-label="Navigatie" className="ewaves-subnav md:hidden flex items-center gap-5 px-5 overflow-x-auto whitespace-nowrap">
-          {links.map((l) => {
-            const active = pathname === l.to || pathname.startsWith(l.to + "/");
-            return (
-              <a
-                key={l.to + l.label}
-                href={l.to}
-                aria-current={active ? "page" : undefined}
-                className={`ewaves-nav-link relative py-2.5 text-[11px] font-bold uppercase shrink-0 ${active ? "is-active" : ""}`}
-              >
-                {l.label}
-              </a>
-            );
-          })}
-        </nav>
-      )}
 
       {/* Mobile menu */}
       {open && (
