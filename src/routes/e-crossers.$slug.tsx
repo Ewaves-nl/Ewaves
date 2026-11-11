@@ -1,14 +1,19 @@
 import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
-import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
+import { getProductImage, storageImg } from "@/lib/images";
 import { truncateWords } from "@/lib/seo-text";
 import { useCart, PLATE_FEE } from "@/lib/cart";
-import { ShieldCheck, Truck, Wrench } from "lucide-react";
-import { SignedImg } from "@/components/SignedImg";
+import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Truck, Weight, Wrench, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { OccasionModelCard } from "@/components/site/OccasionModelCard";
+import { DetailBuyBar, DetailFaq, DetailGallery, DetailHelp, DetailKeySpecs, DetailOption, DetailOptionGroup, DetailSection, DetailSpecTable, DetailUsps, type DetailBadge } from "@/components/site/ProductDetailKit";
+import { occasionSpecs, sortOccasions } from "@/lib/occasion-display";
+import { useSiteContent } from "@/lib/site-content";
 import { trackEvent } from "@/lib/track";
 
 // Price with always-visible cents, e.g. € 149,99 (formatPrice hides decimals for round amounts).
@@ -101,6 +106,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const reviews = loaderData.reviews ?? [];
     const ratings = reviews.map((r) => r.rating as number);
     const ratingCount = ratings.length;
+    const isUsed = p.productType === "occasion" || !!p.isOccasion;
     const ratingValue = ratingCount > 0 ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratingCount) * 10) / 10 : 0;
 
     return {
@@ -114,7 +120,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
         ...(ogImage ? [{ property: "og:image", content: ogImage }, { name: "twitter:image", content: ogImage }] : []),
         { property: "product:brand", content: p.brand ?? "" },
         { property: "product:availability", content: p.status === "sold-out" ? "out of stock" : "in stock" },
-        { property: "product:condition", content: "new" },
+        { property: "product:condition", content: isUsed ? "used" : "new" },
         { property: "product:price:amount", content: typeof p.price === "number" ? String(p.price) : "" },
         { property: "product:price:currency", content: "EUR" },
       ],
@@ -133,7 +139,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                 ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
                 category: "Elektrische crossmotor",
                 sku: p.sku || p.slug,
-                itemCondition: p.productType === "occasion" || p.isOccasion ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
+                itemCondition: isUsed ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
                 additionalProperty: [
                   ...([["Vermogen", p.power], ["Accu", p.battery], ["Topsnelheid", p.topSpeed], ["Gewicht", p.weight]] as const)
                     .filter(([, v]) => !!v)
@@ -149,7 +155,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                   priceCurrency: "EUR",
                   price: typeof p.price === "number" ? p.price : undefined,
                   priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
-                  itemCondition: "https://schema.org/NewCondition",
+                  itemCondition: isUsed ? "https://schema.org/UsedCondition" : "https://schema.org/NewCondition",
                   availability:
                     p.status === "sold-out"
                       ? "https://schema.org/OutOfStock"
@@ -221,7 +227,9 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-                  { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE_URL}/e-crossers` },
+                  isUsed
+                    ? { "@type": "ListItem", position: 2, name: "Occasions", item: `${SITE_URL}/occasions` }
+                    : { "@type": "ListItem", position: 2, name: "E-crossers", item: `${SITE_URL}/e-crossers` },
                   { "@type": "ListItem", position: 3, name: p.name, item: url },
                 ],
               },
@@ -259,18 +267,23 @@ export const Route = createFileRoute("/e-crossers/$slug")({
 
 function ProductDetail() {
   const { product, brandPosts } = Route.useLoaderData();
+  const isOccasion = product.productType === "occasion" || !!product.isOccasion;
   const parentData = useLoaderData({ from: "/e-crossers" });
-  const dbList = useDbProducts("e-crosser", parentData?.products);
+  // Occasions need the occasion list, so they fetch their own; new models reuse the overview loader data.
+  const newList = useDbProducts("e-crosser", isOccasion ? undefined : parentData?.products);
+  const occasionList = useDbProducts(["e-crosser", "occasion"]);
   const brandPage = BRAND_PAGES[product.brand];
   const { add } = useCart();
   const navigate = useNavigate();
+  const { company } = useSiteContent();
+  const wa = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`;
+  const buyRef = useRef<HTMLDivElement>(null);
   const [notify, setNotify] = useState(false);
 
   const colors: ColorVariant[] = product.colors ?? [];
   const [colorIdx, setColorIdx] = useState(0);
   const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
-  const [lightbox, setLightbox] = useState<number | null>(null);
   const supportsPlate = product.supportsPlate ?? (product.street === "L1e" || product.street === "L3e");
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
@@ -278,10 +291,12 @@ function ProductDetail() {
   useEffect(() => { setActiveIdx(0); }, [colorIdx]);
   useEffect(() => { trackEvent("product_view", { product_slug: product.slug, value: product.price }); }, [product.slug, product.price]);
 
-  const productsList = dbList ?? [];
-  const related = productsList
-    .filter((p) => p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
-    .slice(0, 3);
+  const isOcc = (p: Product) => p.productType === "occasion" || !!p.isOccasion;
+  const related = isOccasion
+    ? sortOccasions((occasionList ?? []).filter((p) => isOcc(p) && p.slug !== product.slug)).slice(0, 3)
+    : (newList ?? [])
+        .filter((p) => !isOcc(p) && p.slug !== product.slug && (p.brand === product.brand || p.category === product.category))
+        .slice(0, 3);
 
   const soldOut = product.status === "sold-out";
   const fallbackImg = getProductImage(product.slug, product.brand);
@@ -300,8 +315,6 @@ function ProductDetail() {
   } else {
     images = baseImages.length > 0 ? baseImages : (fallbackImg ? [fallbackImg] : []);
   }
-  const heroImg = images[activeIdx] ?? images[0] ?? fallbackImg;
-  const thumbs = images.slice(0, 6);
 
   const baseSpecs: [string, string][] = [
     ["Merk", String(product.brand)],
@@ -316,373 +329,191 @@ function ProductDetail() {
   const extraSpecs: [string, string][] = (product.specs ?? []).map((s: { label: string; value: string }) => [s.label, s.value]);
   const specs = useMemo(() => [...baseSpecs, ...extraSpecs], [product]);
 
+  const keySpecs = isOccasion
+    ? occasionSpecs(product).map((s, i) => ({ icon: [CalendarDays, Gauge, Zap][i] ?? Zap, label: s.label, value: s.value }))
+    : [
+        { icon: Zap, label: "Vermogen", value: product.power },
+        { icon: BatteryCharging, label: "Accu", value: product.battery },
+        { icon: Gauge, label: product.topSpeed ? "Topsnelheid" : "Bereik", value: product.topSpeed || product.range },
+        { icon: Weight, label: "Gewicht", value: product.weight },
+      ];
+
+  const badges: DetailBadge[] = isOccasion
+    ? [
+        { label: "Occasion" },
+        ...(product.badge && !["occasion", "verkocht"].includes(product.badge.toLowerCase()) ? [{ label: product.badge }] : []),
+        ...(soldOut ? [{ label: "Verkocht", neutral: true }] : []),
+        ...(product.street === "L1e" || product.street === "L3e" ? [{ label: `${product.street} kenteken`, neutral: true }] : []),
+      ]
+    : [
+        ...(product.badge ? [{ label: product.badge }] : []),
+        ...(soldOut ? [{ label: "Verkocht", neutral: true }] : product.stock != null && product.stock > 0 && !product.badge ? [{ label: "Uit voorraad" }] : product.status === "sale" && !product.badge ? [{ label: "Sale" }] : []),
+        ...(product.street === "L1e" || product.street === "L3e" ? [{ label: `${product.street} kenteken`, neutral: true }] : []),
+      ];
+
+  const total = supportsPlate && withPlate ? product.price + PLATE_FEE : product.price;
+  const priceLabel = supportsPlate && withPlate
+    ? (Number.isInteger(total) ? formatPrice(total) : formatPriceExact(total))
+    : formatPrice(product.price);
+  const addToCart = () => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); };
+  const listLink = isOccasion ? { label: "Occasions", to: "/occasions" } : { label: "E-crossers", to: "/e-crossers" };
+  const crumbs = [
+    { label: "Home", to: "/" },
+    listLink,
+    ...(brandPage ? [{ label: String(product.brand), to: brandPage }] : [{ label: String(product.brand) }]),
+    { label: product.name },
+  ];
+
   return (
     <Layout>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-28 pb-16">
-          <nav className="text-xs uppercase tracking-wider text-foreground/50 mb-8">
-            <Link to="/" className="hover:text-brand">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/e-crossers" className="hover:text-brand">E-Crossers</Link>
-            <span className="mx-2">/</span>
-            {BRAND_PAGES[product.brand] ? (
-              <Link to={BRAND_PAGES[product.brand]} className="text-foreground/80 hover:text-brand">{product.brand}</Link>
-            ) : (
-              <span className="text-foreground/80">{product.brand}</span>
-            )}
-          </nav>
+      <div className="ewaves-theme ec-overview ec-detail">
+        <div className="ec-container">
+          <Breadcrumbs items={crumbs} className="ec-page-crumbs ec-detail-crumbs" />
 
-          <div className="grid lg:grid-cols-5 gap-10 lg:gap-14">
-            <div className="lg:col-span-3 space-y-4">
-              <button
-                type="button"
-                onClick={() => setLightbox(activeIdx)}
-                className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-surface border border-border cursor-zoom-in group"
-                aria-label="Bekijk afbeelding op groot formaat"
-              >
-                <SignedImg
-                  src={storageImg(heroImg, 800)}
-                  srcSet={storageSrcSet(heroImg)}
-                  sizes="(min-width:1024px) 60vw, 100vw"
-                  width={1200}
-                  height={900}
-                  alt={`${product.name} – elektrische crossmotor van ${product.brand}`}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className={`absolute inset-0 size-full ${hasColors ? "object-contain p-6" : "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.02]`}
-                />
-                {hasColors && color && (
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-background/80 backdrop-blur px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-foreground/70 border border-border">
-                    Kleur: <span className="text-foreground font-semibold">{color.label}</span>
-                  </div>
-                )}
-              </button>
-              {thumbs.length > 1 && (
-                <div className="grid grid-cols-4 sm:grid-cols-6 gap-3">
-                  {thumbs.map((src: string, i: number) => {
-                    const active = i === activeIdx;
-                    return (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => setActiveIdx(i)}
-                        className={`relative aspect-square overflow-hidden rounded-xl bg-surface border-2 transition-all ${active ? "border-brand" : "border-border hover:border-foreground/40"}`}
-                        aria-label={`Toon afbeelding ${i + 1}`}
-                        aria-pressed={active}
-                      >
-                        <SignedImg src={storageImg(src, 240)} srcSet={storageSrcSet(src, [120, 240])} sizes="120px" width={120} height={120} alt={`${product.name} – foto ${i + 1}`} loading="lazy" decoding="async"
-                          className={`absolute inset-0 size-full ${hasColors ? "object-contain p-2" : "object-cover"}`} />
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+          <div className="ec-detail-hero">
+            <DetailGallery
+              images={images}
+              alt={`${product.name} – elektrische crossmotor van ${product.brand}`}
+              badges={badges}
+              caption={hasColors && color ? <>Kleur: <strong>{color.label}</strong></> : undefined}
+              activeIdx={activeIdx}
+              onSelect={setActiveIdx}
+            />
 
+            <div className="ec-detail-info">
+              <p className="ec-eyebrow">{product.brand}{isOccasion ? " · Occasion" : ""}</p>
+              <h1>{product.name}</h1>
+              {product.shortDescription && <p className="ec-detail-intro">{product.shortDescription}</p>}
 
-            <div className="lg:col-span-2">
-              <div className="text-xs uppercase tracking-[0.2em] text-brand mb-3">
-                {product.brand}
-              </div>
-              <h1 className="font-display text-4xl lg:text-5xl font-semibold leading-tight text-balance">
-                {product.name}
-              </h1>
+              <DetailKeySpecs items={keySpecs} />
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                {product.oldPrice && (
-                  <span className="text-foreground/40 line-through text-lg">
-                    {formatPrice(product.oldPrice)}
-                  </span>
-                )}
-                <span className="font-display text-3xl font-semibold">
-                  {supportsPlate && withPlate
-                    ? (Number.isInteger(product.price + PLATE_FEE) ? formatPrice(product.price + PLATE_FEE) : formatPriceExact(product.price + PLATE_FEE))
-                    : formatPrice(product.price)}
-                </span>
-                {product.badge && (
-                  <span className="text-xs uppercase tracking-wider bg-brand text-brand-foreground rounded-full px-3 py-1 font-semibold">
-                    {product.badge}
-                  </span>
-                )}
+              <div className="ec-detail-price">
+                {product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}
+                <strong>{priceLabel}</strong>
+                <span>incl. BTW</span>
               </div>
               {supportsPlate && withPlate && (
-                <div className="mt-1.5 text-xs text-foreground/60">
-                  Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})
-                </div>
+                <p className="ec-detail-note">Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})</p>
               )}
-
-              {!soldOut && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-400">
-                  <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Op voorraad in Heemstede · Vandaag te bekijken
-                </div>
-              )}
-
-              <p className="mt-6 text-foreground/70 leading-relaxed">
-                {product.shortDescription}
-              </p>
+              {!soldOut && <p className="ec-detail-stock">Op voorraad in Heemstede · Vandaag te bekijken</p>}
 
               {hasColors && color && (
-                <div className="mt-8">
-                  <div className="flex items-baseline justify-between mb-3">
-                    <span className="text-xs uppercase tracking-[0.25em] text-foreground/50">Kleur</span>
-                    <span className="text-sm text-foreground/80 font-medium">{color.label}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    {colors.map((c, idx) => {
-                      const active = idx === colorIdx;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setColorIdx(idx)}
-                          aria-label={c.label}
-                          aria-pressed={active}
-                          className={`relative size-11 rounded-full border-2 transition-all ${active ? "border-foreground scale-110" : "border-border hover:border-foreground/60"}`}
-                          style={{ backgroundColor: c.swatch }}
-                        >
-                          {active && <span className="absolute inset-0 rounded-full ring-2 ring-offset-2 ring-offset-background ring-brand" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                <DetailOptionGroup label="Kleur" value={color.label} wrap>
+                  {colors.map((c, idx) => (
+                    <DetailOption key={idx} active={idx === colorIdx} onClick={() => setColorIdx(idx)} title={c.label} swatch={c.swatch} />
+                  ))}
+                </DetailOptionGroup>
               )}
 
-              <div className="mt-8 space-y-5">
-                {supportsPlate && (
-                <div>
-                  <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Kenteken</div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {[
-                      { v: true, label: "Mét kenteken", sub: `+ ${formatPriceExact(PLATE_FEE)} · Direct rijklaar` },
-                      { v: false, label: "Zonder kenteken", sub: "Zelfstandig regelen" },
-                    ].map((o) => {
-                      const active = withPlate === o.v;
-                      return (
-                        <button
-                          key={String(o.v)}
-                          type="button"
-                          onClick={() => setWithPlate(o.v)}
-                          className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
-                          aria-pressed={active}
-                        >
-                          <div className="text-sm font-semibold">{o.label}</div>
-                          <div className="text-[11px] text-foreground/60">{o.sub}</div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-                )}
-                <div>
-                  <div className="text-xs uppercase tracking-[0.25em] text-foreground/50 mb-3">Aflevering</div>
-                  <div className="grid grid-cols-2 gap-2">
-                    {([
-                      { v: "deliver" as const, label: "Bezorgen", sub: "NL · BE · DE" },
-                      { v: "pickup" as const, label: "Ophalen", sub: "In onze showroom" },
-                    ]).map((o) => {
-                      const active = fulfillment === o.v;
-                      return (
-                        <button
-                          key={o.v}
-                          type="button"
-                          onClick={() => setFulfillment(o.v)}
-                          className={`text-left rounded-2xl border-2 p-3 transition ${active ? "border-brand bg-brand/5" : "border-border hover:border-foreground/40"}`}
-                          aria-pressed={active}
-                        >
-                          <div className="text-sm font-semibold">{o.label}</div>
-                          <div className="text-[11px] text-foreground/60">{o.sub}</div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+              {supportsPlate && (
+                <DetailOptionGroup label="Kenteken">
+                  <DetailOption active={withPlate} onClick={() => setWithPlate(true)} title="Mét kenteken" sub={`+ ${formatPriceExact(PLATE_FEE)} · Direct rijklaar`} />
+                  <DetailOption active={!withPlate} onClick={() => setWithPlate(false)} title="Zonder kenteken" sub="Zelfstandig regelen" />
+                </DetailOptionGroup>
+              )}
+              <DetailOptionGroup label="Aflevering">
+                <DetailOption active={fulfillment === "deliver"} onClick={() => setFulfillment("deliver")} title="Bezorgen" sub="NL · BE · DE" />
+                <DetailOption active={fulfillment === "pickup"} onClick={() => setFulfillment("pickup")} title="Ophalen" sub="In onze showroom" />
+              </DetailOptionGroup>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="ec-detail-buy" ref={buyRef}>
                 {soldOut ? (
-                  <>
-                    <button
-                      onClick={() => setNotify(true)}
-                      className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-                    >
-                      {notify ? "Bedankt — we mailen je ✓" : "Houd mij op de hoogte"}
-                    </button>
-                    <Link to="/contact" className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium">
-                      Vraag beschikbaarheid
-                    </Link>
-                  </>
+                  <Button className="ec-action" onClick={() => setNotify(true)}>
+                    <span>{notify ? <>Bedankt — we mailen je <Check aria-hidden="true" /></> : <><Bell aria-hidden="true" /> Houd mij op de hoogte</>}</span>
+                  </Button>
                 ) : (
-                  <>
-                    <button
-                      onClick={() => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); }}
-                      className="inline-flex items-center px-7 py-4 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-                    >
-                      In winkelwagen
-                    </button>
-                    <Link to="/contact" className="inline-flex items-center px-7 py-4 rounded-full border border-border hover:border-brand transition font-medium">
-                      Plan proefrit
-                    </Link>
-                  </>
+                  <Button className="ec-action" onClick={addToCart}>
+                    <span><ShoppingCart aria-hidden="true" /> In winkelwagen</span>
+                  </Button>
                 )}
               </div>
-
-              <ul className="mt-8 space-y-3 text-sm">
-                {[
-                  { icon: ShieldCheck, label: "Fabrieksgarantie — geregeld via EWaves" },
-                  { icon: Wrench, label: "Service & onderhoud in eigen werkplaats Heemstede" },
-                  { icon: Truck, label: "Persoonlijke bezorging in NL · BE · DE" },
-                ].map(({ icon: Icon, label }) => (
-                  <li key={label} className="flex items-center gap-3 text-foreground/80">
-                    <Icon className="size-4 text-brand" /> {label}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-6 rounded-2xl border border-border bg-surface/60 p-4 text-xs text-foreground/70 space-y-1.5">
-                <div className="font-semibold text-foreground/90 text-sm mb-1">Geen risico bij EWaves</div>
-                <div>✓ 14 dagen bedenktijd — niet goed, geld terug</div>
-                <div>✓ Vragen? Bel of WhatsApp direct met een monteur</div>
+              <div className="ec-detail-secondary">
+                {soldOut ? (
+                  <Button asChild className="ec-action ec-outline"><Link to="/contact"><span>Vraag beschikbaarheid</span></Link></Button>
+                ) : (
+                  <Button asChild className="ec-action ec-outline"><Link to="/contact"><span><CalendarDays aria-hidden="true" /> Plan proefrit</span></Link></Button>
+                )}
+                <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
               </div>
+
+              <DetailUsps items={[
+                { icon: ShieldCheck, label: "Fabrieksgarantie — geregeld via EWaves" },
+                { icon: Wrench, label: "Service & onderhoud in eigen werkplaats Heemstede" },
+                { icon: Truck, label: "Persoonlijke bezorging in NL · BE · DE" },
+                { icon: RotateCcw, label: "14 dagen bedenktijd — niet goed, geld terug" },
+                { icon: MessageCircle, label: "Vragen? Bel of WhatsApp direct met een monteur" },
+              ]} />
             </div>
           </div>
         </div>
-      </section>
 
-      {product.longDescription && (
-        <section className="py-16 lg:py-20 bg-background border-b border-border">
-          <div className="mx-auto max-w-4xl px-6 lg:px-10">
-            <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-6">Over dit model</h2>
-            <div className="prose prose-invert max-w-none text-foreground/80 leading-relaxed whitespace-pre-line">
-              {product.longDescription}
-            </div>
+        <div className="ec-container ec-detail-body">
+          <div className="ec-detail-split">
+            {product.longDescription ? (
+              <DetailSection title={isOccasion ? "Over deze occasion" : "Over dit model"}>
+                <div className="ec-detail-text">{product.longDescription}</div>
+              </DetailSection>
+            ) : null}
+            <DetailSection title="Specificaties" sub={product.name} className={product.longDescription ? "" : "lg:col-span-2"}>
+              <DetailSpecTable rows={specs} />
+            </DetailSection>
           </div>
-        </section>
-      )}
 
-      <section className="py-20 lg:py-24 bg-surface border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">Specificaties</h2>
-          <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border rounded-2xl overflow-hidden">
-            {specs.map(([k, v]) => (
-              <div key={k} className="bg-background p-6">
-                <dt className="text-xs uppercase tracking-wider text-foreground/50">{k}</dt>
-                <dd className="mt-2 font-display text-lg capitalize">{v}</dd>
+          <DetailSection title={`Veelgestelde vragen over de ${product.name}`} sub="FAQ">
+            <ProductFaq product={product} />
+          </DetailSection>
+
+          {related.length > 0 && (
+            <DetailSection
+              title={isOccasion ? "Meer occasions" : "Gerelateerde modellen"}
+              aside={<Link to={isOccasion ? "/occasions" : "/e-crossers"} className="ec-detail-more">{isOccasion ? "Alle occasions" : "Alle modellen"} →</Link>}
+            >
+              <div className="ec-model-grid">
+                {related.map((p) => isOccasion ? <OccasionModelCard key={p.slug} product={p} /> : <ECrosserModelCard key={p.slug} product={p} />)}
               </div>
-            ))}
-          </dl>
+              {brandPage && (
+                <div className="ec-detail-links">
+                  <Link to={brandPage}>Alle {product.brand} modellen →</Link>
+                </div>
+              )}
+              {brandPosts.length > 0 && (
+                <div className="ec-detail-reading">
+                  <h3>Lees meer over {product.brand}</h3>
+                  <ul>
+                    {brandPosts.map((b) => (
+                      <li key={b.slug}><Link to="/blog/$slug" params={{ slug: b.slug }}>{b.title} →</Link></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </DetailSection>
+          )}
         </div>
-      </section>
 
-      <ProductFaqSection product={product} />
-
-
-
-      {related.length > 0 && (
-        <section className="py-20 lg:py-24 bg-background">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-              <h2 className="ec-bar-heading font-display text-2xl lg:text-3xl font-semibold">Gerelateerde modellen</h2>
-              <Link to="/e-crossers" className="text-sm text-foreground/70 hover:text-brand">Alle modellen →</Link>
-            </div>
-            <div className="ec-overview ec-model-grid">
-              {related.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
-            </div>
-            {brandPage && (
-              <div className="mt-8">
-                <Link to={brandPage} className="text-sm font-semibold text-brand hover:underline">Alle {product.brand} modellen →</Link>
-              </div>
-            )}
-            {brandPosts.length > 0 && (
-              <div className="mt-12">
-                <h3 className="font-display text-xl font-semibold mb-4">Lees meer over {product.brand}</h3>
-                <ul className="space-y-2">
-                  {brandPosts.map((b) => (
-                    <li key={b.slug}>
-                      <Link to="/blog/$slug" params={{ slug: b.slug }} className="text-foreground/80 hover:text-brand">{b.title} →</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {lightbox !== null && images.length > 0 && (
-        <div
-          className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
-          onClick={() => setLightbox(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={(e) => { e.stopPropagation(); setLightbox(null); }}
-            className="absolute top-4 right-4 size-10 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-foreground"
-            aria-label="Sluit"
+        <div className="ec-container">
+          <DetailHelp
+            eyebrow="Persoonlijk advies · Heemstede"
+            title={isOccasion ? "Vragen over deze occasion?" : "Vragen over dit model?"}
+            text="Bel, mail of WhatsApp voor eerlijk advies, of plan een proefrit op afspraak in onze showroom in Heemstede."
           >
-            ✕
-          </button>
-          {images.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) - 1 + images.length) % images.length); }}
-                className="absolute left-4 top-1/2 -translate-y-1/2 size-12 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-2xl"
-                aria-label="Vorige"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) + 1) % images.length); }}
-                className="absolute right-4 top-1/2 -translate-y-1/2 size-12 rounded-full border border-border bg-background/80 hover:bg-background grid place-items-center text-2xl"
-                aria-label="Volgende"
-              >
-                ›
-              </button>
-            </>
-          )}
-          <SignedImg
-            src={images[lightbox]}
-            alt={product.name}
-            onClick={(e) => e.stopPropagation()}
-            className="max-h-full max-w-full object-contain"
-          />
-          {images.length > 1 && (
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs text-foreground/60">
-              {lightbox + 1} / {images.length}
-            </div>
-          )}
+            <Button asChild className="ec-action"><Link to="/contact"><span>Plan een proefrit <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
+          </DetailHelp>
         </div>
-      )}
+
+        <DetailBuyBar watch={buyRef} price={priceLabel} note="incl. BTW">
+          {soldOut ? (
+            <Button asChild className="ec-action"><Link to="/contact"><span>Vraag beschikbaarheid</span></Link></Button>
+          ) : (
+            <Button className="ec-action" onClick={addToCart}><span><ShoppingCart aria-hidden="true" /> In winkelwagen</span></Button>
+          )}
+        </DetailBuyBar>
+      </div>
     </Layout>
   );
 }
 
-function ProductFaqSection({ product }: { product: Product }) {
+function ProductFaq({ product }: { product: Product }) {
   const faqs = useMemo(() => buildProductFaqs(product), [product]);
-  return (
-    <section className="py-20 lg:py-24 bg-background border-b border-border">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
-        <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-8">Veelgestelde vragen over de {product.name}</h2>
-        <div className="divide-y divide-border border-y border-border">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
-                <span className="font-semibold text-foreground/90">{f.q}</span>
-                <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
-              </summary>
-              <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <DetailFaq faqs={faqs} />;
 }
-
