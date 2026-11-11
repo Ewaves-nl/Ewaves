@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { ArrowUpRight, MessageCircle, PackageCheck, Search, Truck, Wrench, X, Zap } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
+import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/lib/site-content";
@@ -50,8 +51,8 @@ export const Route = createFileRoute("/onderdelen/")({
     };
   },
   component: Onderdelen,
-  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
-  notFoundComponent: () => <Layout><div className="py-32 text-center">Niet gevonden</div></Layout>,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis." accent="mis" alert text={error instanceof Error ? error.message : "Er ging iets mis"} />,
+  notFoundComponent: () => <EcMessagePage eyebrow="Onderdelen" title="Niet gevonden" accent="gevonden" />,
 });
 
 function Onderdelen() {

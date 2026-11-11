@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
+import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Button } from "@/components/ui/button";
@@ -77,14 +78,9 @@ export const Route = createFileRoute("/onderdelen/$slug")({
     };
   },
   component: PartCategoryPage,
-  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis." accent="mis" alert text={error instanceof Error ? error.message : "Er ging iets mis"} actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />,
   notFoundComponent: () => (
-    <Layout>
-      <div className="py-32 text-center">
-        <h1 className="font-display text-3xl font-semibold mb-3">Categorie niet gevonden</h1>
-        <Link to="/onderdelen" search={{}} className="text-brand">← Terug naar onderdelen</Link>
-      </div>
-    </Layout>
+    <EcMessagePage eyebrow="Onderdelen" title="Categorie niet gevonden" accent="niet gevonden" actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />
   ),
 });
 

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Award, MessageCircle, Search, Truck, Users, Wrench, X } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
+import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,8 +49,8 @@ export const Route = createFileRoute("/tuning")({
     };
   },
   component: Tuning,
-  errorComponent: ({ error }) => <Layout><div role="alert" className="py-32 text-center">{error instanceof Error ? error.message : "Er ging iets mis"}</div></Layout>,
-  notFoundComponent: () => <Layout><div className="py-32 text-center">Niet gevonden</div></Layout>,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Tuning" title="Er ging iets mis." accent="mis" alert text={error instanceof Error ? error.message : "Er ging iets mis"} />,
+  notFoundComponent: () => <EcMessagePage eyebrow="Tuning" title="Niet gevonden" accent="gevonden" />,
 });
 
 function useTuningProducts(initial?: PartProduct[]) {
