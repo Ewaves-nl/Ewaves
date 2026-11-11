@@ -194,13 +194,13 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
             ))}
           </div>
 
-          <section className="ec-overview ec-help">
+          {showPromotionalClaims && <section className="ec-overview ec-help">
             <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
             <div className="ec-help-actions">
               <Button asChild className="ec-action"><Link to="/contact"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link></Button>
               <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
             </div>
-          </section>
+          </section>}
         </div>
       </section>
     </Layout>

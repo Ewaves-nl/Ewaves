@@ -70,7 +70,7 @@ export function CompareHub({
 
       <section className="py-16 bg-surface border-b border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
+          <h2 className="ec-bar-heading font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
           <div className="divide-y divide-border border-y border-border">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">
