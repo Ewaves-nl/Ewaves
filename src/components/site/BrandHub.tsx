@@ -1,10 +1,12 @@
 import { Link, useLoaderData } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "./EcPageHero";
+import { SectionHead } from "./EcSection";
+import { DetailFaq } from "./ProductDetailKit";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/button";
 
 export type BrandFaq = { q: string; a: string };
 
@@ -49,160 +51,134 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
   return (
     <Layout>
-      <PageHeader breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} eyebrow={eyebrow} title={title} description={intro} />
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]}
+          eyebrow={eyebrow}
+          title={title}
+          accent={title.includes(brand) ? brand : undefined}
+          intro={intro}
+        />
 
-      {spotlight && (
-        <section className="py-14 lg:py-20 bg-gradient-to-br from-surface via-background to-surface border-b border-border">
-          <div className="mx-auto max-w-5xl px-6 lg:px-10">
-            <div className="rounded-3xl border border-brand/30 bg-background/60 backdrop-blur p-8 lg:p-12 relative overflow-hidden">
-              <div className="absolute -top-24 -right-24 size-64 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
-              <p className="text-xs uppercase tracking-[0.3em] text-brand">{spotlight.eyebrow}</p>
-              <h2 className="mt-3 font-display text-3xl lg:text-5xl font-semibold leading-tight">
-                {spotlight.title}
-              </h2>
-              <p className="mt-4 text-lg text-foreground/70 max-w-2xl leading-relaxed">{spotlight.subtitle}</p>
-              <ul className="mt-6 grid sm:grid-cols-2 gap-3 max-w-2xl">
-                {spotlight.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-3 text-sm text-foreground/85">
-                    <CheckCircle2 className="size-4 text-brand mt-1 shrink-0" />
-                    <span>{b}</span>
-                  </li>
-                ))}
+        {spotlight && (
+          <section className="ec-container pt-10">
+            <div className="ec-panel is-accent lg:!p-12">
+              <p className="ec-eyebrow">{spotlight.eyebrow}</p>
+              <h2 className="text-[30px] lg:text-[44px] leading-[1.08]">{spotlight.title}</h2>
+              <p className="!text-[17px] max-w-2xl">{spotlight.subtitle}</p>
+              <ul className="ec-list cols-2 max-w-3xl">
+                {spotlight.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link to={spotlight.primaryCta.to} className="inline-flex items-center gap-2 h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-                  {spotlight.primaryCta.label} <ArrowRight className="size-4" />
+              <div className="ec-panel-actions">
+                <Link to={spotlight.primaryCta.to} className="ec-action">
+                  <span>{spotlight.primaryCta.label} <ArrowRight aria-hidden="true" /></span>
                 </Link>
                 {spotlight.secondaryCta && (
-                  <Link to={spotlight.secondaryCta.to} className="inline-flex items-center gap-2 h-12 px-6 rounded-full border border-border bg-surface/40 hover:bg-surface/80 transition font-medium">
-                    {spotlight.secondaryCta.label}
+                  <Link to={spotlight.secondaryCta.to} className="ec-action ec-outline">
+                    <span>{spotlight.secondaryCta.label}</span>
                   </Link>
                 )}
               </div>
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      <section className="py-16 lg:py-20 bg-background border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <section className="ec-container ec-narrow pt-10">
+          <div className="ec-stat-grid">
             {highlights.map((h) => {
               const Icon = ICONS[h.icon];
               return (
-                <div key={h.label} className="rounded-2xl border border-border bg-surface p-4 sm:p-5 min-w-0">
-                  <Icon className="size-5 text-brand mb-3" />
-                  <div className="text-[11px] font-extrabold uppercase text-foreground/50">{h.label}</div>
-                  <div className="mt-1 font-display text-base sm:text-lg font-semibold break-words">{h.value}</div>
+                <div key={h.label} className="ec-stat">
+                  <Icon aria-hidden="true" />
+                  <div className="min-w-0"><small>{h.label}</small><b>{h.value}</b></div>
                 </div>
               );
             })}
           </div>
 
-          <div className="prose prose-invert mt-12 max-w-none text-foreground/80 leading-relaxed">
+          <div className="prose mt-12">
             {about}
           </div>
 
-          <ul className="mt-10 grid sm:grid-cols-2 gap-3">
-            {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm text-foreground/80">
-                <CheckCircle2 className="size-4 text-brand mt-1 shrink-0" />
-                <span>{b}</span>
-              </li>
-            ))}
+          <ul className="ec-list cols-2 mt-8">
+            {bullets.map((b) => <li key={b}>{b}</li>)}
           </ul>
-        </div>
-      </section>
-
-      {extendedSections && (
-        <section className="py-16 lg:py-20 bg-background border-b border-border">
-          <div className="mx-auto max-w-4xl px-6 lg:px-10 prose prose-invert max-w-none text-foreground/80 leading-relaxed prose-headings:font-display prose-headings:text-foreground prose-h2:text-3xl prose-h2:font-semibold prose-h2:mt-14 prose-h2:mb-4 prose-h3:text-xl prose-h3:font-semibold prose-h3:mt-8 prose-h3:mb-3 prose-strong:text-foreground">
-            {extendedSections}
-          </div>
         </section>
-      )}
 
-
-      {brandProducts.length > 0 && (
-        <section className="py-16 lg:py-20 bg-surface border-b border-border">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
-            <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-              <h2 className="ec-bar-heading font-display text-3xl lg:text-4xl font-semibold">
-                {brand} modellen bij EWaves
-              </h2>
-              <Link to="/e-crossers" search={{ brand }} className="text-sm text-foreground/70 hover:text-brand">
-                Alle {brand} modellen →
-              </Link>
+        {extendedSections && (
+          <section className="ec-section mt-16">
+            <div className="ec-container">
+              <div className="ec-article !pt-0 prose">
+                {extendedSections}
+              </div>
             </div>
-            <div className="ec-overview ec-model-grid">
-              {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
-            </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {showPromotionalClaims && brand.toLowerCase() !== "79bike" && (
-        <section className="py-14 bg-background border-b border-border">
-          <div className="mx-auto max-w-5xl px-6 lg:px-10">
-            <div className="rounded-2xl border border-brand/30 bg-surface/50 p-6 lg:p-8 flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+        {brandProducts.length > 0 && (
+          <section className="ec-section is-band">
+            <div className="ec-container">
+              <SectionHead
+                eyebrow="Modellen"
+                title={`${brand} modellen bij EWaves`}
+                accent={brand}
+                action={<Link to="/e-crossers" search={{ brand }} className="ec-more">Alle {brand} modellen <ArrowRight aria-hidden="true" /></Link>}
+              />
+              <div className="ec-model-grid">
+                {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {showPromotionalClaims && brand.toLowerCase() !== "79bike" && (
+          <div className="ec-container">
+            <section className="ec-help">
               <div>
-                <p className="text-xs uppercase tracking-[0.3em] text-brand mb-2">Ook interessant</p>
-                <h3 className="font-display text-xl lg:text-2xl font-semibold">
-                  Zoek je vergelijkbare specs voor minder geld?
-                </h3>
-                <p className="mt-2 text-foreground/70 max-w-2xl">
+                <p className="ec-eyebrow">Ook interessant</p>
+                <h2 className="mt-3">Zoek je vergelijkbare specs voor minder geld?</h2>
+                <p>
                   De <strong>79Bike Falcon Pro</strong> levert 10 kW, 72V/35Ah LG-accu en L1e-kenteken — vaak voordeliger dan een vergelijkbare {brand}. Onze bestseller van 2026.
                 </p>
               </div>
-              <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="shrink-0 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-                Bekijk Falcon Pro <ArrowRight className="size-4" />
-              </Link>
-            </div>
+              <div className="ec-help-actions">
+                <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="ec-action">
+                  <span>Bekijk Falcon Pro <ArrowRight aria-hidden="true" /></span>
+                </Link>
+              </div>
+            </section>
+          </div>
+        )}
+
+        <section className="ec-section mt-16">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="FAQ" title={`Veelgestelde vragen over ${brand}`} accent={brand} />
+            <DetailFaq faqs={faqs} />
           </div>
         </section>
-      )}
 
-      <section className="py-16 lg:py-20 bg-background border-b border-border">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
-          <h2 className="ec-bar-heading font-display text-3xl lg:text-4xl font-semibold mb-10">
-            Veelgestelde vragen over {brand}
-          </h2>
-          <div className="divide-y divide-border border-y border-border">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
-                  <span className="font-semibold text-foreground/90">{f.q}</span>
-                  <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-20 bg-surface">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <h2 className="ec-bar-heading font-display text-2xl lg:text-3xl font-semibold mb-6">Verder lezen</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {relatedLinks.map((l) => (
-              <a key={l.to} href={l.to} className="rounded-2xl border border-border bg-background p-5 hover:border-brand/50 transition group flex items-center justify-between">
-                <span className="font-medium">{l.label}</span>
-                <ArrowRight className="size-4 text-foreground/40 group-hover:text-brand group-hover:translate-x-1 transition" />
-              </a>
-            ))}
-          </div>
-
-          {showPromotionalClaims && <section className="ec-overview ec-help">
-            <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
-            <div className="ec-help-actions">
-              <Button asChild className="ec-action"><Link to="/contact"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link></Button>
-              <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
+        <section className="ec-section is-band">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="Meer over e-crossers" title="Verder lezen" accent="lezen" />
+            <div className="ec-card-grid cols-3">
+              {relatedLinks.map((l) => (
+                <a key={l.to} href={l.to} className="ec-link-tile">
+                  <h3 className="!text-[16px]">{l.label}</h3>
+                  <ArrowRight aria-hidden="true" />
+                </a>
+              ))}
             </div>
-          </section>}
-        </div>
-      </section>
+
+            {showPromotionalClaims && <section className="ec-help">
+              <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
+              <div className="ec-help-actions">
+                <Link to="/contact" className="ec-action"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link>
+                <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
+              </div>
+            </section>}
+          </div>
+        </section>
+      </div>
     </Layout>
   );
 }
