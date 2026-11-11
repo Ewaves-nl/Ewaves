@@ -1,7 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { blogTitle } from "@/lib/seo-text";
 import sanitizeHtml from "sanitize-html";
-import { Layout } from "@/components/site/Layout";
+import { Layout, PageHeader } from "@/components/site/Layout";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { storageImg, storageSrcSet } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";

@@ -419,3 +419,4 @@
 .ec-page main :is(.prose, .blog-content) th { text-align: left; background: var(--header-surface); color: var(--header-muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
 .ec-page main :is(.prose, .blog-content) :is(th, td) { padding: 0.7em 0.9em; border-bottom: 1px solid var(--header-border); vertical-align: top; }
 @media (max-width: 639px) { .ec-page main :is(.prose, .blog-content) h2 { font-size: 22px; } }
+.ec-help.blog-cta { flex-direction: column; align-items: flex-start; margin-top: 56px; gap: 22px; }
