@@ -1,8 +1,11 @@
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
-import { SignedImg } from "@/components/SignedImg";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { storageImg } from "@/lib/images";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { PartModelCard } from "@/components/site/PartModelCard";
+import { DetailBuyBar, DetailGallery, DetailHelp, DetailKeySpecs, DetailOption, DetailOptionGroup, DetailQty, DetailSection, DetailSpecTable, DetailUsps, type DetailBadge } from "@/components/site/ProductDetailKit";
+import { useSiteContent } from "@/lib/site-content";
 import { truncateWords } from "@/lib/seo-text";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,7 +13,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import type { PartProduct } from "@/lib/parts";
 import { toast } from "sonner";
-import { ArrowLeft, Phone, ShoppingCart, Check } from "lucide-react";
+import { ArrowLeft, Hash, Layers, MessageCircle, Phone, RotateCcw, ShoppingCart, Tag, Truck, Wrench } from "lucide-react";
 
 const PHONE_TEL = "+31613793079";
 
@@ -40,7 +43,20 @@ export const Route = createFileRoute("/onderdeel/$slug")({
         .maybeSingle();
       category = cat ?? null;
     }
-    return { product: data as any as PartProduct & { colors?: unknown }, category };
+    let related: PartProduct[] = [];
+    if (data.part_category_id) {
+      const { data: rel } = await supabase
+        .from("products")
+        .select("*")
+        .eq("is_visible", true)
+        .eq("part_category_id", data.part_category_id)
+        .neq("slug", params.slug)
+        .order("is_bestseller", { ascending: false })
+        .order("sort_order")
+        .limit(4);
+      related = (rel ?? []) as any as PartProduct[];
+    }
+    return { product: data as any as PartProduct & { colors?: unknown }, category, related };
   },
   head: ({ params, loaderData }) => {
     const p = loaderData?.product;
@@ -136,9 +152,12 @@ export const Route = createFileRoute("/onderdeel/$slug")({
 });
 
 function PartDetailPage() {
-  const { product, category } = Route.useLoaderData();
+  const { product, category, related } = Route.useLoaderData();
   const navigate = useNavigate();
   const cart = useCart();
+  const { company } = useSiteContent();
+  const wa = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`;
+  const buyRef = useRef<HTMLDivElement>(null);
   const [colorId, setColorId] = useState<string | undefined>();
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState<string | null>(product.image_url ?? null);
@@ -166,10 +185,14 @@ function PartDetailPage() {
     const all = [product?.image_url, ...g, ...colors.map((c) => c.image)].filter(Boolean) as string[];
     return Array.from(new Set(all));
   }, [product, colors]);
+  const activeIdx = Math.max(0, activeImg ? gallery.indexOf(activeImg) : 0);
 
   const inStock = product.stock_status === "in_stock";
+  const soldOut = product.stock_status === "out_of_stock" || product.stock_status === "sold_out";
   const selectedColor = colors.find((c) => c.id === colorId);
   const price = Number(product.price);
+  const priceLabel = price > 0 ? formatPrice(price) : "Op aanvraag";
+  const isTuning = (product as any).product_type === "accessoire";
 
   function addToCart(goToCart: boolean) {
     if (colors.length > 0 && !colorId) {
@@ -181,174 +204,155 @@ function PartDetailPage() {
     if (goToCart) navigate({ to: "/winkelwagen" });
   }
 
+  const badges: DetailBadge[] = [
+    soldOut ? { label: "Uitverkocht", neutral: true } : inStock ? { label: "Op voorraad" } : { label: "Op bestelling", neutral: true },
+    ...(product.is_sale || product.old_price ? [{ label: "Sale" }] : []),
+    ...(product.is_bestseller ? [{ label: "Bestseller" }] : []),
+  ];
+  const crumbs = [
+    { label: "Home", to: "/" },
+    isTuning ? { label: "Tuning", to: "/tuning" } : { label: "Onderdelen", to: "/onderdelen" },
+    ...(category ? [{ label: category.title, to: `/onderdelen/${category.slug}` }] : []),
+    { label: product.name },
+  ];
+  const compatible = product.compatible_models ?? [];
+  const hasSpecs = (product.specs?.length ?? 0) > 0;
+
   return (
     <Layout>
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-4">
-          <nav aria-label="Kruimelpad" className="text-xs uppercase text-foreground/50 flex flex-wrap items-center gap-1.5">
-            <Link to="/onderdelen" search={{}} className="hover:text-brand">
-              Onderdelen
-            </Link>
-            {category && (
-              <>
-                <span>·</span>
-                <Link to="/onderdelen/$slug" params={{ slug: category.slug }} className="hover:text-brand">
-                  {category.title}
-                </Link>
-              </>
-            )}
-            <span>·</span>
-            <span className="text-foreground/70">{product.name}</span>
-          </nav>
-        </div>
-      </section>
+      <div className="ewaves-theme ec-overview ec-detail">
+        <div className="ec-container">
+          <Breadcrumbs items={crumbs} className="ec-page-crumbs ec-detail-crumbs" />
 
-      <section className="py-10 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10 grid gap-10 lg:grid-cols-2">
-          <div>
-            <div className="relative aspect-square rounded-2xl border border-border bg-muted/20 overflow-hidden">
-              {activeImg ? (
-                <SignedImg src={activeImg} alt={product.name} sizes="(min-width:1024px) 50vw, 100vw" width={1000} height={1000} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-contain p-6" />
-              ) : (
-                <div className="absolute inset-0 grid place-items-center text-foreground/30 text-sm">Geen foto</div>
-              )}
-            </div>
-            {gallery.length > 1 && (
-              <div className="mt-4 grid grid-cols-5 gap-3">
-                {gallery.slice(0, 10).map((img) => (
-                  <button
-                    key={img}
-                    onClick={() => setActiveImg(img)}
-                    className={`relative aspect-square rounded-xl border overflow-hidden bg-muted/20 ${
-                      activeImg === img ? "border-brand" : "border-border hover:border-brand/50"
-                    }`}
-                  >
-                    <SignedImg src={storageImg(img, 240)} srcSet={storageSrcSet(img, [120, 240])} sizes="120px" width={120} height={120} alt="" className="absolute inset-0 h-full w-full object-contain p-2" loading="lazy" />
-                  </button>
-                ))}
+          <div className="ec-detail-hero">
+            <DetailGallery
+              images={gallery}
+              alt={`${product.name}${product.brand ? ` – ${product.brand}` : ""}`}
+              badges={badges}
+              caption={selectedColor ? <>Variant: <strong>{selectedColor.label}</strong></> : undefined}
+              activeIdx={activeIdx}
+              onSelect={(i) => setActiveImg(gallery[i] ?? null)}
+              maxThumbs={10}
+            />
+
+            <div className="ec-detail-info">
+              <p className="ec-eyebrow">{[product.brand, category?.title].filter(Boolean).join(" · ") || "Onderdeel"}</p>
+              <h1>{product.name}</h1>
+              {product.short_description && <p className="ec-detail-intro">{product.short_description}</p>}
+
+              <DetailKeySpecs items={[
+                { icon: Tag, label: "Merk", value: product.brand },
+                { icon: Hash, label: "Art.nr.", value: product.article_number || product.sku },
+                { icon: Layers, label: "Past op", value: compatible.length ? `${compatible.length} ${compatible.length === 1 ? "model" : "modellen"}` : null },
+              ]} />
+
+              <div className="ec-detail-price">
+                {product.old_price && <del>{formatPrice(Number(product.old_price))}</del>}
+                <strong>{priceLabel}</strong>
+                <span>incl. {Number(product.vat_percent ?? 21)}% btw</span>
               </div>
-            )}
-          </div>
-
-          <div>
-            {product.brand && (
-              <div className="text-[10px] uppercase tracking-[0.25em] text-foreground/50">{product.brand}</div>
-            )}
-            <h1 className="font-display text-3xl lg:text-4xl font-semibold mt-2">{product.name}</h1>
-
-            <div className="mt-4 flex items-baseline gap-3">
-              {product.old_price && (
-                <span className="text-sm text-foreground/40 line-through">{formatPrice(Number(product.old_price))}</span>
-              )}
-              <span className="font-display text-3xl font-semibold">
-                {price > 0 ? formatPrice(price) : "Op aanvraag"}
-              </span>
-              <span className="text-xs text-foreground/50">incl. {Number(product.vat_percent ?? 21)}% btw</span>
-            </div>
-
-            <div className="mt-3 text-xs">
-              <span className={`inline-flex items-center gap-1.5 ${inStock ? "text-emerald-500" : "text-foreground/50"}`}>
-                <span className={`size-1.5 rounded-full ${inStock ? "bg-emerald-500" : "bg-foreground/30"}`} />
+              <p className={`ec-detail-stock${inStock ? "" : " is-muted"}`}>
                 {inStock ? "Op voorraad — snel verzonden" : product.delivery_time || "Op aanvraag"}
-              </span>
-            </div>
+              </p>
 
-            {product.short_description && (
-              <p className="mt-5 text-foreground/70 leading-relaxed">{product.short_description}</p>
-            )}
-
-            {colors.length > 0 && (
-              <div className="mt-7">
-                <div className="text-xs uppercase tracking-[0.2em] text-foreground/50 mb-3">
-                  Kleur / variant {selectedColor && <span className="text-foreground/80">— {selectedColor.label}</span>}
-                </div>
-                <div className="flex flex-wrap gap-2">
+              {colors.length > 0 && (
+                <DetailOptionGroup label="Kleur / variant" value={selectedColor?.label} wrap>
                   {colors.map((c) => (
-                    <button
+                    <DetailOption
                       key={c.id}
-                      onClick={() => {
-                        setColorId(c.id);
-                        if (c.image) setActiveImg(c.image);
-                      }}
-                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition-colors ${
-                        colorId === c.id ? "border-brand text-foreground" : "border-border text-foreground/70 hover:border-brand/50"
-                      }`}
-                    >
-                      {c.swatch && (
-                        <span className="size-3.5 rounded-full border border-border" style={{ backgroundColor: c.swatch }} />
-                      )}
-                      {c.label}
-                      {colorId === c.id && <Check className="size-3.5 text-brand" />}
-                    </button>
+                      active={colorId === c.id}
+                      onClick={() => { setColorId(c.id); if (c.image) setActiveImg(c.image); }}
+                      title={c.label}
+                      swatch={c.swatch}
+                    />
                   ))}
-                </div>
-              </div>
-            )}
+                </DetailOptionGroup>
+              )}
 
-            <div className="mt-7 flex items-center gap-3">
-              <div className="inline-flex items-center rounded-full border border-border">
-                <button className="px-3.5 py-2 text-foreground/70 hover:text-foreground" onClick={() => setQty((q) => Math.max(1, q - 1))}>
-                  −
-                </button>
-                <span className="w-8 text-center text-sm">{qty}</span>
-                <button className="px-3.5 py-2 text-foreground/70 hover:text-foreground" onClick={() => setQty((q) => q + 1)}>
-                  +
-                </button>
+              <div className="ec-detail-buy" ref={buyRef}>
+                <DetailQty value={qty} onChange={setQty} />
+                <Button className="ec-action" onClick={() => addToCart(true)} disabled={price <= 0}>
+                  <span><ShoppingCart aria-hidden="true" /> In winkelwagen</span>
+                </Button>
               </div>
-              <Button size="lg" className="flex-1" onClick={() => addToCart(true)} disabled={price <= 0}>
-                <ShoppingCart className="size-4" /> In winkelwagen
-              </Button>
+              <div className="ec-detail-secondary">
+                <Button asChild className="ec-action ec-outline"><a href={`tel:${PHONE_TEL}`}><span><Phone aria-hidden="true" /> Bel ons</span></a></Button>
+                <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
+              </div>
+              <button type="button" className="ec-detail-back" onClick={() => window.history.back()}>
+                <ArrowLeft aria-hidden="true" /> Terug
+              </button>
+
+              <DetailUsps items={[
+                { icon: Wrench, label: "Eigen werkplaats in Heemstede" },
+                { icon: Truck, label: "Bezorging in NL · BE · DE" },
+                { icon: RotateCcw, label: "14 dagen bedenktijd" },
+                { icon: MessageCircle, label: "Vragen? Bel of WhatsApp ons" },
+              ]} />
             </div>
-
-            <div className="mt-3 flex flex-col sm:flex-row gap-3">
-              <Button variant="outline" size="lg" asChild className="flex-1">
-                <a href={`tel:${PHONE_TEL}`}>
-                  <Phone className="size-4" /> Bel ons
-                </a>
-              </Button>
-              <Button variant="ghost" size="lg" className="flex-1" onClick={() => window.history.back()}>
-                <ArrowLeft className="size-4" /> Terug
-              </Button>
-            </div>
-
-            {(product.long_description || (product.specs?.length ?? 0) > 0 || (product.compatible_models?.length ?? 0) > 0) && (
-              <div className="mt-10 space-y-6">
-                {product.long_description && (
-                  <div>
-                    <h2 className="font-display text-lg font-semibold mb-2">Omschrijving</h2>
-                    <p className="text-sm text-foreground/70 leading-relaxed whitespace-pre-line">{product.long_description}</p>
-                  </div>
-                )}
-                {(product.specs?.length ?? 0) > 0 && (
-                  <div>
-                    <h2 className="font-display text-lg font-semibold mb-2">Specificaties</h2>
-                    <dl className="text-sm divide-y divide-border rounded-xl border border-border overflow-hidden">
-                      {product.specs.map((s, i) => (
-                        <div key={i} className="flex justify-between gap-4 px-4 py-2.5">
-                          <dt className="text-foreground/60">{s.label}</dt>
-                          <dd className="text-foreground/90 text-right">{s.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                )}
-                {(product.compatible_models?.length ?? 0) > 0 && (
-                  <div>
-                    <h2 className="font-display text-lg font-semibold mb-2">Past op</h2>
-                    <div className="flex flex-wrap gap-2">
-                      {product.compatible_models.map((m) => (
-                        <span key={m} className="rounded-full border border-border px-3 py-1 text-xs text-foreground/70">
-                          {m}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
           </div>
         </div>
-      </section>
+
+        {(product.long_description || hasSpecs || compatible.length > 0 || related.length > 0) && (
+          <div className="ec-container ec-detail-body">
+            {(product.long_description || hasSpecs || compatible.length > 0) && (
+              <div className="ec-detail-split">
+                {product.long_description && (
+                  <DetailSection title="Omschrijving">
+                    <div className="ec-detail-text">{product.long_description}</div>
+                  </DetailSection>
+                )}
+                {(hasSpecs || compatible.length > 0) && (
+                  <div className="grid gap-12">
+                    {hasSpecs && (
+                      <DetailSection title="Specificaties">
+                        <DetailSpecTable rows={product.specs.map((sp) => [sp.label, sp.value] as [string, string])} />
+                      </DetailSection>
+                    )}
+                    {compatible.length > 0 && (
+                      <DetailSection title="Past op">
+                        <div className="ec-detail-tags">
+                          {compatible.map((m) => <span key={m}>{m}</span>)}
+                        </div>
+                      </DetailSection>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {related.length > 0 && (
+              <DetailSection
+                title={category ? `Meer ${category.title}` : "Gerelateerde onderdelen"}
+                aside={category ? <Link to="/onderdelen/$slug" params={{ slug: category.slug }} className="ec-detail-more">Alles in {category.title} →</Link> : undefined}
+              >
+                <div className="parts-overview">
+                  <div className="ec-model-grid parts-grid">
+                    {related.map((p) => <PartModelCard key={p.slug} product={p} />)}
+                  </div>
+                </div>
+              </DetailSection>
+            )}
+          </div>
+        )}
+
+        <div className="ec-container">
+          <DetailHelp
+            eyebrow="Werkplaats · Heemstede"
+            title="Vragen over dit onderdeel?"
+            text="Twijfel je of dit onderdeel op jouw model past? Stuur ons een bericht via WhatsApp of bel ons."
+          >
+            <Button asChild className="ec-action"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp ons</span></a></Button>
+            <Button asChild className="ec-action ec-outline"><a href={`tel:${PHONE_TEL}`}><span><Phone aria-hidden="true" /> Bel ons</span></a></Button>
+          </DetailHelp>
+        </div>
+
+        <DetailBuyBar watch={buyRef} price={priceLabel} note={`incl. ${Number(product.vat_percent ?? 21)}% btw`}>
+          <Button className="ec-action" onClick={() => addToCart(true)} disabled={price <= 0}>
+            <span><ShoppingCart aria-hidden="true" /> In winkelwagen</span>
+          </Button>
+        </DetailBuyBar>
+      </div>
     </Layout>
   );
 }
