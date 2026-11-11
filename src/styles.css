@@ -1133,3 +1133,12 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 @media (min-width: 1024px) { .ec-brand .ec-split.is-top > .ec-media-grid { position: sticky; top: 110px; } }
 .ec-versus.is-compact .ec-versus-photo img { padding: 6px; }
 .tuning-soon-copy .parts-actions { justify-content: flex-start; }
+@media (max-width: 1023px) { .ec-shot-frame { aspect-ratio: 16 / 10; } }
+@media (max-width: 639px) {
+  .ec-brand .ec-page-hero .home-hero-actions .ec-outline { display: none; }
+  .ec-brand .ec-page-hero .home-hero-actions { margin-top: 20px; }
+  .ec-stat-grid.is-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .ec-stat-grid.is-row::-webkit-scrollbar { display: none; }
+  .ec-stat-grid.is-row .ec-stat { flex: 0 0 min(64%, 220px); scroll-snap-align: start; }
+  .ec-brand-models { padding-top: 32px; }
+}
