@@ -639,7 +639,7 @@
 .ec-review-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--header-border); }
 .ec-review-foot figcaption { min-width: 0; }
 .ec-review-foot b { display: block; font-size: 13px; font-weight: 800; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ec-review-foot span { display: block; font-size: 12px; color: var(--header-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ec-review-foot figcaption span { display: block; font-size: 12px; color: var(--header-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ec-review-foot .ec-stars svg { width: 13px; height: 13px; }
 
 /* Trust strip */
