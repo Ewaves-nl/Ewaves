@@ -268,7 +268,7 @@ function EditOrderDialog({ order, onClose, onSaved }: { order: any; onClose: () 
       ...form,
       items: items as any,
       subtotal,
-      total: subtotal,
+      total: Math.max(0, Math.round((subtotal - Number(order.discount_amount || 0)) * 100) / 100),
     }).eq("id", order.id);
     setSaving(false);
     if (error) toast.error(error.message);
