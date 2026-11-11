@@ -1,7 +1,6 @@
 import { normalizePhone, normalizePostal } from "./contact-format";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { products as staticProducts } from "./products";
 
 const OptionsSchema = z
   .object({
@@ -132,7 +131,7 @@ export const createMolliePayment = createServerFn({ method: "POST" })
 
     // Always charge the full server-calculated total; client amounts are ignored.
     const amountToPay = Math.round(total * 100) / 100;
-    if (amountToPay <= 0) throw new Error("Ongeldig betaalbedrag.");
+    if (amountToPay <= 0) throw new Error("KORTING:Het totaal na korting is € 0,00 — online betalen is dan niet mogelijk. Kies een andere betaalmethode.");
 
     // Insert order first (or reuse one from a previous idempotent attempt).
     let orderNumber: string;
