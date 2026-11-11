@@ -153,7 +153,7 @@ function OrderRow({
     <>
       <tr className="border-t border-border hover:bg-accent/30 cursor-pointer" onClick={onToggle}>
         <td className="px-4 py-3 font-mono text-xs">{o.order_number}</td>
-        <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div></td>
+        <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div>{o.discount_code && <div className="text-[10px] font-mono text-brand">{o.discount_code}</div>}</td>
         <td className="px-4 py-3">{formatPrice(Number(o.total))}</td>
         <td className="px-4 py-3">
           <div className="capitalize">{formatPaymentMethod(o.payment_method)}</div>
@@ -207,8 +207,8 @@ function OrderRow({
                 <ul className="space-y-1">
                   {(Array.isArray(o.items) ? o.items : []).map((it: any, i: number) => (
                     <li key={i} className="flex justify-between gap-4">
-                      <span>{it.quantity}× {it.name}</span>
-                      <span className="text-foreground/70">{formatPrice(Number(it.price) * Number(it.quantity))}</span>
+                      <span>{it.quantity ?? it.qty}× {it.name}</span>
+                      <span className="text-foreground/70">{formatPrice(Number(it.price) * Number(it.quantity ?? it.qty))}</span>
                     </li>
                   ))}
                 </ul>
