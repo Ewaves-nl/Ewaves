@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
+import { EcBackdrop } from "@/components/site/EcMedia";
 import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -58,7 +59,8 @@ function ResetPasswordPage() {
 
   return (
     <Layout>
-      <div className="ewaves-theme ec-overview ec-shop">
+      <div className="ewaves-theme ec-overview ec-shop has-backdrop">
+        <EcBackdrop />
         <EcPageHero
           eyebrow="Beheer"
           title="Nieuw wachtwoord"

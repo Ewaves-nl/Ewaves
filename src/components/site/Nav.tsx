@@ -157,7 +157,7 @@ export function Nav() {
         </div>
 
       {!open && (
-        <nav ref={subnavRef} aria-label="Navigatie" className="ewaves-subnav xl:hidden flex items-center gap-5 px-5 overflow-x-auto whitespace-nowrap">
+        <nav ref={subnavRef} aria-label="Navigatie" className="ewaves-subnav md:hidden flex items-center gap-5 px-5 overflow-x-auto whitespace-nowrap">
           {links.map((l) => {
             const active = pathname === l.to || pathname.startsWith(l.to + "/");
             return (

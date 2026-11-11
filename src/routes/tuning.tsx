@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Award, MessageCircle, Search, Truck, Users, Wrench, X } from "lucide-react";
+import { ArrowDownUp, ArrowUpRight, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
+import { storageImg, storageSrcSet } from "@/lib/images";
+import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
@@ -11,6 +13,15 @@ import { partMatchesQuery, type PartProduct } from "@/lib/parts";
 
 type TuningSearch = { cat?: string; past?: string; merk?: string; q?: string };
 const FITS = ["Sur-Ron", "Talaria", "79Bike", "E-Ride Pro", "Altis"];
+/** Upgrade categories shown while the tuning shop is still empty. */
+const COMING: { icon: LucideIcon; label: string }[] = [
+  { icon: Zap, label: "Performance" },
+  { icon: BatteryCharging, label: "Accu" },
+  { icon: ArrowDownUp, label: "Vering" },
+  { icon: CircleDot, label: "Wielen" },
+  { icon: Disc, label: "Remmen" },
+  { icon: Palette, label: "Styling" },
+];
 
 export const Route = createFileRoute("/tuning")({
   validateSearch: (s: Record<string, unknown>): TuningSearch => ({
@@ -98,15 +109,15 @@ function Tuning() {
         <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
       </div>
     </div></section>
-    <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
+    {all?.length !== 0 && <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
       <div className="ec-chip-row" role="group" aria-label="Filter op categorie">
         <FilterChip active={!search.cat} onClick={() => update({ cat: undefined })}>Alle</FilterChip>
         {cats.map((c) => <FilterChip key={c} active={search.cat === c} onClick={() => update({ cat: c })}>{c}</FilterChip>)}
       </div>
       <p className="ec-result-count" aria-live="polite"><strong>{filtered.length}</strong> producten</p>
-    </div></div>
+    </div></div>}
     <div className="ec-container">
-      <div className="ec-tools">
+      {all?.length !== 0 && <div className="ec-tools">
         <div className="ec-brands"><span className="ec-tool-label">Past op</span><div className="ec-chip-row" role="group" aria-label="Filter op motor">
           <FilterChip active={!search.past} onClick={() => update({ past: undefined })}>Alle modellen</FilterChip>
           {FITS.map((f) => <FilterChip key={f} active={search.past === f} onClick={() => update({ past: f })}>{f}</FilterChip>)}
@@ -120,8 +131,8 @@ function Tuning() {
           <span className="ec-mobile-count" aria-live="polite">{label}</span>
           {hasFilters && <Button variant="ghost" className="ec-reset" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         </div>
-      </div>
-      {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : filtered.length === 0 ? <section className="ec-empty parts-empty">
+      </div>}
+      {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : all.length === 0 ? <TuningComingSoon wa={wa} /> : filtered.length === 0 ? <section className="ec-empty parts-empty">
         <h2>Geen tuningproducten gevonden</h2>
         <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust — we bestellen vrijwel elk aftermarket onderdeel."}</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
@@ -144,6 +155,39 @@ function Tuning() {
       <p className="tuning-disclaimer">Sommige performance-upgrades zijn alleen bedoeld voor gebruik op privéterrein of circuit en kunnen de typegoedkeuring (L1e/L3e) en je verzekering beïnvloeden.</p>
     </div>
   </div></Layout>;
+}
+
+function TuningComingSoon({ wa }: { wa: string }) {
+  return (
+    <section className="tuning-soon" aria-labelledby="tuning-soon-heading">
+      <div className="tuning-soon-hero">
+        <div className="tuning-soon-media">
+          <img src={storageImg(heroBgBike.url, 1024)} srcSet={storageSrcSet(heroBgBike.url)} sizes="(min-width:1024px) 50vw, 100vw" alt="Elektrische crossmotor in de EWaves showroom" width={1080} height={1080} loading="eager" decoding="async" />
+        </div>
+        <div className="tuning-soon-copy">
+          <p className="ec-eyebrow">Binnenkort online</p>
+          <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>
+          <p>Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel.</p>
+          <div className="parts-actions">
+            <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
+          </div>
+        </div>
+      </div>
+      <div className="ec-category-heading mt-14"><div><h2>Categorieën</h2><p>Binnenkort online · nu al op aanvraag</p></div></div>
+      <ul className="tuning-soon-grid">
+        {COMING.map(({ icon: Icon, label }) => (
+          <li key={label}>
+            <Link to="/contact" className="ec-link-tile is-stack">
+              <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
+              <h3>{label}</h3>
+              <span className="ec-card-cta mt-auto pt-4">Vraag aan <ArrowUpRight aria-hidden="true" /></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 function FilterChip({ children, active, onClick }: { children: React.ReactNode; active?: boolean; onClick: () => void }) {

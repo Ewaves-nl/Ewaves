@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Wat zijn de overeenkomsten tussen 79Bike en E-Ride Pro?", a: "Beide zijn jongere merken naast Sur-Ron en Talaria. Beide bieden L1e-uitvoeringen voor de openbare weg." },
@@ -10,6 +10,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/79bike-vs-e-ride-pro")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/79bike-vs-e-ride-pro",
     title: "79Bike vs E-Ride Pro — Falcon Pro of 3.0? | EWaves",

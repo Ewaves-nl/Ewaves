@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
+import { EcBackdrop } from "@/components/site/EcMedia";
 import { useCart, lineUnitPrice } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { placeOrder } from "@/lib/orders.functions";
@@ -65,7 +66,8 @@ function Checkout() {
   if (count === 0 && !orderNumber) {
     return (
       <Layout>
-        <div className="ewaves-theme ec-overview ec-shop">
+        <div className="ewaves-theme ec-overview ec-shop has-backdrop">
+          <EcBackdrop />
           <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg." accent="leeg" />
           <div className="ec-container">
             <div className="ec-empty">

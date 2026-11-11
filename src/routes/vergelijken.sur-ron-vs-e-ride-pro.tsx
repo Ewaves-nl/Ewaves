@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Wat is krachtiger: Sur-Ron of E-Ride Pro?", a: "De E-Ride Pro SR heeft 25 kW piekvermogen. De Sur-Ron Ultra Bee HP 2025 levert 18 kW, met 21 kW in turbostand. De E-Ride Pro 4.0 heeft 18 kW piek en de 3.0 15,8 kW." },
@@ -10,6 +10,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-e-ride-pro")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-e-ride-pro",
     title: "Sur-Ron vs E-Ride Pro — Ultra Bee HP of SR? | EWaves",

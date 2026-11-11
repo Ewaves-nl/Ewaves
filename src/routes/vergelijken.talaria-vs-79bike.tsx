@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is 79Bike Falcon Pro een serieuze optie. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor minder geld." },
@@ -10,6 +10,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-79bike")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-79bike",
     title: "Talaria vs 79Bike — specs, prijs, verdict | EWaves",

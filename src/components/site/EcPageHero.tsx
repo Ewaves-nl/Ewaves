@@ -29,6 +29,8 @@ export function EcPageHero({
   usps,
   breadcrumbs,
   className,
+  media,
+  mediaMode = "side",
   children,
 }: {
   eyebrow?: string;
@@ -39,23 +41,40 @@ export function EcPageHero({
   breadcrumbs?: BreadcrumbItem[];
   /** Extra modifier, e.g. "is-article" for long article titles. */
   className?: string;
+  /** Photo/video next to the text ("side") or as a dark backdrop ("background"). */
+  media?: ReactNode;
+  mediaMode?: "side" | "background";
   children?: ReactNode;
 }) {
+  const side = !!media && mediaMode === "side";
+  const bg = !!media && mediaMode === "background";
+  const copy = (
+    <>
+      {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
+      <h1><AccentTitle text={title} accent={accent} /></h1>
+      {intro && <p className="ec-hero-intro">{intro}</p>}
+      {usps && usps.length > 0 && (
+        <ul className="ec-usps">
+          {usps.map(({ icon: Icon, label }) => (
+            <li key={label}><Icon aria-hidden="true" />{label}</li>
+          ))}
+        </ul>
+      )}
+      {children}
+    </>
+  );
+  const mod = `${side ? " has-media" : ""}${bg ? " has-bg" : ""}${className ? ` ${className}` : ""}`;
   return (
-    <section className={`ec-overview ec-hero ec-page-hero${className ? ` ${className}` : ""}`}>
+    <section className={`ec-overview ec-hero ec-page-hero${mod}`}>
+      {bg && <div className="ec-page-hero-bg" aria-hidden="true">{media}</div>}
       <div className="ec-container relative">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="ec-page-crumbs" />}
-        {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
-        <h1><AccentTitle text={title} accent={accent} /></h1>
-        {intro && <p className="ec-hero-intro">{intro}</p>}
-        {usps && usps.length > 0 && (
-          <ul className="ec-usps">
-            {usps.map(({ icon: Icon, label }) => (
-              <li key={label}><Icon aria-hidden="true" />{label}</li>
-            ))}
-          </ul>
-        )}
-        {children}
+        {side ? (
+          <div className="ec-page-hero-grid">
+            <div className="ec-page-hero-copy">{copy}</div>
+            <div className="ec-page-hero-media">{media}</div>
+          </div>
+        ) : copy}
       </div>
     </section>
   );

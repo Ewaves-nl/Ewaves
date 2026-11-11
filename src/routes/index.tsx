@@ -15,6 +15,7 @@ import instapImg from "@/assets/instap-falcon.png.asset.json";
 import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
+import { popularProducts } from "@/lib/brand-media";
 
 const SITE_URL = "https://ewaves.nl";
 const BRAND_ROUTES: Record<string, string> = {
@@ -62,26 +63,6 @@ function brandSummaries(products: Product[]) {
       return { brand, models, from: prices.length ? Math.min(...prices) : 0, photo, photoUrl: override };
     })
     .sort((a, b) => b.models - a.models || a.brand.localeCompare(b.brand));
-}
-
-/** Unique by name (new beats occasion), featured first, brands interleaved, max 8. */
-function popularProducts(products: Product[]) {
-  const byName = new Map<string, Product>();
-  for (const p of products) {
-    const cur = byName.get(p.name);
-    if (!cur || (!isNew(cur) && isNew(p))) byName.set(p.name, p);
-  }
-  const unique = [...byName.values()].sort((a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured));
-  const buckets = new Map<string, Product[]>();
-  for (const p of unique) buckets.set(p.brand, [...(buckets.get(p.brand) ?? []), p]);
-  const out: Product[] = [];
-  while (out.length < 8 && [...buckets.values()].some((b) => b.length)) {
-    for (const b of buckets.values()) {
-      const next = b.shift();
-      if (next && out.length < 8) out.push(next);
-    }
-  }
-  return out;
 }
 
 function buildFaqs(products: Product[]) {

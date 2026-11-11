@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
+import { EcBackdrop } from "@/components/site/EcMedia";
 import { getOrderPaymentStatus, resumeOrderPayment } from "@/lib/mollie.functions";
 import { Check, Clock, XCircle, Loader2, RefreshCcw, Printer } from "lucide-react";
 import { formatPrice } from "@/lib/products";
@@ -92,7 +93,8 @@ function PaymentStatus() {
 
   return (
     <Layout>
-      <div className="ewaves-theme ec-overview ec-shop">
+      <div className="ewaves-theme ec-overview ec-shop has-backdrop">
+        <EcBackdrop />
         <EcPageHero breadcrumbs={[{ label: "Home", to: "/" }, { label: "Betaling" }]} eyebrow="Betaling" title={title} accent={accent} />
         <div className="ec-container">
           <div className="ec-status" data-testid="payment-status">

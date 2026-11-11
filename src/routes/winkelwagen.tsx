@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
+import { EcBackdrop } from "@/components/site/EcMedia";
+import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
+import { SectionHead, MoreLink } from "@/components/site/EcSection";
+import { fetchDbProducts, useDbProducts } from "@/lib/products";
+import { popularProducts } from "@/lib/brand-media";
 import { Placeholder } from "@/components/site/Placeholder";
 import { useCart, lineUnitPrice, PLATE_FEE } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
@@ -17,6 +22,7 @@ export const Route = createFileRoute("/winkelwagen")({
       { name: "description", content: "Jouw winkelwagen bij EWaves." },
     ],
   }),
+  loader: async () => ({ products: await fetchDbProducts("e-crosser") }),
   component: Winkelwagen,
 });
 
@@ -31,12 +37,15 @@ const USPS = [
 function Winkelwagen() {
   const { detailed, total, setQty, remove, clear, count } = useCart();
   const discount = useDiscount();
+  const catalog = useDbProducts("e-crosser", Route.useLoaderData()?.products);
+  const popular = popularProducts(catalog ?? [], 4);
   const finalTotal = Math.max(0, Math.round((total - (discount.applied?.amount ?? 0)) * 100) / 100);
 
   if (count === 0) {
     return (
       <Layout>
-        <div className="ewaves-theme ec-overview ec-shop">
+        <div className="ewaves-theme ec-overview ec-shop has-backdrop">
+          <EcBackdrop />
           <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling." accent="bestelling" usps={USPS} />
           <div className="ec-container">
             <div className="ec-empty" data-testid="cart-empty">
@@ -48,6 +57,16 @@ function Winkelwagen() {
               </div>
             </div>
           </div>
+          {popular.length > 0 && (
+            <section className="ec-section ec-cart-popular mt-16" aria-labelledby="cart-popular-heading">
+              <div className="ec-container">
+                <SectionHead id="cart-popular-heading" eyebrow="Populair & nieuw binnen" title="Uit onze showroom." accent="showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+                <div className="ec-model-grid is-four">
+                  {popular.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
+                </div>
+              </div>
+            </section>
+          )}
         </div>
       </Layout>
     );

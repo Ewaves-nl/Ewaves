@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
   { q: "Wat is krachtiger: Talaria of E-Ride Pro?", a: "In het high-end segment heeft de Talaria Komodo 32 kW en de E-Ride Pro SR 25 kW piekvermogen. De E-Ride Pro 3.0 heeft 15,8 kW piek." },
@@ -10,6 +10,7 @@ const FAQS: CompareFaq[] = [
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-e-ride-pro")({
+  loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-e-ride-pro",
     title: "Talaria vs E-Ride Pro — Sting MX5 of 3.0? | EWaves",

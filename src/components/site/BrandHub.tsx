@@ -7,6 +7,8 @@ import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
 import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge } from "lucide-react";
 import type { ReactNode } from "react";
+import { EcPhoto, EcProductShot, EcTextBlocks, EcVideo } from "./EcMedia";
+import { BRAND_VIDEOS, brandGallery, pickFlagship } from "@/lib/brand-media";
 
 export type BrandFaq = { q: string; a: string };
 
@@ -48,20 +50,62 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
   const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
   const products = useDbProducts(["e-crosser", "occasion"], loaderData?.products) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
+  const flagship = pickFlagship(products, brand);
+  const videos = BRAND_VIDEOS[brand.toLowerCase()] ?? [];
+  const gallery = brandGallery(products, brand, 10);
+  // About block: videos first, topped up with gallery photos to four tiles; the strip below uses the next photos.
+  const aboutPhotos = gallery.slice(0, Math.max(0, (videos.length ? 2 : 4) - videos.length));
+  const stripPhotos = gallery.slice(aboutPhotos.length, aboutPhotos.length + 4);
 
   return (
     <Layout>
-      <div className="ewaves-theme ec-overview">
+      <div className="ewaves-theme ec-overview ec-brand">
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]}
           eyebrow={eyebrow}
           title={title}
           accent={title.includes(brand) ? brand : undefined}
           intro={intro}
-        />
+          media={flagship ? <EcProductShot product={flagship} eager /> : undefined}
+        >
+          <div className="home-hero-actions">
+            {brandProducts.length > 0 && <a href="#modellen" className="ec-action"><span>Bekijk modellen <ArrowRight aria-hidden="true" /></span></a>}
+            <Link to="/contact" className="ec-action ec-outline"><span>Persoonlijk advies</span></Link>
+          </div>
+        </EcPageHero>
+
+        <section className="ec-container pt-8">
+          <div className="ec-stat-grid is-row">
+            {highlights.map((h) => {
+              const Icon = ICONS[h.icon];
+              return (
+                <div key={h.label} className="ec-stat">
+                  <Icon aria-hidden="true" />
+                  <div className="min-w-0"><small>{h.label}</small><b>{h.value}</b></div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {brandProducts.length > 0 && (
+          <section id="modellen" className="ec-section ec-brand-models scroll-mt-28">
+            <div className="ec-container">
+              <SectionHead
+                eyebrow="Modellen"
+                title={`${brand} modellen bij EWaves`}
+                accent={brand}
+                action={<Link to="/e-crossers" search={{ brand }} className="ec-more">Alle {brand} modellen <ArrowRight aria-hidden="true" /></Link>}
+              />
+              <div className="ec-model-grid">
+                {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
+              </div>
+            </div>
+          </section>
+        )}
 
         {spotlight && (
-          <section className="ec-container pt-10">
+          <section className="ec-container pt-4">
             <div className="ec-panel is-accent lg:!p-12">
               <p className="ec-eyebrow">{spotlight.eyebrow}</p>
               <h2 className="text-[30px] lg:text-[44px] leading-[1.08]">{spotlight.title}</h2>
@@ -83,52 +127,42 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
           </section>
         )}
 
-        <section className="ec-container ec-narrow pt-10">
-          <div className="ec-stat-grid">
-            {highlights.map((h) => {
-              const Icon = ICONS[h.icon];
-              return (
-                <div key={h.label} className="ec-stat">
-                  <Icon aria-hidden="true" />
-                  <div className="min-w-0"><small>{h.label}</small><b>{h.value}</b></div>
+        <section className="ec-section is-band mt-16">
+          <div className="ec-container">
+            <div className={`ec-split is-top${videos.length || aboutPhotos.length ? "" : " is-single"}`}>
+              <div className="min-w-0">
+                <p className="ec-eyebrow">Over {brand}</p>
+                <div className="prose ec-readable mt-4">
+                  {about}
                 </div>
-              );
-            })}
+                <ul className="ec-list cols-2 mt-8">
+                  {bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+              </div>
+              {(videos.length > 0 || aboutPhotos.length > 0) && (
+                <div className={`ec-media-grid${videos.length + aboutPhotos.length === 1 ? " is-single" : ""}`}>
+                  {videos.slice(0, 2).map((v) => <EcVideo key={v.src} src={v.src} label={v.label} />)}
+                  {aboutPhotos.map((src, i) => <EcPhoto key={src} src={src} alt={`${brand} e-crosser foto ${i + 1}`} />)}
+                </div>
+              )}
+            </div>
           </div>
-
-          <div className="prose mt-12">
-            {about}
-          </div>
-
-          <ul className="ec-list cols-2 mt-8">
-            {bullets.map((b) => <li key={b}>{b}</li>)}
-          </ul>
         </section>
 
         {extendedSections && (
-          <section className="ec-section mt-16">
+          <section className="ec-section">
             <div className="ec-container">
-              <div className="ec-article !pt-0 prose">
-                {extendedSections}
-              </div>
+              <EcTextBlocks>{extendedSections}</EcTextBlocks>
             </div>
           </section>
         )}
 
-        {brandProducts.length > 0 && (
-          <section className="ec-section is-band">
-            <div className="ec-container">
-              <SectionHead
-                eyebrow="Modellen"
-                title={`${brand} modellen bij EWaves`}
-                accent={brand}
-                action={<Link to="/e-crossers" search={{ brand }} className="ec-more">Alle {brand} modellen <ArrowRight aria-hidden="true" /></Link>}
-              />
-              <div className="ec-model-grid">
-                {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
-              </div>
+        {stripPhotos.length >= 3 && (
+          <div className="ec-container">
+            <div className="ec-photo-strip">
+              {stripPhotos.map((src, i) => <EcPhoto key={src} src={src} alt={`${brand} in detail ${i + 1}`} />)}
             </div>
-          </section>
+          </div>
         )}
 
         {showPromotionalClaims && brand.toLowerCase() !== "79bike" && (

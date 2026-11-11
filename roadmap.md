@@ -3,6 +3,7 @@
 ## One style everywhere (e-crossers look)
 - [x] Step 1: product detail pages (/e-crossers/$slug incl. occasions, /onderdeel/$slug) on shared ec-detail kit
 - [x] Step 2: footer, reviews, trust row, mobile bar, callback pop-up, home, winkelwagen, checkout + bedankt, betaling (EcPageHero)
+- [x] Step 4: imagery on brand pages, comparisons, service, contact, tuning (empty state), small pages backdrop + cart popular models, 404 title, tablet header single nav
 - [x] Step 3: werkplaats, service, over ons, contact, privacy, blog, vergelijken (+6 pages), brand pages (5), auth + reset-password, 404/error pages, remove PageHeader
 
 ## Black-orange restyle of every page (done)

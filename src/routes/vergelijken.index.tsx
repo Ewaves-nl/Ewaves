@@ -4,6 +4,9 @@ import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
+import { EcVersus, loadCompareData } from "@/components/site/CompareHub";
+import { useDbProducts, type Product } from "@/lib/products";
+import { brandFromPath, pickFlagship } from "@/lib/brand-media";
 
 const SITE = "https://ewaves.nl";
 const TITLE = "Beste elektrische crosser 2026 — vergelijking & koopadvies | EWaves";
@@ -18,6 +21,7 @@ const FAQS = [
 ];
 
 export const Route = createFileRoute("/vergelijken/")({
+  loader: () => loadCompareData(),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -78,7 +82,17 @@ const RANKING = [
   { tier: "Beste op kenteken (L3e — openbare weg motor)", winner: "Sur-Ron Ultra Bee HP 2025", reason: "L3e-uitvoering met motorfiets-rijbewijs, snelheden tot 110+ km/u." },
 ];
 
+/** Flagship photo per side of a "<brand>-vs-<brand>" slug. */
+function compareShots(products: Product[], slug: string) {
+  const [l, r] = slug.split("-vs-");
+  const lb = brandFromPath(l);
+  const rb = brandFromPath(r);
+  return { left: lb ? pickFlagship(products, lb) : undefined, right: rb ? pickFlagship(products, rb) : undefined };
+}
+
 function Page() {
+  const products = useDbProducts("e-crosser", Route.useLoaderData()?.products) ?? [];
+  const top = compareShots(products, "talaria-vs-sur-ron");
   return (
     <Layout>
       <div className="ewaves-theme ec-overview">
@@ -88,10 +102,11 @@ function Page() {
           title="Beste elektrische crosser 2026 — onze ranglijst."
           accent="onze ranglijst"
           intro="Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
+          media={top.left || top.right ? <EcVersus left={top.left} right={top.right} /> : undefined}
         />
 
         <section className="ec-container">
-          <div className="ec-article prose">
+          <div className="ec-text-cols prose pt-10">
             <p>
               De Nederlandse e-crosser markt is in 2026 volwassen geworden. Waar je vijf jaar geleden vrijwel alleen Sur-Ron Light Bee zag, kun je nu kiezen uit tientallen modellen verdeeld over Sur-Ron, Talaria, 79Bike, E-Ride Pro en kleinere merken. Tegelijk is de keuze daardoor moeilijker geworden: de specs lijken op papier sterk op elkaar, de prijsverschillen zijn klein, en marketingclaims geven geen eerlijk beeld van het daadwerkelijke rijgedrag.
             </p>
@@ -120,13 +135,17 @@ function Page() {
           <div className="ec-container ec-narrow">
             <SectionHead eyebrow="Vergelijken" title="Directe vergelijkingen" accent="vergelijkingen" />
             <div className="ec-card-grid cols-3">
-              {COMPARES.map((c) => (
-                <a key={c.slug} href={`/vergelijken/${c.slug}`} className="ec-link-tile is-stack">
-                  <h3 className="!mt-0">{c.title}</h3>
+              {COMPARES.map((c) => {
+                const shots = compareShots(products, c.slug);
+                return (
+                <a key={c.slug} href={`/vergelijken/${c.slug}`} className="ec-link-tile is-stack ec-compare-tile">
+                  <EcVersus left={shots.left} right={shots.right} compact />
+                  <h3>{c.title}</h3>
                   <p>{c.desc}</p>
                   <span className="ec-card-cta mt-auto pt-5">Vergelijk <ArrowRight aria-hidden="true" /></span>
                 </a>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
