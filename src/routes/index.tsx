@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, Package, Gauge, Recycle, MessageCircle, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Wrench, Package, Gauge, Recycle, MessageCircle, ShieldCheck, Star, Truck } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { ReviewsSection, type Testimonial } from "@/components/site/ReviewsSection";
 import { Placeholder } from "@/components/site/Placeholder";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { AccentTitle } from "@/components/site/EcPageHero";
 import { categories, fetchDbProducts, formatPrice, useDbProducts, type Product } from "@/lib/products";
 import { storageImg, storageSrcSet, getProductImage } from "@/lib/images";
 import { useSiteContent } from "@/lib/site-content";
@@ -158,31 +160,32 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const H2 = "font-display text-3xl lg:text-5xl font-semibold leading-tight text-balance";
-const EYEBROW = "text-xs uppercase tracking-[0.3em] text-brand mb-4";
-const WRAP = "mx-auto max-w-7xl px-6 lg:px-10";
-const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-6 px-6 pb-2 sm:mx-0 sm:px-0 sm:grid sm:overflow-visible";
+const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:gap-6 sm:overflow-visible";
 const SNAP_ITEM = "snap-start shrink-0 w-[82%] sm:w-auto";
 
-function SectionHead({ eyebrow, title, intro, action }: { eyebrow: string; title: string; intro?: string; action?: React.ReactNode }) {
+function SectionHead({ eyebrow, title, accent, intro, action, id }: { eyebrow: string; title: string; accent?: string; intro?: string; action?: React.ReactNode; id?: string }) {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-12">
-      <div className="max-w-2xl">
-        <p className={EYEBROW}>{eyebrow}</p>
-        <h2 className={H2}>{title}</h2>
-        {intro && <p className="mt-4 text-foreground/70 leading-relaxed">{intro}</p>}
+    <div className="ec-section-head">
+      <div>
+        <p className="ec-eyebrow">{eyebrow}</p>
+        <h2 id={id}><AccentTitle text={title} accent={accent} /></h2>
+        {intro && <p>{intro}</p>}
       </div>
-      {action}
+      {action && <div className="ec-section-links">{action}</div>}
     </div>
   );
 }
 
 function MoreLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-brand hover:opacity-80 transition self-start lg:self-auto">
-      {children} <ArrowRight className="size-4" aria-hidden="true" />
+    <a href={href} className="ec-more">
+      {children} <ArrowRight aria-hidden="true" />
     </a>
   );
+}
+
+function CardCta({ children = "Bekijk" }: { children?: React.ReactNode }) {
+  return <span className="ec-card-cta">{children} <ArrowUpRight aria-hidden="true" /></span>;
 }
 
 function Home() {
@@ -192,30 +195,36 @@ function Home() {
   const reviews = data?.reviews ?? [];
   return (
     <Layout>
-      <Hero brands={brandSummaries(newProducts).map((b) => b.brand)} reviews={reviews} />
-      <BrandsSection products={newProducts} />
-      <ERideSection products={newProducts.filter((p) => p.brand === "E-Ride Pro").sort((a, b) => a.price - b.price)} />
-      <CategoriesSection products={newProducts} />
-      <PopularSection products={popularProducts(products)} />
-      <KentekenSection />
-      <CompareSection />
-      <ShopSection />
-      <ReviewsSection initial={reviews} />
-      <BlogSection posts={data?.posts ?? []} />
-      <HomeFAQ faqs={buildFaqs(products)} />
-      <SeoText products={newProducts} />
-      <VisitCTA />
+      <div className="ewaves-theme ec-overview">
+        <Hero brands={brandSummaries(newProducts).map((b) => b.brand)} reviews={reviews} />
+        <BrandsSection products={newProducts} />
+        <ERideSection products={newProducts.filter((p) => p.brand === "E-Ride Pro").sort((a, b) => a.price - b.price)} />
+        <CategoriesSection products={newProducts} />
+        <PopularSection products={popularProducts(products)} />
+        <KentekenSection />
+        <CompareSection />
+        <ShopSection />
+        <ReviewsSection initial={reviews} />
+        <BlogSection posts={data?.posts ?? []} />
+        <HomeFAQ faqs={buildFaqs(products)} />
+        <SeoText products={newProducts} />
+        <VisitCTA />
+      </div>
     </Layout>
   );
 }
 
 function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] }) {
   const avg = reviews.length ? Math.round((reviews.reduce((a, r) => a + (r.rating || 0), 0) / reviews.length) * 10) / 10 : 0;
-  const trust = ["Eigen werkplaats Heemstede", "Bezorging NL/BE/DE", "Fabrieksgarantie"];
+  const trust = [
+    { icon: Wrench, label: "Eigen werkplaats Heemstede" },
+    { icon: Truck, label: "Bezorging NL/BE/DE" },
+    { icon: ShieldCheck, label: "Fabrieksgarantie" },
+  ];
   return (
-    <section className="relative overflow-hidden bg-background border-b border-border flex flex-col-reverse lg:block">
+    <section className="ec-hero home-hero flex flex-col-reverse lg:block">
       <div className="relative lg:static">
-      <img
+        <img
           src={storageImg(heroBgBike.url, 1024)}
           srcSet={storageSrcSet(heroBgBike.url)}
           sizes="100vw"
@@ -231,30 +240,28 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
         <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent lg:hidden" />
       </div>
-      <div className={`relative ${WRAP} pt-14 pb-8 lg:py-32`}>
-        <p className={EYEBROW}>E-crosser dealer in Heemstede</p>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-balance max-w-4xl">
-          Elektrische crossmotor kopen — <span className="text-brand">met kenteken</span>
+      <div className="ec-container relative home-hero-inner">
+        <p className="ec-eyebrow">E-crosser dealer in Heemstede</p>
+        <h1 className="text-balance">
+          Elektrische crossmotor kopen — <span>met kenteken</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-lg text-foreground/70 leading-relaxed">
+        <p className="ec-hero-intro">
           {brands.length ? `${brands.join(", ")} — ` : ""}uit voorraad of op aanvraag. Advies, aflevering en onderhoud vanuit onze eigen werkplaats.
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <Link to="/e-crossers" className="group inline-flex items-center justify-center gap-2 h-13 py-4 px-7 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition">
-            Bekijk e-crossers <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true" />
+        <div className="home-hero-actions">
+          <Link to="/e-crossers" className="ec-action">
+            <span>Bekijk e-crossers <ArrowRight aria-hidden="true" /></span>
           </Link>
-          <Link to="/contact" className="inline-flex items-center justify-center gap-2 py-4 px-7 rounded-full border border-border bg-surface/40 hover:border-brand transition font-medium">
-            Plan een bezoek
+          <Link to="/contact" className="ec-action ec-outline">
+            <span>Plan een bezoek</span>
           </Link>
         </div>
-        <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-foreground/75" aria-label="Waarom EWaves">
-          {trust.map((t) => (
-            <li key={t} className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />{t}</li>
+        <ul className="ec-usps" aria-label="Waarom EWaves">
+          {trust.map(({ icon: Icon, label }) => (
+            <li key={label}><Icon aria-hidden="true" />{label}</li>
           ))}
           {avg > 0 && (
-            <li className="flex items-center gap-2">
-              <Star className="size-4 fill-brand text-brand" aria-hidden="true" />Google {avg.toFixed(1).replace(".", ",")}/5
-            </li>
+            <li><Star className="fill-current" aria-hidden="true" />Google {avg.toFixed(1).replace(".", ",")}/5</li>
           )}
         </ul>
       </div>
@@ -266,18 +273,20 @@ function BrandsSection({ products }: { products: Product[] }) {
   const list = brandSummaries(products);
   if (!list.length) return null;
   return (
-    <section className="py-16 lg:py-20 bg-surface border-b border-border">
-      <div className={WRAP}>
-        <SectionHead eyebrow="De merken die wij verkopen" title="Kies je merk." action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+    <section className="ec-section is-band">
+      <div className="ec-container">
+        <SectionHead eyebrow="De merken die wij verkopen" title="Kies je merk." accent="merk" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
         <div className={`${SNAP} sm:grid-cols-2 lg:grid-cols-3`}>
           {list.map((b) => (
-            <a key={b.brand} href={brandHref(b.brand)} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition`}>
-              <Placeholder aspect="aspect-[4/3]" src={b.photoUrl || b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} className="!bg-background" imageClassName="object-contain p-6" />
-              <div className="p-6">
-                <h3 className="font-display text-xl font-semibold group-hover:text-brand transition">{b.brand}</h3>
-                <div className="mt-3 flex items-center justify-between text-sm text-foreground/60">
+            <a key={b.brand} href={brandHref(b.brand)} className={`${SNAP_ITEM} ec-model-card is-link`}>
+              <div className="ec-model-image">
+                <Placeholder aspect="size-full" className="ec-card-photo" src={b.photoUrl || b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} imageClassName="object-contain" />
+              </div>
+              <div className="ec-model-content">
+                <h3>{b.brand}</h3>
+                <div className="ec-card-meta">
                   <span>{b.models} {b.models === 1 ? "model" : "modellen"}{b.from > 0 ? ` · vanaf ${formatPrice(b.from)}` : ""}</span>
-                  <span className="text-brand font-semibold">Bekijk →</span>
+                  <CardCta />
                 </div>
               </div>
             </a>
@@ -291,28 +300,32 @@ function BrandsSection({ products }: { products: Product[] }) {
 function ERideSection({ products }: { products: Product[] }) {
   if (!products.length) return null;
   return (
-    <section className="py-16 lg:py-20 bg-background border-b border-border">
-      <div className={WRAP}>
+    <section className="ec-section home-eride">
+      <div className="ec-container">
         <SectionHead
           eyebrow="Uitgelicht · E-Ride Pro"
           title="De E-Ride Pro-modellen naast elkaar."
+          accent="E-Ride Pro"
           intro="Piekvermogen, accu, gewicht en kenteken van alle E-Ride Pro-modellen die wij leveren."
-          action={<div className="flex flex-col gap-2"><MoreLink href="/e-ride-pro">Alles over E-Ride Pro</MoreLink><MoreLink href="/blog/e-ride-pro-modellen-vergeleken">Modellen vergeleken</MoreLink></div>}
+          action={<><MoreLink href="/e-ride-pro">Alles over E-Ride Pro</MoreLink><MoreLink href="/blog/e-ride-pro-modellen-vergeleken">Modellen vergeleken</MoreLink></>}
         />
         <div className={`${SNAP} sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5`}>
           {products.map((p) => (
-            <Link key={p.slug} to="/e-crossers/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-surface overflow-hidden hover:border-brand/50 transition flex flex-col`}>
-              <Placeholder aspect="aspect-[4/3]" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} imageClassName="object-contain p-4" />
-              <div className="p-5 flex flex-col flex-1">
-                <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{p.name}</h3>
-                <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm flex-1">
+            <Link key={p.slug} to="/e-crossers/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
+              <div className="ec-model-image">
+                <Placeholder aspect="size-full" className="ec-card-photo" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} imageClassName="object-contain" />
+              </div>
+              <div className="ec-model-content">
+                <p className="ec-eyebrow">{p.brand}</p>
+                <h3>{p.name}</h3>
+                <dl className="ec-model-specs ec-specs-2">
                   {[["Piekvermogen", p.power], ["Accu", p.battery], ["Gewicht", p.weight], ["Kenteken", plateLabel(p)]].map(([k, v]) => (
-                    <div key={k} className="min-w-0"><dt className="text-xs text-foreground/55">{k}</dt><dd className="mt-0.5 font-medium leading-snug break-words">{v || "—"}</dd></div>
+                    <div key={k} className="min-w-0"><dt>{k}</dt><dd>{v || "—"}</dd></div>
                   ))}
                 </dl>
-                <div className="mt-5 pt-4 border-t border-border flex items-center justify-between">
-                  <span className="font-display text-lg font-semibold">{formatPrice(p.price)}</span>
-                  <span className="text-sm text-brand font-semibold">Bekijk →</span>
+                <div className="ec-model-price !pb-0">
+                  <div><strong>{formatPrice(p.price)}</strong></div>
+                  <CardCta />
                 </div>
               </div>
             </Link>
@@ -340,23 +353,26 @@ function kwRange(list: Product[]) {
 
 function CategoriesSection({ products }: { products: Product[] }) {
   return (
-    <section className="py-16 lg:py-20 bg-surface border-b border-border">
-      <div className={WRAP}>
-        <SectionHead eyebrow="Kies op niveau" title="Het juiste model voor jouw niveau." />
+    <section className="ec-section is-band">
+      <div className="ec-container">
+        <SectionHead eyebrow="Kies op niveau" title="Het juiste model voor jouw niveau." accent="niveau" />
         <div className={`${SNAP} sm:grid-cols-3`}>
           {categories.map((c, idx) => {
             const inCat = products.filter((p) => p.category === c.id);
             const prices = priced(inCat);
             const count = new Set(inCat.map((p) => p.name)).size;
+            const range = kwRange(inCat);
             return (
-              <Link key={c.id} to="/e-crossers" search={{ cat: c.id }} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition`} aria-label={`Bekijk ${c.label}`}>
-                <Placeholder aspect="aspect-[4/3]" src={[instapImg.url, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} imageClassName="object-contain p-4" />
-                <div className="p-6">
-                  {kwRange(inCat) && <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{kwRange(inCat)}</div>}
-                  <h3 className="font-display text-xl font-semibold mt-2 group-hover:text-brand transition">{c.label}</h3>
-                  <div className="mt-3 flex items-center justify-between text-sm text-foreground/60">
+              <Link key={c.id} to="/e-crossers" search={{ cat: c.id }} className={`${SNAP_ITEM} ec-model-card is-link`} aria-label={`Bekijk ${c.label}`}>
+                <div className="ec-model-image">
+                  <Placeholder aspect="size-full" className="ec-card-photo" src={[instapImg.url, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} imageClassName="object-contain" />
+                </div>
+                <div className="ec-model-content">
+                  {range && <p className="ec-eyebrow">{range}</p>}
+                  <h3>{c.label}</h3>
+                  <div className="ec-card-meta">
                     <span>{count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}${prices.length ? ` · vanaf ${formatPrice(Math.min(...prices))}` : ""}` : "Op aanvraag"}</span>
-                    <span className="text-brand font-semibold">Bekijk →</span>
+                    <CardCta />
                   </div>
                 </div>
               </Link>
@@ -371,15 +387,9 @@ function CategoriesSection({ products }: { products: Product[] }) {
 function PopularSection({ products }: { products: Product[] }) {
   if (!products.length) return null;
   return (
-    <section className="ewaves-theme ec-overview home-popular py-16 lg:py-20 border-b border-border" aria-labelledby="popular-heading">
-      <div className={WRAP}>
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-12">
-          <div className="max-w-2xl">
-            <p className={`${EYEBROW} home-eyebrow`}>Populair & nieuw binnen</p>
-            <h2 id="popular-heading" className={`${H2} home-h2`}>Uit onze showroom.</h2>
-          </div>
-          <MoreLink href="/e-crossers">Alle e-crossers</MoreLink>
-        </div>
+    <section className="ec-section home-popular" aria-labelledby="popular-heading">
+      <div className="ec-container">
+        <SectionHead id="popular-heading" eyebrow="Populair & nieuw binnen" title="Uit onze showroom." accent="showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
         <div className="ec-model-grid">
           {products.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
         </div>
@@ -394,20 +404,20 @@ function KentekenSection() {
     { t: "L3e", sub: "Motor", items: ["Geen 45 km/u-begrenzing", "Motorrijbewijs A1, A2 of A", "Motorkenteken"] },
   ];
   return (
-    <section className="py-16 lg:py-20 bg-background border-b border-border">
-      <div className={WRAP}>
+    <section className="ec-section is-band home-plate">
+      <div className="ec-container">
         <SectionHead eyebrow="Kenteken in 30 seconden" title="L1e of L3e?" intro="Wil je de openbare weg op, dan heb je een gehomologeerde e-crosser met kenteken nodig. Dit is het verschil." />
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
           {rows.map((r) => (
-            <div key={r.t} className="rounded-3xl border border-border bg-surface p-6 lg:p-8">
-              <div className="flex items-baseline gap-3"><h3 className="font-display text-2xl font-semibold text-brand">{r.t}</h3><span className="text-sm text-foreground/60">{r.sub}</span></div>
-              <ul className="mt-5 space-y-3">
-                {r.items.map((i) => <li key={i} className="flex gap-3 text-foreground/80"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />{i}</li>)}
+            <div key={r.t} className="ec-panel">
+              <div className="home-plate-head"><h3>{r.t}</h3><span>{r.sub}</span></div>
+              <ul className="ec-list">
+                {r.items.map((i) => <li key={i}>{i}</li>)}
               </ul>
             </div>
           ))}
         </div>
-        <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8">
+        <div className="home-links">
           <MoreLink href="/blog/e-crosser-kenteken-l1e-l3e-uitleg">L1e en L3e uitgelegd</MoreLink>
           <MoreLink href="/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs">E-Ride Pro met kenteken</MoreLink>
         </div>
@@ -427,14 +437,14 @@ const COMPARES = [
 
 function CompareSection() {
   return (
-    <section className="py-16 lg:py-20 bg-surface border-b border-border">
-      <div className={WRAP}>
-        <SectionHead eyebrow="Vergelijken" title="Twijfel tussen twee merken?" action={<MoreLink href="/vergelijken">Alle vergelijkingen</MoreLink>} />
+    <section className="ec-section">
+      <div className="ec-container">
+        <SectionHead eyebrow="Vergelijken" title="Twijfel tussen twee merken?" accent="twee merken" action={<MoreLink href="/vergelijken">Alle vergelijkingen</MoreLink>} />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {COMPARES.map(([label, href]) => (
-            <a key={href} href={href} className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-background px-6 py-5 hover:border-brand/50 transition">
-              <h3 className="font-display text-lg font-semibold group-hover:text-brand transition">{label}</h3>
-              <ArrowRight className="size-4 text-brand shrink-0" aria-hidden="true" />
+            <a key={href} href={href} className="ec-link-tile">
+              <h3>{label}</h3>
+              <ArrowRight aria-hidden="true" />
             </a>
           ))}
         </div>
@@ -451,15 +461,16 @@ function ShopSection() {
     { icon: Recycle, title: "Occasions", text: "Gebruikte e-crossers, gecontroleerd vóór levering.", href: "/occasions" },
   ];
   return (
-    <section className="py-16 lg:py-20 bg-background border-b border-border">
-      <div className={WRAP}>
-        <SectionHead eyebrow="Werkplaats & shop" title="Ook na aankoop bij ons terecht." />
+    <section className="ec-section is-band">
+      <div className="ec-container">
+        <SectionHead eyebrow="Werkplaats & shop" title="Ook na aankoop bij ons terecht." accent="na aankoop" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {items.map(({ icon: I, title, text, href }) => (
-            <a key={href} href={href} className="group rounded-3xl border border-border bg-surface p-6 hover:border-brand/50 transition">
-              <I className="size-6 text-brand" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-xl font-semibold group-hover:text-brand transition">{title}</h3>
-              <p className="mt-2 text-sm text-foreground/65 leading-relaxed">{text}</p>
+            <a key={href} href={href} className="ec-link-tile is-stack">
+              <span className="ec-icon-box"><I aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span className="ec-card-cta mt-auto pt-5">Bekijk <ArrowUpRight aria-hidden="true" /></span>
             </a>
           ))}
         </div>
@@ -471,20 +482,21 @@ function ShopSection() {
 function BlogSection({ posts }: { posts: BlogCard[] }) {
   if (!posts.length) return null;
   return (
-    <section className="py-16 lg:py-20 bg-surface border-b border-border">
-      <div className={WRAP}>
-        <SectionHead eyebrow="Blog" title="Laatste artikelen." action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
+    <section className="ec-section is-band home-blog">
+      <div className="ec-container">
+        <SectionHead eyebrow="Blog" title="Laatste artikelen." accent="artikelen" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
         <div className={`${SNAP} sm:grid-cols-3`}>
           {posts.map((p) => (
-            <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} group rounded-3xl border border-border bg-background overflow-hidden hover:border-brand/50 transition`}>
-              <div className="aspect-[16/10] bg-muted overflow-hidden">
+            <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
+              <div className="ec-model-image ec-card-cover">
                 {p.cover_image && (
-                  <img src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image, [400, 800, 1200])} sizes="(min-width:640px) 33vw, 82vw" alt={p.title} loading="lazy" decoding="async" width={800} height={500} className="size-full object-cover" />
+                  <img src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image, [400, 800, 1200])} sizes="(min-width:640px) 33vw, 82vw" alt={p.title} loading="lazy" decoding="async" width={800} height={500} />
                 )}
               </div>
-              <div className="p-6">
-                <h3 className="font-display text-lg font-semibold leading-snug group-hover:text-brand transition">{p.title}</h3>
-                {p.excerpt && <p className="mt-2 text-sm text-foreground/65 leading-relaxed line-clamp-3">{p.excerpt}</p>}
+              <div className="ec-model-content">
+                <h3>{p.title}</h3>
+                {p.excerpt && <p className="ec-model-description">{p.excerpt}</p>}
+                <div className="ec-card-meta"><span>Artikel</span><CardCta>Lees</CardCta></div>
               </div>
             </Link>
           ))}
@@ -496,20 +508,10 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
 
 function HomeFAQ({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-    <section className="py-16 lg:py-20 bg-background border-b border-border">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
-        <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over e-crossers." />
-        <div className="divide-y divide-border border-y border-border">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-semibold">
-                <h3 className="text-base lg:text-lg">{f.q}</h3>
-                <span className="text-brand transition group-open:rotate-45 motion-reduce:transition-none" aria-hidden="true">+</span>
-              </summary>
-              <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
-            </details>
-          ))}
-        </div>
+    <section className="ec-section">
+      <div className="ec-container ec-narrow">
+        <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over e-crossers." accent="e-crossers" />
+        <DetailFaq faqs={faqs} />
       </div>
     </section>
   );
@@ -519,22 +521,24 @@ function SeoText({ products }: { products: Product[] }) {
   const names = [...new Set(products.map((p) => p.name))];
   const brands = [...new Set(products.map((p) => p.brand))];
   return (
-    <section className="py-16 lg:py-20 bg-surface border-b border-border">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10 text-foreground/75 leading-relaxed space-y-4">
-        <h2 className={`${H2} text-foreground`}>Elektrische crossmotor kopen bij EWaves</h2>
-        <p>
-          EWaves is een e-crosser dealer in Heemstede. Wij verkopen elektrische crossmotoren van {brands.join(", ")}, met en zonder kenteken.
-          Een e-crosser combineert direct koppel met weinig geluid en geen uitstoot tijdens het rijden, wat hem geschikt maakt voor offroad en — met de juiste homologatie — voor de openbare weg.
-        </p>
-        <p>
-          In ons huidige aanbod vind je onder meer {names.slice(0, 8).join(", ")}. Per model zie je de specificaties zoals vermogen, accu, gewicht en kentekenklasse, zodat je modellen eerlijk kunt vergelijken.
-        </p>
-        <p>
-          Wil je de weg op? Kies dan een L1e-model (45 km/u, AM-rijbewijs) of een L3e-model (motorkenteken, A1/A2/A-rijbewijs). Wij helpen bij de keuze en leveren in Nederland, België en Duitsland.
-        </p>
-        <p>
-          Na aankoop kun je voor onderhoud, reparaties, onderdelen en tuning terecht in onze eigen werkplaats. Kom langs op afspraak om de modellen in het echt te bekijken.
-        </p>
+    <section className="ec-section is-band">
+      <div className="ec-container">
+        <div className="ec-copy">
+          <h2 className="ec-bar-heading"><span className="!text-header-foreground">Elektrische crossmotor kopen bij <span>EWaves</span></span></h2>
+          <p>
+            EWaves is een e-crosser dealer in Heemstede. Wij verkopen elektrische crossmotoren van {brands.join(", ")}, met en zonder kenteken.
+            Een e-crosser combineert direct koppel met weinig geluid en geen uitstoot tijdens het rijden, wat hem geschikt maakt voor offroad en — met de juiste homologatie — voor de openbare weg.
+          </p>
+          <p>
+            In ons huidige aanbod vind je onder meer {names.slice(0, 8).join(", ")}. Per model zie je de specificaties zoals vermogen, accu, gewicht en kentekenklasse, zodat je modellen eerlijk kunt vergelijken.
+          </p>
+          <p>
+            Wil je de weg op? Kies dan een L1e-model (45 km/u, AM-rijbewijs) of een L3e-model (motorkenteken, A1/A2/A-rijbewijs). Wij helpen bij de keuze en leveren in Nederland, België en Duitsland.
+          </p>
+          <p>
+            Na aankoop kun je voor onderhoud, reparaties, onderdelen en tuning terecht in onze eigen werkplaats. Kom langs op afspraak om de modellen in het echt te bekijken.
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -544,20 +548,22 @@ function VisitCTA() {
   const { company } = useSiteContent();
   const wa = (company.whatsapp || "31613793079").replace(/\D/g, "");
   return (
-    <section className="py-16 lg:py-20 bg-background">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10 text-center">
-        <p className={EYEBROW}>Bezoek op afspraak</p>
-        <h2 className={H2}>Eerst zelf zien? Kom langs.</h2>
-        <p className="mt-5 flex items-center justify-center gap-2 text-foreground/75">
-          <MapPin className="size-4 text-brand shrink-0" aria-hidden="true" />Cruquiusweg 114A-04, 2103 LT Heemstede · op afspraak
-        </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-          <Link to="/contact" className="inline-flex items-center justify-center py-4 px-7 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition">Plan een bezoek</Link>
-          <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 py-4 px-7 rounded-full border border-border hover:border-brand transition font-medium">
-            <MessageCircle className="size-4" aria-hidden="true" />WhatsApp
+    <div className="ec-container">
+      <section className="ec-help ec-detail-help" aria-labelledby="visit-heading">
+        <div>
+          <p className="ec-eyebrow">Bezoek op afspraak</p>
+          <h2 id="visit-heading" className="mt-3"><AccentTitle text="Eerst zelf zien? Kom langs." accent="Kom langs" /></h2>
+          <p className="home-visit-address">
+            <MapPin aria-hidden="true" />Cruquiusweg 114A-04, 2103 LT Heemstede · op afspraak
+          </p>
+        </div>
+        <div className="ec-help-actions">
+          <Link to="/contact" className="ec-action"><span>Plan een bezoek <ArrowUpRight aria-hidden="true" /></span></Link>
+          <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline">
+            <span><MessageCircle aria-hidden="true" />WhatsApp</span>
           </a>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
