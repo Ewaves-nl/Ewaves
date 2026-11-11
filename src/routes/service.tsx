@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
@@ -83,10 +82,8 @@ export const Route = createFileRoute("/service")({
 function Service() {
   return (
     <Layout>
-      <div className="mx-auto max-w-6xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]} />
-      </div>
       <PageHeader
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
         eyebrow="Service & garantie"
         title="Service staat bij ons voorop."
         description="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."

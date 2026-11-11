@@ -1,10 +1,10 @@
 import { Link, useLoaderData } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { ProductCard } from "@/components/site/ProductCard";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
-import { ArrowRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 
 export type BrandFaq = { q: string; a: string };
 
@@ -49,10 +49,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
   return (
     <Layout>
-      <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} />
-      </div>
-      <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+      <PageHeader breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]} eyebrow={eyebrow} title={title} description={intro} />
 
       {spotlight && (
         <section className="py-14 lg:py-20 bg-gradient-to-br from-surface via-background to-surface border-b border-border">
@@ -89,14 +86,14 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
       <section className="py-16 lg:py-20 bg-background border-b border-border">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {highlights.map((h) => {
               const Icon = ICONS[h.icon];
               return (
-                <div key={h.label} className="rounded-2xl border border-border bg-surface p-5">
+                <div key={h.label} className="rounded-2xl border border-border bg-surface p-4 sm:p-5 min-w-0">
                   <Icon className="size-5 text-brand mb-3" />
-                  <div className="text-xs uppercase tracking-[0.2em] text-foreground/50">{h.label}</div>
-                  <div className="mt-1 font-display text-lg font-semibold">{h.value}</div>
+                  <div className="text-[11px] font-extrabold uppercase text-foreground/50">{h.label}</div>
+                  <div className="mt-1 font-display text-base sm:text-lg font-semibold break-words">{h.value}</div>
                 </div>
               );
             })}
@@ -130,15 +127,15 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
         <section className="py-16 lg:py-20 bg-surface border-b border-border">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-              <h2 className="font-display text-3xl lg:text-4xl font-semibold">
+              <h2 className="ec-bar-heading font-display text-3xl lg:text-4xl font-semibold">
                 {brand} modellen bij EWaves
               </h2>
               <Link to="/e-crossers" search={{ brand }} className="text-sm text-foreground/70 hover:text-brand">
                 Alle {brand} modellen →
               </Link>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {brandProducts.map((p) => <ProductCard key={p.slug} product={p} />)}
+            <div className="ec-overview ec-model-grid">
+              {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
             </div>
           </div>
         </section>
@@ -168,7 +165,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
       <section className="py-16 lg:py-20 bg-background border-b border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
           <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">FAQ</p>
-          <h2 className="font-display text-3xl lg:text-4xl font-semibold mb-10">
+          <h2 className="ec-bar-heading font-display text-3xl lg:text-4xl font-semibold mb-10">
             Veelgestelde vragen over {brand}
           </h2>
           <div className="divide-y divide-border border-y border-border">
@@ -187,7 +184,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
 
       <section className="py-16 lg:py-20 bg-surface">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          <h2 className="font-display text-2xl lg:text-3xl font-semibold mb-6">Verder lezen</h2>
+          <h2 className="ec-bar-heading font-display text-2xl lg:text-3xl font-semibold mb-6">Verder lezen</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {relatedLinks.map((l) => (
               <a key={l.to} href={l.to} className="rounded-2xl border border-border bg-background p-5 hover:border-brand/50 transition group flex items-center justify-between">
@@ -197,15 +194,13 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
             ))}
           </div>
 
-          {showPromotionalClaims && <div className="mt-12 rounded-3xl border border-border bg-background p-8 text-center">
-            <h3 className="font-display text-2xl font-semibold">Twijfel je tussen modellen?</h3>
-            <p className="mt-3 text-foreground/60 max-w-xl mx-auto">
-              We rijden elk {brand} model zelf. Bel, mail of WhatsApp voor eerlijk advies.
-            </p>
-            <Link to="/contact" className="mt-6 inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-              Persoonlijk advies
-            </Link>
-          </div>}
+          {showPromotionalClaims && <section className="ec-overview ec-help">
+            <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
+            <div className="ec-help-actions">
+              <Button asChild className="ec-action"><Link to="/contact"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+              <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
+            </div>
+          </section>}
         </div>
       </section>
     </Layout>

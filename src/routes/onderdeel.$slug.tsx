@@ -185,7 +185,7 @@ function PartDetailPage() {
     <Layout>
       <section className="border-b border-border bg-background">
         <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-24 pb-4">
-          <nav className="text-xs text-foreground/50 flex flex-wrap items-center gap-1.5">
+          <nav aria-label="Kruimelpad" className="text-xs uppercase text-foreground/50 flex flex-wrap items-center gap-1.5">
             <Link to="/onderdelen" search={{}} className="hover:text-brand">
               Onderdelen
             </Link>

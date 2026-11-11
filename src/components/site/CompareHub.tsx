@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { Layout, PageHeader } from "@/components/site/Layout";
-import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -29,10 +28,7 @@ export function CompareHub({
 }: CompareHubProps) {
   return (
     <Layout>
-      <div className="mx-auto max-w-5xl px-6 lg:px-10 pt-24">
-        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]} />
-      </div>
-      <PageHeader eyebrow={eyebrow} title={title} description={intro} />
+      <PageHeader breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]} eyebrow={eyebrow} title={title} description={intro} />
 
 
       <section className="py-12 lg:py-16 bg-background border-b border-border">
@@ -74,7 +70,7 @@ export function CompareHub({
 
       <section className="py-16 bg-surface border-b border-border">
         <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <h2 className="font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
+          <h2 className="ec-bar-heading font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
           <div className="divide-y divide-border border-y border-border">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">

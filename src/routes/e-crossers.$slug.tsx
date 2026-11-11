@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
-import { ProductCard } from "@/components/site/ProductCard";
+import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVariant } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
@@ -584,11 +584,11 @@ function ProductDetail() {
         <section className="py-20 lg:py-24 bg-background">
           <div className="mx-auto max-w-7xl px-6 lg:px-10">
             <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
-              <h2 className="font-display text-2xl lg:text-3xl font-semibold">Gerelateerde modellen</h2>
+              <h2 className="ec-bar-heading font-display text-2xl lg:text-3xl font-semibold">Gerelateerde modellen</h2>
               <Link to="/e-crossers" className="text-sm text-foreground/70 hover:text-brand">Alle modellen →</Link>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {related.map((p) => <ProductCard key={p.slug} product={p} />)}
+            <div className="ec-overview ec-model-grid">
+              {related.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
             </div>
             {brandPage && (
               <div className="mt-8">

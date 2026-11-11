@@ -1,10 +1,13 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Layout } from "@/components/site/Layout";
-import { PartProductCard } from "@/components/site/PartProductCard";
+import { PartModelCard } from "@/components/site/PartModelCard";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight, MessageCircle, Search, X } from "lucide-react";
 import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
-import { Input } from "@/components/ui/input";
+import { useSiteContent } from "@/lib/site-content";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
@@ -91,9 +94,9 @@ function PartCategoryPage() {
   const { merk } = Route.useSearch();
   const brand = brandFromSlug(merk);
   const data = usePartCategoryBySlug(slug, brand?.id ?? null, Route.useLoaderData()?.full);
-  const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("default");
+  const content = useSiteContent();
 
   if (data === null) {
     return <Layout><div className="py-32 text-center text-foreground/60">Laden…</div></Layout>;
@@ -117,95 +120,88 @@ function PartCategoryPage() {
   if (sort === "price-desc") products = [...products].sort((a, b) => Number(b.price) - Number(a.price));
   if (sort === "name") products = [...products].sort((a, b) => a.name.localeCompare(b.name));
 
-  function order(p: typeof products[number]) {
-    navigate({ to: "/onderdeel/$slug", params: { slug: p.slug } });
-  }
+  const label = `${products.length} ${products.length === 1 ? "onderdeel" : "onderdelen"}`;
+  const wa = `https://wa.me/${content.company.whatsapp}`;
 
   return (
     <Layout>
-      {cat.banner_url ? (
-        <section className="relative h-64 md:h-80 overflow-hidden border-b border-border">
-          <SignedImg src={cat.banner_url} alt={cat.title} sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent" />
-          <div className="relative h-full mx-auto max-w-7xl px-6 lg:px-10 flex flex-col justify-end pb-8">
-            <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">
-              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
-            </p>
-            <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
-            {cat.short_description && <p className="mt-3 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
+      <div className="ewaves-theme ec-overview parts-overview">
+        <section className={`ec-hero${cat.banner_url ? " parts-cat-hero" : ""}`}>
+          {cat.banner_url && (
+            <div className="parts-cat-banner" aria-hidden="true">
+              <SignedImg src={cat.banner_url} alt="" sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
+            </div>
+          )}
+          <div className="ec-container relative">
+            <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Onderdelen", to: "/onderdelen" }, { label: cat.title }]} className="ec-page-crumbs" />
+            <p className="ec-eyebrow">Onderdelen · {brand ? brand.label : "79Bike · Altis"}</p>
+            <h1>{cat.title}</h1>
+            {cat.short_description && <p className="ec-hero-intro">{cat.short_description}</p>}
           </div>
         </section>
-      ) : (
-        <section className="border-b border-border bg-background">
-          <div className="mx-auto max-w-7xl px-6 lg:px-10 pt-28 pb-14">
-            <p className="text-xs uppercase tracking-[0.3em] text-brand mb-4">
-              <Link to="/onderdelen" search={{ merk }} className="hover:underline">Onderdelen</Link> · {cat.title}
-            </p>
-            <h1 className="font-display text-4xl lg:text-5xl font-semibold">{cat.title}</h1>
-            {cat.short_description && <p className="mt-4 text-foreground/70 max-w-2xl">{cat.short_description}</p>}
-          </div>
-        </section>
-      )}
 
-      <section className="py-12 bg-background">
-        <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-8 flex flex-wrap items-center gap-2">
-            <span className="text-xs uppercase tracking-[0.25em] text-foreground/50 mr-2">Merk</span>
-            {PART_BRANDS.map((b) => {
-              const active = brand?.slug === b.slug;
-              return (
-                <Link
-                  key={b.slug}
-                  to="/onderdelen/$slug"
-                  params={{ slug }}
-                  search={{ merk: active ? undefined : b.slug }}
-                  className={`rounded-full px-5 py-2 text-sm font-semibold border transition-colors ${
-                    active
-                      ? "bg-brand text-brand-foreground border-brand"
-                      : "border-border text-foreground/70 hover:border-brand/60 hover:text-foreground"
-                  }`}
-                >
-                  {b.label}
-                </Link>
-              );
-            })}
+        <div className="ec-filter-bar">
+          <div className="ec-container ec-filter-inner">
+            <div className="ec-chip-row" role="group" aria-label="Filter op merk">
+              <Link to="/onderdelen/$slug" params={{ slug }} search={{}} className={`ec-chip inline-flex items-center${!brand ? " is-active" : ""}`} aria-current={!brand ? "true" : undefined}><span>Alle merken</span></Link>
+              {PART_BRANDS.map((b) => {
+                const active = brand?.slug === b.slug;
+                return (
+                  <Link key={b.slug} to="/onderdelen/$slug" params={{ slug }} search={{ merk: active ? undefined : b.slug }} className={`ec-chip inline-flex items-center${active ? " is-active" : ""}`} aria-current={active ? "true" : undefined}>
+                    <span>{b.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="ec-result-count" aria-live="polite"><strong>{products.length}</strong> onderdelen</p>
           </div>
+        </div>
+
+        <div className="ec-container">
           {data.products.length > 0 && (
-            <div className="mb-8 flex flex-col md:flex-row md:items-center gap-3">
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Zoek in deze categorie…"
-                className="md:max-w-xs"
-              />
-              <Select value={sort} onValueChange={setSort}>
-                <SelectTrigger className="md:w-52"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="default">Standaard</SelectItem>
-                  <SelectItem value="price-asc">Prijs: laag → hoog</SelectItem>
-                  <SelectItem value="price-desc">Prijs: hoog → laag</SelectItem>
-                  <SelectItem value="name">Naam A-Z</SelectItem>
-                </SelectContent>
-              </Select>
-              <div className="md:ml-auto text-sm text-foreground/60">
-                {products.length} {products.length === 1 ? "product" : "producten"}
+            <div className="ec-tools">
+              <div className="ec-search-row">
+                <div className="ec-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek in deze categorie…" aria-label="Zoek in deze categorie" /></div>
+                <span className="ec-mobile-count" aria-live="polite">{label}</span>
+                <Select value={sort} onValueChange={setSort}>
+                  <SelectTrigger className="parts-sort" aria-label="Sorteren"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="default">Standaard</SelectItem>
+                    <SelectItem value="price-asc">Prijs: laag → hoog</SelectItem>
+                    <SelectItem value="price-desc">Prijs: hoog → laag</SelectItem>
+                    <SelectItem value="name">Naam A-Z</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           )}
 
           {products.length === 0 ? (
-            <div className="text-center py-20 text-foreground/60">
-              {data.products.length === 0
-                ? <>Nog geen producten in deze categorie. <Link to="/contact" className="text-brand">Neem contact op</Link>.</>
-                : "Geen producten gevonden voor deze zoekopdracht."}
-            </div>
+            <section className="ec-empty occasion-empty parts-empty">
+              <h2>{data.products.length === 0 ? "Nog geen onderdelen in deze categorie" : "Geen onderdelen gevonden"}</h2>
+              <p>{data.products.length === 0 ? "Neem contact op, dan zoeken we het juiste onderdeel voor je." : "Geen producten gevonden voor deze zoekopdracht."}</p>
+              {query && <Button variant="ghost" className="ec-reset mb-4" onClick={() => setQuery("")}><X aria-hidden="true" />Wis zoekopdracht</Button>}
+              <div className="parts-actions">
+                <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+              </div>
+            </section>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {products.map((p) => <PartProductCard key={p.id} product={p} onOrder={order} />)}
-            </div>
+            <section className="ec-category" aria-labelledby="parts-cat-offer">
+              <div className="ec-category-heading"><div><h2 id="parts-cat-offer">{brand ? `${brand.label} ${cat.title.toLowerCase()}` : cat.title}</h2><p>{brand ? brand.tagline : "79Bike · Altis"}</p></div><span>{label}</span></div>
+              <div className="ec-model-grid parts-grid">{products.map((p, i) => <PartModelCard key={p.id} product={p} eager={i < 4} />)}</div>
+            </section>
           )}
+
+          <section className="ec-help">
+            <div><p className="ec-eyebrow">Bestellen · Heemstede</p><h2 className="mt-3">Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>
+            <div className="ec-help-actions">
+              <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+              <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
+              <Link to="/onderdelen" className="ec-compare">Alle onderdelen bekijken</Link>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </Layout>
   );
 }
