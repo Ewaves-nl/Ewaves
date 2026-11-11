@@ -372,10 +372,10 @@
 .ec-page :is(main, footer) :is(.rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg) { border-radius: 4px; }
 .ec-page :is(main, footer) :is(a, button).rounded-full:not([class*="size-"]) { border-radius: 2px; }
 .ec-page main span.rounded-full:not([class*="size-"]):not([class*=" w-"]):not([class^="w-"]):not([class*=" h-"]):not([class^="h-"]) { border-radius: 2px; }
-.ec-page main :is(a, button):is(.h-10, .h-11, .h-12, .h-14):is(.bg-brand, .rounded-full, .border) { text-transform: uppercase; font-weight: 800; font-size: 13px; letter-spacing: 0.02em; }
-.ec-page main :is(a, button).h-14:is(.bg-brand, .rounded-full, .border) { font-size: 15px; }
-.ec-page main :is(a, button).bg-brand:is(.h-10, .h-11, .h-12, .h-14) { border-radius: 2px; transition: box-shadow 250ms, opacity 250ms; }
-.ec-page main :is(a, button).bg-brand:is(.h-10, .h-11, .h-12, .h-14):hover { box-shadow: var(--header-glow); opacity: 1; }
+.ec-page main :is(a, button):is(.bg-brand.text-brand-foreground, .rounded-full.border):not([class*="size-"]):not(.absolute) { text-transform: uppercase; font-weight: 800; font-size: 13px; letter-spacing: 0.02em; }
+.ec-page main :is(a, button).h-14:is(.bg-brand, .rounded-full) { font-size: 15px; }
+.ec-page main :is(a, button).bg-brand.text-brand-foreground:not([class*="size-"]):not(.absolute) { border-radius: 2px; transition: box-shadow 250ms, opacity 250ms; }
+.ec-page main :is(a, button).bg-brand.text-brand-foreground:not([class*="size-"]):not(.absolute):hover { box-shadow: var(--header-glow); opacity: 1; }
 .ec-page main section.bg-surface { background: color-mix(in oklab, var(--header-surface) 45%, var(--header-background)); }
 .ec-page main :is(input, textarea, select):focus { border-color: var(--header-accent); }
 .ec-page-hero { position: relative; padding-block: 48px 44px; }

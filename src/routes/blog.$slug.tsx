@@ -187,7 +187,7 @@ function BlogPost() {
             <p className="mt-3 text-foreground/70">{brandCta.blurb}</p>
             <Link
               to={brandCta.to}
-              className="inline-flex mt-5 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-black hover:opacity-90"
+              className="inline-flex mt-5 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-90"
             >
               {brandCta.label} →
             </Link>
