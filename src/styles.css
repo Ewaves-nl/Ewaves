@@ -398,3 +398,24 @@
 .parts-overview a.ec-chip.is-active { background: var(--header-accent); color: var(--header-background); border-color: var(--header-accent); transform: skewX(-8deg); }
 .parts-overview .parts-sort { width: 220px; height: 46px; background: var(--header-surface); border-color: var(--header-border); border-radius: 4px; }
 @media (max-width: 639px) { .parts-overview .parts-sort { width: 100%; } }
+/* Long-form text (blog articles, brand and comparison copy): the typography plugin is not installed, so spacing lives here. */
+.ec-page main :is(.prose, .blog-content) { color: color-mix(in oklab, var(--header-foreground) 85%, transparent); line-height: 1.75; }
+.ec-page main :is(.prose, .blog-content) > * + * { margin-top: 1.1em; }
+.ec-page main :is(.prose, .blog-content) :is(h2, h3) { color: var(--header-foreground); line-height: 1.25; }
+.ec-page main :is(.prose, .blog-content) h2 { font-size: 26px; font-weight: 800; font-style: italic; text-transform: uppercase; margin-top: 2em; display: flex; align-items: center; gap: 14px; }
+.ec-page main :is(.prose, .blog-content) h2::before { content: ""; align-self: stretch; width: 4px; min-height: 1em; background: var(--header-accent); transform: skewX(-12deg); flex-shrink: 0; }
+.ec-page main :is(.prose, .blog-content) h3 { font-size: 19px; margin-top: 1.6em; }
+.ec-page main :is(.prose, .blog-content) > :first-child { margin-top: 0; }
+.ec-page main :is(.prose, .blog-content) strong { color: var(--header-foreground); }
+.ec-page main :is(.prose, .blog-content) a { color: var(--header-accent); text-decoration: underline; text-underline-offset: 3px; }
+.ec-page main :is(.prose, .blog-content) :is(ul, ol) { padding-left: 1.3em; }
+.ec-page main :is(.prose, .blog-content) ul { list-style: disc; }
+.ec-page main :is(.prose, .blog-content) ol { list-style: decimal; }
+.ec-page main :is(.prose, .blog-content) li + li { margin-top: 0.4em; }
+.ec-page main :is(.prose, .blog-content) li::marker { color: var(--header-accent); }
+.ec-page main :is(.prose, .blog-content) blockquote { border-left: 3px solid var(--header-accent); padding-left: 1em; color: var(--header-muted); }
+.ec-page main :is(.prose, .blog-content) img { border-radius: 4px; border: 1px solid var(--header-border); }
+.ec-page main :is(.prose, .blog-content) table { width: 100%; border-collapse: collapse; font-size: 14px; border: 1px solid var(--header-border); }
+.ec-page main :is(.prose, .blog-content) th { text-align: left; background: var(--header-surface); color: var(--header-muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.ec-page main :is(.prose, .blog-content) :is(th, td) { padding: 0.7em 0.9em; border-bottom: 1px solid var(--header-border); vertical-align: top; }
+@media (max-width: 639px) { .ec-page main :is(.prose, .blog-content) h2 { font-size: 22px; } }

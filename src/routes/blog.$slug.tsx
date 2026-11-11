@@ -149,22 +149,14 @@ function BlogPost() {
 
   return (
     <Layout>
-      <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-28 pb-20">
-        <nav aria-label="Breadcrumb" className="text-sm text-foreground/60">
-          <ol className="flex flex-wrap gap-1">
-            <li><Link to="/" className="hover:text-brand">Home</Link><span className="mx-1">/</span></li>
-            <li><Link to="/blog" className="hover:text-brand">Blog</Link><span className="mx-1">/</span></li>
-            <li className="text-foreground/40 truncate max-w-[60vw]">{post.title}</li>
-          </ol>
-        </nav>
-        <h1 className="font-display text-4xl lg:text-5xl font-semibold mt-6">{post.title}</h1>
-        {post.published_at && (
-          <p className="mt-3 text-sm text-foreground/50">
-            {new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}
-          </p>
-        )}
+      <PageHeader
+        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
+        eyebrow={`Blog${brand ? ` · ${brand}` : ""}${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
+        title={post.title}
+      />
+      <article className="mx-auto max-w-3xl px-6 lg:px-10 pt-10 pb-20">
         {post.cover_image && (
-          <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 768px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="mt-8 w-full rounded-2xl object-cover aspect-[16/9]" />
+          <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 768px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="w-full rounded-2xl border border-border object-cover aspect-[16/9]" />
         )}
         {post.excerpt && <p className="mt-8 text-lg text-foreground/80 leading-relaxed">{post.excerpt}</p>}
         <div
@@ -181,30 +173,25 @@ function BlogPost() {
         />
 
         {brandCta && (
-          <aside className="mt-14 rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8">
-            <p className="text-xs uppercase tracking-widest text-brand">Direct kopen</p>
-            <h2 className="font-display text-2xl font-semibold mt-2">{brandCta.label}</h2>
-            <p className="mt-3 text-foreground/70">{brandCta.blurb}</p>
-            <Link
-              to={brandCta.to}
-              className="inline-flex mt-5 items-center rounded-full bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-90"
-            >
-              {brandCta.label} →
-            </Link>
+          <aside className="ec-overview ec-help blog-cta">
+            <div><p className="ec-eyebrow">Direct kopen</p><h2 className="mt-3">{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
+            <div className="ec-help-actions">
+              <Button asChild className="ec-action"><Link to={brandCta.to}><span>{brandCta.label} <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            </div>
           </aside>
         )}
 
         {related.length > 0 && (
-          <section className="mt-16 border-t border-white/10 pt-10">
-            <h2 className="font-display text-2xl font-semibold">Lees ook</h2>
+          <section className="mt-16">
+            <h2 className="ec-bar-heading font-display text-2xl font-semibold">Lees ook</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
                 <li key={r.slug}>
-                  <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 hover:border-brand/40 hover:bg-white/[0.05] transition">
+                  <Link to="/blog/$slug" params={{ slug: r.slug }} className="group block h-full rounded-xl border border-border bg-surface p-4 hover:border-brand transition">
                     {r.cover_image && (
                       <SignedImg src={storageImg(r.cover_image, 800)} srcSet={storageSrcSet(r.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={450} loading="lazy" decoding="async" alt={r.title} className="w-full aspect-[16/9] rounded-lg object-cover mb-3" />
                     )}
-                    <h3 className="font-medium text-foreground group-hover:text-brand line-clamp-2">{r.title}</h3>
+                    <h3 className="text-base leading-snug text-foreground group-hover:text-brand line-clamp-3">{r.title}</h3>
                     {r.excerpt && <p className="mt-2 text-sm text-foreground/60 line-clamp-2">{r.excerpt}</p>}
                   </Link>
                 </li>
