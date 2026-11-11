@@ -84,9 +84,11 @@ function PaymentStatus() {
     }
   }
 
-  const title =
-    state === "paid" ? "Betaling ontvangen." : state === "failed" ? "Betaling niet gelukt." : "Betaling wordt verwerkt…";
-  const accent = state === "paid" ? "ontvangen" : state === "failed" ? "niet gelukt" : "verwerkt";
+  const notFound = !loading && !order;
+  const title = notFound
+    ? "Bestelling niet gevonden."
+    : state === "paid" ? "Betaling ontvangen." : state === "failed" ? "Betaling niet gelukt." : "Betaling wordt verwerkt…";
+  const accent = notFound ? "niet gevonden" : state === "paid" ? "ontvangen" : state === "failed" ? "niet gelukt" : "verwerkt";
 
   return (
     <Layout>
