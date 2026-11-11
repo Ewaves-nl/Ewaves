@@ -36,6 +36,7 @@ const CreatePaymentSchema = z.object({
   notes: z.string().max(2000).optional().nullable(),
   amount_to_pay: z.number().positive().max(1000000).optional(),
   idempotency_key: z.string().trim().min(8).max(80).optional(),
+  discount_code: z.string().trim().max(60).optional().nullable(),
 });
 
 
@@ -108,52 +109,26 @@ export const createMolliePayment = createServerFn({ method: "POST" })
 
 
 
-    // Rebuild validated items using trusted server-side prices (same as placeOrder)
-    const slugs = Array.from(new Set(data.items.map((i) => i.slug)));
-    const { data: dbProducts, error: prodErr } = await supabaseAdmin
-      .from("products")
-      .select("slug, name, brand, price, is_visible")
-      .in("slug", slugs);
-    if (prodErr) throw new Error("Kon producten niet verifiëren.");
-
-    const productMap = new Map<string, { name: string; brand: string; price: number }>();
-    for (const p of dbProducts ?? []) {
-      if (p.is_visible) {
-        productMap.set(p.slug, { name: p.name, brand: p.brand, price: Number(p.price) });
-      }
+    // Rebuild the cart from trusted server-side prices and re-check the discount code.
+    const { buildPricedLines } = await import("./pricing.server");
+    const { evaluateDiscount } = await import("./discount.server");
+    const { validatedItems, discountLines, subtotal } = await buildPricedLines(supabaseAdmin, data.items);
+    let discount: { code: string; type: string; value: number; amount: number } | null = null;
+    if (data.discount_code) {
+      const res = await evaluateDiscount(supabaseAdmin, data.discount_code, discountLines, data.customer.email);
+      if (!res.ok) throw new Error(`KORTING:${res.error}`);
+      discount = { code: res.code, type: res.type, value: res.value, amount: res.amount };
     }
-    for (const p of staticProducts) {
-      if (!productMap.has(p.slug)) {
-        productMap.set(p.slug, { name: p.name, brand: String(p.brand), price: p.price });
-      }
-    }
-
-    const validatedItems: Array<{
-      slug: string;
-      name: string;
-      brand: string;
-      qty: number;
-      price: number;
-      options: unknown;
-    }> = [];
-    const PLATE_FEE = 149.99;
-    let subtotal = 0;
-    for (const item of data.items) {
-      const p = productMap.get(item.slug);
-      if (!p) throw new Error(`Onbekend product: ${item.slug}`);
-      const withPlate = item.options?.withPlate === true;
-      const unit = p.price + (withPlate ? PLATE_FEE : 0);
-      subtotal += unit * item.qty;
-      validatedItems.push({
-        slug: item.slug,
-        name: p.name,
-        brand: p.brand,
-        qty: item.qty,
-        price: unit,
-        options: item.options ?? null,
-      });
-    }
-    const total = subtotal;
+    const discountAmount = discount?.amount ?? 0;
+    const shippingCost = 0;
+    const total = Math.max(0, Math.round((subtotal - discountAmount + shippingCost) * 100) / 100);
+    const discountFields = {
+      discount_code: discount?.code ?? null,
+      discount_type: discount?.type ?? null,
+      discount_value: discount?.value ?? null,
+      discount_amount: discountAmount,
+      shipping_cost: shippingCost,
+    };
 
     // Always charge the full server-calculated total; client amounts are ignored.
     const amountToPay = Math.round(total * 100) / 100;
@@ -167,6 +142,10 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       orderNumber = reuseOrder.order_number;
       accessToken = reuseOrder.access_token;
       orderId = reuseOrder.id;
+      await supabaseAdmin
+        .from("orders")
+        .update({ items: validatedItems as unknown as never, subtotal, total, ...discountFields } as never)
+        .eq("id", orderId);
     } else {
       const { data: inserted, error: insErr } = await supabaseAdmin
         .from("orders")
@@ -182,6 +161,7 @@ export const createMolliePayment = createServerFn({ method: "POST" })
           items: validatedItems as unknown as never,
           subtotal,
           total,
+          ...discountFields,
           notes: data.notes || null,
           status: "pending",
           payment_status: "open",
@@ -231,6 +211,18 @@ export const createMolliePayment = createServerFn({ method: "POST" })
           };
         })
       : undefined;
+    if (lines && discountAmount > 0) {
+      const vat = Math.round((discountAmount * VAT_RATE * 100) / (100 + VAT_RATE)) / 100;
+      lines.push({
+        type: "discount" as never,
+        description: `Kortingscode ${discount!.code}`,
+        quantity: 1,
+        unitPrice: { currency: "EUR", value: (-discountAmount).toFixed(2) },
+        totalAmount: { currency: "EUR", value: (-discountAmount).toFixed(2) },
+        vatRate: VAT_RATE.toFixed(2),
+        vatAmount: { currency: "EUR", value: (-vat).toFixed(2) },
+      });
+    }
 
     const e164 = normalizePhone(data.customer.phone, countryCode);
     const billingAddress: Record<string, string> = {
@@ -324,7 +316,7 @@ export const getOrderPaymentStatus = createServerFn({ method: "GET" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: order, error } = await supabaseAdmin
       .from("orders")
-      .select("order_number, status, payment_status, payment_method, total, subtotal, customer_email, customer_name, items, created_at")
+      .select("order_number, status, payment_status, payment_method, total, subtotal, discount_code, discount_amount, shipping_cost, customer_email, customer_name, items, created_at")
       .eq("order_number", data.order_number)
       .eq("access_token", data.token)
       .maybeSingle();
@@ -349,6 +341,9 @@ export const getOrderPaymentStatus = createServerFn({ method: "GET" })
       payment_method: row.payment_method ?? null,
       total: Number(row.total),
       subtotal: Number(row.subtotal),
+      discount_code: (row as unknown as { discount_code: string | null }).discount_code ?? null,
+      discount_amount: Number((row as unknown as { discount_amount: number | null }).discount_amount ?? 0),
+      shipping_cost: Number((row as unknown as { shipping_cost: number | null }).shipping_cost ?? 0),
       customer_email: row.customer_email,
       customer_name: row.customer_name,
       items: row.items as Array<{ slug: string; name: string; brand: string; qty: number; price: number; options?: { colorId?: string; colorLabel?: string; withPlate?: boolean; fulfillment?: string } | null }> | null,
