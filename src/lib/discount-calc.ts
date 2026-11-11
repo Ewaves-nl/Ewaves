@@ -36,7 +36,7 @@ export function scopeForProduct(productType: string | null | undefined, isOccasi
   return "e-crosser";
 }
 
-const eur = (n: number) => `€ ${n.toFixed(2).replace(".", ",")}`;
+const eur = (n: number) => `€ ${new Intl.NumberFormat("nl-NL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}`;
 
 export function formatDiscountValue(type: string, value: number) {
   return type === "percentage" ? `${Number(value)}%` : eur(Number(value));
