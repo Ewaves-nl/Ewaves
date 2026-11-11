@@ -524,7 +524,7 @@ function SeoText({ products }: { products: Product[] }) {
     <section className="ec-section is-band">
       <div className="ec-container">
         <div className="ec-copy">
-          <h2 className="ec-bar-heading"><span className="!text-header-foreground">Elektrische crossmotor kopen bij <span>EWaves</span></span></h2>
+          <h2 className="ec-bar-heading"><span><AccentTitle text="Elektrische crossmotor kopen bij EWaves" accent="EWaves" /></span></h2>
           <p>
             EWaves is een e-crosser dealer in Heemstede. Wij verkopen elektrische crossmotoren van {brands.join(", ")}, met en zonder kenteken.
             Een e-crosser combineert direct koppel met weinig geluid en geen uitstoot tijdens het rijden, wat hem geschikt maakt voor offroad en — met de juiste homologatie — voor de openbare weg.
