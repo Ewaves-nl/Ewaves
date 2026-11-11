@@ -1,5 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { SectionHead } from "@/components/site/EcSection";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
 
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
@@ -82,49 +86,65 @@ export const Route = createFileRoute("/service")({
 function Service() {
   return (
     <Layout>
-      <PageHeader
-        breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
-        eyebrow="Service & garantie"
-        title="Service staat bij ons voorop."
-        description="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
-      />
-      <section className="py-20 bg-background">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10 space-y-12">
-          <Block
-            title="Garantie"
-            text="Alle nieuwe modellen die wij verkopen worden geleverd met garantie. Garantieafhandeling verloopt rechtstreeks via onze werkplaats — geen omwegen, snelle communicatie."
-          />
-          <Block
-            title="Advies"
-            text="Twijfel je tussen verschillende modellen of weet je niet welke e-crosser bij jou past? Neem gerust contact op via WhatsApp, telefoon of e-mail. Wij helpen je graag verder met persoonlijk advies."
-          />
-          <Block
-            title="Bezorging"
-            text="Wij verzorgen snelle en persoonlijke bezorging door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland en persoonlijk geleverd — geen standaard pakketdienst."
-          />
-          <Block
-            title="Bezoek op afspraak"
-            text="Verschillende modellen zijn op afspraak te bekijken bij onze locatie in Heemstede. Bij serieuze interesse kan er proefgereden worden en kunnen bestellingen direct worden opgehaald."
-          />
-          <div className="pt-4">
-            <Link
-              to="/contact"
-              className="inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand"
-            >
-              Neem contact op
-            </Link>
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
+          eyebrow="Service & garantie"
+          title="Service staat bij ons voorop."
+          accent="voorop"
+          intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
+        />
+        <section className="ec-section">
+          <div className="ec-container ec-narrow">
+            <div className="ec-card-grid">
+              <Block
+                icon={ShieldCheck}
+                title="Garantie"
+                text="Alle nieuwe modellen die wij verkopen worden geleverd met garantie. Garantieafhandeling verloopt rechtstreeks via onze werkplaats — geen omwegen, snelle communicatie."
+              />
+              <Block
+                icon={MessageCircle}
+                title="Advies"
+                text="Twijfel je tussen verschillende modellen of weet je niet welke e-crosser bij jou past? Neem gerust contact op via WhatsApp, telefoon of e-mail. Wij helpen je graag verder met persoonlijk advies."
+              />
+              <Block
+                icon={Truck}
+                title="Bezorging"
+                text="Wij verzorgen snelle en persoonlijke bezorging door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland en persoonlijk geleverd — geen standaard pakketdienst."
+              />
+              <Block
+                icon={MapPin}
+                title="Bezoek op afspraak"
+                text="Verschillende modellen zijn op afspraak te bekijken bij onze locatie in Heemstede. Bij serieuze interesse kan er proefgereden worden en kunnen bestellingen direct worden opgehaald."
+              />
+            </div>
+            <div className="ec-panel-actions">
+              <Link to="/contact" className="ec-action">
+                <span>Neem contact op <ArrowUpRight aria-hidden="true" /></span>
+              </Link>
+              <Link to="/werkplaats" className="ec-action ec-outline">
+                <span>Naar de werkplaats</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+        <section className="ec-section is-band">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over service en garantie." accent="garantie" />
+            <DetailFaq faqs={SERVICE_FAQS} />
+          </div>
+        </section>
+      </div>
     </Layout>
   );
 }
 
-function Block({ title, text }: { title: string; text: string }) {
+function Block({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
   return (
-    <div className="rounded-3xl border border-border bg-surface p-8 lg:p-10">
-      <h2 className="font-display text-2xl lg:text-3xl font-semibold">{title}</h2>
-      <p className="mt-3 text-foreground/70 leading-relaxed max-w-3xl">{text}</p>
+    <div className="ec-panel">
+      <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
+      <h2 className="mt-[18px] text-[22px] leading-tight">{title}</h2>
+      <p>{text}</p>
     </div>
   );
 }
