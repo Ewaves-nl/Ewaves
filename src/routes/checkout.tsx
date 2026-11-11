@@ -127,8 +127,12 @@ function Checkout() {
     if (submittingRef.current) return;
     if (!canSubmit) {
       setShowErrors(true);
-      const firstError = document.querySelector("[data-field-error='true']");
-      firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // Wait for the error messages to render before jumping to the first one.
+      window.setTimeout(() => {
+        const firstError = document.querySelector<HTMLElement>("[data-field-error='true']");
+        firstError?.scrollIntoView({ behavior: "smooth", block: "center" });
+        firstError?.querySelector<HTMLElement>("input, textarea, select")?.focus({ preventScroll: true });
+      }, 50);
       return;
     }
     submittingRef.current = true;
