@@ -215,6 +215,15 @@ function OrderRow({
                 <div className="mt-3 flex justify-between border-t border-border pt-2">
                   <span>Subtotaal</span><span>{formatPrice(Number(o.subtotal))}</span>
                 </div>
+                {o.discount_code && (
+                  <div className="flex justify-between text-brand">
+                    <span>Kortingscode {o.discount_code} ({o.discount_type === "percentage" ? `${Number(o.discount_value)}%` : `€ ${Number(o.discount_value).toFixed(2)}`})</span>
+                    <span>−{formatPrice(Number(o.discount_amount))}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-foreground/70">
+                  <span>Verzendkosten</span><span>{Number(o.shipping_cost) > 0 ? formatPrice(Number(o.shipping_cost)) : "Op afspraak"}</span>
+                </div>
                 <div className="flex justify-between font-semibold">
                   <span>Totaal</span><span>{formatPrice(Number(o.total))}</span>
                 </div>
