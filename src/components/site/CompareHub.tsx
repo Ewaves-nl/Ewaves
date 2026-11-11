@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { Layout, PageHeader } from "@/components/site/Layout";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "./EcPageHero";
+import { SectionHead, MoreLink } from "./EcSection";
+import { DetailFaq } from "./ProductDetailKit";
+import { ArrowUpRight, Scale } from "lucide-react";
 import type { ReactNode } from "react";
 
 export type CompareFaq = { q: string; a: string };
@@ -28,88 +31,81 @@ export function CompareHub({
 }: CompareHubProps) {
   return (
     <Layout>
-      <PageHeader breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]} eyebrow={eyebrow} title={title} description={intro} />
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]}
+          eyebrow={eyebrow}
+          title={title}
+          accent={title.includes(" vs ") ? title.slice(title.indexOf(" vs ") + 1, title.indexOf(" vs ") + 3) : undefined}
+          intro={intro}
+        />
 
+        {intro2 && (
+          <section className="ec-container">
+            <div className="ec-article prose">{intro2}</div>
+          </section>
+        )}
 
-      <section className="py-12 lg:py-16 bg-background border-b border-border">
-        <div className="mx-auto max-w-5xl px-6 lg:px-10">
-          {intro2 && <div className="prose prose-invert max-w-none text-foreground/80 leading-relaxed mb-10">{intro2}</div>}
-
-          <div className="overflow-x-auto rounded-2xl border border-border">
-            <table className="w-full text-sm">
-              <thead className="bg-surface">
-                <tr>
-                  <th className="text-left p-4 text-xs uppercase tracking-[0.2em] text-foreground/50 font-medium">Specificatie</th>
-                  <th className="text-left p-4 font-display text-base">{leftBrand}</th>
-                  <th className="text-left p-4 font-display text-base">{rightBrand}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((r, i) => (
-                  <tr key={r.label} className={i % 2 === 0 ? "bg-background" : "bg-surface/40"}>
-                    <td className="p-4 text-foreground/60">{r.label}</td>
-                    <td className="p-4 font-medium">{r.left}</td>
-                    <td className="p-4 font-medium">{r.right}</td>
+        <section className="ec-section mt-16" aria-labelledby="compare-table-heading">
+          <div className="ec-container ec-narrow">
+            <SectionHead id="compare-table-heading" eyebrow="Specificaties" title={`${leftBrand} vs ${rightBrand}`} accent="vs" />
+            <div className="ec-table-wrap">
+              <table className="ec-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Specificatie</th>
+                    <th scope="col" className="is-accent">{leftBrand}</th>
+                    <th scope="col" className="is-accent">{rightBrand}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.label}>
+                      <td>{r.label}</td>
+                      <td>{r.left}</td>
+                      <td>{r.right}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          <div className="mt-12 grid md:grid-cols-2 gap-6">
-            <WhoBlock title={`Kies ${leftBrand} als…`} items={whoLeft} link={leftLink} />
-            <WhoBlock title={`Kies ${rightBrand} als…`} items={whoRight} link={rightLink} />
-          </div>
+            <div className="ec-card-grid mt-10">
+              <WhoBlock title={`Kies ${leftBrand} als…`} items={whoLeft} link={leftLink} />
+              <WhoBlock title={`Kies ${rightBrand} als…`} items={whoRight} link={rightLink} />
+            </div>
 
-          <div className="mt-12 rounded-3xl border border-brand/30 bg-surface p-8">
-            <p className="text-xs uppercase tracking-[0.3em] text-brand mb-3">Ons oordeel</p>
-            <div className="prose prose-invert max-w-none text-foreground/85 leading-relaxed">{verdict}</div>
+            <div className="ec-panel is-accent mt-10">
+              <p className="ec-eyebrow flex items-center gap-2"><Scale className="size-4" aria-hidden="true" />Ons oordeel</p>
+              <div className="prose mt-4">{verdict}</div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-16 bg-surface border-b border-border">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
-          <h2 className="ec-bar-heading font-display text-3xl font-semibold mb-8">Veelgestelde vragen</h2>
-          <div className="divide-y divide-border border-y border-border">
-            {faqs.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
-                  <span className="font-semibold text-foreground/90">{f.q}</span>
-                  <span className="text-brand text-xl leading-none group-open:rotate-45 transition-transform">+</span>
-                </summary>
-                <p className="mt-3 text-foreground/70 leading-relaxed">{f.a}</p>
-              </details>
-            ))}
+        <section className="ec-section is-band">
+          <div className="ec-container ec-narrow">
+            <SectionHead eyebrow="FAQ" title="Veelgestelde vragen" accent="vragen" />
+            <DetailFaq faqs={faqs} />
+            <div className="ec-center-cta">
+              <Link to="/contact" className="ec-action">
+                <span>Vraag persoonlijk advies <ArrowUpRight aria-hidden="true" /></span>
+              </Link>
+            </div>
           </div>
-
-          <div className="mt-12 text-center">
-            <Link to="/contact" className="inline-flex items-center h-12 px-6 rounded-full bg-brand text-brand-foreground font-semibold hover:opacity-90 transition glow-brand">
-              Vraag persoonlijk advies <ArrowRight className="size-4 ml-2" />
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </Layout>
   );
 }
 
 function WhoBlock({ title, items, link }: { title: string; items: string[]; link?: { label: string; to: string } }) {
   return (
-    <div className="rounded-2xl border border-border bg-surface p-6">
-      <h3 className="font-display text-lg font-semibold mb-4">{title}</h3>
-      <ul className="space-y-2">
-        {items.map((i) => (
-          <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
-            <CheckCircle2 className="size-4 text-brand mt-0.5 shrink-0" /> {i}
-          </li>
-        ))}
+    <div className="ec-panel">
+      <h3>{title}</h3>
+      <ul className="ec-list">
+        {items.map((i) => <li key={i}>{i}</li>)}
       </ul>
-      {link && (
-        <a href={link.to} className="mt-5 inline-flex items-center gap-2 text-brand text-sm font-semibold hover:gap-3 transition-all">
-          {link.label} <ArrowRight className="size-4" />
-        </a>
-      )}
+      {link && <div className="mt-4"><MoreLink href={link.to}>{link.label}</MoreLink></div>}
     </div>
   );
 }
