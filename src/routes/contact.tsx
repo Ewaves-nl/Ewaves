@@ -4,6 +4,7 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { EcVideo } from "@/components/site/EcMedia";
+import { videoObjects } from "@/lib/video-schema";
 import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
 import { NAP, NAP_ADDRESS, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
@@ -56,6 +57,8 @@ export const Route = createFileRoute("/contact")({
               "@id": `${url}#contactpage`,
               name: "Contact EWaves",
               url,
+              isPartOf: { "@id": "https://ewaves.nl/#website" },
+              video: videoObjects([showroomVideo.url]),
               mainEntity: {
                 "@type": "Organization",
                 "@id": "https://ewaves.nl/#organization",
