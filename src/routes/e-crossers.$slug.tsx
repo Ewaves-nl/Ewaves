@@ -7,6 +7,7 @@ import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVaria
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage, storageImg } from "@/lib/images";
 import { truncateWords } from "@/lib/seo-text";
+import { registrationLabel, roadLegalAnswer } from "@/lib/registration";
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Truck, Weight, Wrench, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,11 +28,8 @@ type Faq = { q: string; a: string };
 function buildProductFaqs(p: Product): Faq[] {
   const brand = p.brand ?? "deze e-crosser";
   const priceTxt = typeof p.price === "number" && p.price > 0 ? formatPrice(p.price) : "neem contact op voor de actuele prijs";
-  const homolog = p.street === "L1e"
-    ? "Ja — dit model is als L1e (45 km/u) gehomologeerd en mag met kentekenplaat en AM-rijbewijs op de openbare weg."
-    : p.street === "L3e"
-      ? "Ja — dit model is in L3e uitvoering leverbaar voor de openbare weg, met motorrijbewijs en kenteken."
-      : "Dit model is in basis offroad-only. Vraag EWaves of een L1e of L3e uitvoering beschikbaar is.";
+  // Same data as the plate badge and title, so FAQ text, page and JSON-LD always agree.
+  const homolog = roadLegalAnswer(p);
   return [
     { q: `Wat kost de ${p.name}?`, a: `De ${p.name} kost bij EWaves ${priceTxt}. Levering rijklaar in NL, BE en DE.` },
     { q: `Mag de ${p.name} op de openbare weg?`, a: homolog },
@@ -134,7 +132,8 @@ export const Route = createFileRoute("/e-crossers/$slug")({
             "@graph": [
               {
                 "@type": "Product",
-                name: p.name,
+                // Occasions get their own name so they are not identical to the new model.
+                name: isUsed && !/occasion/i.test(p.name) ? `${p.name} (occasion)` : p.name,
                 description: desc,
                 ...(ldImages.length ? { image: ldImages } : {}),
                 ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
@@ -288,7 +287,8 @@ function ProductDetail() {
   const [colorIdx, setColorIdx] = useState(0);
   const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
-  const supportsPlate = product.supportsPlate ?? (product.street === "L1e" || product.street === "L3e");
+  const plate = registrationLabel(product);
+  const supportsPlate = product.supportsPlate ?? !!plate;
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
   useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug, supportsPlate]);
@@ -347,12 +347,12 @@ function ProductDetail() {
         { label: "Occasion" },
         ...(product.badge && !["occasion", "verkocht"].includes(product.badge.toLowerCase()) ? [{ label: product.badge }] : []),
         ...(soldOut ? [{ label: "Verkocht", neutral: true }] : []),
-        ...(product.street === "L1e" || product.street === "L3e" ? [{ label: `${product.street} kenteken`, neutral: true }] : []),
+        ...(plate ? [{ label: `${plate} kenteken`, neutral: true }] : []),
       ]
     : [
         ...(product.badge ? [{ label: product.badge }] : []),
         ...(soldOut ? [{ label: "Verkocht", neutral: true }] : product.stock != null && product.stock > 0 && !product.badge ? [{ label: "Uit voorraad" }] : product.status === "sale" && !product.badge ? [{ label: "Sale" }] : []),
-        ...(product.street === "L1e" || product.street === "L3e" ? [{ label: `${product.street} kenteken`, neutral: true }] : []),
+        ...(plate ? [{ label: `${plate} kenteken`, neutral: true }] : []),
       ];
 
   const total = supportsPlate && withPlate ? product.price + PLATE_FEE : product.price;

@@ -1,3 +1,4 @@
+import { normalizeStreet } from "./registration";
 // Echte product data van ewaves.nl
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,7 +47,7 @@ export function mapDbProduct(row: any): Product {
     status: row.status,
     badge: row.badge ?? undefined,
     category: row.category,
-    street: row.street ?? undefined,
+    street: normalizeStreet(row.street),
     power: row.power ?? undefined,
     topSpeed: row.top_speed ?? undefined,
     range: row.range_km ?? undefined,
