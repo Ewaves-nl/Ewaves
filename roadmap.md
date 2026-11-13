@@ -6,7 +6,6 @@
 - [x] Keyword-H1's (slogan als ondertitel), H1 op /auth en /reset-password
 - [x] Alt-teksten (categoriebanner, achtergronden aria-hidden)
 - [x] Structured data: logo.png, occasions UsedCondition + "(occasion)", onderdelen NewCondition/priceValidUntil/seller-url, FAQ uit kentekendata, FAQPage alleen waar zichtbaar
-- [ ] E-Ride Pro 3.0/4.0/SR: street-veld zegt L1e, specs-rij zegt L1e of L3e — wacht op bevestiging eigenaar
 - [ ] 79Bike Lynx: geen kentekentype ingevuld — wacht op eigenaar
 
 ## One style everywhere (e-crossers look)
