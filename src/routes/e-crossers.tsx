@@ -7,6 +7,7 @@ import { ArrowUpRight, MessageCircle, PackageCheck, Search as SearchIcon, Shield
 import { useSiteContent } from "@/lib/site-content";
 import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
+import { BRAND_PAGES, ON_REQUEST_BRANDS, brandPage } from "@/lib/business-facts";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
 
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/e-crossers")({
     const list = loaderData?.productList ?? [];
     const url = `${SITE_URL}/e-crossers`;
     const TITLE = "E-crossers kopen — Sur-Ron, Talaria & E-Ride Pro | EWaves";
-    const DESC = "Nieuwe elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Stark. Uit voorraad, met garantie en eigen werkplaats.";
+    const DESC = "Elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx, uit voorraad of op bestelling. Officieel dealer met eigen werkplaats.";
     return {
       meta: [
         { title: TITLE },
@@ -135,11 +136,14 @@ function ECrossersOverview() {
             <p className="ec-eyebrow">E-crossers · met kenteken</p>
             <h1>Elektrische <span>crossmotoren</span> kopen</h1>
             <p className="ec-hero-intro">Van je eerste rit tot maximale performance. Ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
+            <p className="ec-hero-intro ec-hero-brands">
+              Officieel dealer van {BRAND_PAGES.slice(0, 4).map((b, i) => <span key={b.to}>{i > 0 && ", "}<a href={b.to}>{b.brand}</a></span>)}, Altis en <a href="/apexx">Apexx</a>. Daarnaast leveren we Ventus en Stark op aanvraag.
+            </p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>
               <span><ShieldCheck aria-hidden="true" />Fabrieksgarantie</span>
               <span><Wrench aria-hidden="true" />Eigen werkplaats</span>
-              <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
+              <span><Truck aria-hidden="true" />Bezorging NL / BE / DE in overleg</span>
             </div>
           </div>
         </section>
@@ -160,6 +164,8 @@ function ECrossersOverview() {
               <FilterChip active={!brand} onClick={() => void setBrand(undefined)}>Alle merken</FilterChip>
               {brands.map((b) => <FilterChip key={b.name} active={brand === b.name} onClick={() => void setBrand(b.name)}>{b.name}</FilterChip>)}
             </div></div>
+            {brand && brandPage(brand) && <a href={brandPage(brand)} className="ec-brand-more">Alles over {brand} →</a>}
+            {brand && (ON_REQUEST_BRANDS as readonly string[]).includes(brand) && <p className="ec-brand-more">{brand} leveren we op aanvraag. <Link to="/contact">Neem contact op →</Link></p>}
             <div className="ec-search-row">
               <div className="ec-search"><SearchIcon aria-hidden="true" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek een model…" aria-label="Zoek een model" type="search" /></div>
               <span className="ec-mobile-count" aria-live="polite">{filtered.length} modellen</span>
