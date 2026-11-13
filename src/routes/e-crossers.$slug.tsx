@@ -17,6 +17,7 @@ import { DetailBuyBar, DetailFaq, DetailGallery, DetailHelp, DetailKeySpecs, Det
 import { occasionSpecs, sortOccasions } from "@/lib/occasion-display";
 import { useSiteContent } from "@/lib/site-content";
 import { trackEvent } from "@/lib/track";
+import { MOTOR_DELIVERY_LINE, VISIT_LINE, brandPage as brandPageFor, comparisonsFor, motorReturnPolicy } from "@/lib/business-facts";
 
 // Price with always-visible cents, e.g. € 149,99 (formatPrice hides decimals for round amounts).
 function formatPriceExact(n: number): string {
@@ -31,14 +32,14 @@ function buildProductFaqs(p: Product): Faq[] {
   // Same data as the plate badge and title, so FAQ text, page and JSON-LD always agree.
   const homolog = roadLegalAnswer(p);
   return [
-    { q: `Wat kost de ${p.name}?`, a: `De ${p.name} kost bij EWaves ${priceTxt}. Levering rijklaar in NL, BE en DE.` },
+    { q: `Wat kost de ${p.name}?`, a: `De ${p.name} kost bij EWaves ${priceTxt}. ${MOTOR_DELIVERY_LINE}.` },
     { q: `Mag de ${p.name} op de openbare weg?`, a: homolog },
     { q: `Wat is de actieradius van de ${p.name}?`, a: p.range ? `De opgegeven actieradius is ${p.range}. In de praktijk haal je 50–80% van die opgave afhankelijk van rijstijl en terrein.` : `De actieradius hangt af van rijstijl, terrein en accu-conditie. Neem contact op voor exacte cijfers per uitvoering.` },
     { q: `Wat is het vermogen van de ${p.name}?`, a: p.power ? `De ${p.name} heeft een vermogen van ${p.power}.` : `Vraag onze showroom naar de exacte vermogensspecificaties — deze verschillen per uitvoering.` },
     { q: `Krijg ik garantie op de ${p.name}?`, a: `Ja. EWaves levert fabrieksgarantie en regelt service en reparatie vanuit onze eigen werkplaats in Heemstede — geen gedoe met buitenlandse importeurs.` },
     { q: `Voor wie is de ${p.name} geschikt?`, a: p.category === "instap" ? `De ${p.name} is een instapmodel — geschikt voor beginnende riders en recreatief offroad gebruik.` : p.category === "high-end" ? `De ${p.name} is een high-end model voor ervaren riders die maximaal vermogen en prestaties zoeken.` : `De ${p.name} richt zich op gevorderde riders die meer willen dan een instapmodel maar geen pure race-machine zoeken.` },
-    { q: `Kan ik de ${p.name} proefrijden?`, a: `Ja, op afspraak in onze showroom in Heemstede. Plan een testrit via ons contactformulier of WhatsApp.` },
-    { q: `Levert EWaves ${brand} ook in België of Duitsland?`, a: `Ja. We bezorgen ${brand} modellen persoonlijk in heel Nederland, België en Duitsland. Levering wordt in overleg ingepland.` },
+    { q: `Kan ik de ${p.name} proefrijden?`, a: `Ja, in onze showroom in Heemstede. ${VISIT_LINE}` },
+    { q: `Levert EWaves ${brand} ook in België of Duitsland?`, a: `Ja. ${MOTOR_DELIVERY_LINE}. Ophalen in onze showroom in Heemstede kan ook, op afspraak.` },
   ];
 }
 
@@ -47,13 +48,6 @@ const SLUG_REDIRECTS: Record<string, string> = {
   "79bike-falcon-pro-l1e": "79bike-falcon-pro",
 };
 
-const BRAND_PAGES: Record<string, "/e-ride-pro" | "/sur-ron" | "/talaria" | "/79bike" | "/apexx"> = {
-  "E-Ride Pro": "/e-ride-pro",
-  "Sur-Ron": "/sur-ron",
-  Talaria: "/talaria",
-  "79Bike": "/79bike",
-  Apexx: "/apexx",
-};
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   beforeLoad: ({ params }) => {
@@ -100,7 +94,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const ogImage = p.imageUrl ? storageImg(p.imageUrl, 1200) : "";
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
-    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Direct uit voorraad, met garantie en service van EWaves in Heemstede.`, 158);
+    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Uit voorraad of op bestelling, met garantie en service van EWaves in Heemstede.`, 158);
     const faqs = buildProductFaqs(p);
     const reviews = loaderData.reviews ?? [];
     const ratings = reviews.map((r) => r.rating as number);
@@ -161,42 +155,8 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                       ? "https://schema.org/OutOfStock"
                       : "https://schema.org/InStock",
                   seller: { "@type": "Organization", name: "EWaves", url: SITE_URL },
-                  hasMerchantReturnPolicy: {
-                    "@type": "MerchantReturnPolicy",
-                    applicableCountry: ["NL", "BE", "DE"],
-                    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-                    merchantReturnDays: 14,
-                    returnMethod: "https://schema.org/ReturnByMail",
-                    returnFees: "https://schema.org/FreeReturn",
-                  },
-                  shippingDetails: {
-                    "@type": "OfferShippingDetails",
-                    shippingRate: {
-                      "@type": "MonetaryAmount",
-                      value: "0",
-                      currency: "EUR",
-                    },
-                    shippingDestination: [
-                      { "@type": "DefinedRegion", addressCountry: "NL" },
-                      { "@type": "DefinedRegion", addressCountry: "BE" },
-                      { "@type": "DefinedRegion", addressCountry: "DE" },
-                    ],
-                    deliveryTime: {
-                      "@type": "ShippingDeliveryTime",
-                      handlingTime: {
-                        "@type": "QuantitativeValue",
-                        minValue: 0,
-                        maxValue: 2,
-                        unitCode: "DAY",
-                      },
-                      transitTime: {
-                        "@type": "QuantitativeValue",
-                        minValue: 1,
-                        maxValue: 5,
-                        unitCode: "DAY",
-                      },
-                    },
-                  },
+                  // Motorcycles: statutory 14-day withdrawal only; delivery costs are agreed per order, so no shippingDetails.
+                  hasMerchantReturnPolicy: motorReturnPolicy(),
                 },
                 ...(ratingCount > 0
                   ? {
@@ -275,7 +235,8 @@ function ProductDetail() {
   // Occasions need the occasion list, so they fetch their own; new models reuse the overview loader data.
   const newList = useDbProducts("e-crosser", isOccasion ? undefined : parentData?.products);
   const occasionList = useDbProducts(["e-crosser", "occasion"]);
-  const brandPage = BRAND_PAGES[product.brand];
+  const brandPage = brandPageFor(product.brand);
+  const comparisons = comparisonsFor(product.brand);
   const { add } = useCart();
   const navigate = useNavigate();
   const { company } = useSiteContent();
@@ -399,7 +360,7 @@ function ProductDetail() {
               {supportsPlate && withPlate && (
                 <p className="ec-detail-note">Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})</p>
               )}
-              {!soldOut && <p className="ec-detail-stock">Op voorraad in Heemstede · Vandaag te bekijken</p>}
+              {!soldOut && <p className="ec-detail-stock">{product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede · bekijken op afspraak" : "Op bestelling leverbaar · levertijd in overleg"}</p>}
 
               {hasColors && color && (
                 <DetailOptionGroup label="Kleur" value={color.label} wrap>
@@ -416,8 +377,8 @@ function ProductDetail() {
                 </DetailOptionGroup>
               )}
               <DetailOptionGroup label="Aflevering">
-                <DetailOption active={fulfillment === "deliver"} onClick={() => setFulfillment("deliver")} title="Bezorgen" sub="NL · BE · DE" />
-                <DetailOption active={fulfillment === "pickup"} onClick={() => setFulfillment("pickup")} title="Ophalen" sub="In onze showroom" />
+                <DetailOption active={fulfillment === "deliver"} onClick={() => setFulfillment("deliver")} title="Bezorgen" sub="NL · BE · DE · kosten op aanvraag" />
+                <DetailOption active={fulfillment === "pickup"} onClick={() => setFulfillment("pickup")} title="Ophalen" sub="In onze showroom, op afspraak" />
               </DetailOptionGroup>
 
               <div className="ec-detail-buy" ref={buyRef}>
@@ -443,10 +404,17 @@ function ProductDetail() {
               <DetailUsps items={[
                 { icon: ShieldCheck, label: "Fabrieksgarantie — geregeld via EWaves" },
                 { icon: Wrench, label: "Service & onderhoud in eigen werkplaats Heemstede" },
-                { icon: Truck, label: "Persoonlijke bezorging in NL · BE · DE" },
-                { icon: RotateCcw, label: "14 dagen bedenktijd — niet goed, geld terug" },
+                { icon: Truck, label: MOTOR_DELIVERY_LINE },
+                { icon: RotateCcw, label: "14 dagen wettelijke bedenktijd" },
                 { icon: MessageCircle, label: "Vragen? Bel of WhatsApp direct met een monteur" },
               ]} />
+
+              {(brandPage || comparisons.length > 0) && (
+                <div className="ec-detail-links">
+                  {brandPage && <a href={brandPage}>Meer over {product.brand} →</a>}
+                  {comparisons.map((c) => <a key={c.to} href={c.to}>Vergelijk {c.label} →</a>)}
+                </div>
+              )}
             </div>
           </div>
         </div>
