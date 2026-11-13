@@ -71,6 +71,13 @@
       "when": 1794571185208,
       "tag": "0009_b2_blog_cannibalisation_links",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794572200110,
+      "tag": "0010_consistent_licence_rules_in_blogs",
+      "breakpoints": true
     }
   ]
 }
