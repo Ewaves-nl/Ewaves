@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { videoObjects } from "@/lib/video-schema";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
@@ -51,6 +52,8 @@ export const Route = createFileRoute("/over-ons")({
           "@type": "AboutPage",
           name: "Over EWaves",
           url,
+          isPartOf: { "@id": "https://ewaves.nl/#website" },
+          video: videoObjects(showroomVideos),
           description: `${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`,
           mainEntity: {
             "@id": "https://ewaves.nl/#organization",

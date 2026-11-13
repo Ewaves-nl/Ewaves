@@ -41,10 +41,15 @@ export const Route = createFileRoute("/onderdelen/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
-            { "@type": "ListItem", position: 2, name: "Onderdelen", item: url },
+          "@graph": [
+            { "@type": "CollectionPage", "@id": `${url}#collection`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" } },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://ewaves.nl" },
+                { "@type": "ListItem", position: 2, name: "Onderdelen", item: url },
+              ],
+            },
           ],
         }),
       }],

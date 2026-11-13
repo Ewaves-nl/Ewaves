@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { videoObjects } from "@/lib/video-schema";
 import { NAP, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
@@ -57,6 +58,7 @@ export const Route = createFileRoute("/werkplaats")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
+            { "@type": "WebPage", "@id": `${url}#webpage`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" }, video: videoObjects(werkplaatsVideos) },
             {
               "@type": ["AutoRepair", "LocalBusiness"],
               "@id": `${url}#autorepair`,
