@@ -97,7 +97,7 @@ function SurRonPage() {
           </p>
           <h3>Sur-Ron Storm Bee (F / S)</h3>
           <p>
-            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag. Beide Storm Bee-uitvoeringen zijn bij EWaves op aanvraag leverbaar.
+            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen) de weg op mag. Beide Storm Bee-uitvoeringen zijn bij EWaves op aanvraag leverbaar.
           </p>
           <h3>Sur-Ron Ultra Bee &amp; Ultra Bee HP 2025</h3>
           <p>
@@ -110,7 +110,7 @@ function SurRonPage() {
           </p>
           <ul>
             <li><strong>L1e-B</strong> — bromfiets-categorie, max 45 km/u, AM-rijbewijs vanaf 16 jaar, gele plaat.</li>
-            <li><strong>L3e</strong> — motorfiets-categorie, geen snelheidslimiet, A1/A2-rijbewijs afhankelijk van vermogen, witte plaat.</li>
+            <li><strong>L3e</strong> — motorfiets-categorie, geen snelheidslimiet, A1-, A2- of A-rijbewijs afhankelijk van vermogen, witte plaat.</li>
           </ul>
           <p>
             EWaves regelt de <strong>volledige kentekenprocedure</strong> via de RDW — inclusief COC-papieren, keuring en plaatinstallatie. Dat voorkomt de gebruikelijke valkuilen bij grijze import waarbij achteraf blijkt dat een motor niet geregistreerd kan worden.

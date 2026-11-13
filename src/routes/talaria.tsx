@@ -105,7 +105,7 @@ function TalariaPage() {
 
           <h2>Talaria met kenteken — L1e uitvoeringen</h2>
           <p>
-            Meerdere Talaria-modellen zijn beschikbaar met <strong>L1e-B homologatie</strong> (bromfietscategorie, max 45 km/u). Met een <strong>AM-rijbewijs</strong> (vanaf 16 jaar) mag je hiermee de openbare weg op. EWaves regelt de volledige kentekenprocedure via de RDW: COC-papieren, keuring en gele plaat inbegrepen. Voor de zwaardere Talaria's onderzoeken we per aanvraag of <strong>L3e-registratie</strong> mogelijk is; dat vereist een A1/A2-rijbewijs maar geeft je onbeperkte snelheid op de weg.
+            Meerdere Talaria-modellen zijn beschikbaar met <strong>L1e-B homologatie</strong> (bromfietscategorie, max 45 km/u). Met een <strong>AM-rijbewijs</strong> (vanaf 16 jaar) mag je hiermee de openbare weg op. EWaves regelt de volledige kentekenprocedure via de RDW: COC-papieren, keuring en gele plaat inbegrepen. Voor de zwaardere Talaria's onderzoeken we per aanvraag of <strong>L3e-registratie</strong> mogelijk is; dat vereist een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen) maar geeft je onbeperkte snelheid op de weg.
           </p>
 
           <h2>Onderhoud, tuning en garantie</h2>

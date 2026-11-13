@@ -46,3 +46,7 @@
 - [x] 3. Kannibalisatie: kenteken-blogs, E-Ride Pro-blogs, Sur-Ron vs Talaria, 79Bike Falcon Pro
 - [x] 4. Productpagina's: kernfeiten bij de prijs
 - [x] 5. AEO: definitiealinea's, Organization brand-lijst, WebPage/AboutPage/ContactPage, VideoObject
+
+## Rijbewijsregels
+- [x] "A vanaf 24 jaar" → RDW-regel (A 21 jaar, code 80) in blogs + code; AM/A1/A2 consistent
+- [ ] Altis Sigma L1e/L3e-omschrijving — wacht op bevestiging eigenaar
