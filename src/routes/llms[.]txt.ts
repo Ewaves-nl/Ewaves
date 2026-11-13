@@ -1,16 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { brands, formatPrice } from "@/lib/products";
+import { formatPrice } from "@/lib/products";
+import { DEALER_BRANDS, DEALER_LINE, NAP, NAP_ADDRESS, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE, VISIT_LINE, brandPage } from "@/lib/business-facts";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
 
 const BASE_URL = "https://ewaves.nl";
-const BRAND_PAGES: Record<string, string> = {
-  "Sur-Ron": "/sur-ron",
-  Talaria: "/talaria",
-  "79Bike": "/79bike",
-  "E-Ride Pro": "/e-ride-pro",
-  Apexx: "/apexx",
-};
 
 export const Route = createFileRoute("/llms.txt")({
   server: {
@@ -41,19 +35,39 @@ export const Route = createFileRoute("/llms.txt")({
         const c = { ...DEFAULT_CONTENT.company, ...(content.company ?? {}) };
 
         const lines: string[] = [];
-        lines.push(`# ${c.name}`, "", `> ${c.tagline}`, "");
-        lines.push(`- Adres: ${c.address_line1}, ${c.postal_code} ${c.city}, ${c.country}`);
-        lines.push(`- Telefoon: ${c.phone}`);
-        lines.push(`- E-mail: ${c.email}`);
+        lines.push(`# ${NAP.name}`, "", `> ${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`, "");
+        lines.push(
+          `EWaves is een e-crosser specialist in Heemstede (Zuid-Kennemerland, vlakbij Haarlem). Wij verkopen elektrische crossmotoren met en zonder kenteken, regelen kenteken en RDW-registratie, en doen onderhoud en reparatie in onze eigen werkplaats. Ook verkopen we onderdelen en tuning. Verkoopgebied: Nederland, België en Duitsland; bezorging van motoren in overleg (kosten op aanvraag).`,
+          "",
+        );
+        lines.push("## Bedrijfsgegevens", "");
+        lines.push(`- Naam: ${NAP.name}`);
+        lines.push(`- Website: ${BASE_URL}`);
+        lines.push(`- Adres: ${NAP_ADDRESS}, Nederland`);
+        lines.push(`- Telefoon: ${NAP.phone}`);
+        lines.push(`- E-mail: ${NAP.email}`);
         if (c.kvk) lines.push(`- KvK: ${c.kvk}`);
-        if (c.hours?.length) lines.push(`- Openingstijden: ${c.hours.map((h) => `${h.day} ${h.time}`).join("; ")}`);
-        lines.push(`- Website: ${BASE_URL}`, "");
+        lines.push(`- Bezoek: ${VISIT_LINE}`);
+        lines.push(`- Google Maps: ${NAP.mapsUrl}`);
+        lines.push(`- Verkoopgebied: Nederland, België en Duitsland`, "");
+
+        lines.push("## Belangrijkste pagina's", "");
+        lines.push(`- [E-crossers](${BASE_URL}/e-crossers): alle nieuwe modellen`);
+        lines.push(`- [Occasions](${BASE_URL}/occasions): gebruikte elektrische crossmotoren`);
+        lines.push(`- [Onderdelen](${BASE_URL}/onderdelen): onderdelen voor elektrische crossmotoren`);
+        lines.push(`- [Tuning](${BASE_URL}/tuning): upgrades en tuning`);
+        lines.push(`- [Werkplaats](${BASE_URL}/werkplaats): onderhoud en reparatie, uurtarief en afspraak`);
+        lines.push(`- [Vergelijken](${BASE_URL}/vergelijken): merken en modellen naast elkaar`);
+        lines.push(`- [Kenteken-gids](${BASE_URL}/blog/elektrische-crosser-kenteken-2026): kenteken voor een elektrische crosser`);
+        lines.push(`- [Contact](${BASE_URL}/contact): bel, WhatsApp of plan een afspraak`);
+        lines.push(`- [Over EWaves](${BASE_URL}/over-ons)`, "");
 
         lines.push("## Merken", "");
-        for (const b of brands) {
-          const page = BRAND_PAGES[b.name];
-          lines.push(page ? `- [${b.name}](${BASE_URL}${page}): ${b.tagline}` : `- ${b.name}: ${b.tagline} (${BASE_URL}/e-crossers?brand=${encodeURIComponent(b.name)})`);
+        for (const b of DEALER_BRANDS) {
+          const page = brandPage(b);
+          lines.push(page ? `- [${b}](${BASE_URL}${page}): officieel dealer` : `- ${b}: officieel dealer (${BASE_URL}/e-crossers?brand=${encodeURIComponent(b)})`);
         }
+        for (const b of ON_REQUEST_BRANDS) lines.push(`- ${b}: op aanvraag leverbaar`);
         lines.push("");
 
         const all = bikes.data ?? [];
