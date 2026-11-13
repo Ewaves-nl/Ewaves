@@ -100,8 +100,8 @@ export const Route = createFileRoute("/blog/$slug")({
                 headline: p.title,
                 description: desc,
                 ...(p.cover_image ? { image: p.cover_image } : {}),
-                datePublished: p.published_at ?? p.created_at,
-                dateModified: p.updated_at ?? p.published_at ?? p.created_at,
+                datePublished: new Date(p.published_at ?? p.created_at).toISOString(),
+                dateModified: new Date(p.updated_at ?? p.published_at ?? p.created_at).toISOString(),
                 author: {
                   "@type": "Organization",
                   name: "EWaves",
