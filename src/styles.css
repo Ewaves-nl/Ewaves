@@ -1151,3 +1151,6 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-hero-brands { margin-top: 10px; font-size: 14px; }
 .ec-brand-more { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--header-muted); }
 
+/* Local-SEO copy blocks on contact / over ons: inline links in the accent colour. */
+.ec-local .ec-copy a, .ec-local .ec-list a, .ec-local .ec-lead a { color: var(--header-accent); font-weight: 700; }
+.ec-local .ec-copy a:hover, .ec-local .ec-list a:hover, .ec-local .ec-lead a:hover { text-decoration: underline; text-underline-offset: 4px; }
