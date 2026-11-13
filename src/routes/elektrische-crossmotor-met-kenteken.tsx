@@ -12,12 +12,13 @@ import { BRAND_PAGES, MOTOR_DELIVERY_LINE, PLATE_GUIDE, PLATE_PAGE, SITE_URL, VI
 import { plateGroups } from "@/lib/plate-landing";
 import { PLATE_FEE } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
+import { A1_LINE, A2_LINE, AM_LINE, A_LINE, LICENCES, RDW_LICENCES_URL } from "@/lib/licence-rules";
 
 const URL = `${SITE_URL}${PLATE_PAGE}`;
 const TITLE = "Elektrische crossmotor met kenteken kopen | EWaves";
 const DESC = "Elektrische crossmotor met kenteken kopen? Alle L1e- en L3e-modellen uit ons aanbod, uitleg over rijbewijs AM, A1, A2 en A, en kenteken via EWaves.";
 const RDW_CATEGORIES = "https://www.rdw.nl/paginas/voertuigcategorieen";
-const RDW_LICENCES = "https://www.rdw.nl/het-rijbewijs/over-het-rijbewijs/rijbewijscategorieen";
+const RDW_LICENCES = RDW_LICENCES_URL;
 const fee = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(PLATE_FEE);
 
 const names = (list: Product[]) => list.map((p) => p.name).join(", ");
@@ -30,8 +31,8 @@ function buildFaqs(products: Product[]) {
       a: `Met L1e-kenteken: ${names(l1e) || "neem contact op"}. Met L3e-kenteken: ${names(l3e) || "neem contact op"}.${both.length ? ` De ${names(both)} ${both.length === 1 ? "is" : "zijn"} als L1e of L3e leverbaar; je kiest bij bestelling.` : ""}`,
     },
     { q: "Wat is het verschil tussen L1e en L3e?", a: "L1e is de categorie voor lichte tweewielers (bromfietsen) met een maximumsnelheid van 45 km/u. L3e is de categorie voor motorfietsen. Voor L1e heb je een AM-rijbewijs nodig, voor L3e een motorrijbewijs (A1, A2 of A)." },
-    { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L1e-kenteken?", a: "Rijbewijs AM. De minimumleeftijd is 16 jaar (bron: RDW)." },
-    { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L3e-kenteken?", a: "Een motorrijbewijs. A1 vanaf 18 jaar: elektrische motor tot 11 kW en minder dan 0,1 kW per kg. A2 vanaf 20 jaar: tot 35 kW en max. 0,2 kW per kg. A: onbeperkt vermogen, vanaf 21 jaar (met code 80-regels tot 24 jaar) (bron: RDW). De benodigde categorie per model staat op het kentekenbewijs/COC; EWaves adviseert je per model." },
+    { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L1e-kenteken?", a: `Rijbewijs AM. De minimumleeftijd is ${LICENCES.AM.minAge} jaar (bron: RDW).` },
+    { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L3e-kenteken?", a: `Een motorrijbewijs. ${A1_LINE}. ${A2_LINE}. A is voor onbeperkt vermogen: ${A_LINE.charAt(0).toLowerCase()}${A_LINE.slice(1)} (bron: RDW). De benodigde categorie per model staat op het kentekenbewijs/COC; EWaves adviseert je per model.` },
     { q: "Regelt EWaves het kenteken?", a: `Ja. Bij een model met kentekenoptie regelen wij de kentekenregistratie via de RDW (${fee}) en leveren we de motor rijklaar af.` },
     { q: "Kan ik een e-crosser met kenteken proefrijden?", a: `Ja, in onze showroom in Heemstede. ${VISIT_LINE}` },
     { q: "Wordt een e-crosser met kenteken bezorgd?", a: `${MOTOR_DELIVERY_LINE}. Ophalen in onze showroom in Heemstede kan ook, op afspraak.` },
@@ -143,16 +144,16 @@ function PlatePage() {
                 <h3 className="mt-2">Bromfiets</h3>
                 <ul className="ec-list mt-4">
                   <li>Lichte tweewieler/bromfiets met een maximumsnelheid van 45 km/u</li>
-                  <li>Rijbewijs AM, minimumleeftijd 16 jaar</li>
+                  <li>{AM_LINE}</li>
                 </ul>
               </div>
               <div className="ec-panel">
                 <p className="ec-eyebrow">L3e</p>
                 <h3 className="mt-2">Motorfiets</h3>
                 <ul className="ec-list mt-4">
-                  <li>A1 vanaf 18 jaar: elektrische motor tot 11 kW en minder dan 0,1 kW per kg</li>
-                  <li>A2 vanaf 20 jaar: tot 35 kW en max. 0,2 kW per kg</li>
-                  <li>A: onbeperkt vermogen, vanaf 21 jaar (met code 80-regels tot 24 jaar)</li>
+                  <li>{A1_LINE}</li>
+                  <li>{A2_LINE}</li>
+                  <li>A (onbeperkt vermogen): {A_LINE} (<a href={RDW_LICENCES} target="_blank" rel="noopener noreferrer">bron: RDW</a>)</li>
                 </ul>
               </div>
             </div>
