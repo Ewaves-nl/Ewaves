@@ -17,4 +17,10 @@ describe("blogTitle", () => {
     const t = "Een hele lange blogtitel over elektrische crossmotoren 2026";
     strictEqual(blogTitle(t), t);
   });
+  it("prefers the separate SEO title and keeps | EWaves within 60 chars", () => {
+    strictEqual(blogTitle("Waar mag je rijden met een E-Ride Pro? Openbare weg, zandpaden en crossbaan", "E-Ride Pro: waar mag je rijden? Weg en crossbaan"), "E-Ride Pro: waar mag je rijden? Weg en crossbaan | EWaves");
+  });
+  it("never exceeds 60 chars without an SEO title", () => {
+    ok(blogTitle("Waar mag je rijden met een E-Ride Pro? Openbare weg, zandpaden en crossbaan").length <= 60);
+  });
 });

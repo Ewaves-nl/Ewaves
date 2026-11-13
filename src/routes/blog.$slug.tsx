@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { blogTitle } from "@/lib/seo-text";
+import { truncateWords, blogTitle } from "@/lib/seo-text";
 import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
@@ -71,12 +71,12 @@ export const Route = createFileRoute("/blog/$slug")({
     const p = loaderData.post;
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/blog/${params.slug}`;
-    const desc = p.excerpt ?? p.title;
+    const desc = truncateWords(p.seo_description || p.excerpt || p.title, 158);
     const plainBody = (p.content ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const wordCount = plainBody ? plainBody.split(" ").filter(Boolean).length : 0;
     return {
       meta: [
-        { title: blogTitle(p.title) },
+        { title: blogTitle(p.title, p.seo_title) },
         { name: "description", content: desc },
         { property: "og:title", content: p.title },
         { property: "og:description", content: desc },
