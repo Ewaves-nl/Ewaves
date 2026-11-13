@@ -9,8 +9,8 @@ import { useDbProducts, type Product } from "@/lib/products";
 import { brandFromPath, pickFlagship } from "@/lib/brand-media";
 
 const SITE = "https://ewaves.nl";
-const TITLE = "Beste elektrische crosser 2026 — vergelijking & koopadvies | EWaves";
-const DESC = "Welke e-crosser past bij jou? Vergelijking van Sur-Ron, Talaria, 79Bike en E-Ride Pro op vermogen, accu, prijs, gebruik en homologatie. Eerlijk advies door EWaves.";
+const TITLE = "Beste elektrische crosser 2026: vergelijking | EWaves";
+const DESC = "Welke e-crosser past bij jou? Sur-Ron, Talaria, 79Bike en E-Ride Pro vergeleken op vermogen, accu, prijs en homologatie. Lees ons eerlijke koopadvies.";
 
 const FAQS = [
   { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste' — de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },

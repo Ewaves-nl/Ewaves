@@ -103,7 +103,7 @@ export const Route = createFileRoute("/")({
     const TITLE = "E-crosser kopen: Sur-Ron, Talaria, E-Ride Pro | EWaves";
     const products = loaderData?.products ?? [];
     const brands = brandSummaries(products.filter(isNew)).map((b) => b.brand);
-    const DESC = `Elektrische crossmotor kopen bij EWaves — ${brands.join(", ") || "Sur-Ron, Talaria, E-Ride Pro"}. Met kenteken (L1e/L3e), eigen werkplaats in Heemstede en bezorging in NL, BE en DE.`;
+    const DESC = "Elektrische crossmotor kopen? Sur-Ron, Talaria, E-Ride Pro en meer, met kenteken (L1e/L3e) en eigen werkplaats in Heemstede. Bekijk het aanbod.";
     return {
       meta: [
         { title: TITLE },

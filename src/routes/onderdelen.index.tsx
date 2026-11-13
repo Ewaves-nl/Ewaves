@@ -25,7 +25,7 @@ export const Route = createFileRoute("/onderdelen/")({
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
     const TITLE = "Onderdelen e-crossers — 79Bike & Altis Sigma | EWaves";
-    const DESC = "Originele onderdelen voor 79Bike Falcon Pro/GT en Altis Sigma: accu's, remmen, banden, verlichting, plaatwerk en upgrades. Montage in onze werkplaats in Heemstede.";
+    const DESC = "Originele onderdelen voor 79Bike Falcon Pro/GT en Altis Sigma: accu's, remmen, banden, verlichting en plaatwerk. Bestel online of laat monteren in Heemstede.";
     return {
       meta: [
         { title: TITLE },
