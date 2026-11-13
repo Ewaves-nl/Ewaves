@@ -69,17 +69,6 @@ export const Route = createFileRoute("/contact")({
                 }],
               },
             },
-            {
-              "@type": "FAQPage",
-              "@id": `${url}#faq`,
-              mainEntity: [
-                { "@type": "Question", name: "Hoe snel reageert EWaves op een bericht?", acceptedAnswer: { "@type": "Answer", text: "Op werkdagen reageren we binnen 2 uur via WhatsApp of e-mail. Bellen tijdens openingstijden geeft direct antwoord." } },
-                { "@type": "Question", name: "Kan ik langskomen voor een proefrit?", acceptedAnswer: { "@type": "Answer", text: "Ja, in onze showroom in Heemstede staan meerdere modellen klaar. Plan vooraf via WhatsApp of het contactformulier zodat we tijd voor je vrij kunnen maken." } },
-                { "@type": "Question", name: "Wat zijn de openingstijden?", acceptedAnswer: { "@type": "Answer", text: "Maandag t/m vrijdag van 09:30 tot 17:00. Zaterdag alleen op afspraak." } },
-                { "@type": "Question", name: "Leveren jullie ook naar België en Duitsland?", acceptedAnswer: { "@type": "Answer", text: "Ja, we leveren gratis in Nederland, België en Duitsland. Kenteken- en homologatiepapieren worden meegeleverd." } },
-                { "@type": "Question", name: "Kan ik ook een offerte per e-mail krijgen?", acceptedAnswer: { "@type": "Answer", text: "Zeker. Mail naar info@ewaves.nl met je gewenste model en gebruik, en je ontvangt binnen 1 werkdag een persoonlijk voorstel." } },
-              ],
-            },
           ],
         }),
       }],
@@ -120,8 +109,9 @@ function Contact() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
           eyebrow="Contact"
-          title="Even contact opnemen?"
-          accent="contact"
+          title="Contact en showroom in Heemstede"
+          accent="Contact"
+          tagline="Even contact opnemen?"
           intro="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
         />
 

@@ -31,8 +31,8 @@ export const Route = createFileRoute("/occasions")({
   },
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/occasions";
-    const TITLE = "Occasions e-crossers — gebruikte elektrische crossmotoren | EWaves";
-    const DESC = "Gecontroleerde occasions, inruil- en demomodellen van Sur-Ron, Talaria en meer. Elke gebruikte e-crosser bij EWaves is technisch nagekeken in onze werkplaats in Heemstede.";
+    const TITLE = "Occasions: gebruikte elektrische crossmotoren | EWaves";
+    const DESC = "Gecontroleerde occasions, inruil- en demomodellen van Sur-Ron, Talaria en meer, nagekeken in onze werkplaats in Heemstede. Bekijk de gebruikte e-crossers.";
     const list = loaderData?.occasionList ?? [];
     return {
       meta: [
@@ -91,7 +91,7 @@ function Occasions() {
   return <Layout><div className="ewaves-theme ec-overview occasion-overview">
     <section className="ec-hero"><div className="ec-container relative">
       <p className="ec-eyebrow">Occasions · gecontroleerd</p>
-      <h1>Alle <span>occasions</span></h1>
+      <h1><span>Occasions</span> — gebruikte elektrische crossmotoren</h1>
       <p className="ec-hero-intro">Inruil-, demo- en testmodellen, gecontroleerd door onze eigen werkplaats in Heemstede. Ontdek jouw volgende elektrische crossmotor.</p>
       <div className="ec-usps">
         <span><Wrench aria-hidden="true" />Gecontroleerd door eigen werkplaats</span>

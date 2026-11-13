@@ -8,7 +8,6 @@ import { ArrowLeft, Loader2, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
-  ssr: false,
   head: () => ({
     meta: [
       { title: "Inloggen beheer | EWaves" },

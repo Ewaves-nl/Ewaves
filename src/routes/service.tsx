@@ -92,8 +92,9 @@ function Service() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
           eyebrow="Service & garantie"
-          title="Service staat bij ons voorop."
-          accent="voorop"
+          title="Service en garantie voor je e-crosser"
+          accent="garantie"
+          tagline="Service staat bij ons voorop."
           intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
           media={<EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />}
           mediaMode="background"

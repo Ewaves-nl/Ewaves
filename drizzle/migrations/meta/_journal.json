@@ -36,6 +36,13 @@
       "when": 1794387159181,
       "tag": "0004_discount_codes_full",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794568813701,
+      "tag": "0005_blog_seo_fields",
+      "breakpoints": true
     }
   ]
 }

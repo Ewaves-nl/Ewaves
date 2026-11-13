@@ -1139,3 +1139,8 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
   .ec-stat-grid.is-row .ec-stat { flex: 0 0 min(64%, 220px); scroll-snap-align: start; }
   .ec-brand-models { padding-top: 32px; }
 }
+
+/* Keyword H1s: former slogans sit under the H1 as a tagline; long keyword titles step down one size. */
+.ec-hero-tagline { margin-top: 14px; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 20px; line-height: 1.3; color: var(--header-foreground); }
+.ec-hero-tagline + .ec-hero-intro { margin-top: 10px; }
+@media (max-width: 639px) { .ec-hero-tagline { font-size: 16px; margin-top: 10px; } }

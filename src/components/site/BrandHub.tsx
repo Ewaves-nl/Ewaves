@@ -25,6 +25,8 @@ export type BrandHubProps = {
   brand: Brand;
   eyebrow: string;
   title: string;
+  /** Former slogan, shown under the keyword H1. */
+  tagline?: string;
   intro: string;
   about: ReactNode;
   extendedSections?: ReactNode;
@@ -46,7 +48,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true }: BrandHubProps) {
   const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
   const products = useDbProducts(["e-crosser", "occasion"], loaderData?.products) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
@@ -65,6 +67,7 @@ export function BrandHub({ brand, eyebrow, title, intro, about, extendedSections
           eyebrow={eyebrow}
           title={title}
           accent={title.includes(brand) ? brand : undefined}
+          tagline={tagline}
           intro={intro}
           media={flagship ? <EcProductShot product={flagship} eager /> : undefined}
         >

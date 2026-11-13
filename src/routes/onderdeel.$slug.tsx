@@ -87,6 +87,7 @@ export const Route = createFileRoute("/onderdeel/$slug")({
               sku: p.sku || p.article_number || p.slug,
               ...(cat?.title ? { category: cat.title } : {}),
               url,
+              itemCondition: "https://schema.org/NewCondition",
               ...(Number(p.price) > 0
                 ? {
                     offers: {
@@ -95,7 +96,9 @@ export const Route = createFileRoute("/onderdeel/$slug")({
                       priceCurrency: "EUR",
                       availability: AVAILABILITY[p.stock_status] ?? "https://schema.org/PreOrder",
                       url,
-                      seller: { "@type": "Organization", name: "EWaves" },
+                      priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+                      itemCondition: "https://schema.org/NewCondition",
+                      seller: { "@type": "Organization", name: "EWaves", url: "https://ewaves.nl" },
                     },
                   }
                 : {}),

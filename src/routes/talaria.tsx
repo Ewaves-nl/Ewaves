@@ -41,7 +41,8 @@ function TalariaPage() {
     <BrandHub
       brand="Talaria"
       eyebrow="Merk"
-      title="Talaria — krachtig, lichtgewicht, no-nonsense."
+      title="Talaria kopen in Nederland"
+      tagline="Krachtig, lichtgewicht, no-nonsense."
       intro="Talaria is uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V — 97V (tot 45Ah)" },

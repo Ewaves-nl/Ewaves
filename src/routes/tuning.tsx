@@ -38,7 +38,7 @@ export const Route = createFileRoute("/tuning")({
   head: () => {
     const url = "https://ewaves.nl/tuning";
     const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
-    const DESC = "Aftermarket tuningonderdelen van externe topmerken voor Sur-Ron, Talaria, 79Bike, E-Ride Pro en meer: controllers, accu's, vering, wielen en styling. Montage in Heemstede.";
+    const DESC = "Aftermarket tuning van externe topmerken voor Sur-Ron, Talaria, 79Bike en E-Ride Pro: controllers, accu's, vering en wielen. Vraag advies in Heemstede.";
     return {
       meta: [
         { title: TITLE },

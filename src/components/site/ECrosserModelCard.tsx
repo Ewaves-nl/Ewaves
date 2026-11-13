@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, BatteryCharging, Gauge, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, type Product } from "@/lib/products";
+import { registrationLabel } from "@/lib/registration";
 import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
 import { useSignedSrc } from "@/lib/signed-image";
 
@@ -21,7 +22,7 @@ export function ECrosserModelCard({ product, eager = false }: { product: Product
         <div className="ec-model-badges">
           {product.badge && <span>{product.badge}</span>}
           {product.status === "sold-out" ? <span className="is-neutral">Verkocht</span> : product.stock != null && product.stock > 0 && !product.badge ? <span>Uit voorraad</span> : product.status === "sale" && !product.badge ? <span>Sale</span> : null}
-          {(product.street === "L1e" || product.street === "L3e") && <span className="is-neutral">{product.street} kenteken</span>}
+          {registrationLabel(product) && <span className="is-neutral">{registrationLabel(product)} kenteken</span>}
         </div>
       </Link>
       <div className="ec-model-content">

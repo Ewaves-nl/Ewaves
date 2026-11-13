@@ -30,7 +30,8 @@ function BikePage79() {
     <BrandHub
       brand="79Bike"
       eyebrow="Merk"
-      title="79Bike — meeste specs voor je geld."
+      title="79Bike Falcon kopen in Nederland"
+      tagline="Meeste specs voor je geld."
       intro="79Bike is de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V 35Ah (LG)" },

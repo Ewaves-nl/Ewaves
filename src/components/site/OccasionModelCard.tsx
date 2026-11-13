@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, CalendarDays, Gauge, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, type Product } from "@/lib/products";
+import { registrationLabel } from "@/lib/registration";
 import { getProductImage } from "@/lib/images";
 import { useSignedSrc } from "@/lib/signed-image";
 import { storageImg, storageSrcSet } from "@/lib/images";
@@ -20,7 +21,7 @@ export function OccasionModelCard({ product, eager = false }: { product: Product
         <span>Occasion</span>
         {product.badge && !["occasion", "verkocht"].includes(product.badge.toLowerCase()) && <span>{product.badge}</span>}
         {sold && <span className="is-neutral">Verkocht</span>}
-        {(product.street === "L1e" || product.street === "L3e") && <span className="is-neutral">{product.street} kenteken</span>}
+        {registrationLabel(product) && <span className="is-neutral">{registrationLabel(product)} kenteken</span>}
       </div>
     </Link>
     <div className="ec-model-content">

@@ -93,6 +93,8 @@ function BlogsAdmin() {
               <div><Label>Titel</Label><Input value={editing.title} onChange={e => setEditing({ ...editing, title: e.target.value })} /></div>
               <div><Label>Slug (URL)</Label><Input value={editing.slug} onChange={e => setEditing({ ...editing, slug: e.target.value })} /></div>
               <div><Label>Samenvatting</Label><Textarea rows={2} value={editing.excerpt ?? ""} onChange={e => setEditing({ ...editing, excerpt: e.target.value })} /></div>
+              <div><Label>SEO-titel (Google, max. 51 tekens + " | EWaves")</Label><Input value={editing.seo_title ?? ""} maxLength={60} onChange={e => setEditing({ ...editing, seo_title: e.target.value })} placeholder="Leeg = artikeltitel" /><p className="mt-1 text-xs text-muted-foreground">{(editing.seo_title || editing.title || "").length} tekens</p></div>
+              <div><Label>SEO-omschrijving (140–155 tekens)</Label><Textarea rows={2} maxLength={160} value={editing.seo_description ?? ""} onChange={e => setEditing({ ...editing, seo_description: e.target.value })} placeholder="Leeg = samenvatting" /><p className="mt-1 text-xs text-muted-foreground">{(editing.seo_description || editing.excerpt || "").length} tekens</p></div>
               <div>
                 <Label>Cover-afbeelding</Label>
                 <div className="flex gap-3 items-start mt-1">

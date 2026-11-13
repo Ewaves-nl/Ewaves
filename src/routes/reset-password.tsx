@@ -8,7 +8,6 @@ import { KeyRound, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/reset-password")({
-  ssr: false,
   head: () => ({
     meta: [
       { title: "Nieuw wachtwoord | EWaves" },
