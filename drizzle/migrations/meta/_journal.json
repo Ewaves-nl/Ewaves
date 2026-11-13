@@ -50,6 +50,13 @@
       "when": 1794569694097,
       "tag": "0006_site_settings_appointment_only_brands_footer",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794570136304,
+      "tag": "0007_blog_contextual_internal_links",
+      "breakpoints": true
     }
   ]
 }
