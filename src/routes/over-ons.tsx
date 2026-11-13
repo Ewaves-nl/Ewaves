@@ -3,6 +3,8 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { ArrowUpRight, MessageCircle, Truck, Wrench } from "lucide-react";
+import { DEALER_LINE, NAP, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
+import { DealerBrands, LocationSection, ServiceList, VisitSteps } from "@/components/site/LocalInfo";
 import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
@@ -32,7 +34,7 @@ export const Route = createFileRoute("/over-ons")({
   head: () => {
     const url = "https://ewaves.nl/over-ons";
     const TITLE = "Over EWaves — e-crosser dealer in Heemstede";
-    const DESC = "Dé Nederlandse specialist in elektrische crossmotoren. Eigen showroom, werkplaats en service in Heemstede. Sur-Ron, Talaria, E-Ride Pro en meer.";
+    const DESC = `${DEALER_LINE}. ${SHOWROOM_LINE} Lees wie we zijn.`;
     return {
       meta: [
         { title: TITLE },
@@ -49,8 +51,14 @@ export const Route = createFileRoute("/over-ons")({
           "@type": "AboutPage",
           name: "Over EWaves",
           url,
-          description: DESC,
-          mainEntity: { "@id": "https://ewaves.nl/#organization" },
+          description: `${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`,
+          mainEntity: {
+            "@id": "https://ewaves.nl/#organization",
+            name: NAP.name,
+            telephone: NAP.phoneTel,
+            email: NAP.email,
+            address: { "@type": "PostalAddress", streetAddress: NAP.street, postalCode: NAP.postalCode, addressLocality: NAP.city, addressRegion: "Noord-Holland", addressCountry: "NL" },
+          },
         }),
       }],
     };
@@ -62,7 +70,7 @@ function OverOns() {
   const points = [
     { icon: Wrench, t: "Eigen werkplaats", d: "Onderhoud, reparatie en tuning onder één dak. Snelle doorlooptijden." },
     { icon: MessageCircle, t: "Eerlijk advies", d: "Eerlijk advies over de merken die wij verkopen." },
-    { icon: Truck, t: "Persoonlijke bezorging", d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE." },
+    { icon: Truck, t: "Persoonlijke bezorging", d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE — in overleg, kosten op aanvraag." },
   ];
   return (
     <Layout>
@@ -82,12 +90,15 @@ function OverOns() {
               <SectionHead eyebrow="Showroom & werkplaats · Heemstede" title="Wie is EWaves?" accent="EWaves" />
               <p className="ec-lead -mt-4">
                 EWaves is volledig gericht op elektrische crossmotoren en offroad
-                voertuigen. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis — de
-                modellen die we verkopen rijden we zelf.
+                voertuigen. De modellen die we verkopen rijden we zelf.
+              </p>
+              <p className="ec-lead ec-local">
+                <DealerBrands />
               </p>
               <p className="ec-lead">
                 In onze showroom en werkplaats in Heemstede combineren we eerlijk
-                advies met technische kennis en snelle service.
+                advies met technische kennis en snelle service. Showroom en
+                werkplaats zijn uitsluitend op afspraak open.
               </p>
               <p className="ec-lead is-strong">
                 Stiller, slimmer en sneller — elektrisch rijden zoals het hoort.
@@ -108,6 +119,22 @@ function OverOns() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="ec-section ec-local">
+          <div className="ec-container">
+            <SectionHead eyebrow="Wat we doen" title="Alles voor je e-crosser onder één dak." accent="één dak" intro="Van de aankoop tot het onderhoud: bij EWaves regel je het op één plek in Heemstede." />
+            <ServiceList />
+          </div>
+        </section>
+
+        <LocationSection eyebrow="Waar we zitten" title="Gevestigd in Heemstede." />
+
+        <section className="ec-section is-band ec-local">
+          <div className="ec-container">
+            <SectionHead eyebrow="Afspraak & proefrit" title="Langskomen gaat op afspraak." accent="op afspraak" intro="Er zijn geen vaste openingstijden. Zo plan je een bezoek aan de showroom of werkplaats." />
+            <VisitSteps />
             <div className="ec-panel-actions">
               <Link to="/contact" className="ec-action">
                 <span>Kom langs op afspraak <ArrowUpRight aria-hidden="true" /></span>
