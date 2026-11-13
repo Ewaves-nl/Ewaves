@@ -34,7 +34,7 @@ function BikePage79() {
       eyebrow={EYEBROW}
       title="79Bike Falcon kopen in Nederland"
       tagline="Meeste specs voor je geld."
-      intro="79Bike is de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
+      intro="79Bike is een merk van elektrische crossmotoren (opgericht in 2020) en de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V 35Ah (LG)" },
         { icon: "gauge", label: "Vermogen", value: "tot 10 kW" },

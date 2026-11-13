@@ -46,7 +46,7 @@ function TalariaPage() {
       eyebrow={EYEBROW}
       title="Talaria kopen in Nederland"
       tagline="Krachtig, lichtgewicht, no-nonsense."
-      intro="Talaria is uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
+      intro="Talaria is een Chinees merk van elektrische crossmotoren, opgericht in 2019, en uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V — 97V (tot 45Ah)" },
         { icon: "gauge", label: "Vermogen", value: "tot 32 kW (Komodo)" },

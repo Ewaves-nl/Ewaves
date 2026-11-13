@@ -102,7 +102,7 @@ function Page() {
           title="Beste elektrische crosser 2026"
           accent="2026"
           tagline="Onze ranglijst."
-          intro="Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
+          intro="Een e-crosser is een elektrische crossmotor die wordt aangedreven door een accu en een elektromotor. Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
           media={top.left || top.right ? <EcVersus left={top.left} right={top.right} /> : undefined}
         />
 

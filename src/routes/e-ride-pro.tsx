@@ -23,8 +23,8 @@ const MODELS = [
 ];
 
 const BLOGS: Array<[string, string]> = [
-  ["e-ride-pro-kopen-nederland", "E-Ride Pro kopen in Nederland"],
-  ["e-ride-pro-modellen-vergeleken", "E-Ride Pro modellen vergeleken"],
+  ["e-ride-pro-kopen-nederland", "Waar let je op bij het kopen van een E-Ride Pro?"],
+  ["e-ride-pro-modellen-vergeleken", "E-Ride Pro 2.0 SE vs 3.0 vs 4.0 vs SR: verschillen"],
   ["e-ride-pro-sr-specificaties", "E-Ride Pro SR: specificaties"],
   ["e-ride-pro-4-0-vs-3-0", "E-Ride Pro 4.0 vs 3.0"],
   ["e-ride-pro-3-0-specificaties", "E-Ride Pro 3.0"],
@@ -55,7 +55,7 @@ function ERidePage() {
       eyebrow={EYEBROW}
       title="E-Ride Pro kopen — met kenteken"
       tagline="Elektrische crossmotoren met kenteken."
-      intro="E-Ride Pro (E RIDE PRO) bouwt elektrische crossmotoren van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
+      intro="E-Ride Pro (E RIDE PRO) is een merk van elektrische crossmotoren, van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V · 2.100–3.600 Wh" },
         { icon: "gauge", label: "Vermogen", value: "8 tot 25 kW piek" },
@@ -122,7 +122,7 @@ function ERidePage() {
         { label: "E-Ride Pro vs Talaria", to: "/vergelijken/talaria-vs-e-ride-pro" },
         { label: "E-Ride Pro vs Sur-Ron", to: "/vergelijken/sur-ron-vs-e-ride-pro" },
         { label: "Beste e-crosser 2026", to: "/vergelijken" },
-        { label: "E-Ride Pro kopen in Nederland", to: "/blog/e-ride-pro-kopen-nederland" },
+        { label: "Waar let je op bij het kopen van een E-Ride Pro?", to: "/blog/e-ride-pro-kopen-nederland" },
         { label: "Kenteken: L1e of L3e", to: "/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Werkplaats", to: "/werkplaats" },
