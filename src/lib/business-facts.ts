@@ -1,0 +1,65 @@
+/** Owner-confirmed business facts, shared by visible copy, JSON-LD and llms.txt so they never disagree. */
+export const SITE_URL = "https://ewaves.nl";
+
+export const NAP = {
+  name: "EWaves",
+  street: "Cruquiusweg 114A-04",
+  postalCode: "2103 LT",
+  city: "Heemstede",
+  phone: "+31 6 13793079",
+  phoneTel: "+31613793079",
+  email: "info@ewaves.nl",
+  mapsUrl: "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
+} as const;
+
+export const NAP_ADDRESS = `${NAP.street}, ${NAP.postalCode} ${NAP.city}`;
+
+/** Brands EWaves is official dealer of, in the agreed order. */
+export const DEALER_BRANDS = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Altis", "Apexx"] as const;
+/** Brands only supplied on request: no models, prices or product pages. */
+export const ON_REQUEST_BRANDS = ["Ventus", "Stark"] as const;
+
+/** Brand landing pages that exist today (Altis gets one later). */
+export const BRAND_PAGES = [
+  { brand: "Sur-Ron", to: "/sur-ron" },
+  { brand: "Talaria", to: "/talaria" },
+  { brand: "E-Ride Pro", to: "/e-ride-pro" },
+  { brand: "79Bike", to: "/79bike" },
+  { brand: "Apexx", to: "/apexx" },
+] as const;
+
+export function brandPage(brand: string | null | undefined): string | undefined {
+  return BRAND_PAGES.find((b) => b.brand.toLowerCase() === String(brand ?? "").toLowerCase())?.to;
+}
+
+/** Comparison pages per brand pair (slug order as published). */
+export const COMPARISONS = [
+  { to: "/vergelijken/talaria-vs-sur-ron", brands: ["Talaria", "Sur-Ron"], label: "Talaria vs Sur-Ron" },
+  { to: "/vergelijken/sur-ron-vs-79bike", brands: ["Sur-Ron", "79Bike"], label: "Sur-Ron vs 79Bike" },
+  { to: "/vergelijken/sur-ron-vs-e-ride-pro", brands: ["Sur-Ron", "E-Ride Pro"], label: "Sur-Ron vs E-Ride Pro" },
+  { to: "/vergelijken/talaria-vs-79bike", brands: ["Talaria", "79Bike"], label: "Talaria vs 79Bike" },
+  { to: "/vergelijken/talaria-vs-e-ride-pro", brands: ["Talaria", "E-Ride Pro"], label: "Talaria vs E-Ride Pro" },
+  { to: "/vergelijken/79bike-vs-e-ride-pro", brands: ["79Bike", "E-Ride Pro"], label: "79Bike vs E-Ride Pro" },
+] as const;
+
+export function comparisonsFor(brand: string | null | undefined) {
+  const b = String(brand ?? "").toLowerCase();
+  return COMPARISONS.filter((c) => c.brands.some((x) => x.toLowerCase() === b));
+}
+
+export const DEALER_LINE = `Officieel dealer van ${DEALER_BRANDS.slice(0, -1).join(", ")} en ${DEALER_BRANDS[DEALER_BRANDS.length - 1]}`;
+export const ON_REQUEST_LINE = "Daarnaast leveren we Ventus en Stark op aanvraag.";
+export const VISIT_LINE = "Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier.";
+export const SHOWROOM_LINE = "Showroom en werkplaats in Heemstede, uitsluitend op afspraak.";
+/** Motorcycle delivery is never free; parts keep their own shipping terms. */
+export const MOTOR_DELIVERY_LINE = "Bezorging in NL, BE en DE in overleg (kosten op aanvraag)";
+
+/** Offer return policy for motorcycles: statutory 14-day withdrawal, no free-return or free-shipping claim. */
+export function motorReturnPolicy() {
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: ["NL", "BE", "DE"],
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+    merchantReturnDays: 14,
+  } as const;
+}
