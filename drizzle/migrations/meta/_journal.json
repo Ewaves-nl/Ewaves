@@ -43,6 +43,13 @@
       "when": 1794568813701,
       "tag": "0005_blog_seo_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794569694097,
+      "tag": "0006_site_settings_appointment_only_brands_footer",
+      "breakpoints": true
     }
   ]
 }
