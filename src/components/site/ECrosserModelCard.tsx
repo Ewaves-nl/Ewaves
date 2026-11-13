@@ -7,7 +7,8 @@ import { getProductImage, storageImg, storageSrcSet } from "@/lib/images";
 import { useSignedSrc } from "@/lib/signed-image";
 
 /** Listing-only card: shared product cards elsewhere intentionally stay unchanged. */
-export function ECrosserModelCard({ product, eager = false }: { product: Product; eager?: boolean }) {
+export function ECrosserModelCard({ product, eager = false, plateText }: { product: Product; eager?: boolean; /** Overrides the plate badge text, e.g. "L1e of L3e". */ plateText?: string }) {
+  const plate = plateText ?? (registrationLabel(product) ? `${registrationLabel(product)} kenteken` : null);
   const image = product.imageUrl || getProductImage(product.slug, product.brand);
   const signedImage = useSignedSrc(storageImg(image, 800));
   const specs = [
@@ -22,7 +23,7 @@ export function ECrosserModelCard({ product, eager = false }: { product: Product
         <div className="ec-model-badges">
           {product.badge && <span>{product.badge}</span>}
           {product.status === "sold-out" ? <span className="is-neutral">Verkocht</span> : product.stock != null && product.stock > 0 && !product.badge ? <span>Uit voorraad</span> : product.status === "sale" && !product.badge ? <span>Sale</span> : null}
-          {registrationLabel(product) && <span className="is-neutral">{registrationLabel(product)} kenteken</span>}
+          {plate && <span className="is-neutral">{plate}</span>}
         </div>
       </Link>
       <div className="ec-model-content">
