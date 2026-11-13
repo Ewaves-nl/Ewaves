@@ -114,6 +114,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         links: [
           { to: "/e-crossers", label: "Alle modellen" },
           { to: "/occasions", label: "Occasions" },
+          { to: "/elektrische-crossmotor-met-kenteken", label: "Met kenteken" },
           { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
           { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
           { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },
@@ -126,6 +127,7 @@ export const DEFAULT_CONTENT: SiteContent = {
           { to: "/talaria", label: "Talaria" },
           { to: "/e-ride-pro", label: "E-Ride Pro" },
           { to: "/79bike", label: "79Bike" },
+          { to: "/altis", label: "Altis" },
           { to: "/apexx", label: "Apexx" },
         ],
       },

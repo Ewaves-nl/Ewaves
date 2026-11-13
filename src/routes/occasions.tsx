@@ -50,6 +50,7 @@ export const Route = createFileRoute("/occasions")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
+            { "@type": "CollectionPage", "@id": `${url}#collection`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" } },
             {
               "@type": "BreadcrumbList",
               itemListElement: [

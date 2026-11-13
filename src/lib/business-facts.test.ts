@@ -33,7 +33,7 @@ test("NAP matches the confirmed business details", () => {
 
 test("brand and comparison links", () => {
   strictEqual(brandPage("Talaria"), "/talaria");
-  strictEqual(brandPage("Altis"), undefined);
+  strictEqual(brandPage("Altis"), "/altis");
   strictEqual(comparisonsFor("Apexx").length, 0);
   deepStrictEqual(comparisonsFor("Sur-Ron").map((c) => c.to), ["/vergelijken/talaria-vs-sur-ron", "/vergelijken/sur-ron-vs-79bike", "/vergelijken/sur-ron-vs-e-ride-pro"]);
 });

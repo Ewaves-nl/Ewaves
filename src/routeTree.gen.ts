@@ -13,12 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
+import { Route as AltisRouteImport } from './routes/altis'
 import { Route as ApexxRouteImport } from './routes/apexx'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ECrossersRouteImport } from './routes/e-crossers'
 import { Route as ERideProRouteImport } from './routes/e-ride-pro'
+import { Route as ElektrischeCrossmotorMetKentekenRouteImport } from './routes/elektrische-crossmotor-met-kenteken'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OccasionsRouteImport } from './routes/occasions'
 import { Route as OnderdelenRouteImport } from './routes/onderdelen'
@@ -92,6 +94,11 @@ const AccessoiresRoute = AccessoiresRouteImport.update({
   path: '/accessoires',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AltisRoute = AltisRouteImport.update({
+  id: '/altis',
+  path: '/altis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApexxRoute = ApexxRouteImport.update({
   id: '/apexx',
   path: '/apexx',
@@ -122,6 +129,12 @@ const ERideProRoute = ERideProRouteImport.update({
   path: '/e-ride-pro',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ElektrischeCrossmotorMetKentekenRoute =
+  ElektrischeCrossmotorMetKentekenRouteImport.update({
+    id: '/elektrische-crossmotor-met-kenteken',
+    path: '/elektrische-crossmotor-met-kenteken',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
@@ -415,12 +428,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/elektrische-crossmotor-met-kenteken': typeof ElektrischeCrossmotorMetKentekenRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRouteWithChildren
@@ -479,12 +494,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/elektrische-crossmotor-met-kenteken': typeof ElektrischeCrossmotorMetKentekenRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/over-ons': typeof OverOnsRoute
@@ -543,12 +560,14 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/e-crossers': typeof ECrossersRouteWithChildren
   '/e-ride-pro': typeof ERideProRoute
+  '/elektrische-crossmotor-met-kenteken': typeof ElektrischeCrossmotorMetKentekenRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/occasions': typeof OccasionsRoute
   '/onderdelen': typeof OnderdelenRouteWithChildren
@@ -609,12 +628,14 @@ export interface FileRouteTypes {
     | '/'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/elektrische-crossmotor-met-kenteken'
     | '/llms.txt'
     | '/occasions'
     | '/onderdelen'
@@ -673,12 +694,14 @@ export interface FileRouteTypes {
     | '/'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/elektrische-crossmotor-met-kenteken'
     | '/llms.txt'
     | '/occasions'
     | '/over-ons'
@@ -736,12 +759,14 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
     | '/contact'
     | '/e-crossers'
     | '/e-ride-pro'
+    | '/elektrische-crossmotor-met-kenteken'
     | '/llms.txt'
     | '/occasions'
     | '/onderdelen'
@@ -802,12 +827,14 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   R79bikeRoute: typeof R79bikeRoute
   AccessoiresRoute: typeof AccessoiresRoute
+  AltisRoute: typeof AltisRoute
   ApexxRoute: typeof ApexxRoute
   AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   ECrossersRoute: typeof ECrossersRouteWithChildren
   ERideProRoute: typeof ERideProRoute
+  ElektrischeCrossmotorMetKentekenRoute: typeof ElektrischeCrossmotorMetKentekenRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OccasionsRoute: typeof OccasionsRoute
   OnderdelenRoute: typeof OnderdelenRouteWithChildren
@@ -868,6 +895,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccessoiresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/altis': {
+      id: '/altis'
+      path: '/altis'
+      fullPath: '/altis'
+      preLoaderRoute: typeof AltisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/apexx': {
       id: '/apexx'
       path: '/apexx'
@@ -908,6 +942,13 @@ declare module '@tanstack/react-router' {
       path: '/e-ride-pro'
       fullPath: '/e-ride-pro'
       preLoaderRoute: typeof ERideProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elektrische-crossmotor-met-kenteken': {
+      id: '/elektrische-crossmotor-met-kenteken'
+      path: '/elektrische-crossmotor-met-kenteken'
+      fullPath: '/elektrische-crossmotor-met-kenteken'
+      preLoaderRoute: typeof ElektrischeCrossmotorMetKentekenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -1390,12 +1431,14 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   R79bikeRoute: R79bikeRoute,
   AccessoiresRoute: AccessoiresRoute,
+  AltisRoute: AltisRoute,
   ApexxRoute: ApexxRoute,
   AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   ECrossersRoute: ECrossersRouteWithChildren,
   ERideProRoute: ERideProRoute,
+  ElektrischeCrossmotorMetKentekenRoute: ElektrischeCrossmotorMetKentekenRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   OccasionsRoute: OccasionsRoute,
   OnderdelenRoute: OnderdelenRouteWithChildren,

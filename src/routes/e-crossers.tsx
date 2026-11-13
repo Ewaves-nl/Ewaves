@@ -135,9 +135,9 @@ function ECrossersOverview() {
           <div className="ec-container relative">
             <p className="ec-eyebrow">E-crossers · met kenteken</p>
             <h1>Elektrische <span>crossmotoren</span> kopen</h1>
-            <p className="ec-hero-intro">Van je eerste rit tot maximale performance. Ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
+            <p className="ec-hero-intro">Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor. Van je eerste rit tot maximale performance: ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
             <p className="ec-hero-intro ec-hero-brands">
-              Officieel dealer van {BRAND_PAGES.slice(0, 4).map((b, i) => <span key={b.to}>{i > 0 && ", "}<a href={b.to}>{b.brand}</a></span>)}, Altis en <a href="/apexx">Apexx</a>. Daarnaast leveren we Ventus en Stark op aanvraag.
+              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Bekijk alle <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotoren met kenteken</Link>.
             </p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>

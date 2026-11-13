@@ -11,6 +11,7 @@ export const BRAND_BY_PATH: Record<string, string> = {
   "79bike": "79Bike",
   "e-ride-pro": "E-Ride Pro",
   apexx: "Apexx",
+  altis: "Altis",
 };
 
 export function brandFromPath(path?: string): string | undefined {

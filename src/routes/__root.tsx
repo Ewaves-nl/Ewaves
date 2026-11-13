@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
 import { businessAddress, socialLinks, telE164 } from "@/lib/business-schema";
-import { DEALER_BRANDS, DEALER_LINE, NAP, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
+import { brandPage, DEALER_BRANDS, DEALER_LINE, NAP, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // Structured data carries the full facts; no openingHoursSpecification because there are no fixed hours.
     const ORG_DESC = `${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`;
     const BRANDS_LD = [
-      ...DEALER_BRANDS.map((name) => ({ "@type": "Brand", name })),
+      ...DEALER_BRANDS.map((name) => ({ "@type": "Brand", name, ...(brandPage(name) ? { url: `${SITE_URL}${brandPage(name)}` } : {}) })),
       ...ON_REQUEST_BRANDS.map((name) => ({ "@type": "Brand", name, description: "Op aanvraag leverbaar" })),
     ];
     const OG_IMAGE = `${SITE_URL}/og-default.jpg`;

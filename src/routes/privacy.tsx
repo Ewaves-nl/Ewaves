@@ -18,6 +18,10 @@ export const Route = createFileRoute("/privacy")({
         { property: "og:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" } }),
+      }],
     };
   },
   component: PrivacyPage,

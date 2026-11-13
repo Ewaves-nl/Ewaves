@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { formatPrice } from "@/lib/products";
-import { DEALER_BRANDS, DEALER_LINE, NAP, NAP_ADDRESS, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE, VISIT_LINE, brandPage } from "@/lib/business-facts";
+import { DEALER_BRANDS, DEALER_LINE, NAP, NAP_ADDRESS, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE, VISIT_LINE, PLATE_GUIDE, PLATE_PAGE, brandPage } from "@/lib/business-facts";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
 
 const BASE_URL = "https://ewaves.nl";
@@ -58,7 +58,8 @@ export const Route = createFileRoute("/llms.txt")({
         lines.push(`- [Tuning](${BASE_URL}/tuning): upgrades en tuning`);
         lines.push(`- [Werkplaats](${BASE_URL}/werkplaats): onderhoud en reparatie, uurtarief en afspraak`);
         lines.push(`- [Vergelijken](${BASE_URL}/vergelijken): merken en modellen naast elkaar`);
-        lines.push(`- [Kenteken-gids](${BASE_URL}/blog/elektrische-crosser-kenteken-2026): kenteken voor een elektrische crosser`);
+        lines.push(`- [Elektrische crossmotor met kenteken](${BASE_URL}${PLATE_PAGE}): alle modellen met L1e- of L3e-kenteken`);
+        lines.push(`- [Kentekengids L1e of L3e](${BASE_URL}${PLATE_GUIDE}): uitleg over kenteken en rijbewijs`);
         lines.push(`- [Contact](${BASE_URL}/contact): bel, WhatsApp of plan een afspraak`);
         lines.push(`- [Over EWaves](${BASE_URL}/over-ons)`, "");
 

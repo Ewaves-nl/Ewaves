@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
+  "altis": { label: "Bekijk alle Altis modellen", to: "/altis", blurb: "Altis Sigma en Altis Omega met L3e-kenteken, uit voorraad of op bestelling, met originele Altis-onderdelen en service via onze eigen werkplaats." },
   "apexx": { label: "Bekijk de Apexx Maverick", to: "/apexx", blurb: "Lichte offroad e-crosser met 7,5 kW piek en Samsung 72V-accu, met service via onze eigen werkplaats." },
   "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Hyper Bee en Ultra Bee HP 2025 uit voorraad of op bestelling; Light Bee X en Storm Bee op aanvraag. Met garantie en service via onze eigen werkplaats." },
   "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting MX5 en Komodo uit voorraad of op bestelling; XXX en X3 op aanvraag. Met garantie en service via onze eigen werkplaats." },

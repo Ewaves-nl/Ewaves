@@ -9,7 +9,7 @@
 - [x] 6. Interne links: footer Merken, chips /e-crossers, productpagina's, blogs
 - [x] 7. llms.txt bijwerken
 - [x] 8. Lynx: tekst laten staan
-- [ ] Altis-merkpagina (fase B2) — daarna /altis in footer en merklinks
+- [x] Altis-merkpagina (fase B2) — daarna /altis in footer en merklinks
 
 ## SEO fase A — technische fixes
 - [x] robots.txt: AI-bots in dezelfde groep met alle Disallow-regels
@@ -39,3 +39,10 @@
 ## Earlier
 - [x] Add Apexx to brand lists, brand page, breadcrumbs, blog links and sitemap.
 - [ ] Maverick product publicly visible: blocked, product is hidden (is_visible=false); left unchanged as requested.
+
+## SEO fase B2 — landingspagina's, kannibalisatie, CRO, AEO
+- [x] 1. /altis merkpagina (+ sitemap, footer, e-crossers links, productpagina's, llms.txt, Brand-lijst)
+- [x] 2. /elektrische-crossmotor-met-kenteken (+ sitemap, llms.txt, home, e-crossers intro, footer)
+- [x] 3. Kannibalisatie: kenteken-blogs, E-Ride Pro-blogs, Sur-Ron vs Talaria, 79Bike Falcon Pro
+- [x] 4. Productpagina's: kernfeiten bij de prijs
+- [x] 5. AEO: definitiealinea's, Organization brand-lijst, WebPage/AboutPage/ContactPage, VideoObject

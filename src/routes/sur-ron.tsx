@@ -47,7 +47,7 @@ function SurRonPage() {
       eyebrow={EYEBROW}
       title="Sur-Ron kopen in Nederland"
       tagline="De pionier van de elektrische crosser."
-      intro="Sur-Ron is sinds 2018 een van de bekendste namen binnen de e-crosser scene. Bewezen techniek, breed onderdelennetwerk en een aftermarket waar je vrijwel alles voor kunt vinden. Van compacte Light Bee tot zware Ultra Bee."
+      intro="Sur-Ron is een Chinees merk van elektrische crossmotoren, opgericht in 2014 in Chongqing, en sinds de Light Bee uit 2018 een van de bekendste namen binnen de e-crosser scene. Bewezen techniek, breed onderdelennetwerk en een aftermarket waar je vrijwel alles voor kunt vinden. Van compacte Light Bee tot zware Ultra Bee."
       highlights={[
         { icon: "battery", label: "Accu", value: "50V — 74V (tot 60Ah)" },
         { icon: "gauge", label: "Vermogen", value: "5 — 18 kW (21 kW turbo)" },

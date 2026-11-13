@@ -5,15 +5,16 @@ import { PLATE_FEE } from "@/lib/cart";
 
 const fee = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(PLATE_FEE);
 
-/** Official dealer sentence with links to every existing brand page (Altis has no page yet). */
+/** Official dealer sentence with links to every brand page. */
 export function DealerBrands() {
+  const last = BRAND_PAGES.length - 1;
   return (
     <>
       Wij zijn officieel dealer van{" "}
-      {BRAND_PAGES.slice(0, 4).map((b, i) => (
-        <span key={b.to}>{i > 0 && ", "}<a href={b.to}>{b.brand}</a></span>
+      {BRAND_PAGES.map((b, i) => (
+        <span key={b.to}>{i > 0 && (i === last ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>
       ))}
-      , Altis en <a href="/apexx">Apexx</a>. {ON_REQUEST_LINE}
+      . {ON_REQUEST_LINE}
     </>
   );
 }
