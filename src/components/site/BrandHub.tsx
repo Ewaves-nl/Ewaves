@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCh
 import type { ReactNode } from "react";
 import { EcPhoto, EcProductShot, EcTextBlocks, EcVideo } from "./EcMedia";
 import { BRAND_VIDEOS, brandGallery, pickFlagship } from "@/lib/brand-media";
+import { videoObjects } from "@/lib/video-schema";
 
 export type BrandFaq = { q: string; a: string };
 
@@ -36,6 +37,10 @@ export type BrandHubProps = {
   relatedLinks: { label: string; to: string }[];
   spotlight?: BrandSpotlight;
   showPromotionalClaims?: boolean;
+  /** Help block at the bottom; defaults to showPromotionalClaims. */
+  showHelp?: boolean;
+  /** Extra sections directly after the model grid (e.g. a model comparison from product data). */
+  afterModels?: ReactNode;
 };
 
 
@@ -48,7 +53,7 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true }: BrandHubProps) {
+export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true, showHelp = showPromotionalClaims, afterModels }: BrandHubProps) {
   const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
   const products = useDbProducts(["e-crosser", "occasion"], loaderData?.products) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
@@ -106,6 +111,8 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
             </div>
           </section>
         )}
+
+        {afterModels}
 
         {spotlight && (
           <section className="ec-container pt-4">
@@ -206,7 +213,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
               ))}
             </div>
 
-            {showPromotionalClaims && <section className="ec-help">
+            {showHelp && <section className="ec-help">
               <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
               <div className="ec-help-actions">
                 <Link to="/contact" className="ec-action"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link>
@@ -268,6 +275,9 @@ export function brandHubHead({
     },
   ];
 
+  // Only the videos BrandHub renders (first two of the brand's videos).
+  graph.push(...videoObjects((BRAND_VIDEOS[breadcrumbName.toLowerCase()] ?? []).slice(0, 2).map((v) => v.src)));
+
   if (products && products.length > 0) {
     graph.push({
       "@type": "ItemList",
@@ -309,6 +319,7 @@ export async function loadBrandProducts(brand: string): Promise<BrandProductForS
     .from("products")
     .select("slug,name,price")
     .eq("brand", brand)
+    .eq("product_type", "e-crosser")
     .eq("is_visible", true)
     .order("is_featured", { ascending: false })
     .order("price", { ascending: true })
