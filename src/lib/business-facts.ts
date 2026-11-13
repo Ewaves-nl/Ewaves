@@ -28,7 +28,9 @@ export const BRAND_PAGES = [
   { brand: "Apexx", to: "/apexx" },
 ] as const;
 
-export function brandPage(brand: string | null | undefined): string | undefined {
+export type BrandPagePath = (typeof BRAND_PAGES)[number]["to"];
+
+export function brandPage(brand: string | null | undefined): BrandPagePath | undefined {
   return BRAND_PAGES.find((b) => b.brand.toLowerCase() === String(brand ?? "").toLowerCase())?.to;
 }
 
