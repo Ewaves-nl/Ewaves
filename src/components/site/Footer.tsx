@@ -32,12 +32,13 @@ export function Footer() {
             </Link>
             <p className="ec-footer-desc">{footer.description}</p>
             <address className="ec-footer-address">
-              <b>{company.name} Showroom</b>
+              <b>{company.name}</b>
               <span>{company.address_line1}</span>
               {company.address_line2 && <span>{company.address_line2}</span>}
               <span>{company.postal_code} {company.city}</span>
-              <a href={`mailto:${company.email}`}><Mail aria-hidden="true" />{company.email}</a>
+              <span>Showroom en werkplaats uitsluitend op afspraak</span>
               <a href={`tel:${company.phone.replace(/\s/g, "")}`}><Phone aria-hidden="true" />{company.phone}</a>
+              <a href={`mailto:${company.email}`}><Mail aria-hidden="true" />{company.email}</a>
             </address>
             {socialLinks.length > 0 && (
               <div className="ec-footer-socials">
