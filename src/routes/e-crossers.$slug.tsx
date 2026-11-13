@@ -249,6 +249,8 @@ function ProductDetail() {
   const color = colors[colorIdx] ?? null;
   const [activeIdx, setActiveIdx] = useState(0);
   const plate = registrationLabel(product);
+  const reg = getRegistration(product);
+  const plateFact = reg.classes.length === 2 ? "L1e of L3e (keuze bij bestelling)" : reg.classes[0] ?? (reg.offroad ? "Offroad (geen kenteken)" : "Op aanvraag — neem contact op");
   const supportsPlate = product.supportsPlate ?? !!plate;
   const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
@@ -361,6 +363,11 @@ function ProductDetail() {
                 <p className="ec-detail-note">Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})</p>
               )}
               {!soldOut && <p className="ec-detail-stock">{product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede · bekijken op afspraak" : "Op bestelling leverbaar · levertijd in overleg"}</p>}
+              <dl className="ec-detail-facts">
+                <div><dt>Kenteken</dt><dd>{plateFact}</dd></div>
+                <div><dt>Bezorging</dt><dd>NL · BE · DE in overleg</dd></div>
+                <div><dt>Onderhoud</dt><dd>Eigen werkplaats Heemstede</dd></div>
+              </dl>
 
               {hasColors && color && (
                 <DetailOptionGroup label="Kleur" value={color.label} wrap>
@@ -403,8 +410,6 @@ function ProductDetail() {
 
               <DetailUsps items={[
                 { icon: ShieldCheck, label: "Fabrieksgarantie — geregeld via EWaves" },
-                { icon: Wrench, label: "Service & onderhoud in eigen werkplaats Heemstede" },
-                { icon: Truck, label: MOTOR_DELIVERY_LINE },
                 { icon: RotateCcw, label: "14 dagen wettelijke bedenktijd" },
                 { icon: MessageCircle, label: "Vragen? Bel of WhatsApp direct met een monteur" },
               ]} />
