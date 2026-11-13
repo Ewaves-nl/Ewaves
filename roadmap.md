@@ -39,3 +39,10 @@
 ## Earlier
 - [x] Add Apexx to brand lists, brand page, breadcrumbs, blog links and sitemap.
 - [ ] Maverick product publicly visible: blocked, product is hidden (is_visible=false); left unchanged as requested.
+
+## SEO fase B2 — landingspagina's, kannibalisatie, CRO, AEO
+- [ ] 1. /altis merkpagina (+ sitemap, footer, e-crossers links, productpagina's, llms.txt, Brand-lijst)
+- [ ] 2. /elektrische-crossmotor-met-kenteken (+ sitemap, llms.txt, home, e-crossers intro, footer)
+- [ ] 3. Kannibalisatie: kenteken-blogs, E-Ride Pro-blogs, Sur-Ron vs Talaria, 79Bike Falcon Pro
+- [ ] 4. Productpagina's: kernfeiten bij de prijs
+- [ ] 5. AEO: definitiealinea's, Organization brand-lijst, WebPage/AboutPage/ContactPage, VideoObject
