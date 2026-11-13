@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R79bikeRouteImport } from './routes/79bike'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AccessoiresRouteImport } from './routes/accessoires'
+import { Route as AltisRouteImport } from './routes/altis'
 import { Route as ApexxRouteImport } from './routes/apexx'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -90,6 +91,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AccessoiresRoute = AccessoiresRouteImport.update({
   id: '/accessoires',
   path: '/accessoires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AltisRoute = AltisRouteImport.update({
+  id: '/altis',
+  path: '/altis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApexxRoute = ApexxRouteImport.update({
@@ -415,6 +421,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
@@ -479,6 +486,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/79bike': typeof R79bikeRoute
   '/accessoires': typeof AccessoiresRoute
+  '/altis': typeof AltisRoute
   '/apexx': typeof ApexxRoute
   '/auth': typeof AuthRoute
   '/checkout': typeof CheckoutRoute
@@ -609,6 +618,7 @@ export interface FileRouteTypes {
     | '/'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
@@ -673,6 +683,7 @@ export interface FileRouteTypes {
     | '/'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
@@ -736,6 +747,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/79bike'
     | '/accessoires'
+    | '/altis'
     | '/apexx'
     | '/auth'
     | '/checkout'
@@ -802,6 +814,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   R79bikeRoute: typeof R79bikeRoute
   AccessoiresRoute: typeof AccessoiresRoute
+  AltisRoute: typeof AltisRoute
   ApexxRoute: typeof ApexxRoute
   AuthRoute: typeof AuthRoute
   CheckoutRoute: typeof CheckoutRoute
@@ -866,6 +879,13 @@ declare module '@tanstack/react-router' {
       path: '/accessoires'
       fullPath: '/accessoires'
       preLoaderRoute: typeof AccessoiresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/altis': {
+      id: '/altis'
+      path: '/altis'
+      fullPath: '/altis'
+      preLoaderRoute: typeof AltisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/apexx': {
@@ -1390,6 +1410,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   R79bikeRoute: R79bikeRoute,
   AccessoiresRoute: AccessoiresRoute,
+  AltisRoute: AltisRoute,
   ApexxRoute: ApexxRoute,
   AuthRoute: AuthRoute,
   CheckoutRoute: CheckoutRoute,
