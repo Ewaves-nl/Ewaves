@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
 
+const EYEBROW = "Officieel Sur-Ron-dealer in Nederland";
+
 const FAQS: BrandFaq[] = [
   { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de bekendste e-crossers, met een bewezen track record." },
   { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
@@ -95,11 +97,11 @@ function SurRonPage() {
           </p>
           <h3>Sur-Ron Storm Bee (F / S)</h3>
           <p>
-            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag.
+            De <strong>Storm Bee</strong> is de eerste "grote" Sur-Ron. Gebouwd voor riders die van de Light Bee komen en meer willen. De <strong>Storm Bee F</strong> is de offroad-versie, de <strong>Storm Bee S</strong> heeft L3e-homologatie zodat je met kenteken en A1/A2-rijbewijs de weg op mag. Beide Storm Bee-uitvoeringen zijn bij EWaves op aanvraag leverbaar.
           </p>
           <h3>Sur-Ron Ultra Bee &amp; Ultra Bee HP 2025</h3>
           <p>
-            De <strong>Ultra Bee</strong> is Sur-Ron's antwoord op de Talaria XXX en E-Ride Pro SR. Een volwaardig crossmotor-frame met 19"/21" wielen en KKE USD-voorvork. De nieuwe <strong>Ultra Bee HP 2025</strong> levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg, is leverbaar als L3e en voegt een sterkere controller, verbeterde koeling en een herzien remsysteem toe.
+            De <strong>Ultra Bee</strong> is Sur-Ron's antwoord op de Talaria XXX en E-Ride Pro SR. Een volwaardig crossmotor-frame met 19"/21" wielen en KKE USD-voorvork. De nieuwe <strong>Ultra Bee HP 2025</strong> levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg, is leverbaar als L3e en voegt een sterkere controller, verbeterde koeling en een herzien remsysteem toe. De Ultra Bee HP 2025 staat in onze webshop; de standaard Ultra Bee is op aanvraag leverbaar.
           </p>
 
           <h2>Sur-Ron met kenteken in Nederland</h2>

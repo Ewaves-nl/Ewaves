@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
+const EYEBROW = "Officieel Apexx-dealer in Nederland";
+
 const FAQS: BrandFaq[] = [
   { q: "Wat is de Apexx Maverick?", a: "Een elektrische crossmotor van het Britse merk Apexx, met 7,5 kW piekvermogen, een Samsung 72V 25Ah accu en Fast Ace-vering. Hij weegt 63 kg." },
   { q: "Mag de Apexx Maverick op de openbare weg?", a: "Nee. De Maverick heeft geen kenteken en is bedoeld voor offroad gebruik, zoals op een crossbaan of afgesloten privéterrein." },
   { q: "Hoe snel is de Apexx Maverick?", a: "Volgens de fabrikant haalt de Maverick een topsnelheid van meer dan 60 mph, ongeveer 96 km/u." },
   { q: "Welke wielmaten heeft de Maverick?", a: 'Apexx levert de Maverick in 17"/14" en 14"/12". EWaves voert de 17"/14" met banden 70/100-17 voor en 90/100-14 achter.' },
-  { q: "Kan ik de Apexx Maverick proefrijden?", a: "Ja, op afspraak in onze showroom in Heemstede. Neem contact op via het contactformulier of WhatsApp." },
+  { q: "Kan ik de Apexx Maverick proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
 ];
 
 const SPECIFICATIONS = [
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/apexx")({
     products: loaderData?.productList,
     slug: "apexx",
     title: "Apexx Maverick kopen — elektrische crossmotor | EWaves",
-    desc: "Apexx Maverick e-crosser kopen in Nederland: 7,5 kW piek, Samsung 72V 25Ah accu en Fast Ace-vering. Bij EWaves met service vanuit onze werkplaats in Heemstede.",
+    desc: "Officieel Apexx-dealer in Nederland. Apexx Maverick met 7,5 kW piek, Samsung 72V 25Ah accu en Fast Ace-vering, uit voorraad of op bestelling.",
     breadcrumbName: "Apexx",
     faqs: FAQS,
   }),
