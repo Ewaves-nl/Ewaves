@@ -7,9 +7,9 @@ import { formatPrice, mapDbProduct, useDbProducts, type Product, type ColorVaria
 import { supabase } from "@/integrations/supabase/client";
 import { getProductImage, storageImg } from "@/lib/images";
 import { truncateWords } from "@/lib/seo-text";
-import { registrationLabel, roadLegalAnswer } from "@/lib/registration";
+import { getRegistration, registrationLabel, roadLegalAnswer } from "@/lib/registration";
 import { useCart, PLATE_FEE } from "@/lib/cart";
-import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Truck, Weight, Wrench, Zap } from "lucide-react";
+import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { OccasionModelCard } from "@/components/site/OccasionModelCard";
