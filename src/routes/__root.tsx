@@ -11,7 +11,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
-import { businessAddress, parseOpeningHours, socialLinks, telE164 } from "@/lib/business-schema";
+import { businessAddress, socialLinks, telE164 } from "@/lib/business-schema";
+import { DEALER_BRANDS, DEALER_LINE, NAP, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 
@@ -89,11 +90,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     });
     const company = loaderData?.company ?? DEFAULT_CONTENT.company;
     const socials = socialLinks(loaderData?.socials ?? DEFAULT_CONTENT.socials);
-    const hoursSpec = parseOpeningHours(company.hours);
     const tel = telE164(company.phone);
     const SITE_URL = "https://ewaves.nl";
     const TITLE = "EWaves — E-crosser dealer in Heemstede";
-    const DESC = "Dé Nederlandse specialist in elektrische crossmotoren: Sur-Ron, Talaria, E-Ride Pro, 79Bike & Altis. Eigen werkplaats, garantie en advies.";
+    const DESC = `${DEALER_LINE}. ${SHOWROOM_LINE}`;
+    // Structured data carries the full facts; no openingHoursSpecification because there are no fixed hours.
+    const ORG_DESC = `${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`;
+    const BRANDS_LD = [
+      ...DEALER_BRANDS.map((name) => ({ "@type": "Brand", name })),
+      ...ON_REQUEST_BRANDS.map((name) => ({ "@type": "Brand", name, description: "Op aanvraag leverbaar" })),
+    ];
     const OG_IMAGE = `${SITE_URL}/og-default.jpg`;
     const LOGO = `${SITE_URL}/logo.png`;
     return {
@@ -143,7 +149,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 url: SITE_URL,
                 logo: LOGO,
                 image: OG_IMAGE,
-                description: DESC,
+                description: ORG_DESC,
                 email: company.email,
                 telephone: tel,
                 areaServed: ["NL", "BE", "DE"],
@@ -153,8 +159,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   "Elektrische crossmotor",
                   "Sur-Ron",
                   "Talaria",
-                  "79Bike",
                   "E-Ride Pro",
+                  "79Bike",
+                  "Altis",
+                  "Apexx",
+                  "Ventus (op aanvraag)",
+                  "Stark (op aanvraag)",
                   "Elektrische motorfiets",
                   "L1e homologatie",
                   "L3e homologatie",
@@ -168,6 +178,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   propertyID: "Google Knowledge Graph",
                   value: "kg:/g/11nqxmbjth",
                 },
+                brand: BRANDS_LD,
                 address: businessAddress(company),
                 sameAs: [
                   ...socials,
@@ -180,8 +191,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               {
                 "@type": ["LocalBusiness", "AutomotiveBusiness", "Store"],
                 "@id": `${SITE_URL}/#localbusiness`,
-                name: "EWaves",
+                name: NAP.name,
                 url: SITE_URL,
+                description: `${SHOWROOM_LINE} ${DEALER_LINE}. ${ON_REQUEST_LINE}`,
                 image: OG_IMAGE,
                 logo: LOGO,
                 telephone: tel,
@@ -197,8 +209,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                   latitude: 52.3508,
                   longitude: 4.6236,
                 },
-                hasMap: "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
-                ...(hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
+                hasMap: NAP.mapsUrl,
               },
 
               {
