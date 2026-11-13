@@ -6,6 +6,8 @@ import { SectionHead } from "@/components/site/EcSection";
 import { EcVideo } from "@/components/site/EcMedia";
 import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { NAP, NAP_ADDRESS, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
+import { DealerBrands, LocationSection, ServiceList, VisitSteps } from "@/components/site/LocalInfo";
 import {
   Mail,
   Phone,
@@ -23,18 +25,18 @@ import {
 } from "lucide-react";
 
 
-const PHONE_DISPLAY = "+31 6 13793079";
-const PHONE_TEL = "+31613793079";
+const PHONE_DISPLAY = NAP.phone;
+const PHONE_TEL = NAP.phoneTel;
 const WHATSAPP = "31613793079";
-const EMAIL = "info@ewaves.nl";
-const ADDRESS = "Cruquiusweg 114A-04, 2103 LT Heemstede";
+const EMAIL = NAP.email;
+const ADDRESS = NAP_ADDRESS;
 const ROUTE_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
 export const Route = createFileRoute("/contact")({
   head: () => {
     const url = "https://ewaves.nl/contact";
     const TITLE = "Contact EWaves — bel, app of plan een proefrit";
-    const DESC = "Direct contact met EWaves in Heemstede. Bel, WhatsApp of plan een proefrit in onze showroom in Heemstede.";
+    const DESC = "Contact met EWaves, Cruquiusweg 114A-04 in Heemstede. Showroom en werkplaats uitsluitend op afspraak: plan via WhatsApp, telefoon of formulier.";
     return {
       meta: [
         { title: TITLE },
@@ -56,10 +58,12 @@ export const Route = createFileRoute("/contact")({
               url,
               mainEntity: {
                 "@type": "Organization",
-                name: "EWaves",
+                "@id": "https://ewaves.nl/#organization",
+                name: NAP.name,
                 email: EMAIL,
                 telephone: PHONE_TEL,
-                address: { "@type": "PostalAddress", addressLocality: "Heemstede", addressCountry: "NL" },
+                description: SHOWROOM_LINE,
+                address: { "@type": "PostalAddress", streetAddress: NAP.street, postalCode: NAP.postalCode, addressLocality: NAP.city, addressRegion: "Noord-Holland", addressCountry: "NL" },
                 contactPoint: [{
                   "@type": "ContactPoint",
                   telephone: PHONE_TEL,
@@ -119,7 +123,7 @@ function Contact() {
         <section className="pt-10">
           <div className="ec-container ec-contact-top">
             <div className="ec-card-grid is-single">
-            <QuickCard icon={Phone} label="Bel direct" value={PHONE_DISPLAY} sub="Ma–za bereikbaar" href={`tel:${PHONE_TEL}`} primary />
+            <QuickCard icon={Phone} label="Bel direct" value={PHONE_DISPLAY} sub="Voor advies of een afspraak" href={`tel:${PHONE_TEL}`} primary />
             <QuickCard
               icon={MessageCircle}
               label="WhatsApp"
@@ -164,20 +168,21 @@ function Contact() {
                 <Info icon={Mail} title="E-mail">
                   <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                 </Info>
-                <Info icon={Clock} title="Openingstijden (op afspraak)">
-                  Maandag t/m vrijdag — 09:00 – 18:00<br />
-                  Zaterdag — 10:00 – 17:00<br />
-                  Zondag — gesloten
+                <Info icon={Clock} title="Openingstijden">
+                  {VISIT_LINE}
                 </Info>
               </ul>
 
               <div className="ec-panel is-accent mt-6">
                 <p className="ec-eyebrow">Route</p>
                 <h3 className="mt-2.5">{ADDRESS}</h3>
-                <p>Bezoek uitsluitend op afspraak. Open de route in Google Maps.</p>
+                <p>Bezoek uitsluitend op afspraak. Open de route of onze vermelding in Google Maps.</p>
                 <div className="ec-panel-actions !mt-5">
                   <a href={ROUTE_URL} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline">
                     <span><Navigation aria-hidden="true" />Plan je route</span>
+                  </a>
+                  <a href={NAP.mapsUrl} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline">
+                    <span><MapPin aria-hidden="true" />Bekijk op Google Maps</span>
                   </a>
                 </div>
               </div>
@@ -259,6 +264,29 @@ function Contact() {
                 Reactie binnen 1 werkdag — meestal sneller.
               </p>
             </form>
+          </div>
+        </section>
+
+        <section className="ec-section is-band ec-local">
+          <div className="ec-container">
+            <SectionHead eyebrow="Afspraak & proefrit" title="Zo werkt een bezoek." accent="bezoek" intro="Showroom en werkplaats zijn uitsluitend op afspraak open. Zo plan je een bezichtiging, proefrit of werkplaatsbezoek." />
+            <VisitSteps />
+          </div>
+        </section>
+
+        <LocationSection eyebrow="Waar vind je ons" title="Showroom en werkplaats in Heemstede." />
+
+        <section className="ec-section is-band ec-local">
+          <div className="ec-container ec-split is-top">
+            <div className="min-w-0">
+              <SectionHead eyebrow="Diensten" title="Waarvoor kun je bij ons terecht?" accent="terecht" />
+              <ServiceList />
+            </div>
+            <div className="min-w-0">
+              <SectionHead eyebrow="Merken" title="Officieel dealer." accent="dealer" />
+              <p className="ec-lead"><DealerBrands /></p>
+              <p className="ec-lead">Vraag je naar een model dat niet in de webshop staat? Neem contact op; andere modellen van onze merken zijn op aanvraag leverbaar.</p>
+            </div>
           </div>
         </section>
       </div>
