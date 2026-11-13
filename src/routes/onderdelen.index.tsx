@@ -75,7 +75,7 @@ function Onderdelen() {
   return <Layout><div className="ewaves-theme ec-overview parts-overview">
     <section className="ec-hero"><div className="ec-container relative">
       <p className="ec-eyebrow">Onderdelen · origineel</p>
-      <h1>Alle <span>onderdelen</span></h1>
+      <h1><span>Onderdelen</span> voor elektrische crossmotoren</h1>
       <p className="ec-hero-intro">Originele onderdelen voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer — ook voor montage in onze eigen werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><PackageCheck aria-hidden="true" />Originele onderdelen</span>

@@ -111,8 +111,9 @@ function Werkplaats() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Werkplaats" }]}
           eyebrow="Werkplaats"
-          title="Eigen werkplaats voor jouw e-crosser."
-          accent="werkplaats"
+          title="Werkplaats voor elektrische crossmotoren in Heemstede"
+          accent="Werkplaats"
+          tagline="Eigen werkplaats voor jouw e-crosser."
           intro="In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers. Van klein onderhoud tot complete tuning."
         />
         <section className="ec-section">

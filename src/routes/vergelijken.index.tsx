@@ -99,8 +99,9 @@ function Page() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken" }]}
           eyebrow="Koopgids 2026"
-          title="Beste elektrische crosser 2026 — onze ranglijst."
-          accent="onze ranglijst"
+          title="Beste elektrische crosser 2026"
+          accent="2026"
+          tagline="Onze ranglijst."
           intro="Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
           media={top.left || top.right ? <EcVersus left={top.left} right={top.right} /> : undefined}
         />

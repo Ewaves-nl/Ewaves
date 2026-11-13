@@ -26,6 +26,7 @@ export function EcPageHero({
   title,
   accent,
   intro,
+  tagline,
   usps,
   breadcrumbs,
   className,
@@ -37,6 +38,8 @@ export function EcPageHero({
   title: string;
   accent?: string;
   intro?: string;
+  /** Short slogan shown between the H1 and the intro (keeps the keyword in the H1). */
+  tagline?: string;
   usps?: EcUsp[];
   breadcrumbs?: BreadcrumbItem[];
   /** Extra modifier, e.g. "is-article" for long article titles. */
@@ -52,6 +55,7 @@ export function EcPageHero({
     <>
       {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
       <h1><AccentTitle text={title} accent={accent} /></h1>
+      {tagline && <p className="ec-hero-tagline">{tagline}</p>}
       {intro && <p className="ec-hero-intro">{intro}</p>}
       {usps && usps.length > 0 && (
         <ul className="ec-usps">

@@ -70,8 +70,9 @@ function OverOns() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Over ons" }]}
           eyebrow="Over ons"
-          title="Specialist in elektrische crossmotoren."
-          accent="elektrische crossmotoren"
+          title="Over EWaves — e-crosser specialist in Heemstede"
+          accent="e-crosser specialist"
+          tagline="Specialist in elektrische crossmotoren."
           intro="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."
         />
         <section className="ec-section">

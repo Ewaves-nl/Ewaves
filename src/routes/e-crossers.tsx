@@ -154,7 +154,7 @@ function ECrossersOverview() {
         <section className="ec-hero">
           <div className="ec-container relative">
             <p className="ec-eyebrow">E-crossers · met kenteken</p>
-            <h1>Alle <span>e-crossers</span></h1>
+            <h1>Elektrische <span>crossmotoren</span> kopen</h1>
             <p className="ec-hero-intro">Van je eerste rit tot maximale performance. Ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>

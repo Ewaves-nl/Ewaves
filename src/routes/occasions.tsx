@@ -91,7 +91,7 @@ function Occasions() {
   return <Layout><div className="ewaves-theme ec-overview occasion-overview">
     <section className="ec-hero"><div className="ec-container relative">
       <p className="ec-eyebrow">Occasions · gecontroleerd</p>
-      <h1>Alle <span>occasions</span></h1>
+      <h1><span>Occasions</span> — gebruikte elektrische crossmotoren</h1>
       <p className="ec-hero-intro">Inruil-, demo- en testmodellen, gecontroleerd door onze eigen werkplaats in Heemstede. Ontdek jouw volgende elektrische crossmotor.</p>
       <div className="ec-usps">
         <span><Wrench aria-hidden="true" />Gecontroleerd door eigen werkplaats</span>

@@ -120,8 +120,9 @@ function Contact() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
           eyebrow="Contact"
-          title="Even contact opnemen?"
-          accent="contact"
+          title="Contact en showroom in Heemstede"
+          accent="Contact"
+          tagline="Even contact opnemen?"
           intro="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
         />
 
