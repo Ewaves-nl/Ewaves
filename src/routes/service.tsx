@@ -10,8 +10,8 @@ import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck, Truck, type LucideIco
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
   { q: "Hoe lang is de garantie op de accu?", a: "De garantie bedraagt maximaal 12 maanden, ook op de accu. Wij informeren je vooraf over de exacte voorwaarden van het gekozen model." },
-  { q: "Verzorgt EWaves ook bezorging?", a: "Ja, EWaves bezorgt persoonlijk door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland — geen anonieme pakketdienst." },
-  { q: "Kan ik proefrijden voordat ik koop?", a: "Bij serieuze interesse is proefrijden mogelijk op afspraak in Heemstede." },
+  { q: "Verzorgt EWaves ook bezorging?", a: "Ja. Bezorging van motoren in NL, BE en DE gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland — geen anonieme pakketdienst." },
+  { q: "Kan ik proefrijden voordat ik koop?", a: "Ja, bij serieuze interesse in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
   { q: "Hoe vraag ik advies aan over een model?", a: "Bel, mail of WhatsApp ons direct. We adviseren persoonlijk op basis van je rijniveau, gebruik en budget." },
 ];
 
@@ -115,12 +115,12 @@ function Service() {
               <Block
                 icon={Truck}
                 title="Bezorging"
-                text="Wij verzorgen snelle en persoonlijke bezorging door heel Nederland, België en Duitsland. Bestellingen worden in overleg ingepland en persoonlijk geleverd — geen standaard pakketdienst."
+                text="Wij verzorgen persoonlijke bezorging door heel Nederland, België en Duitsland. Bezorging van motoren gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland — geen standaard pakketdienst."
               />
               <Block
                 icon={MapPin}
                 title="Bezoek op afspraak"
-                text="Verschillende modellen zijn op afspraak te bekijken bij onze locatie in Heemstede. Bij serieuze interesse kan er proefgereden worden en kunnen bestellingen direct worden opgehaald."
+                text="Showroom en werkplaats in Heemstede zijn uitsluitend op afspraak open; plan via WhatsApp, telefoon of het contactformulier. Verschillende modellen zijn daar te bekijken. Bij serieuze interesse kan er proefgereden worden en kunnen bestellingen direct worden opgehaald."
               />
             </div>
             <div className="ec-panel-actions">
