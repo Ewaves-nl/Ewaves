@@ -13,10 +13,10 @@ import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
   "apexx": { label: "Bekijk de Apexx Maverick", to: "/apexx", blurb: "Lichte offroad e-crosser met 7,5 kW piek en Samsung 72V-accu, met service via onze eigen werkplaats." },
-  "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Light Bee X, Storm Bee en Ultra Bee — direct uit voorraad met kenteken, garantie en service via onze eigen werkplaats." },
-  "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting R MX4, XXX en Dragon — scherp koppel en race-DNA, geleverd rijklaar met Nederlandse garantie." },
-  "79bike": { label: "Bekijk alle 79Bike modellen", to: "/79bike", blurb: "Falcon Pro en Falcon M — premium afwerking, top-vering en de scherpste prijs-kwaliteit in het segment." },
-  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "2.0 SE, 3.0, 4.0, SR en Mini R — leverbaar met L1e- of L3e-kenteken, met garantie en service via onze eigen werkplaats." },
+  "sur-ron": { label: "Bekijk alle Sur-Ron modellen", to: "/sur-ron", blurb: "Hyper Bee en Ultra Bee HP 2025 uit voorraad of op bestelling; Light Bee X en Storm Bee op aanvraag. Met garantie en service via onze eigen werkplaats." },
+  "talaria": { label: "Bekijk alle Talaria modellen", to: "/talaria", blurb: "Sting MX5 en Komodo uit voorraad of op bestelling; XXX en X3 op aanvraag. Met garantie en service via onze eigen werkplaats." },
+  "79bike": { label: "Bekijk alle 79Bike modellen", to: "/79bike", blurb: "Falcon Pro, Falcon GT en Lynx in onze webshop; de standaard Falcon op aanvraag. Met garantie en service via onze eigen werkplaats." },
+  "e-ride-pro": { label: "Bekijk alle E-Ride Pro modellen", to: "/e-ride-pro", blurb: "2.0 SE, 3.0, 4.0, SR en Mini R — uit voorraad of op bestelling, met L1e- of L3e-kenteken en service via onze eigen werkplaats." },
 };
 
 function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
