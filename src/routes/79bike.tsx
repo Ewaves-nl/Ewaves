@@ -31,7 +31,7 @@ function BikePage79() {
   return (
     <BrandHub
       brand="79Bike"
-      eyebrow="Merk"
+      eyebrow={EYEBROW}
       title="79Bike Falcon kopen in Nederland"
       tagline="Meeste specs voor je geld."
       intro="79Bike is de challenger in het e-crosser segment. Hoge build-kwaliteit, sterke accu, krachtige motor — en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
@@ -40,8 +40,8 @@ function BikePage79() {
         { icon: "gauge", label: "Vermogen", value: "tot 10 kW" },
         { icon: "shield", label: "Homologatie", value: "L1e (Falcon Pro)" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE" },
-        { icon: "map", label: "Showroom", value: "Heemstede" },
+        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
       ]}
       bullets={[
         "Beste prijs/kwaliteit-verhouding in onze line-up",

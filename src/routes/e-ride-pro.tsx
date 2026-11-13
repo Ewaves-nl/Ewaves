@@ -52,7 +52,7 @@ function ERidePage() {
   return (
     <BrandHub
       brand="E-Ride Pro"
-      eyebrow="Merk"
+      eyebrow={EYEBROW}
       title="E-Ride Pro kopen — met kenteken"
       tagline="Elektrische crossmotoren met kenteken."
       intro="E-Ride Pro (E RIDE PRO) bouwt elektrische crossmotoren van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
@@ -61,8 +61,8 @@ function ERidePage() {
         { icon: "gauge", label: "Vermogen", value: "8 tot 25 kW piek" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e / offroad" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE" },
-        { icon: "map", label: "Showroom", value: "Heemstede" },
+        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
       ]}
       bullets={[
         "Vijf modellen: Mini R, 2.0 SE, 3.0, 4.0 en SR",

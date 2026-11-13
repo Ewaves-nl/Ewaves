@@ -43,7 +43,7 @@ function TalariaPage() {
   return (
     <BrandHub
       brand="Talaria"
-      eyebrow="Merk"
+      eyebrow={EYEBROW}
       title="Talaria kopen in Nederland"
       tagline="Krachtig, lichtgewicht, no-nonsense."
       intro="Talaria is uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
@@ -52,8 +52,8 @@ function TalariaPage() {
         { icon: "gauge", label: "Vermogen", value: "tot 32 kW (Komodo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE" },
-        { icon: "map", label: "Showroom", value: "Heemstede" },
+        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
       ]}
       bullets={[
         "Sting MX5 en Komodo uit voorraad of op bestelling; andere modellen op aanvraag",
