@@ -49,7 +49,7 @@ export function EcProductShot({ product, eager, caption = true }: { product: Pro
 export function EcBackdrop() {
   return (
     <div className="ec-backdrop" aria-hidden="true">
-      <img src={storageImg(heroBgBike.url, 1024)} srcSet={storageSrcSet(heroBgBike.url)} sizes="100vw" alt="" width={1080} height={1080} decoding="async" />
+      <img src={storageImg(heroBgBike.url, 1024)} srcSet={storageSrcSet(heroBgBike.url)} sizes="100vw" alt="" aria-hidden="true" width={1080} height={1080} decoding="async" />
     </div>
   );
 }

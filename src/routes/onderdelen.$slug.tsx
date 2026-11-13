@@ -124,8 +124,8 @@ function PartCategoryPage() {
       <div className="ewaves-theme ec-overview parts-overview">
         <section className={`ec-hero${cat.banner_url ? " parts-cat-hero" : ""}`}>
           {cat.banner_url && (
-            <div className="parts-cat-banner" aria-hidden="true">
-              <SignedImg src={cat.banner_url} alt="" sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
+            <div className="parts-cat-banner">
+              <SignedImg src={cat.banner_url} alt={`${cat.title} – onderdelen voor elektrische crossmotoren bij EWaves`} sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
             </div>
           )}
           <div className="ec-container relative">
