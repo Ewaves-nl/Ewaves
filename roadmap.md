@@ -1,5 +1,14 @@
 # Roadmap
 
+## SEO fase A — technische fixes
+- [x] robots.txt: AI-bots in dezelfde groep met alle Disallow-regels
+- [x] Titles ≤60 (vergelijken, occasions, 17 blogs via seo_title) en descriptions ≤160 (13 stuks)
+- [x] Keyword-H1's (slogan als ondertitel), H1 op /auth en /reset-password
+- [x] Alt-teksten (categoriebanner, achtergronden aria-hidden)
+- [x] Structured data: logo.png, occasions UsedCondition + "(occasion)", onderdelen NewCondition/priceValidUntil/seller-url, FAQ uit kentekendata, FAQPage alleen waar zichtbaar
+- [ ] E-Ride Pro 3.0/4.0/SR: street-veld zegt L1e, specs-rij zegt L1e of L3e — wacht op bevestiging eigenaar
+- [ ] 79Bike Lynx: geen kentekentype ingevuld — wacht op eigenaar
+
 ## One style everywhere (e-crossers look)
 - [x] Step 1: product detail pages (/e-crossers/$slug incl. occasions, /onderdeel/$slug) on shared ec-detail kit
 - [x] Step 2: footer, reviews, trust row, mobile bar, callback pop-up, home, winkelwagen, checkout + bedankt, betaling (EcPageHero)

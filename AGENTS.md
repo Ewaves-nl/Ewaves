@@ -11,3 +11,6 @@
 - Public listing/detail routes load their products in the route loader (fetch* helpers in lib/products.ts and lib/parts.ts) and pass them as initial data to the client hooks, so Google sees the content in the server HTML.
 - Discount codes are evaluated only server-side (discount-calc rules via discount.server/pricing.server) in both order paths, and usage is counted by an orders trigger when an order becomes paid, so browser amounts are never trusted and abandoned checkouts never consume a code.
 - Page imagery comes only from existing product rows (pickers in lib/brand-media.ts, occasion galleries only as fallback because they duplicate new-model photos) and existing asset videos/photos rendered through EcMedia/EcPageHero `media`; long SEO copy goes through EcTextBlocks/ReadMore, which only clip visually so the full text stays in the server HTML.
+- Plate class (L1e/L3e/both/offroad) comes only from lib/registration.ts (street field widened by the "Kenteken" spec row), used by badges, product FAQ and JSON-LD, so visible text and structured data never disagree.
+- Blog <title>/description prefer the blog_posts seo_title/seo_description columns and fall back via blogTitle/truncateWords, so Google snippets stay within 60/160 characters without changing the article H1.
+- FAQPage JSON-LD is only emitted on pages that render the same questions visibly.
