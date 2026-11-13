@@ -64,6 +64,13 @@
       "when": 1794571164641,
       "tag": "0008_b2_footer_altis_plate_page",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794571185208,
+      "tag": "0009_b2_blog_cannibalisation_links",
+      "breakpoints": true
     }
   ]
 }
