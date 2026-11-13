@@ -19,7 +19,8 @@ function withModelFaq(faqs: BrandFaq[], names: string[] | undefined): BrandFaq[]
   const a = list.length
     ? `Actueel in ons aanbod: ${list.join(", ")}. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.`
     : "Zie het actuele aanbod hierboven. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.";
-  return faqs.map((f) => (f.q === "Welke Sur-Ron modellen verkoopt EWaves?" ? { ...f, a } : f));
+  const more = " Andere Sur-Ron modellen, zoals de Light Bee X en Storm Bee, zijn op aanvraag leverbaar.";
+  return faqs.map((f) => (f.q === "Welke Sur-Ron modellen verkoopt EWaves?" ? { ...f, a: a + more } : f));
 }
 
 export const Route = createFileRoute("/sur-ron")({
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/sur-ron")({
     products: loaderData?.productList,
     slug: "sur-ron",
     title: "Sur-Ron kopen Nederland — Light Bee, Ultra Bee | EWaves",
-    desc: "Sur-Ron dealer Nederland. Light Bee X, Storm Bee, Ultra Bee en Ultra Bee HP 2025 direct uit voorraad. Eigen werkplaats, garantie, levering NL/BE/DE.",
+    desc: "Officieel Sur-Ron-dealer in Nederland. Hyper Bee en Ultra Bee HP 2025 uit voorraad of op bestelling; Light Bee X en Storm Bee op aanvraag leverbaar.",
     breadcrumbName: "Sur-Ron",
     faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
   }),
@@ -41,7 +42,7 @@ function SurRonPage() {
   return (
     <BrandHub
       brand="Sur-Ron"
-      eyebrow="Merk"
+      eyebrow={EYEBROW}
       title="Sur-Ron kopen in Nederland"
       tagline="De pionier van de elektrische crosser."
       intro="Sur-Ron is sinds 2018 een van de bekendste namen binnen de e-crosser scene. Bewezen techniek, breed onderdelennetwerk en een aftermarket waar je vrijwel alles voor kunt vinden. Van compacte Light Bee tot zware Ultra Bee."
@@ -50,8 +51,8 @@ function SurRonPage() {
         { icon: "gauge", label: "Vermogen", value: "5 — 18 kW (21 kW turbo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e (per model)" },
         { icon: "wrench", label: "Onderdelen", value: "Ruim op voorraad" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE" },
-        { icon: "map", label: "Showroom", value: "Heemstede" },
+        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
       ]}
       bullets={[
         "Pionier van de e-crosser markt — bewezen techniek",
@@ -90,7 +91,7 @@ function SurRonPage() {
           <h2>Sur-Ron modellen — welke past bij jou?</h2>
           <h3>Sur-Ron Light Bee X &amp; Hyper Bee</h3>
           <p>
-            De <strong>Light Bee X</strong> is het instapmodel en direct het populairste model van EWaves. Hij voelt eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. Voor de actuele specificaties: zie het actuele aanbod hierboven. De <strong>Hyper Bee</strong> heeft een 50,4V 25Ah accu, 5 kW vermogen, weegt 39 kg en is leverbaar met L1e-kenteken.
+            De <strong>Light Bee X</strong> is het instapmodel van Sur-Ron en bij EWaves op aanvraag leverbaar. Hij voelt eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. Voor de actuele specificaties: zie het actuele aanbod hierboven. De <strong>Hyper Bee</strong> heeft een 50,4V 25Ah accu, 5 kW vermogen, weegt 39 kg en is leverbaar met L1e-kenteken.
           </p>
           <h3>Sur-Ron Storm Bee (F / S)</h3>
           <p>
