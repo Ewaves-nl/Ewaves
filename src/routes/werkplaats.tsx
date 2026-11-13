@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { NAP, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
@@ -61,10 +62,12 @@ export const Route = createFileRoute("/werkplaats")({
               "@id": `${url}#autorepair`,
               name: "EWaves Werkplaats",
               url,
-              telephone: "+31613793079",
+              telephone: NAP.phoneTel,
               areaServed: ["NL", "BE", "DE"],
-              address: { "@type": "PostalAddress", streetAddress: "Cruquiusweg", addressLocality: "Heemstede", postalCode: "2103 LS", addressCountry: "NL" },
-              openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:30", closes: "17:00" }],
+              email: NAP.email,
+              description: SHOWROOM_LINE,
+              address: { "@type": "PostalAddress", streetAddress: NAP.street, addressLocality: NAP.city, postalCode: NAP.postalCode, addressRegion: "Noord-Holland", addressCountry: "NL" },
+              hasMap: NAP.mapsUrl,
               priceRange: "€49 - €499",
               hasOfferCatalog: {
                 "@type": "OfferCatalog",
@@ -169,7 +172,7 @@ function Werkplaats() {
 
         <div className="ec-container">
           <section className="ec-help">
-            <div><p className="ec-eyebrow">Afspraak maken</p><h2 className="mt-3">Plan je onderhoud of reparatie.</h2><p>Van klein onderhoud tot complete tuning — bel, app of stuur een bericht en we plannen je e-crosser in.</p></div>
+            <div><p className="ec-eyebrow">Afspraak maken</p><h2 className="mt-3">Plan je onderhoud of reparatie.</h2><p>Van klein onderhoud tot complete tuning — bel, app of stuur een bericht en we plannen je e-crosser in. {VISIT_LINE}</p></div>
             <div className="ec-help-actions">
               <Link to="/contact" className="ec-action"><span>Maak een afspraak <ArrowUpRight aria-hidden="true" /></span></Link>
               <a href="https://wa.me/31613793079" target="_blank" rel="noopener noreferrer" className="ec-action ec-outline"><span><MessageCircle aria-hidden="true" />WhatsApp</span></a>

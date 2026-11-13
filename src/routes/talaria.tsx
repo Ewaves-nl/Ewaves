@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/components/site/BrandHub";
 
+const EYEBROW = "Officieel Talaria-dealer in Nederland";
+
 const FAQS: BrandFaq[] = [
   { q: "Wat maakt Talaria anders dan Sur-Ron?", a: "Talaria-modellen hebben doorgaans meer koppel, een grotere accu en een agressievere geometrie dan vergelijkbare Sur-Ron-modellen. Sur-Ron is iets lichter en speelser; Talaria voelt steviger en heeft meer trekkracht op losse ondergrond." },
   { q: "Welke Talaria modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
@@ -8,8 +10,8 @@ const FAQS: BrandFaq[] = [
   { q: "Wat is de actieradius van een Talaria?", a: "Afhankelijk van model en rijstijl ligt het bereik tussen 50 en 110 km. De grotere accu's (40Ah+) en zuinige eco-stand verlengen de actieradius merkbaar. Voor lange tochten kun je een reserve-accu meenemen." },
   { q: "Hoeveel onderhoud heeft een Talaria?", a: "Veel minder dan een benzine-crossmotor. Geen olie verversen, geen versnellingsbak, geen luchtfilter. Wel periodiek controleren: ketting, remmen, banden, vering en accu. EWaves voert standaardonderhoud uit in eigen werkplaats." },
   { q: "Krijg ik garantie op een nieuwe Talaria?", a: "Ja. Elke nieuwe Talaria wordt geleverd met fabrieksgarantie, en EWaves verzorgt de garantieafhandeling rechtstreeks vanuit Heemstede — geen gedoe met buitenlandse importeurs." },
-  { q: "Kan ik een Talaria proefrijden?", a: "Op afspraak in onze showroom in Heemstede. Bij serieuze interesse kun je verschillende Talaria modellen testen vóór aankoop." },
-  { q: "Levert EWaves Talaria ook in België of Duitsland?", a: "Ja, EWaves bezorgt Talaria persoonlijk in heel Nederland, België en Duitsland. Levering wordt in overleg ingepland." },
+  { q: "Kan ik een Talaria proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
+  { q: "Levert EWaves Talaria ook in België of Duitsland?", a: "Ja. Bezorging in NL, BE en DE in overleg (kosten op aanvraag). Ophalen in onze showroom in Heemstede kan ook, op afspraak." },
 ];
 
 
@@ -18,7 +20,8 @@ function withModelFaq(faqs: BrandFaq[], names: string[] | undefined): BrandFaq[]
   const a = list.length
     ? `Actueel in ons aanbod: ${list.join(", ")}. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.`
     : "Zie het actuele aanbod hierboven. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.";
-  return faqs.map((f) => (f.q === "Welke Talaria modellen verkoopt EWaves?" ? { ...f, a } : f));
+  const more = " Andere Talaria modellen, zoals de XXX en X3, zijn op aanvraag leverbaar.";
+  return faqs.map((f) => (f.q === "Welke Talaria modellen verkoopt EWaves?" ? { ...f, a: a + more } : f));
 }
 
 export const Route = createFileRoute("/talaria")({
@@ -27,7 +30,7 @@ export const Route = createFileRoute("/talaria")({
     products: loaderData?.productList,
     slug: "talaria",
     title: "Talaria kopen Nederland — alle modellen | EWaves",
-    desc: "Talaria officiële dealer Nederland. Sting, XXX, X3 en Komodo direct uit voorraad. Eigen werkplaats, garantie en levering in NL, BE en DE.",
+    desc: "Officieel Talaria-dealer in Nederland. Sting MX5 en Komodo uit voorraad of op bestelling; XXX en X3 op aanvraag leverbaar. Eigen werkplaats en garantie.",
     breadcrumbName: "Talaria",
     faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
   }),
@@ -40,7 +43,7 @@ function TalariaPage() {
   return (
     <BrandHub
       brand="Talaria"
-      eyebrow="Merk"
+      eyebrow={EYEBROW}
       title="Talaria kopen in Nederland"
       tagline="Krachtig, lichtgewicht, no-nonsense."
       intro="Talaria is uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw — gericht op riders die meer willen dan een instapmodel."
@@ -49,16 +52,16 @@ function TalariaPage() {
         { icon: "gauge", label: "Vermogen", value: "tot 32 kW (Komodo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE" },
-        { icon: "map", label: "Showroom", value: "Heemstede" },
+        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
       ]}
       bullets={[
-        "Direct uit voorraad — geen wachtlijst van maanden",
+        "Sting MX5 en Komodo uit voorraad of op bestelling; andere modellen op aanvraag",
         "Vooraf gecontroleerd en afgesteld in eigen werkplaats",
         "Fabrieksgarantie via EWaves, niet via een buitenlandse importeur",
         "Optioneel met kenteken — direct rijklaar gemaakt",
         "Reserveonderdelen op voorraad voor de meeste modellen",
-        "Persoonlijke bezorging in heel NL, BE en DE",
+        "Bezorging in NL, BE en DE in overleg (kosten op aanvraag)",
       ]}
       about={
         <>
@@ -66,7 +69,7 @@ function TalariaPage() {
             <strong>Talaria</strong> is het Chinese merk dat sinds 2020 razendsnel terrein wint in het Europese e-crosser-segment. Waar Sur-Ron pioneer was, heeft Talaria die formule verder doorontwikkeld: meer koppel, grotere accu en een stuggere geometrie die op losse ondergrond beter grip houdt. Het merk richt zich uitdrukkelijk op offroad-rijders die een serieuze opvolger zoeken van een benzine 125cc.
           </p>
           <p>
-            De populairste modellen in onze showroom zijn de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 72V 40Ah accu), de <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong> — een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers.
+            In onze webshop staan de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 72V 40Ah accu) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong> — een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers. De <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) is op aanvraag leverbaar.
           </p>
           <p>
             <strong>Talaria in Nederland</strong> betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede helpt met setup-tips, reparaties en advies over welk model bij jouw rijstijl past.
@@ -89,15 +92,15 @@ function TalariaPage() {
           <h2>Talaria modellen — de volledige line-up</h2>
           <h3>Talaria Sting MX4 &amp; MX5</h3>
           <p>
-            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De <strong>Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
+            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De Sting MX5 staat in onze webshop; de MX4 is op aanvraag leverbaar. De <strong>Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
           </p>
           <h3>Talaria XXX</h3>
           <p>
-            De <strong>XXX</strong> is de sportieve upgrade met doorgewerkte vering. Voor de actuele specificaties en beschikbaarheid: zie het actuele aanbod hierboven.
+            De <strong>XXX</strong> is de sportieve upgrade met doorgewerkte vering. De XXX is bij EWaves op aanvraag leverbaar; vraag ons naar de actuele specificaties.
           </p>
           <h3>Talaria X3 &amp; Komodo</h3>
           <p>
-            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. De Komodo: 32 kW, 97V 45Ah accu (ca. 4.374 Wh), 98 kg, L3e. Verder geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
+            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. De Komodo: 32 kW, 97V 45Ah accu (ca. 4.374 Wh), 98 kg, L3e. Verder geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo staat in onze webshop, de X3 is op aanvraag leverbaar. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
           </p>
 
           <h2>Talaria met kenteken — L1e uitvoeringen</h2>

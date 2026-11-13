@@ -67,11 +67,8 @@ export const DEFAULT_CONTENT: SiteContent = {
     postal_code: "2103 LT",
     city: "Heemstede",
     country: "Nederland",
-    hours: [
-      { day: "Ma t/m vr", time: "Op afspraak" },
-      { day: "Za", time: "10:00 – 16:00 (op afspraak)" },
-      { day: "Zo", time: "Gesloten" },
-    ],
+    // No fixed opening hours: showroom and werkplaats are only open by appointment.
+    hours: [{ day: "Showroom en werkplaats", time: "Uitsluitend op afspraak" }],
   },
   socials: {
     instagram: "https://instagram.com/ewaves.nl",
@@ -83,7 +80,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     title_main: "Elektrisch crossen,",
     title_accent: "met kenteken",
     subtitle:
-      "Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx — uit voorraad of op aanvraag. Mét kenteken, mét fabrieksgarantie, mét eigen werkplaats — vandaag te bekijken in Heemstede.",
+      "Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx — uit voorraad of op aanvraag. Mét kenteken, mét fabrieksgarantie, mét eigen werkplaats — op afspraak te bekijken in Heemstede.",
     primary_cta_label: "Bekijk motoren",
     primary_cta_to: "/e-crossers",
     secondary_cta_label: "Plan proefrit",
@@ -110,7 +107,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   },
   footer: {
     description:
-      "Dé Nederlandse specialist in elektrische crossmotoren. Verkoop, onderdelen, accessoires en eigen werkplaats onder één dak.",
+      "Officieel dealer van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx. Verkoop, onderdelen en eigen werkplaats in Heemstede, uitsluitend op afspraak.",
     columns: [
       {
         title: "Motoren",
@@ -120,6 +117,16 @@ export const DEFAULT_CONTENT: SiteContent = {
           { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
           { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
           { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },
+        ],
+      },
+      {
+        title: "Merken",
+        links: [
+          { to: "/sur-ron", label: "Sur-Ron" },
+          { to: "/talaria", label: "Talaria" },
+          { to: "/e-ride-pro", label: "E-Ride Pro" },
+          { to: "/79bike", label: "79Bike" },
+          { to: "/apexx", label: "Apexx" },
         ],
       },
       {

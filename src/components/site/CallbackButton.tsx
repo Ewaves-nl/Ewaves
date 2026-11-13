@@ -121,7 +121,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
                 <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} maxLength={200} className="ec-field" />
               </Row>
               <Row label="Wanneer kunnen we je het beste bereiken? (optioneel)">
-                <input value={form.preferred_time} onChange={(e) => setForm({ ...form, preferred_time: e.target.value })} placeholder="Bijv. doordeweeks na 17:00" maxLength={120} className="ec-field" />
+                <input value={form.preferred_time} onChange={(e) => setForm({ ...form, preferred_time: e.target.value })} placeholder="Bijv. doordeweeks na het werk" maxLength={120} className="ec-field" />
               </Row>
               <Row label="Opmerking (optioneel)">
                 <textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} rows={2} maxLength={500} className="ec-field" />

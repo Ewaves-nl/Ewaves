@@ -14,3 +14,4 @@
 - Plate class (L1e/L3e/both/offroad) comes only from lib/registration.ts (street field widened by the "Kenteken" spec row), used by badges, product FAQ and JSON-LD, so visible text and structured data never disagree.
 - Blog <title>/description prefer the blog_posts seo_title/seo_description columns and fall back via blogTitle/truncateWords, so Google snippets stay within 60/160 characters without changing the article H1.
 - FAQPage JSON-LD is only emitted on pages that render the same questions visibly.
+- Owner-confirmed business facts (dealer brands, on-request brands, appointment-only visits, motorcycle delivery terms, NAP) live in lib/business-facts.ts and feed visible copy, JSON-LD and llms.txt, so the claims never drift apart; never emit openingHoursSpecification or free-shipping/free-return claims for motorcycles.

@@ -97,7 +97,7 @@ function Occasions() {
         <span><Wrench aria-hidden="true" />Gecontroleerd door eigen werkplaats</span>
         <span><ShieldCheck aria-hidden="true" />Garantie mogelijk</span>
         <span><ArrowLeftRight aria-hidden="true" />Inruil mogelijk</span>
-        <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
+        <span><Truck aria-hidden="true" />Bezorging NL / BE / DE in overleg</span>
       </div>
     </div></section>
     <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">

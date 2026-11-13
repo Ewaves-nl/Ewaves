@@ -1,5 +1,16 @@
 # Roadmap
 
+## SEO fase B1 — feiten, lokale SEO, interne links
+- [x] 1. Dealerclaims consistent + geen "direct uit voorraad" voor modellen buiten de shop
+- [x] 2. Ventus en Stark op aanvraag (/e-crossers, /over-ons, JSON-LD)
+- [x] 3. Openingstijden → uitsluitend op afspraak (code + database)
+- [x] 4. Motoren: geen gratis bezorging/retour in tekst en JSON-LD (onderdelen blijven gratis)
+- [x] 5. NAP identiek + /contact en /over-ons uitbreiden (Maps-link)
+- [x] 6. Interne links: footer Merken, chips /e-crossers, productpagina's, blogs
+- [x] 7. llms.txt bijwerken
+- [x] 8. Lynx: tekst laten staan
+- [ ] Altis-merkpagina (fase B2) — daarna /altis in footer en merklinks
+
 ## SEO fase A — technische fixes
 - [x] robots.txt: AI-bots in dezelfde groep met alle Disallow-regels
 - [x] Titles ≤60 (vergelijken, occasions, 17 blogs via seo_title) en descriptions ≤160 (13 stuks)

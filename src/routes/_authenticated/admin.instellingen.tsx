@@ -108,10 +108,10 @@ function SettingsAdmin() {
                 <div key={i} className="flex gap-2 items-center">
                   <Input className="w-40" value={h.day} onChange={(e) => {
                     const arr = [...company.hours]; arr[i] = { ...h, day: e.target.value }; patchCompany({ hours: arr });
-                  }} placeholder="Ma t/m vr" />
+                  }} placeholder="Showroom en werkplaats" />
                   <Input className="flex-1" value={h.time} onChange={(e) => {
                     const arr = [...company.hours]; arr[i] = { ...h, time: e.target.value }; patchCompany({ hours: arr });
-                  }} placeholder="09:00 – 17:00" />
+                  }} placeholder="Uitsluitend op afspraak" />
                   <Button variant="ghost" size="icon" onClick={() => {
                     patchCompany({ hours: company.hours.filter((_, x) => x !== i) });
                   }}><Trash2 className="size-4 text-red-500" /></Button>

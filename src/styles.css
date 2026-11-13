@@ -1144,3 +1144,13 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-hero-tagline { margin-top: 14px; font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 20px; line-height: 1.3; color: var(--header-foreground); }
 .ec-hero-tagline + .ec-hero-intro { margin-top: 10px; }
 @media (max-width: 639px) { .ec-hero-tagline { font-size: 16px; margin-top: 10px; } }
+
+/* Brand links on the e-crossers overview (hero line + active brand filter). */
+.ec-hero-brands a, .ec-brand-more a, a.ec-brand-more { color: var(--header-accent); font-weight: 700; }
+.ec-hero-brands a:hover, .ec-brand-more a:hover, a.ec-brand-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ec-hero-brands { margin-top: 10px; font-size: 14px; }
+.ec-brand-more { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--header-muted); }
+
+/* Local-SEO copy blocks on contact / over ons: inline links in the accent colour. */
+.ec-local .ec-copy a, .ec-local .ec-list a, .ec-local .ec-lead a, .ec-lead.ec-local a { color: var(--header-accent); font-weight: 700; }
+.ec-local .ec-copy a:hover, .ec-local .ec-list a:hover, .ec-local .ec-lead a:hover, .ec-lead.ec-local a:hover { text-decoration: underline; text-underline-offset: 4px; }
