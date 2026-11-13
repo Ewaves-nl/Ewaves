@@ -19,14 +19,20 @@ export const DEALER_BRANDS = ["Sur-Ron", "Talaria", "E-Ride Pro", "79Bike", "Alt
 /** Brands only supplied on request: no models, prices or product pages. */
 export const ON_REQUEST_BRANDS = ["Ventus", "Stark"] as const;
 
-/** Brand landing pages that exist today (Altis gets one later). */
+/** Brand landing pages, one per dealer brand, in the agreed order. */
 export const BRAND_PAGES = [
   { brand: "Sur-Ron", to: "/sur-ron" },
   { brand: "Talaria", to: "/talaria" },
   { brand: "E-Ride Pro", to: "/e-ride-pro" },
   { brand: "79Bike", to: "/79bike" },
+  { brand: "Altis", to: "/altis" },
   { brand: "Apexx", to: "/apexx" },
 ] as const;
+
+/** Commercial landing page for "elektrische crossmotor met kenteken". */
+export const PLATE_PAGE = "/elektrische-crossmotor-met-kenteken" as const;
+/** Main guide on L1e vs L3e; other plate articles link here. */
+export const PLATE_GUIDE = "/blog/e-crosser-kenteken-l1e-l3e-uitleg" as const;
 
 export type BrandPagePath = (typeof BRAND_PAGES)[number]["to"];
 

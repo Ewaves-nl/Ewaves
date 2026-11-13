@@ -23,6 +23,7 @@ const BRAND_ROUTES: Record<string, string> = {
   Talaria: "/talaria",
   "E-Ride Pro": "/e-ride-pro",
   "79Bike": "/79bike",
+  Altis: "/altis",
   Apexx: "/apexx",
 };
 const brandHref = (b: string) => BRAND_ROUTES[b] ?? `/e-crossers?brand=${encodeURIComponent(b)}`;
@@ -207,6 +208,7 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
           Elektrische crossmotor kopen — <span>met kenteken</span>
         </h1>
         <p className="ec-hero-intro">
+          Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.{" "}
           {brands.length ? `${brands.join(", ")} — ` : ""}uit voorraad of op aanvraag. Advies, aflevering en onderhoud vanuit onze eigen werkplaats.
         </p>
         <div className="home-hero-actions">
@@ -379,6 +381,7 @@ function KentekenSection() {
           ))}
         </div>
         <div className="home-links">
+          <MoreLink href="/elektrische-crossmotor-met-kenteken">Alle modellen met kenteken</MoreLink>
           <MoreLink href="/blog/e-crosser-kenteken-l1e-l3e-uitleg">L1e en L3e uitgelegd</MoreLink>
           <MoreLink href="/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs">E-Ride Pro met kenteken</MoreLink>
         </div>
