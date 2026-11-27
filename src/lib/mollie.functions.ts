@@ -1,6 +1,7 @@
 import { normalizePhone, normalizePostal } from "./contact-format";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { balanceLines } from "./klarna";
 
 const OptionsSchema = z
   .object({
@@ -245,7 +246,8 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       billingAddress,
       metadata: { order_number: orderNumber, order_id: orderId },
     };
-    if (lines) molliePayload.lines = lines;
+    molliePayload.shippingAddress = { ...billingAddress };
+    if (lines) molliePayload.lines = balanceLines(lines as never[], amountToPay);
 
 
     let mollie: { id: string; status: string; _links?: { checkout?: { href?: string } } };
@@ -264,12 +266,24 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       // Validation error on customer details (phone, postcode, address…):
       // retry without them so the customer can always continue to Mollie,
       // which then asks for any missing info itself.
+      // Validation error: first retry without the phone number (most common
+      // cause) while KEEPING the order lines, so Klarna stays available.
       if (mollieRes.status === 422) {
-        console.error(`Mollie 422, retrying without billing details: ${await mollieRes.text()}`);
-        const fallback = { ...molliePayload };
-        delete fallback.billingAddress;
-        delete fallback.lines;
-        mollieRes = await post(fallback);
+        console.error(`Mollie 422 (attempt 1): ${await mollieRes.text()}`);
+        const retry = { ...molliePayload } as Record<string, unknown>;
+        const strip = (a: unknown) => { const c = { ...(a as Record<string, string>) }; delete c.phone; return c; };
+        retry.billingAddress = strip(retry.billingAddress);
+        retry.shippingAddress = strip(retry.shippingAddress);
+        mollieRes = await post(retry);
+        if (mollieRes.status === 422) {
+          // Last resort so the customer can still pay; Klarna will not be offered.
+          console.error(`Mollie 422 (attempt 2), falling back WITHOUT Klarna data: ${await mollieRes.text()}`);
+          const fallback = { ...retry };
+          delete fallback.billingAddress;
+          delete fallback.shippingAddress;
+          delete fallback.lines;
+          mollieRes = await post(fallback);
+        }
       }
 
       if (!mollieRes.ok) {

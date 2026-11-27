@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { klarnaInstalmentsAvailable } from "@/lib/klarna";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Layout } from "@/components/site/Layout";
@@ -304,7 +305,7 @@ function Checkout() {
                 <h3 className="ec-subhead">Betaalmethode</h3>
                 <div className="ec-pay-grid" role="group" aria-label="Betaalmethode">
                   {[
-                    { id: "mollie", label: "Online betalen — inclusief Klarna", sub: "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie", featured: true },
+                    { id: "mollie", label: "Online betalen — inclusief Klarna", sub: klarnaInstalmentsAvailable(finalTotal) ? "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie" : "iDEAL, creditcard, PayPal, Bancontact & Klarna via Mollie", featured: true },
                     { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
                     { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
                     { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
