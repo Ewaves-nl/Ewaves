@@ -1,6 +1,6 @@
 // Klarna "betalen in 3 termijnen" is only offered by Klarna up to a maximum
 // order amount. Adjust this value to the limit shown in the Mollie dashboard.
-export const KLARNA_INSTALMENTS_MAX_EUR = 1500;
+export const KLARNA_INSTALMENTS_MAX_EUR = 6000;
 export const KLARNA_MIN_EUR = 35;
 
 export function klarnaInstalmentsAvailable(total: number): boolean {
