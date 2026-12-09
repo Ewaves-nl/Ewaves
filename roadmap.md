@@ -50,3 +50,13 @@
 ## Rijbewijsregels
 - [x] "A vanaf 24 jaar" → RDW-regel (A 21 jaar, code 80) in blogs + code; AM/A1/A2 consistent
 - [ ] Altis Sigma L1e/L3e-omschrijving — wacht op bevestiging eigenaar
+
+## Betaalketen waterdicht (dec 2026)
+- [x] 1. Webhook: order via metadata, nooit downgraden, bedragcontrole, authorized, refunds, paid_at, idempotent, 200 bij onbekende order
+- [x] 2. Mails gebouwd (klant + winkel, één keer per order per type) — [ ] wacht op eigenaar: e-maildomein info.ewaves.nl is niet geverifieerd, mails worden nu geweigerd; IBAN + tenaamstelling invullen in Admin → Instellingen
+- [x] 3. Checkout: geen nep-order, winkelwagen blijft tot betaald, juiste methodes + limieten, idempotency handmatig
+- [x] 4. Capture-knop + verloopwaarschuwing in admin — [ ] niet getest met een echte geautoriseerde betaling (live Mollie-sleutel)
+- [x] 5. Opnieuw betalen: zelfde payload-helper, serverprijzen, open betaling hergebruiken/annuleren
+- [x] 6. Betaalstatuspagina: polling 10×3 s + 15 s tot 5 min, live Mollie-check, authorized, nette ongeldige link
+- [x] 7. Foutpagina's en klantmeldingen in het Nederlands
+- [x] 8. Admin: kolommen, filters, testbestellingen, "Wacht op overboeking" — [ ] admin-scherm niet in de browser nagekeken (alleen typecheck)
