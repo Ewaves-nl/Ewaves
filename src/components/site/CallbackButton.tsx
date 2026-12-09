@@ -69,15 +69,8 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
       trackEvent("callback_request", { value: total, meta: { source } });
       setDone(true);
     } catch {
-      // Stille fallback — klant mag nooit een foutmelding krijgen.
-      try {
-        const prev = JSON.parse(localStorage.getItem("ewaves_pending_callbacks") || "[]");
-        prev.push({ at: new Date().toISOString(), form, source, total });
-        localStorage.setItem("ewaves_pending_callbacks", JSON.stringify(prev));
-      } catch {
-        // ignore
-      }
-      setDone(true);
+      // Never pretend the request arrived: we would not know about it.
+      setError("Je terugbelverzoek versturen is niet gelukt. Probeer het opnieuw, of bel ons direct op +31 6 13793079.");
     } finally {
       setSubmitting(false);
     }
@@ -126,7 +119,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
               <Row label="Opmerking (optioneel)">
                 <textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} rows={2} maxLength={500} className="ec-field" />
               </Row>
-              {error && <p className="ec-alert">{error}</p>}
+              {error && <p className="ec-alert" role="alert">{error}</p>}
               <button type="button" disabled={!canSubmit} onClick={send} className="ec-action ec-full">
                 <span>{submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Phone aria-hidden="true" />}Stuur terugbelverzoek</span>
               </button>

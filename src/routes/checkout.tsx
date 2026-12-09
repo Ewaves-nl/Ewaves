@@ -11,7 +11,9 @@ import { placeOrder } from "@/lib/orders.functions";
 import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
 import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
-import { ArrowLeft, ArrowUpRight, Check, CreditCard, Loader2, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, CreditCard, Loader2, MessageCircle, Phone, RefreshCcw, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
+import { onlineMethodsFor } from "@/lib/payment-methods";
+import { NAP } from "@/lib/business-facts";
 import { CallbackButton } from "@/components/site/CallbackButton";
 import { DiscountBox } from "@/components/site/DiscountBox";
 import { useDiscount } from "@/lib/use-discount";
@@ -27,7 +29,25 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
-type Payment = "mollie" | "ideal" | "bancontact" | "overboeking" | "afspraak";
+type Payment = "mollie" | "overboeking" | "afspraak";
+
+const PENDING_KEY = "ewaves_pending_order";
+const ATTEMPT_KEY = "ewaves_checkout_attempt";
+
+/** One idempotency key per cart: survives a reload or the back button, so the same checkout never makes a second order. */
+function attemptKey(signature: string): string {
+  try {
+    const raw = sessionStorage.getItem(ATTEMPT_KEY);
+    const saved = raw ? (JSON.parse(raw) as { signature?: string; key?: string }) : null;
+    if (saved?.key && saved.signature === signature) return saved.key;
+  } catch { /* ignore */ }
+  const key = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+  try { sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify({ signature, key })); } catch { /* ignore */ }
+  return key;
+}
+function forgetAttempt() {
+  try { sessionStorage.removeItem(ATTEMPT_KEY); } catch { /* ignore */ }
+}
 
 function Checkout() {
   const { detailed, total, count, clear } = useCart();
@@ -36,8 +56,7 @@ function Checkout() {
   const startMollie = useServerFn(createMolliePayment);
   const [submitting, setSubmitting] = useState(false);
   const submittingRef = useRef(false);
-  const idempotencyRef = useRef<string | null>(null);
-  const [orderNumber, setOrderNumber] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showErrors, setShowErrors] = useState(false);
 
@@ -59,12 +78,11 @@ function Checkout() {
 
   const discount = useDiscount(form.email.includes("@") && form.email.includes(".") ? normalizeEmail(form.email) : undefined);
   const finalTotal = Math.max(0, Math.round((total - (discount.applied?.amount ?? 0)) * 100) / 100);
-  const [paidDiscount, setPaidDiscount] = useState<{ code: string; amount: number; total: number } | null>(null);
 
   const set = <K extends keyof typeof form>(k: K, v: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [k]: v }));
 
-  if (count === 0 && !orderNumber) {
+  if (count === 0 && !leaving) {
     return (
       <Layout>
         <div className="ewaves-theme ec-overview ec-shop has-backdrop">
@@ -76,34 +94,6 @@ function Checkout() {
               <p>Voeg eerst een product toe om af te rekenen.</p>
               <div className="ec-empty-actions">
                 <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers <ArrowUpRight aria-hidden="true" /></span></Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Layout>
-    );
-  }
-
-  if (orderNumber) {
-    return (
-      <Layout>
-        <div className="ewaves-theme ec-overview ec-shop">
-          <EcPageHero breadcrumbs={[{ label: "Home", to: "/" }, { label: "Bedankt" }]} eyebrow="Bedankt" title="Bestelling geplaatst." accent="geplaatst" />
-          <div className="ec-container">
-            <div className="ec-status" data-testid="order-thanks">
-              <div className="ec-status-icon is-success"><Check /></div>
-              <p className="ec-status-text">
-                Bedankt voor je bestelling. Je ordernummer is{" "}
-                <strong>{orderNumber}</strong>. We nemen
-                binnen één werkdag persoonlijk contact op om de levering en betaling af te stemmen.
-              </p>
-              {paidDiscount && (
-                <p className="ec-status-text mt-4 !text-sm">
-                  Kortingscode <strong className="font-mono">{paidDiscount.code}</strong>: <span className="is-accent">−{formatEur(paidDiscount.amount)}</span> · Totaal {formatEur(paidDiscount.total)}
-                </p>
-              )}
-              <div className="ec-actions-row">
-                <Link to="/" className="ec-action"><span>Terug naar home</span></Link>
               </div>
             </div>
           </div>
@@ -141,73 +131,10 @@ function Checkout() {
     submittingRef.current = true;
     setSubmitting(true);
     setError(null);
-    const combinedNotes = form.notes;
-
-    const amountToPay = finalTotal;
     const discountCode = discount.applied?.code ?? null;
-
-    // One idempotency key per checkout attempt — reused across retries so the
-    // server never creates a second order for the same click.
-    if (!idempotencyRef.current) {
-      idempotencyRef.current =
-        (typeof crypto !== "undefined" && "randomUUID" in crypto
-          ? crypto.randomUUID()
-          : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
-    }
-    const idempotencyKey = idempotencyRef.current;
-
-    // Mollie flow: create payment on server, redirect to hosted checkout.
-    if (form.payment === "mollie") {
-      try {
-        const mollieRes = await startMollie({
-          data: {
-            origin: window.location.origin,
-            customer: { name: form.name.trim(), email: normalizeEmail(form.email), phone: cleanPhone(form.phone, cc) },
-            billing: {
-              address: form.address.trim(),
-              postal: normalizePostal(form.postal, cc),
-              city: form.city.trim(),
-              country: (form.country || "Nederland").trim(),
-            },
-            items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
-            notes: combinedNotes || null,
-            amount_to_pay: amountToPay,
-            idempotency_key: idempotencyKey,
-            discount_code: discountCode,
-          },
-        });
-        trackEvent("checkout_complete", { value: amountToPay, meta: { order_number: mollieRes.order_number, provider: "mollie" } });
-        clear();
-        discount.clearStored();
-        window.location.href = mollieRes.checkout_url;
-        return;
-      } catch (err) {
-        // eslint-disable-next-line no-console
-        console.error("[checkout] mollie failed", err);
-        const msg = err instanceof Error ? err.message : "";
-        if (msg.includes("KORTING:")) {
-          const m = msg.slice(msg.indexOf("KORTING:") + 8);
-          discount.remove();
-          discount.setError(m);
-          setError(`${m}. Controleer je overzicht en probeer opnieuw.`);
-          idempotencyRef.current = null;
-        } else {
-          setError("Betaling starten via Mollie is niet gelukt. Probeer opnieuw of kies een andere methode.");
-        }
-        setSubmitting(false);
-        submittingRef.current = false;
-        return;
-      }
-    }
-
-    const paymentMap: Record<Exclude<Payment, "mollie">, "ideal" | "bancontact" | "banktransfer"> = {
-      ideal: "ideal",
-      bancontact: "bancontact",
-      overboeking: "banktransfer",
-      afspraak: "banktransfer",
-    };
-    const paymentKey = form.payment as Exclude<Payment, "mollie">;
-    const payload = {
+    const items = detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null }));
+    const idempotencyKey = attemptKey(JSON.stringify([form.payment === "mollie" ? "online" : form.payment, items, discountCode]));
+    const base = {
       customer: { name: form.name.trim(), email: normalizeEmail(form.email), phone: cleanPhone(form.phone, cc) },
       billing: {
         address: form.address.trim(),
@@ -215,46 +142,64 @@ function Checkout() {
         city: form.city.trim(),
         country: (form.country || "Nederland").trim(),
       },
-      payment_method: paymentMap[paymentKey],
-      items: detailed.map((i) => ({ slug: i.slug, qty: i.qty, options: i.options ?? null })),
-      notes: combinedNotes || null,
+      items,
+      notes: form.notes || null,
       discount_code: discountCode,
+      idempotency_key: idempotencyKey,
+    };
+    const stop = (message: string, kind: "discount" | "error" | "paid") => {
+      if (kind === "discount") {
+        discount.remove();
+        discount.setError(message);
+        setError(`${message} Controleer je overzicht en probeer het opnieuw.`);
+        forgetAttempt();
+      } else {
+        setError(message);
+        trackEvent("checkout_error", { value: finalTotal, meta: { method: form.payment } });
+      }
+      setSubmitting(false);
+      submittingRef.current = false;
+    };
+    const remember = (order_number: string, token: string) => {
+      try { localStorage.setItem(PENDING_KEY, JSON.stringify({ order_number, token, at: Date.now() })); } catch { /* ignore */ }
     };
 
     try {
-      const result = await submitOrder({ data: payload });
-      if (discount.applied) setPaidDiscount({ code: discount.applied.code, amount: discount.applied.amount, total: finalTotal });
-      discount.clearStored();
-      setOrderNumber(result.order_number);
-      trackEvent("checkout_complete", { value: total, meta: { order_number: result.order_number } });
-      clear();
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "";
-      if (msg.includes("KORTING:")) {
-        const m = msg.slice(msg.indexOf("KORTING:") + 8);
-        discount.remove();
-        discount.setError(m);
-        setError(`${m}. Controleer je overzicht en probeer opnieuw.`);
+      if (form.payment === "mollie") {
+        // Online: the order is created on the server and the customer continues at Mollie.
+        // The cart stays filled until the payment page sees the order as paid.
+        const res = await startMollie({ data: { ...base, origin: window.location.origin } });
+        if (!res.ok) return stop(res.message, res.kind);
+        remember(res.order_number, res.access_token);
+        trackEvent("checkout_redirect_payment", { value: finalTotal, meta: { order_number: res.order_number, provider: "mollie" } });
+        window.location.href = res.checkout_url;
         return;
       }
-      const fallbackRef = `EW-${Date.now().toString(36).toUpperCase()}`;
-      try {
-        const prev = JSON.parse(localStorage.getItem("ewaves_pending_orders") || "[]");
-        prev.push({ ref: fallbackRef, at: new Date().toISOString(), total, payload });
-        localStorage.setItem("ewaves_pending_orders", JSON.stringify(prev));
-      } catch {
-        // ignore
-      }
-      // eslint-disable-next-line no-console
-      console.error("[checkout] submit fallback", err);
-      trackEvent("checkout_fallback", { value: total, meta: { ref: fallbackRef } });
-      setOrderNumber(fallbackRef);
+
+      const res = await submitOrder({ data: { ...base, payment_method: form.payment === "afspraak" ? "afspraak" : "banktransfer" } });
+      if (!res.ok) return stop(res.message, res.kind);
+      // The order exists on the server: only now the cart is emptied.
+      setLeaving(true);
+      trackEvent("checkout_complete", { value: res.total, meta: { order_number: res.order_number, method: res.payment_method } });
+      forgetAttempt();
+      discount.clearStored();
       clear();
-    } finally {
-      setSubmitting(false);
-      submittingRef.current = false;
+      await navigate({ to: "/betaling/$orderNumber", params: { orderNumber: res.order_number }, search: { t: res.access_token } });
+    } catch (err) {
+      // Network failure or an unexpected server error: nothing is promised, the cart is kept.
+      // eslint-disable-next-line no-console
+      console.error("[checkout] submit failed", err);
+      stop("Er ging iets mis bij het plaatsen van je bestelling. Er is niets afgeschreven en je winkelwagen is bewaard. Probeer het opnieuw of neem contact met ons op.", "error");
     }
   }
+
+  const methods = onlineMethodsFor(finalTotal);
+  const onlineSub = `${methods.available.map((m) => m.label).join(", ")} via Mollie`;
+  const payOptions: { id: Payment; label: string; sub: string; featured?: boolean }[] = [
+    { id: "mollie", label: "Online betalen", sub: onlineSub, featured: true },
+    { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
+    { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
+  ];
 
   return (
     <Layout>
@@ -304,13 +249,7 @@ function Checkout() {
                 <h2 className="ec-bar-heading">Betaling</h2>
                 <h3 className="ec-subhead">Betaalmethode</h3>
                 <div className="ec-pay-grid" role="group" aria-label="Betaalmethode">
-                  {[
-                    { id: "mollie", label: "Online betalen — inclusief Klarna", sub: klarnaInstalmentsAvailable(finalTotal) ? "iDEAL, creditcard, PayPal, Bancontact & Klarna (achteraf of in 3 termijnen) via Mollie" : "iDEAL, creditcard, PayPal, Bancontact & Klarna via Mollie", featured: true },
-                    { id: "ideal", label: "iDEAL (handmatig)", sub: "Wij sturen betaalverzoek" },
-                    { id: "bancontact", label: "Bancontact (handmatig)", sub: "Voor BE-klanten" },
-                    { id: "overboeking", label: "Bankoverboeking", sub: "Vooraf overmaken" },
-                    { id: "afspraak", label: "Betaling bij afspraak", sub: "PIN of contant" },
-                  ].map((p) => {
+                  {payOptions.map((p) => {
                     const active = form.payment === p.id;
                     return (
                       <button
@@ -333,6 +272,26 @@ function Checkout() {
                     );
                   })}
                 </div>
+
+                {form.payment === "mollie" && (
+                  <ul className="ec-pay-methods" data-testid="pay-methods" aria-label="Online betaalmethodes voor dit bedrag">
+                    {methods.available.map((m) => (
+                      <li key={m.id}>
+                        <Check aria-hidden="true" />
+                        <span>
+                          <b>{m.label}</b>
+                          {m.id === "klarna" && klarnaInstalmentsAvailable(finalTotal) ? " · achteraf of in 3 termijnen" : ""}
+                          {m.max !== null ? ` · tot ${formatPrice(m.max)}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                    {methods.unavailable.map((m) => (
+                      <li key={m.id} className="is-off">
+                        <span><b>{m.label}</b> · niet beschikbaar boven {formatPrice(m.max ?? 0)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <div className="mt-6">
                   <Field label="Opmerkingen (optioneel)">
@@ -377,11 +336,20 @@ function Checkout() {
 
             {/* Staat in de code ná het overzicht, zodat op mobiel producten, kortingscode en totaal vóór de bestelknop komen. */}
             <div className="ec-shop-after">
-              {error && <div className="ec-alert" role="alert">{error}</div>}
+              {error && (
+                <div className="ec-alert" role="alert" data-testid="checkout-error">
+                  <p>{error}</p>
+                  <div className="ec-alert-actions">
+                    <button type="button" onClick={submit} disabled={submitting}><RefreshCcw aria-hidden="true" /> Opnieuw proberen</button>
+                    <a href={`tel:${NAP.phoneTel}`}><Phone aria-hidden="true" /> Bel {NAP.phone}</a>
+                    <a href={`https://wa.me/${NAP.phoneTel.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> WhatsApp</a>
+                  </div>
+                </div>
+              )}
 
               <div className="ec-trust-row">
-                <span><ShieldCheck aria-hidden="true" /> Veilig betalen via iDEAL</span>
-                <span className="is-tag">Klarna — achteraf of in 3× betalen</span>
+                <span><ShieldCheck aria-hidden="true" /> Veilig betalen via iDEAL | Wero</span>
+                {klarnaInstalmentsAvailable(finalTotal) && <span className="is-tag">Klarna — achteraf of in 3× betalen</span>}
                 <span><Check aria-hidden="true" /> 14 dagen bedenktijd</span>
                 <span><Check aria-hidden="true" /> Fabrieksgarantie</span>
               </div>
@@ -389,7 +357,7 @@ function Checkout() {
               <button type="button" disabled={submitting} onClick={submit} className="ec-action ec-submit ec-full" data-testid="place-order">
                 <span>
                   {submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
-                  Bestelling plaatsen — {formatPrice(finalTotal)}
+                  {form.payment === "mollie" ? "Verder naar betalen" : "Bestelling plaatsen"} — {formatPrice(finalTotal)}
                 </span>
               </button>
               <p className="ec-summary-note !mt-0">

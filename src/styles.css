@@ -738,6 +738,21 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-pay-icon svg { width: 20px; height: 20px; color: var(--header-accent); flex-shrink: 0; }
 .ec-pay-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; font-weight: 800; text-transform: uppercase; }
 .ec-pay-sub { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--header-muted); }
+.ec-pay-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 14px 0 0; padding: 14px 16px; list-style: none; border: 1px solid var(--header-border); border-radius: 3px; font-size: 12px; line-height: 1.5; color: var(--header-muted); }
+.ec-pay-methods li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.ec-pay-methods svg { width: 14px; height: 14px; margin-top: 2px; flex-shrink: 0; color: var(--header-accent); }
+.ec-pay-methods b { color: var(--header-foreground); font-weight: 700; }
+.ec-pay-methods .is-off { padding-left: 22px; opacity: 0.7; }
+.ec-pay-methods .is-off b { color: inherit; text-decoration: line-through; }
+.ec-alert p { margin: 0; }
+.ec-alert-actions { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 12px; }
+.ec-alert-actions a, .ec-alert-actions button { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid currentColor; border-radius: 3px; font-size: 12px; font-weight: 800; text-transform: uppercase; color: var(--header-foreground); background: transparent; }
+.ec-alert-actions a:hover, .ec-alert-actions button:hover { color: var(--header-accent); }
+.ec-alert-actions svg { width: 15px; height: 15px; flex-shrink: 0; }
+.ec-bankbox { margin-top: 24px; padding: 18px; text-align: left; background: var(--header-background); border: 1px solid var(--header-accent); border-radius: 3px; font-size: 14px; line-height: 1.7; }
+.ec-bankbox b { font-weight: 800; }
+.ec-bankbox .is-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 639px) { .ec-pay-methods { grid-template-columns: minmax(0, 1fr); } }
 .ec-subhead { font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--header-muted); }
 .ec-overview h3.ec-subhead { font-style: normal; font-size: 12px; }
 .ec-overview .ec-submit { height: 60px; font-size: 15px; }

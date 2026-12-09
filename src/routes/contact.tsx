@@ -89,6 +89,7 @@ type Topic = "Proefrit" | "Modeladvies" | "Service & reparatie" | "Onderdelen" |
 function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [topic, setTopic] = useState<Topic>("Proefrit");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -98,11 +99,13 @@ function Contact() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setSending(true);
+    setFailed(false);
     try {
       await submitContactMessage({ data: { name, email, phone, topic, message } });
       setSent(true);
     } catch {
-      // no-op; UI stays on form
+      // Never pretend the message arrived: keep the form filled and say what to do.
+      setFailed(true);
     } finally {
       setSending(false);
     }
@@ -255,6 +258,11 @@ function Contact() {
                 />
               </Field>
 
+              {failed && (
+                <p className="ec-alert" role="alert">
+                  Je bericht versturen is niet gelukt. Probeer het opnieuw, of bel of app ons op {NAP.phone}.
+                </p>
+              )}
               <button type="submit" disabled={sent || sending} className="ec-action ec-submit ec-full">
                 <span>
                   {!sent && !sending && <Send aria-hidden="true" />}

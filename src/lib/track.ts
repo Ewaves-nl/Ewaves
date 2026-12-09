@@ -66,6 +66,9 @@ export type TrackEventType =
   | "add_to_cart"
   | "checkout_start"
   | "checkout_complete"
+  | "checkout_redirect_payment"
+  | "purchase"
+  | "checkout_error"
   | "checkout_fallback"
   | "callback_request";
 

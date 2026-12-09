@@ -88,6 +88,8 @@ function SettingsAdmin() {
               <Field label="WhatsApp nummer (bv. 31613793079)"><Input value={company.whatsapp} onChange={(e) => patchCompany({ whatsapp: e.target.value })} /></Field>
               <Field label="KvK (optioneel)"><Input value={company.kvk ?? ""} onChange={(e) => patchCompany({ kvk: e.target.value })} /></Field>
               <Field label="BTW (optioneel)"><Input value={company.btw ?? ""} onChange={(e) => patchCompany({ btw: e.target.value })} /></Field>
+              <Field label="IBAN (voor bankoverboekingen)"><Input value={company.iban ?? ""} onChange={(e) => patchCompany({ iban: e.target.value })} placeholder="NL00 BANK 0000 0000 00" /></Field>
+              <Field label="IBAN ten name van"><Input value={company.iban_name ?? ""} onChange={(e) => patchCompany({ iban_name: e.target.value })} /></Field>
             </Grid>
           </Section>
           <Section title="Adres">

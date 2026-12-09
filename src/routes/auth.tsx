@@ -53,7 +53,8 @@ function AuthPage() {
         navigate({ to: "/admin" });
       }
     } catch (err: any) {
-      toast.error(err.message ?? "Er ging iets mis");
+      console.error(err);
+      toast.error(mode === "signin" ? "Inloggen is niet gelukt. Controleer je e-mailadres en wachtwoord." : "Dat is niet gelukt. Probeer het opnieuw.");
     } finally {
       setLoading(false);
     }

@@ -21,6 +21,9 @@ export type SiteContent = {
     hours: { day: string; time: string }[];
     kvk?: string;
     btw?: string;
+    /** Bank account for bank-transfer orders; shown in the order mail and on the order page. */
+    iban?: string;
+    iban_name?: string;
   };
   socials: {
     instagram?: string;

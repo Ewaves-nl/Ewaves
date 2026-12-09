@@ -25,7 +25,8 @@ function NotFoundComponent() {
       text="De pagina die je zoekt bestaat niet of is verplaatst."
       actions={
         <>
-          <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers</span></Link>
+          <Link to="/" className="ec-action"><span>Naar de homepage</span></Link>
+          <Link to="/e-crossers" className="ec-action ec-outline"><span>Bekijk e-crossers</span></Link>
           <Link to="/onderdelen" className="ec-action ec-outline"><span>Onderdelen</span></Link>
           <Link to="/contact" className="ec-action ec-outline"><span>Contact</span></Link>
         </>
@@ -60,6 +61,12 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
           </button>
           <a href="/" className="ec-action ec-outline">
             <span>Naar de homepage</span>
+          </a>
+          <a href="/e-crossers" className="ec-action ec-outline">
+            <span>E-crossers</span>
+          </a>
+          <a href="/contact" className="ec-action ec-outline">
+            <span>Contact</span>
           </a>
         </div>
       </div>
@@ -201,7 +208,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 sameAs: socials,
                 priceRange: "€2.500 - €12.000",
                 currenciesAccepted: "EUR",
-                paymentAccepted: "iDEAL, Klarna, Creditcard, Overboeking",
+                paymentAccepted: "iDEAL | Wero, Creditcard, Klarna, in3, Riverty, Pay by Bank, Overboeking",
                 areaServed: ["NL", "BE", "DE"],
                 address: businessAddress(company),
                 geo: {

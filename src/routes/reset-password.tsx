@@ -49,7 +49,8 @@ function ResetPasswordPage() {
     const { error } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (error) {
-      toast.error(error.message);
+      console.error(error);
+      toast.error("Je wachtwoord opslaan is niet gelukt. Vraag een nieuwe herstel-link aan en probeer het opnieuw.");
       return;
     }
     toast.success("Wachtwoord bijgewerkt. Je bent ingelogd.");

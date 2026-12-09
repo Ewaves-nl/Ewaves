@@ -66,7 +66,7 @@ export const Route = createFileRoute("/tuning")({
     };
   },
   component: Tuning,
-  errorComponent: ({ error }) => <EcMessagePage eyebrow="Tuning" title="Er ging iets mis." accent="mis" alert text={error instanceof Error ? error.message : "Er ging iets mis"} />,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Tuning" title="Er ging iets mis." accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." />,
   notFoundComponent: () => <EcMessagePage eyebrow="Tuning" title="Niet gevonden" accent="gevonden" />,
 });
 
