@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { truncateWords, blogTitle } from "@/lib/seo-text";
 import sanitizeHtml from "sanitize-html";
 import { Layout } from "@/components/site/Layout";
@@ -10,6 +10,7 @@ import { SignedImg } from "@/components/SignedImg";
 import { storageImg, FULL_WIDTHS, SIZES } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
+import { BLOG_SLUG_REDIRECTS, blogModels } from "@/lib/product-url";
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
   "altis": { label: "Bekijk alle Altis modellen", to: "/altis", blurb: "Altis Sigma en Altis Omega met L3e-kenteken, uit voorraad of op bestelling, met originele Altis-onderdelen en service via onze eigen werkplaats." },
@@ -27,6 +28,10 @@ function detectBrand(slug: string): keyof typeof BRAND_ROUTES | null {
 }
 
 export const Route = createFileRoute("/blog/$slug")({
+  beforeLoad: ({ params }) => {
+    const target = BLOG_SLUG_REDIRECTS[params.slug];
+    if (target) throw redirect({ to: "/blog/$slug", params: { slug: target }, statusCode: 301 });
+  },
   loader: async ({ params }) => {
     const { data } = await supabase
       .from("blog_posts")
@@ -65,7 +70,16 @@ export const Route = createFileRoute("/blog/$slug")({
       }
     }
 
-    return { post: data, related, brand };
+    // Webshop models this article is about: product buttons after the intro and at the end.
+    const { data: bikes } = await supabase
+      .from("products")
+      .select("slug,name")
+      .eq("is_visible", true)
+      .eq("product_type", "e-crosser")
+      .order("sort_order");
+    const models = blogModels(params.slug, data.title, bikes ?? []);
+
+    return { post: data, related, brand, models };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
@@ -158,8 +172,30 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post, related, brand } = Route.useLoaderData();
+  const { post, related, brand, models } = Route.useLoaderData();
   const brandCta = brand ? BRAND_ROUTES[brand] : null;
+  const html = sanitizeHtml(post.content ?? "", {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
+    allowedAttributes: {
+      ...sanitizeHtml.defaults.allowedAttributes,
+      img: ["src", "alt", "title", "width", "height", "loading"],
+      a: ["href", "name", "target", "rel"],
+    },
+    allowedSchemes: ["http", "https", "mailto"],
+  });
+  // Split after the first paragraph so the model buttons sit right below the intro.
+  const cut = models.length ? html.indexOf("</p>") : -1;
+  const intro = cut >= 0 ? html.slice(0, cut + 4) : html;
+  const rest = cut >= 0 ? html.slice(cut + 4) : "";
+  const modelLinks = (
+    <div className="ec-help-actions blog-model-links">
+      {models.map((m) => (
+        <Link key={m.slug} to="/e-crossers/$slug" params={{ slug: m.slug }} className="ec-action">
+          <span>Bekijk de {m.name} <ArrowUpRight aria-hidden="true" /></span>
+        </Link>
+      ))}
+    </div>
+  );
 
   return (
     <Layout>
@@ -176,23 +212,19 @@ function BlogPost() {
               <SignedImg src={post.cover_image} widths={FULL_WIDTHS} sizes={SIZES.article} width={1600} height={900} priority alt={post.title} className="ec-article-cover" />
             )}
             {post.excerpt && <p className="ec-article-lead">{post.excerpt}</p>}
-            <div
-              className="blog-content prose whitespace-pre-wrap"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content ?? "", {
-                allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
-                allowedAttributes: {
-                  ...sanitizeHtml.defaults.allowedAttributes,
-                  img: ["src", "alt", "title", "width", "height", "loading"],
-                  a: ["href", "name", "target", "rel"],
-                },
-                allowedSchemes: ["http", "https", "mailto"],
-              }) }}
-            />
+            <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: intro }} />
+            {models.length > 0 && modelLinks}
+            {rest && <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: rest }} />}
 
             {brandCta && (
               <aside className="ec-help blog-cta">
                 <div><p className="ec-eyebrow">Direct kopen</p><h2 className="mt-3">{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
                 <div className="ec-help-actions">
+                  {models.map((m) => (
+                    <Link key={m.slug} to="/e-crossers/$slug" params={{ slug: m.slug }} className="ec-action">
+                      <span>Bekijk de {m.name} <ArrowUpRight aria-hidden="true" /></span>
+                    </Link>
+                  ))}
                   <Link to={brandCta.to} className="ec-action"><span>{brandCta.label} <ArrowUpRight aria-hidden="true" /></span></Link>
                 </div>
               </aside>

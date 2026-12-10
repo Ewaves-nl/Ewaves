@@ -9,6 +9,8 @@ import { getProductImage, storageImg } from "@/lib/images";
 import { truncateWords } from "@/lib/seo-text";
 import { getRegistration, registrationLabel, roadLegalAnswer } from "@/lib/registration";
 import { useCart, PLATE_FEE } from "@/lib/cart";
+import { PRODUCT_SLUG_REDIRECTS, isBikeType } from "@/lib/product-url";
+import { productTypeForSlug } from "@/lib/product-url.functions";
 import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -43,15 +45,10 @@ function buildProductFaqs(p: Product): Faq[] {
   ];
 }
 
-// 301-redirects for legacy product slugs. Preserves SEO juice from old URLs.
-const SLUG_REDIRECTS: Record<string, string> = {
-  "79bike-falcon-pro-l1e": "79bike-falcon-pro",
-};
-
 
 export const Route = createFileRoute("/e-crossers/$slug")({
   beforeLoad: ({ params }) => {
-    const target = SLUG_REDIRECTS[params.slug];
+    const target = PRODUCT_SLUG_REDIRECTS[params.slug];
     if (target) {
       throw redirect({ to: "/e-crossers/$slug", params: { slug: target }, statusCode: 301 });
     }
@@ -63,7 +60,18 @@ export const Route = createFileRoute("/e-crossers/$slug")({
       .eq("slug", params.slug)
       .eq("is_visible", true)
       .maybeSingle();
-    if (!data) throw notFound();
+    if (!data) {
+      // Offline parts keep their redirect too, so old /e-crossers URLs never point at the wrong section.
+      const { productType } = await productTypeForSlug({ data: { slug: params.slug } });
+      if (productType && !isBikeType(productType)) {
+        throw redirect({ to: "/onderdeel/$slug", params: { slug: params.slug }, statusCode: 301 });
+      }
+      throw notFound();
+    }
+    // Parts and accessories only live under /onderdeel/<slug> (server-side 301).
+    if (!isBikeType(data.product_type)) {
+      throw redirect({ to: "/onderdeel/$slug", params: { slug: params.slug }, statusCode: 301 });
+    }
     const brandSlug = String(data.brand ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     let brandPosts: { slug: string; title: string }[] = [];
     if (brandSlug) {

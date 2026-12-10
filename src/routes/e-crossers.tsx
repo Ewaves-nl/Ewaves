@@ -18,14 +18,14 @@ export const Route = createFileRoute("/e-crossers")({
     brand: typeof s.brand === "string" ? s.brand : undefined,
   }),
   loader: async () => {
-    const { data } = await supabase
+    const [{ data }, products] = await Promise.all([supabase
       .from("products")
       .select("slug,name,brand,price")
       .eq("is_visible", true)
+      .eq("product_type", "e-crosser")
       .order("is_featured", { ascending: false })
       .order("price", { ascending: true })
-      .limit(30);
-    const products = await fetchDbProducts();
+      .limit(30), fetchDbProducts()]);
     return { productList: data ?? [], products };
   },
   head: ({ loaderData, matches }) => {

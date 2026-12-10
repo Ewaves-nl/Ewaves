@@ -1,3 +1,4 @@
+import { productPath } from "@/lib/product-url";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export interface SitemapEntry {
@@ -47,9 +48,8 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
         .eq("is_visible", true);
       for (const p of products ?? []) {
         if (!p.slug) continue;
-        const isBike = p.product_type === "e-crosser" || p.product_type === "occasion";
         entries.push({
-          path: isBike ? `/e-crossers/${p.slug}` : `/onderdeel/${p.slug}`,
+          path: productPath(p.slug, p.product_type),
           images: absImages([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])]),
           lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
           changefreq: "weekly",

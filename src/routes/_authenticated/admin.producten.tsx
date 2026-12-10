@@ -1,4 +1,5 @@
 import { useServerFn } from "@tanstack/react-start";
+import { isBikeType, productPath } from "@/lib/product-url";
 import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -114,8 +115,8 @@ function ProductsAdmin() {
       toast.success("Opgeslagen"); setOpen(false); load();
       // Tell Bing/Copilot/ChatGPT search about the changed page (best effort).
       if (rest.is_visible !== false) {
-        const bike = rest.product_type === "e-crosser" || rest.product_type === "occasion";
-        notifySearch({ data: { paths: [bike ? `/e-crossers/${rest.slug}` : `/onderdeel/${rest.slug}`, bike ? (rest.product_type === "occasion" ? "/occasions" : "/e-crossers") : "/onderdelen"] } }).catch(() => undefined);
+        const bike = isBikeType(rest.product_type);
+        notifySearch({ data: { paths: [productPath(rest.slug, rest.product_type), bike ? (rest.product_type === "occasion" ? "/occasions" : "/e-crossers") : "/onderdelen"] } }).catch(() => undefined);
       }
     }
   }

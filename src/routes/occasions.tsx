@@ -7,7 +7,6 @@ import { ArrowLeftRight, ArrowUpRight, MessageCircle, Search, ShieldCheck, Truck
 import { useSiteContent } from "@/lib/site-content";
 import { sortOccasions } from "@/lib/occasion-display";
 import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
-import { supabase } from "@/integrations/supabase/client";
 
 type OccasionSearch = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string; q?: string };
 
@@ -17,17 +16,11 @@ export const Route = createFileRoute("/occasions")({
     brand: typeof s.brand === "string" ? s.brand : undefined,
     q: typeof s.q === "string" ? s.q : undefined,
   }),
+  // One query: the JSON-LD list is derived from the same rows the page renders (same order).
   loader: async () => {
-    const { data } = await supabase
-      .from("products")
-      .select("slug,name,is_occasion")
-      .eq("is_visible", true)
-      .eq("is_occasion", true)
-      .order("is_featured", { ascending: false })
-      .order("price", { ascending: true })
-      .limit(30);
     const products = await fetchDbProducts(["e-crosser", "occasion"]);
-    return { occasionList: data ?? [], products };
+    const occasionList = sortOccasions(products.filter((p) => p.isOccasion)).slice(0, 30).map((p) => ({ slug: p.slug, name: p.name }));
+    return { occasionList, products };
   },
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/occasions";
@@ -62,7 +55,7 @@ export const Route = createFileRoute("/occasions")({
               "@type": "ItemList",
               name: "Occasions e-crossers bij EWaves",
               numberOfItems: list.length,
-              itemListElement: list.map((p: any, i: number) => ({
+              itemListElement: list.map((p, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
                 url: `https://ewaves.nl/e-crossers/${p.slug}`,

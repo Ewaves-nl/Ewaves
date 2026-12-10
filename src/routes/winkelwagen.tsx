@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { isBikeType } from "@/lib/product-url";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { EcBackdrop } from "@/components/site/EcMedia";
@@ -100,9 +101,15 @@ function Winkelwagen() {
                       </div>
                       <div className="ec-cart-info">
                         <p className="ec-eyebrow">{i.product.brand}</p>
-                        <Link to="/e-crossers/$slug" params={{ slug: i.slug }} className="ec-cart-name">
-                          {i.product.name}
-                        </Link>
+                        {i.product.productType && !isBikeType(i.product.productType) ? (
+                          <Link to="/onderdeel/$slug" params={{ slug: i.slug }} className="ec-cart-name">
+                            {i.product.name}
+                          </Link>
+                        ) : (
+                          <Link to="/e-crossers/$slug" params={{ slug: i.slug }} className="ec-cart-name">
+                            {i.product.name}
+                          </Link>
+                        )}
                         <p className="ec-cart-unit">
                           {formatPrice(i.product.price)}
                           {i.options?.withPlate && <span> + {formatPrice(PLATE_FEE)} kenteken</span>}

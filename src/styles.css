@@ -409,6 +409,7 @@
 .ec-page main :is(.prose, .blog-content) :is(th, td) { padding: 0.7em 0.9em; border-bottom: 1px solid var(--header-border); vertical-align: top; }
 @media (max-width: 639px) { .ec-page main :is(.prose, .blog-content) h2 { font-size: 22px; } }
 .ec-help.blog-cta { flex-direction: column; align-items: flex-start; margin-top: 56px; gap: 22px; }
+.blog-model-links { margin-block: 28px 8px; align-items: flex-start; padding-inline: 0; }
 /* Shared ui Button inside public pages: same square uppercase look as the overview actions. */
 .ec-page main :is(a, button).rounded-md:is(.h-8, .h-9, .h-10) { border-radius: 2px; text-transform: uppercase; font-weight: 800; font-size: 12px; letter-spacing: 0.02em; }
 .ec-page main :is(a, button).rounded-md.h-10 { height: 46px; }

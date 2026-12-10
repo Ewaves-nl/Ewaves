@@ -1,5 +1,14 @@
 # Roadmap
 
+## SEO fase 2 — paginastructuur (10 december 2026)
+- [x] Onderdelen/accessoires onder /e-crossers → 301 naar /onderdeel; sitemap en ItemList alleen modellen
+- [x] Light Bee-artikelen samengevoegd, X-artikel offline + 301
+- [x] Modelknoppen in blogs over verkochte modellen
+- [ ] 79Bike Falcon Lite staat verborgen — wacht op eigenaar (zichtbaar maken?)
+- [ ] Eigen beschrijvingen voor 8 modellen met alleen specs — volgende stap
+- [x] /occasions met één databasevraag
+- [x] Niet zelf gepubliceerd
+
 ## Cookiebanner — 10 december 2026
 - [x] Eén zwart-oranje banner, privacybeleid en permanente instellingen op alle pagina’s
 - [x] Consent Mode en eigen statistieken verbonden; 19 tests geslaagd, 1440/390px, weigeren/accepteren, privacyroute, 404, GPC en andere tabbladen gecontroleerd

@@ -29,3 +29,4 @@
 - The Rampify tracker is cookieless and, by owner decision, loads from the root head outside the consent module (never on /admin or /auth); conversions only go through lib/rampify.ts labels, and the privacy page describes it.
 - Public URLs come only from sitemapEntries (sitemap.server.ts), shared by sitemap.xml and the IndexNow submission (submitToSearchEngines, admin-only; called after admin saves), so both always list the same pages.
 - Product JSON-LD carries no aggregateRating/review, because the site's reviews are shop reviews from Google, which may not be marked up on product pages.
+- Product URLs (/e-crossers only for e-crosser/occasion, /onderdeel for every other type), moved-slug and merged-blog 301s, and blog→model buttons come only from lib/product-url.ts, used by route loaders, sitemap, cart and admin, so links, sitemap and redirects never disagree.
