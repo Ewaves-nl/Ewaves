@@ -15,7 +15,7 @@ import {
 import { Printer, Pencil, Trash2, Plus, X, AlertTriangle, Clock, ExternalLink, RefreshCcw, FlaskConical } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { captureOrderPayment, refreshOrderPayment } from "@/lib/order-admin.functions";
-import { methodLabel, isManualMethod } from "@/lib/payment-methods";
+import { methodLabel } from "@/lib/payment-methods";
 import { isOrderPaid, captureDeadline, daysUntil } from "@/lib/payment-state";
 import { toast } from "sonner";
 
@@ -70,7 +70,7 @@ function bucket(o: any): Exclude<Filter, "all"> {
 }
 const WAIT_HOURS = 48;
 function waitingForTransfer(o: any): boolean {
-  return o.status === "pending" && !o.mollie_payment_id && isManualMethod(o.payment_method)
+  return o.status === "pending" && !o.mollie_payment_id && o.payment_method === "banktransfer"
     && Date.now() - new Date(o.created_at).getTime() > WAIT_HOURS * 3600000;
 }
 function daysLeft(o: any): number | null {
@@ -276,6 +276,7 @@ function OrderRow({
   const left = isAuthorized ? daysLeft(o) : null;
   const refunded = Number(o.amount_refunded ?? 0);
   const chargedBack = Number(o.amount_charged_back ?? 0);
+  const deadline = isAuthorized ? captureDeadline(o) : null;
   return (
     <>
       <tr className={`border-t border-border hover:bg-accent/30 cursor-pointer${isAuthorized ? " bg-amber-500/5" : ""}`} onClick={onToggle} data-testid={`order-${o.order_number}`}>
@@ -368,7 +369,7 @@ function OrderRow({
                   <div>Betaalstatus: {o.payment_status ? formatPaymentStatus(o.payment_status) : "—"}</div>
                   <div>Betaald op: {o.paid_at ? new Date(o.paid_at).toLocaleString("nl-NL") : "—"}</div>
                   {o.authorized_at && <div>Geautoriseerd op: {new Date(o.authorized_at).toLocaleString("nl-NL")}</div>}
-                  {isAuthorized && captureDeadline(o) && <div>Innen vóór: {captureDeadline(o)!.toLocaleDateString("nl-NL")}</div>}
+                  {deadline && <div>Innen vóór: {deadline.toLocaleDateString("nl-NL")}</div>}
                   <div>Terugbetaald: {formatPrice(refunded)} · Chargeback: {formatPrice(chargedBack)}</div>
                   {o.payment_note && <div className="text-destructive">Notitie: {o.payment_note}</div>}
                 </div>

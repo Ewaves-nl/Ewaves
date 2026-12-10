@@ -50,13 +50,18 @@ export async function getMolliePayment(apiKey: string, id: string): Promise<{ ok
 }
 
 /** Cancels a payment that is still open, so an order never has two open payments. */
-export async function cancelPaymentIfOpen(apiKey: string, payment: MolliePayment): Promise<void> {
-  if (!payment.isCancelable) return;
+export async function cancelPaymentIfOpen(apiKey: string, payment: MolliePayment): Promise<boolean> {
+  if (!payment.isCancelable) return false;
   try {
     const res = await fetch(`${API}/payments/${encodeURIComponent(payment.id)}`, { method: "DELETE", headers: headers(apiKey) });
-    if (!res.ok) console.error(`[mollie] cancel ${payment.id} failed [${res.status}]: ${await res.text()}`);
+    if (!res.ok) {
+      console.error(`[mollie] cancel ${payment.id} failed [${res.status}]: ${await res.text()}`);
+      return false;
+    }
+    return true;
   } catch (e) {
     console.error("[mollie] cancel network error", e);
+    return false;
   }
 }
 
@@ -177,8 +182,8 @@ export function buildPaymentPayload(order: PayableOrder, origin: string): Record
 
 /**
  * Creates the payment. On a validation error it retries without the phone number
- * (lines and addresses kept, so pay-later methods stay available) and only as a
- * last resort without lines and addresses. `attempt` makes retries of the same
+ * (lines and addresses kept, so pay-later methods stay available). Never silently
+ * remove pay-later data. `attempt` makes retries of the same
  * request idempotent at Mollie.
  */
 export async function createPaymentFor(apiKey: string, order: PayableOrder, origin: string, attempt: string): Promise<MolliePayment | null> {
@@ -195,14 +200,6 @@ export async function createPaymentFor(apiKey: string, order: PayableOrder, orig
       const strip = (a: unknown) => { const c = { ...(a as Record<string, string>) }; delete c["phone"]; return c; };
       const retry = { ...payload, billingAddress: strip(payload["billingAddress"]), shippingAddress: strip(payload["shippingAddress"]) };
       res = await post(retry);
-      if (res.status === 422) {
-        console.error(`[mollie] 422 (attempt 2) for ${order.order_number}, falling back WITHOUT pay-later data: ${await res.text()}`);
-        const fallback: Record<string, unknown> = { ...retry };
-        delete fallback["billingAddress"];
-        delete fallback["shippingAddress"];
-        delete fallback["lines"];
-        res = await post(fallback);
-      }
     }
     if (!res.ok) {
       console.error(`[mollie] create payment failed for ${order.order_number} [${res.status}]: ${await res.text()}`);

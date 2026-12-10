@@ -23,6 +23,10 @@ export const Route = createFileRoute("/checkout")({
     meta: [
       { title: "Checkout — EWaves" },
       { name: "description", content: "Rond je bestelling af bij EWaves." },
+      { property: "og:title", content: "Checkout — EWaves" },
+      { property: "og:description", content: "Rond je bestelling af bij EWaves." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -50,7 +54,7 @@ function forgetAttempt() {
 }
 
 function Checkout() {
-  const { detailed, total, count, clear } = useCart();
+  const { detailed, total, count } = useCart();
   const navigate = useNavigate();
   const submitOrder = useServerFn(placeOrder);
   const startMollie = useServerFn(createMolliePayment);
@@ -178,12 +182,10 @@ function Checkout() {
 
       const res = await submitOrder({ data: { ...base, payment_method: form.payment === "afspraak" ? "afspraak" : "banktransfer" } });
       if (!res.ok) return stop(res.message, res.kind);
-      // The order exists on the server: only now the cart is emptied.
+      // A manual order is not a completed payment. Keep the cart and purchase
+      // tracking until the status page confirms paid/authorized, just as online.
       setLeaving(true);
-      trackEvent("checkout_complete", { value: res.total, meta: { order_number: res.order_number, method: res.payment_method } });
-      forgetAttempt();
-      discount.clearStored();
-      clear();
+      remember(res.order_number, res.access_token);
       await navigate({ to: "/betaling/$orderNumber", params: { orderNumber: res.order_number }, search: { t: res.access_token } });
     } catch (err) {
       // Network failure or an unexpected server error: nothing is promised, the cart is kept.

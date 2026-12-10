@@ -18,7 +18,8 @@
 - Owner-confirmed business facts (dealer brands, on-request brands, appointment-only visits, motorcycle delivery terms, NAP) live in lib/business-facts.ts and feed visible copy, JSON-LD and llms.txt, so the claims never drift apart; never emit openingHoursSpecification or free-shipping/free-return claims for motorcycles.
 - Driving-licence ages and kW limits in site code come only from lib/licence-rules.ts (RDW), so pages never state conflicting licence rules; blog copy in the database must match it.
 - Every Mollie payment change goes through syncMolliePayment (payment-sync.server) with the rules in payment-state.ts, used by the webhook, the status page and admin, so an order is never downgraded and repeated notifications are harmless.
+- Payment sync updates compare the previously read state; retries stop when an active payment cannot be cancelled, preventing concurrent downgrades and two active payments.
 - Mollie payments are only created through createPaymentFor (mollie.server), for first payments and retries alike, so pay-later methods always get lines and addresses.
-- Order mails go through sendOrderMails (order-mail.server), which claims a row in order_emails first, so each mail type is sent once per order; pages only say a mail was sent when email_send_log shows it.
+- Order mails go through sendOrderMails and claim order_emails first; link email_send_log message IDs to order metadata, so only that order's sent confirmation is reported.
 - Customer-facing server functions return `{ ok: false, message }` with Dutch text instead of throwing, so no technical error reaches a customer; a failed order is never shown as placed.
 - Payment method labels and maximum amounts live in lib/payment-methods.ts, so checkout, status page, mails and admin never disagree.

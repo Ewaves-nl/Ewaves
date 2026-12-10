@@ -84,6 +84,10 @@ export const createMolliePayment = createServerFn({ method: "POST" })
           if (info.ok && info.payment.status === "open" && href) {
             return { ok: true, order_number: existing.order_number, access_token: existing.access_token, checkout_url: href };
           }
+          if (!info.ok && info.status !== 404 && info.status !== 410) return fail(GENERIC);
+          if (info.ok && (info.payment.status === "open" || info.payment.status === "pending")) {
+            return fail("Je eerdere betaling wordt nog verwerkt. Gebruik de bestelpagina om de status te bekijken, of probeer het later opnieuw. We starten geen tweede betaling.");
+          }
         }
       }
 
@@ -134,10 +138,12 @@ export const createMolliePayment = createServerFn({ method: "POST" })
         await orders.from("orders").update({ status: "cancelled", payment_status: "failed" }).eq("id", order.id);
         return fail(GENERIC);
       }
-      const { error: linkErr } = await orders.from("orders").update({ mollie_payment_id: payment.id, payment_status: payment.status }).eq("id", order.id);
+      const { error: linkErr } = await orders.from("orders").update({ mollie_payment_id: payment.id, payment_status: payment.status }).eq("id", order.id).eq("status", "pending").is("paid_at", null);
       if (linkErr) console.error("[checkout] could not store payment id (webhook finds the order via metadata)", linkErr.message);
 
-      return { ok: true, order_number: order.order_number, access_token: order.access_token, checkout_url: payment._links!.checkout!.href! };
+      const checkoutUrl = payment._links?.checkout?.href;
+      if (!checkoutUrl) return fail(GENERIC);
+      return { ok: true, order_number: order.order_number, access_token: order.access_token, checkout_url: checkoutUrl };
     } catch (e) {
       console.error("[checkout] unexpected", e);
       return fail(GENERIC);
@@ -196,10 +202,15 @@ export const getOrderPaymentStatus = createServerFn({ method: "POST" })
       // Only tell the customer a confirmation was sent when it really left.
       let mailSent = false;
       {
-        const { data: sent } = await orders.from("email_send_log").select("id")
-          .eq("template_name", "order-confirmation").eq("recipient_email", row.customer_email.trim().toLowerCase())
-          .eq("status", "sent").gte("created_at", row.created_at).limit(1);
-        mailSent = Array.isArray(sent) && sent.length > 0;
+        const { data: queued } = await orders.from("email_send_log").select("message_id")
+          .eq("template_name", "order-confirmation")
+          .contains("metadata", { order_id: row.id }).order("created_at", { ascending: false }).limit(30);
+        const messageIds = (queued ?? []).map((entry: { message_id: string }) => entry.message_id);
+        if (messageIds.length) {
+          const { data: sent } = await orders.from("email_send_log").select("id")
+            .in("message_id", messageIds).eq("status", "sent").limit(1);
+          mailSent = Array.isArray(sent) && sent.length > 0;
+        }
       }
 
       return {
@@ -261,7 +272,9 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
         const { buildPricedLines } = await import("./pricing.server");
         const { evaluateDiscount } = await import("./discount.server");
         try {
-          const priced = await buildPricedLines(supabaseAdmin, stored.map((it) => ({ slug: it.slug!, qty: Number(it.qty ?? it.quantity), options: it.options ?? null })));
+          const inputs = stored.flatMap((it) => typeof it.slug === "string" && it.slug
+            ? [{ slug: it.slug, qty: Number(it.qty ?? it.quantity), options: it.options ?? null }] : []);
+          const priced = await buildPricedLines(supabaseAdmin, inputs);
           if (row.discount_code) {
             const res = await evaluateDiscount(supabaseAdmin, row.discount_code, priced.discountLines, row.customer_email);
             // A code that has ended since the order was placed keeps the discount the customer was promised.
@@ -290,7 +303,10 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
           }
           const href = p._links?.checkout?.href;
           if (p.status === "open" && href && !priceChanged) return { ok: true, checkout_url: href };
-          if (p.status === "open" || p.status === "pending") await cancelPaymentIfOpen(apiKey, p);
+          if (p.status === "open" || p.status === "pending") {
+            const cancelled = await cancelPaymentIfOpen(apiKey, p);
+            if (!cancelled) return fail("Je eerdere betaling is nog actief. Wacht tot deze is afgerond of verlopen, of neem contact met ons op. We starten geen tweede betaling.");
+          }
         } else if (info.status !== 404 && info.status !== 410) {
           return fail(RESUME_FAIL);
         }
@@ -301,10 +317,11 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
 
       const { error: updErr } = await orders.from("orders")
         .update({ mollie_payment_id: payment.id, payment_status: payment.status, status: "pending", items, subtotal, total, discount_amount: discountAmount })
-        .eq("id", row.id);
+        .eq("id", row.id).eq("status", row.status).is("paid_at", null);
       if (updErr) console.error("[resume] could not store payment id (webhook finds the order via metadata)", updErr.message);
 
-      return { ok: true, checkout_url: payment._links!.checkout!.href! };
+      const checkoutUrl = payment._links?.checkout?.href;
+      return checkoutUrl ? { ok: true, checkout_url: checkoutUrl } : fail(RESUME_FAIL);
     } catch (e) {
       console.error("[resume] unexpected", e);
       return fail(RESUME_FAIL);

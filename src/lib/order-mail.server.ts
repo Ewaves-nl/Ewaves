@@ -29,14 +29,14 @@ export async function loadCompany(admin: Admin) {
 }
 
 /** Renders a registered template and puts it on the email queue. Returns false when nothing was queued. */
-async function enqueue(admin: Admin, templateName: string, to: string, data: OrderMailData, idempotencyKey: string): Promise<boolean> {
+async function enqueue(admin: Admin, templateName: string, to: string, data: OrderMailData, idempotencyKey: string, orderId: string, kind: string): Promise<boolean> {
   const template = TEMPLATES[templateName];
   if (!template) return false;
   const db = admin as unknown as { from: (t: string) => any; rpc: (fn: string, args: unknown) => any };
   const recipient = to.trim().toLowerCase();
   const messageId = crypto.randomUUID();
   const log = (status: string, error_message?: string) =>
-    db.from("email_send_log").insert({ message_id: messageId, template_name: templateName, recipient_email: recipient, status, ...(error_message ? { error_message } : {}) });
+    db.from("email_send_log").insert({ message_id: messageId, template_name: templateName, recipient_email: recipient, status, metadata: { order_id: orderId, order_mail_kind: kind }, ...(error_message ? { error_message } : {}) });
 
   const { data: suppressed, error: supErr } = await db.from("suppressed_emails").select("id").eq("email", recipient).maybeSingle();
   if (supErr) { console.error("[order-mail] suppression check failed", supErr.message); return false; }
@@ -67,6 +67,7 @@ async function enqueue(admin: Admin, templateName: string, to: string, data: Ord
       to: recipient,
       from: FROM,
       sender_domain: SENDER_DOMAIN,
+      reply_to: data.company?.email,
       subject,
       html,
       text,
@@ -155,7 +156,7 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
       }
       let queued = false;
       try {
-        queued = await enqueue(admin, job.template, job.to, job.data, `order-${o.id}-${job.claim}`);
+        queued = await enqueue(admin, job.template, job.to, job.data, `order-${o.id}-${job.claim}`, o.id, job.claim);
       } catch (e) {
         console.error("[order-mail] render/enqueue threw", e);
       }

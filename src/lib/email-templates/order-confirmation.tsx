@@ -24,7 +24,7 @@ const OrderConfirmation = (data: OrderMailData) => {
   const first = (data.customerName ?? "").trim().split(/\s+/)[0];
   const hasBank = !!data.bank?.iban;
   return (
-    <OrderLayout preview={subject(data)} title={TITLES[variant] ?? TITLES["paid"]!} company={data.company}>
+    <OrderLayout preview={subject(data)} title={TITLES[variant] ?? "Bedankt voor je bestelling"} company={data.company}>
       <Text style={text}>{first ? `Hallo ${first},` : "Hallo,"}</Text>
 
       {variant === "paid" && (

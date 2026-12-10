@@ -64,9 +64,9 @@ export const Route = createFileRoute("/lovable/email/queue/process")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const apiKey = process.env.LOVABLE_API_KEY
-        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-        const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
+        const apiKey = process.env['LOVABLE_API_KEY']
+        const supabaseUrl = import.meta.env['VITE_SUPABASE_URL']
+        const supabaseServiceKey = process.env['SUPABASE_SERVICE_ROLE_KEY']
 
         if (!apiKey || !supabaseUrl || !supabaseServiceKey) {
           console.error('Missing required environment variables')
@@ -221,7 +221,21 @@ export const Route = createFileRoute("/lovable/email/queue/process")({
             }
 
             try {
-              await sendLovableEmail(
+              // Respect an unsubscribe/bounce that happened after queueing, too.
+              // A failed lookup keeps the message queued; never send blindly.
+              const { data: suppressed, error: suppressionError } = await supabase
+                .from('suppressed_emails').select('id')
+                .eq('email', String(payload.to).trim().toLowerCase()).maybeSingle()
+              if (suppressionError) throw new Error('Afmeldstatus controleren is niet gelukt')
+              if (suppressed) {
+                await supabase.from('email_send_log').insert({
+                  message_id: payload.message_id, template_name: payload.label || queue,
+                  recipient_email: payload.to, status: 'suppressed',
+                })
+                await supabase.rpc('delete_email', { queue_name: queue, message_id: msg.msg_id })
+                continue
+              }
+              const sent = await sendLovableEmail(
                 {
                   run_id: payload.run_id,
                   to: payload.to,
@@ -235,9 +249,11 @@ export const Route = createFileRoute("/lovable/email/queue/process")({
                   idempotency_key: payload.idempotency_key,
                   unsubscribe_token: payload.unsubscribe_token,
                   message_id: payload.message_id,
+                  ...(typeof payload.reply_to === 'string' ? { reply_to: payload.reply_to } : {}),
                 },
-                { apiKey, sendUrl: process.env.LOVABLE_SEND_URL }
+                { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
               )
+              if (!sent.success) throw new Error('De e-maildienst heeft de verzending niet bevestigd')
 
               // Log success
               await supabase.from('email_send_log').insert({

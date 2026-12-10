@@ -63,8 +63,18 @@ export async function syncMolliePayment(admin: Admin, apiKey: string, paymentId:
   const { patch, log } = decidePaymentUpdate(state, payment, new Date().toISOString());
   if (log) console.log(`[payment-sync] ${order.order_number} / ${payment.id}: ${log}`);
   if (patch) {
-    const upd = await orders.from("orders").update(patch).eq("id", order.id);
+    // Compare the state we read: an overlapping paid webhook must not be overwritten
+    // by an expired webhook that started while the order was still pending.
+    let update = orders.from("orders").update(patch).eq("id", order.id).eq("status", order.status);
+    for (const column of ["payment_status", "mollie_payment_id", "paid_at"]) {
+      update = order[column] == null ? update.is(column, null) : update.eq(column, order[column]);
+    }
+    const upd = await update.select("id");
     if (upd.error) { console.error("[payment-sync] order update failed", upd.error.message); return { kind: "temporary_error" }; }
+    if (!upd.data?.length) {
+      console.log(`[payment-sync] ${order.order_number}: another request updated this order; retry with its current state`);
+      return { kind: "temporary_error" };
+    }
     if (patch.payment_note) console.error(`[payment-sync] ${order.order_number}: ${patch.payment_note}`);
   }
 

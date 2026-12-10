@@ -1,5 +1,12 @@
 # Roadmap
 
+## Betaalreparaties en bestelmail controleren — 10 december 2026
+- [x] Betaalketen nalopen, resterende fouten herstellen en gerichte tests uitvoeren; niet publiceren
+- [x] Bestelmails per bestelling controleren en klaarzetten voor testen (59 tests geslaagd)
+- [ ] Afzenderdomein afronden — wacht op DNS-verificatie van info.ewaves.nl
+- [ ] Bankinstructies afronden — wacht op IBAN en tenaamstelling van eigenaar
+- [x] Preview gecontroleerd: ingelogde adminfilters, betaalmethodes, formuliervalidatie, ongeldige link, mobiel zonder overflow; echte betaling/capture en aflevering mail wachten op eigenaarstest/domein
+
 ## SEO fase B1 — feiten, lokale SEO, interne links
 - [x] 1. Dealerclaims consistent + geen "direct uit voorraad" voor modellen buiten de shop
 - [x] 2. Ventus en Stark op aanvraag (/e-crossers, /over-ons, JSON-LD)
@@ -59,4 +66,4 @@
 - [x] 5. Opnieuw betalen: zelfde payload-helper, serverprijzen, open betaling hergebruiken/annuleren
 - [x] 6. Betaalstatuspagina: polling 10×3 s + 15 s tot 5 min, live Mollie-check, authorized, nette ongeldige link
 - [x] 7. Foutpagina's en klantmeldingen in het Nederlands
-- [x] 8. Admin: kolommen, filters, testbestellingen, "Wacht op overboeking" — [ ] admin-scherm niet in de browser nagekeken (alleen typecheck)
+- [x] 8. Admin: kolommen, filters, testbestellingen, "Wacht op overboeking" — ingelogd in browser gecontroleerd op 10 december

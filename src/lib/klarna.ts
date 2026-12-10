@@ -15,7 +15,8 @@ export function balanceLines<T extends Line>(lines: T[], amount: number): T[] {
   const cents = (v: string) => Math.round(Number(v) * 100);
   const diff = Math.round(amount * 100) - lines.reduce((s, l) => s + cents(l.totalAmount.value), 0);
   if (diff === 0 || lines.length === 0) return lines;
-  const last = lines[lines.length - 1]!;
+  const last = lines[lines.length - 1];
+  if (!last) return lines;
   const newTotal = (cents(last.totalAmount.value) + diff) / 100;
   const rate = Number(last.vatRate);
   const vat = Math.round((newTotal * rate * 100) / (100 + rate)) / 100;

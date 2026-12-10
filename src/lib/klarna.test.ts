@@ -14,4 +14,6 @@ test("lines sum equals amount after balancing", () => {
 test("instalments hidden above limit", () => {
   assert.equal(klarnaInstalmentsAvailable(KLARNA_INSTALMENTS_MAX_EUR + 1), false);
   assert.equal(klarnaInstalmentsAvailable(500), true);
+  assert.equal(klarnaInstalmentsAvailable(6000), true);
+  assert.equal(klarnaInstalmentsAvailable(6000.01), false);
 });
