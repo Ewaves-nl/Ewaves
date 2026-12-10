@@ -4,7 +4,7 @@
 - [x] Onderdelen/accessoires onder /e-crossers → 301 naar /onderdeel; sitemap en ItemList alleen modellen
 - [x] Light Bee-artikelen samengevoegd, X-artikel offline + 301
 - [x] Modelknoppen in blogs over verkochte modellen
-- [ ] 79Bike Falcon Lite staat verborgen — wacht op eigenaar (zichtbaar maken?)
+- [x] 79Bike Falcon Lite blijft verborgen (keuze eigenaar)
 - [ ] Eigen beschrijvingen voor 8 modellen met alleen specs — volgende stap
 - [x] /occasions met één databasevraag
 - [x] Niet zelf gepubliceerd
