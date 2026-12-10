@@ -16,6 +16,8 @@ export const Route = createFileRoute("/privacy")({
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESC },
         { property: "og:url", content: url },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [{
@@ -29,7 +31,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   const { company } = useSiteContent();
-  const updated = "18 juni 2026";
+  const updated = "10 december 2026";
 
   return (
     <Layout>
@@ -75,8 +77,8 @@ function PrivacyPage() {
                 e-mail verstuurt.
               </li>
               <li>
-                <strong>Website-gebruik:</strong> beperkte, geanonimiseerde statistieken
-                (pageviews, gebruikte apparaten) om de site te verbeteren.
+                <strong>Website-gebruik:</strong> bezoekstatistieken, gebruikte apparaten en,
+                wanneer je privacykeuze dat toestaat, klikken en acties om de site te verbeteren.
               </li>
             </ul>
           </Section>
@@ -116,7 +118,7 @@ function PrivacyPage() {
               Met elk van deze partijen hebben wij waar nodig een verwerkersovereenkomst.
             </p>
             <ul>
-              <li>Hosting & database: Supabase / Cloudflare (EU-regio waar mogelijk).</li>
+              <li>Hosting, statistieken & gegevensopslag: Lovable / Cloudflare.</li>
               <li>Bezorging: door {company.name} zelf of een transportpartner die wij selecteren.</li>
               <li>E-mail: onze e-mailprovider voor bestel- en contactberichten.</li>
             </ul>
@@ -131,9 +133,25 @@ function PrivacyPage() {
 
           <Section title="Cookies & analytics">
             <p>
-              Wij gebruiken functionele cookies (voor o.a. winkelwagen en inloggen) en beperkte,
-              geanonimiseerde gebruiksstatistieken. Wij plaatsen geen advertentie- of
-              trackingcookies van derden voor marketing.
+              Noodzakelijke cookies en lokale opslag houden de site, winkelwagen en het inloggen
+              werkend. De hostingcookie houdt je tijdens je bezoek op dezelfde websiteversie en
+              wordt niet door de cookiebanner geblokkeerd. We gebruiken geen advertentietags.
+            </p>
+            <p>
+              Lovable telt bezoeken zonder je te identificeren. Bezochte pagina’s, tijd op de
+              pagina, laadsnelheid en foutmeldingen blijven daarbij meetellen, ook bij weigeren.
+              In de EU/EER, het Verenigd Koninkrijk, Zwitserland, Canada en wanneer je locatie
+              onbekend is, wachten klikken en andere acties op je keuze. Elders zijn ze actief
+              totdat je weigert. In Canada buiten Quebec kunnen tags die uitsluitend via
+              Consent Mode worden gestuurd actief blijven totdat je weigert.
+            </p>
+            <p>
+              Onze eigen EWaves-statistieken volgen je analytische privacykeuze en bewaren
+              alleen wanneer die keuze het toestaat een willekeurige bezoekerscode in lokale
+              opslag en een sessiecode in sessieopslag. Deze codes zijn geen naam of e-mailadres.
+              Je kunt je keuze op iedere pagina wijzigen via Cookie-instellingen. Een weigering
+              wordt 183 dagen bewaard; toestemming 365 dagen. Het privacysignaal van je browser
+              (Global Privacy Control) gaat altijd voor en schakelt analytische tracking uit.
             </p>
           </Section>
 

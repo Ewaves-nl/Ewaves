@@ -10,6 +10,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import cookieCss from "@/components/site/cookie-consent.css?url";
+import consentDefaults from "@/lib/consent-defaults.js?raw";
+import { CookieConsent } from "@/components/site/CookieConsent";
+import { onConsentChange } from "@/lib/consent";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
 import { businessAddress, socialLinks, telE164 } from "@/lib/business-schema";
 import { brandPage, DEALER_BRANDS, DEALER_LINE, NAP, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
@@ -138,11 +142,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       links: [
         { rel: "stylesheet", href: appCss },
+        { rel: "stylesheet", href: cookieCss },
         { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon.png" },
         { rel: "icon", type: "image/x-icon", sizes: "16x16 32x32 48x48", href: "/favicon.ico" },
         { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       ],
       scripts: [
+        { children: consentDefaults },
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -252,7 +258,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="cookie-page">{children}</div>
+        <CookieConsent />
         <Scripts />
       </body>
     </html>
@@ -270,6 +277,7 @@ function RootComponent() {
 
   useEffect(() => {
     trackPageview(pathname);
+    return onConsentChange(() => { trackPageview(pathname); });
   }, [pathname]);
 
   return (

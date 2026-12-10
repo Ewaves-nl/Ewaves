@@ -1,0 +1,18 @@
+.cookie-launch { position: relative; margin: 16px 20px calc(96px + env(safe-area-inset-bottom)); border: 1px solid var(--header-border); background: var(--header-background); color: var(--header-muted); font-size: 12px; }
+.cookie-layer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: color-mix(in oklab, var(--header-background) 78%, transparent); }
+.cookie-dialog { width: min(100%, 560px); max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--header-border); border-top: 3px solid var(--header-accent); border-radius: 4px; padding: 28px; background: var(--header-surface); color: var(--header-foreground); }
+.cookie-dialog h2 { font-size: 24px; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: 0; margin: 0 0 14px; }
+.cookie-dialog p { font-size: 14px; line-height: 1.65; color: var(--header-muted); margin-bottom: 14px; }
+.cookie-dialog a { color: var(--header-accent); text-decoration: underline; }
+.cookie-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.cookie-actions button, .cookie-save { width: 100%; min-height: 44px; height: auto; white-space: normal; border-radius: 2px; border: 1px solid var(--header-accent); background: var(--header-surface); color: var(--header-foreground); font-weight: 700; }
+.cookie-actions button:hover, .cookie-save:hover { background: var(--header-background); color: var(--header-accent); }
+.cookie-settings { display: flex; margin: 12px auto 0; color: var(--header-muted); }
+.cookie-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid var(--header-border); font-size: 14px; }
+.cookie-row small { display: block; color: var(--header-muted); margin-top: 5px; }
+.cookie-row > span { color: var(--header-accent); font-size: 12px; flex-shrink: 0; }
+.cookie-save { margin-top: 12px; }
+.cookie-policy { inset: auto 0 0; display: block; padding: 0; background: transparent; }
+.cookie-policy .cookie-dialog { width: 100%; max-height: 65dvh; border-radius: 0; padding: 20px max(20px, calc((100vw - 920px) / 2)); }
+@media (max-width: 480px) { .cookie-dialog { padding: 22px 18px; } .cookie-dialog h2 { font-size: 21px; } .cookie-actions { gap: 8px; } }
+@media (min-width: 1024px) { .cookie-launch { margin-bottom: 20px; } }

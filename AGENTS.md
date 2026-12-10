@@ -1,4 +1,5 @@
 # Architecture rules
+- Use the shared consent module for every analytics permission and mount one consent surface in RootShell, so tracking, error pages and preference changes use the same choices.
 - Brand pages reuse BrandHub; optional promotional claims default on for existing pages and can be omitted on new pages to keep supplied factual copy exact.
 - Keep header-specific palette and motion scoped to `.ewaves-header` using global semantic tokens, so header redesigns do not restyle the rest of the webshop.
 - Keep the header one row at every width (logo left, icon buttons right, hamburger below 1280px) and keep sticky offsets in sync with its height, so no page shows a second navigation row or a gap under the header.

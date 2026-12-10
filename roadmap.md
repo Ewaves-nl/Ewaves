@@ -1,5 +1,10 @@
 # Roadmap
 
+## Cookiebanner — 10 december 2026
+- [x] Eén zwart-oranje banner, privacybeleid en permanente instellingen op alle pagina’s
+- [x] Consent Mode en eigen statistieken verbonden; 19 tests geslaagd, 1440/390px, weigeren/accepteren, privacyroute, 404, GPC en andere tabbladen gecontroleerd
+- [x] Niet zelf gepubliceerd
+
 ## Betaalreparaties en bestelmail controleren — 10 december 2026
 - [x] Betaalketen nalopen, resterende fouten herstellen en gerichte tests uitvoeren; niet publiceren
 - [x] Bestelmails per bestelling controleren en klaarzetten voor testen (59 tests geslaagd)

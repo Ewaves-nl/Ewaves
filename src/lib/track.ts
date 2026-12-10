@@ -1,4 +1,6 @@
-// Lightweight cookieless tracker. Stores anonymous IDs in localStorage / sessionStorage.
+import { canTrack } from "./consent";
+
+// Own analytics may create visitor/session IDs only after permission allows tracking.
 const VKEY = "ew_vid";
 const SKEY = "ew_sid";
 
@@ -42,9 +44,11 @@ function send(url: string, body: unknown) {
   }).catch(() => {});
 }
 
-export function trackPageview(path: string) {
+export async function trackPageview(path: string) {
   if (typeof window === "undefined") return;
   if (path.startsWith("/admin") || path.startsWith("/auth")) return;
+  if (!(await canTrack("analytics"))) return;
+  if (window.location.pathname !== path) return;
   if (path === lastPath) return;
   lastPath = path;
 
@@ -72,13 +76,14 @@ export type TrackEventType =
   | "checkout_fallback"
   | "callback_request";
 
-export function trackEvent(
+export async function trackEvent(
   event_type: TrackEventType,
   opts?: { path?: string; product_slug?: string; value?: number; meta?: Record<string, unknown> },
 ) {
   if (typeof window === "undefined") return;
   const path = opts?.path ?? window.location.pathname;
   if (path.startsWith("/admin") || path.startsWith("/auth")) return;
+  if (!(await canTrack("analytics"))) return;
   send("/api/public/track-event", {
     visitor_id: getVisitorId(),
     session_id: getSessionId(),
