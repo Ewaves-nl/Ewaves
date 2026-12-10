@@ -1,3 +1,4 @@
+import { cutoutOgImage } from "@/lib/cutout";
 import { createFileRoute, Link, notFound, redirect, useLoaderData, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Layout } from "@/components/site/Layout";
@@ -94,7 +95,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/e-crossers/${params.slug}`;
     const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
-    const ogImage = p.imageUrl ? storageImg(p.imageUrl, 1200) : "";
+    const ogImage = p.imageUrl ? (cutoutOgImage(p.imageUrl) ?? storageImg(p.imageUrl, 1200)) : "";
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
     const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Uit voorraad of op bestelling, met garantie en service van EWaves in Heemstede.`, 158);
     const faqs = buildProductFaqs(p);

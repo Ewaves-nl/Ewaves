@@ -1,0 +1,500 @@
+{
+ "note": "Uitgeknipte/geoptimaliseerde productfoto's (e-crossers en occasions). Originelen staan onaangeroerd in de bucket; terugzetten: python3 scripts/cutout-restore.py De deelafbeeldingen (JPG op donkere achtergrond) staan in cutout-og.json.",
+ "generated": "2026-12-10",
+ "items": [
+  {
+   "slug": "79bike-falcon-gt",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/6e884b30-9456-45c9-981b-5abaf1ec33f4.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/8a0dbf78fa_2292x1489.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/8a0dbf78fa_2292x1489.png",
+   "width": 2292,
+   "height": 1489
+  },
+  {
+   "slug": "79bike-falcon-gt",
+   "role": "color:Black On Black",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/d0d8dd57-a032-4f0b-a39a-c6208eb9225d.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/c49a80a800_2292x1489.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/c49a80a800_2292x1489.png",
+   "width": 2292,
+   "height": 1489
+  },
+  {
+   "slug": "79bike-falcon-gt",
+   "role": "color:White / Black Seat",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/15e0f605-dd38-4d5d-8322-b81022f50e7a.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/95c0c9ceb8_1723x1058.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-gt/95c0c9ceb8_1723x1058.png",
+   "width": 1723,
+   "height": 1058
+  },
+  {
+   "slug": "79bike-falcon-lite",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/2854c825-1a5d-4951-9438-a38bf9eaa1df.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-lite/feecaa1388_869x534.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-lite/feecaa1388_869x534.png",
+   "width": 869,
+   "height": 534
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/8aca2c42-c9ea-4ea9-aa46-41bf0c613961.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/199ad50a5e_1720x1047.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/199ad50a5e_1720x1047.png",
+   "width": 1720,
+   "height": 1047
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Purple",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/77fe4e81-2564-452e-820c-471bff1cb005.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/d05261adf7_1720x1047.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/d05261adf7_1720x1047.png",
+   "width": 1720,
+   "height": 1047
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Purple#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/540d75b7-8207-4d72-999c-6c3d0060fb8a.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/3c5f1fa94b_777x490.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/3c5f1fa94b_777x490.png",
+   "width": 777,
+   "height": 490
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Purple#2",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/069f3aca-6f0a-4d0e-9691-55493cca5de6.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/aaf81b08be_440x524.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/aaf81b08be_440x524.png",
+   "width": 440,
+   "height": 524
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Red",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/f8302e183c_2115x1307.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/f8302e183c_2115x1307.png",
+   "width": 2115,
+   "height": 1307
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Red#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/61c50142-08fd-4abb-898f-d63072505fa9.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/4ddca8e9e9_1567x993.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/4ddca8e9e9_1567x993.png",
+   "width": 1567,
+   "height": 993
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Yellow",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/2f516c58-d220-4d7f-a372-694c67b61f54.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/1a5029d592_1597x1000.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/1a5029d592_1597x1000.png",
+   "width": 1597,
+   "height": 1000
+  },
+  {
+   "slug": "79bike-falcon-pro",
+   "role": "color:Kenshi Black - Yellow#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/9aa4ae29-f061-4714-a9f2-393553e55511.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/ea28dccdfa_1586x1023.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-falcon-pro/ea28dccdfa_1586x1023.png",
+   "width": 1586,
+   "height": 1023
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/387a6a9f-ee16-4df9-89d6-2cec517781af.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/ce4647d567_1922x1242.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/ce4647d567_1922x1242.png",
+   "width": 1922,
+   "height": 1242
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Gold",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/2a209c48-de11-4546-a513-fbf7eca04974.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/46d0a07b75_1922x1242.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/46d0a07b75_1922x1242.png",
+   "width": 1922,
+   "height": 1242
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Gold#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/d8eccba6-bc69-4612-b45b-f5084fe227e0.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/89ac86a156_1117x1096.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/89ac86a156_1117x1096.png",
+   "width": 1117,
+   "height": 1096
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Gold#2",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/f3daa592-12bc-4385-9857-56bc0e5ca76b.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/749ceee705_1295x1153.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/749ceee705_1295x1153.png",
+   "width": 1295,
+   "height": 1153
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Purple",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/81fdc192-06bf-449f-997c-b39ef8a0f00d.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/26ba68ed06_1924x1234.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/26ba68ed06_1924x1234.png",
+   "width": 1924,
+   "height": 1234
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Purple#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/300da8a3-a791-4228-aee8-63e7a9255825.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/680f081e61_1285x1111.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/680f081e61_1285x1111.png",
+   "width": 1285,
+   "height": 1111
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Purple#2",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/5873162c-5714-45be-9037-1bdb876c1f0a.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/a739f810ff_1200x1217.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/a739f810ff_1200x1217.png",
+   "width": 1200,
+   "height": 1217
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Yellow",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/84adaa16-5893-4bfa-9368-73fb7c9178e6.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/87660be3f9_1923x1226.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/87660be3f9_1923x1226.png",
+   "width": 1923,
+   "height": 1226
+  },
+  {
+   "slug": "79bike-lynx",
+   "role": "color:Black / Yellow#1",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/8e032da6-72b3-4a45-87ce-e03e878875f7.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/ab5ce094f5_1021x820.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/79bike-lynx/ab5ce094f5_1021x820.png",
+   "width": 1021,
+   "height": 820
+  },
+  {
+   "slug": "altis-omega",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/f5dac5e1-fc69-49a5-a24d-c972801cccdf.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-omega/bb1f08a41b_1531x1205.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-omega/bb1f08a41b_1531x1205.png",
+   "width": 1531,
+   "height": 1205
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/c3c3a47a-cf72-4268-9cde-da8ba4607424.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/84a1c70944_1143x695.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/84a1c70944_1143x695.png",
+   "width": 1143,
+   "height": 695
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Black On Black",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/be9fba04-5d1b-4bd9-b814-f3d41bf2dd3c.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/f99bbe9aef_1118x991.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/f99bbe9aef_1118x991.png",
+   "width": 1118,
+   "height": 991
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Red / Black Seat",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/63ec2f58-d22f-4feb-b2c4-e24dffe01063.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/cb7643731f_1090x957.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/altis-sigma/cb7643731f_1090x957.png",
+   "width": 1090,
+   "height": 957
+  },
+  {
+   "slug": "apexx-maverick-17-14",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/apexx/apexx-maverick-17-14/maverick-zijkant-transparant-mw5305b6.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/apexx-maverick-17-14/227854003d_1639x1697.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/apexx-maverick-17-14/227854003d_1639x1697.png",
+   "width": 1639,
+   "height": 1697
+  },
+  {
+   "slug": "e-ride-pro-2-0-se-road-legal",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-2-0-se-road-legal/SE1.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-2-0-se-road-legal/6aa79ee755_1210x891.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-2-0-se-road-legal/6aa79ee755_1210x891.png",
+   "width": 1210,
+   "height": 891
+  },
+  {
+   "slug": "e-ride-pro-3-0-road-legal",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4935.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-3-0-road-legal/30a2ffec2d_1825x1349.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-3-0-road-legal/30a2ffec2d_1825x1349.png",
+   "width": 1825,
+   "height": 1349
+  },
+  {
+   "slug": "e-ride-pro-4-0-short-seat-road-legal",
+   "role": "main",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1951.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-4-0-short-seat-road-legal/423c78c518_1636x1260.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-4-0-short-seat-road-legal/423c78c518_1636x1260.png",
+   "width": 1636,
+   "height": 1260
+  },
+  {
+   "slug": "e-ride-pro-mini-r",
+   "role": "main",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3700-zwart.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-mini-r/0a78858d5a_1971x1341.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-mini-r/0a78858d5a_1971x1341.png",
+   "width": 1971,
+   "height": 1341
+  },
+  {
+   "slug": "e-ride-pro-sr",
+   "role": "main",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3928.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-sr/708aa5af11_1842x1222.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/e-ride-pro-sr/708aa5af11_1842x1222.png",
+   "width": 1842,
+   "height": 1222
+  },
+  {
+   "slug": "sur-ron-hyper-bee",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/bad6ec41-42b1-49a3-94b1-6bef534b4979.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/sur-ron-hyper-bee/26017fb742_783x683.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/sur-ron-hyper-bee/26017fb742_783x683.png",
+   "width": 783,
+   "height": 683
+  },
+  {
+   "slug": "surron-ultra-bee-hp-2025",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/5405aafe-2b6e-45d6-b2f7-5ba4cb50c861.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/surron-ultra-bee-hp-2025/349bb774c1_963x600.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/surron-ultra-bee-hp-2025/349bb774c1_963x600.png",
+   "width": 963,
+   "height": 600
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/90ab4952-1b93-4951-9e63-d5057b19f6d5.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/3c6098a1c9_832x532.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/3c6098a1c9_832x532.png",
+   "width": 832,
+   "height": 532
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:Black On Black",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/edae2541-4575-443c-8a98-96db046a4e02.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/1da861d458_801x759.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/1da861d458_801x759.png",
+   "width": 801,
+   "height": 759
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Blue",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/dd2dc1c3-e687-4068-856a-6f454d98c9a8.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/4a62306752_705x553.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/4a62306752_705x553.png",
+   "width": 705,
+   "height": 553
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Blue#1",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/1b854b46-76cb-4f87-b0f2-492a572d1150.jpg",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/6604f62ef6_2111x1760.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/6604f62ef6_2111x1760.png",
+   "width": 2111,
+   "height": 1760
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Blue#2",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e65df8b3-e44a-40ea-9bde-47ad71e98826.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/1bc0557d95_1647x1058.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/1bc0557d95_1647x1058.png",
+   "width": 1647,
+   "height": 1058
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Green",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/b5e240d6-fd79-4cf6-8900-d78371800e05.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/3975b2be6e_1028x666.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/3975b2be6e_1028x666.png",
+   "width": 1028,
+   "height": 666
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Green#2",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/259365d0-dff5-4669-a223-de4a76401646.webp",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/219bc34e0a_610x392.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo/219bc34e0a_610x392.png",
+   "width": 610,
+   "height": 392
+  },
+  {
+   "slug": "talaria-sting-mx5",
+   "role": "main",
+   "action": "optimized",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/1b278bd6-747f-46c4-9cb0-477d7e779c46.png",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-sting-mx5/6b17ba8d4e_465x375.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-sting-mx5/6b17ba8d4e_465x375.png",
+   "width": 465,
+   "height": 375
+  },
+  {
+   "slug": "talaria-komodo-occasion",
+   "role": "main",
+   "action": "cutout",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/dd589346-aa5a-4f23-8306-c630c0010fdf.jpeg",
+   "webp": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo-occasion/484b5cfa0d_1644x1198.webp",
+   "png": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/cutout/talaria-komodo-occasion/484b5cfa0d_1644x1198.png",
+   "width": 1644,
+   "height": 1198
+  }
+ ],
+ "skipped": [
+  {
+   "slug": "altis-sigma",
+   "role": "color:Black On Black#1",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/d3ee593c-b0a9-4a89-9217-a53c37b097b6.webp",
+   "reason": "motor is afgesneden aan de rand van de foto"
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Black On Black#2",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/4760ef06-7e30-40a9-a3aa-a2964675bf1a.webp",
+   "reason": "detailfoto (voetsteun), geen hele motor"
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Black On Black#3",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/0d21521f-18fe-4915-a744-495b7b8aa7bb.webp",
+   "reason": "motor is afgesneden aan de rand van de foto"
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Red / Black Seat#1",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/bca2af4b-fa6f-4476-ac18-3e1d6eb3eced.webp",
+   "reason": "buitenfoto op gras: grasresten onder de banden en tussen de spaken"
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Red / Black Seat#2",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/357b5bf9-24f9-457d-a5a7-fdef0725125f.webp",
+   "reason": "donkere studiofoto: achterwiel loopt over in de achtergrond, uitsnede wordt wazig"
+  },
+  {
+   "slug": "altis-sigma",
+   "role": "color:Red / Black Seat#3",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/1ac8e287-1628-4a47-bc95-0c9fa748f038.webp",
+   "reason": "detailfoto, motor is afgesneden"
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:Black On Black#1",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/160f8d08-8855-4f09-9a30-15b05f33df4e.png",
+   "reason": "infographic met specificaties in beeld"
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:Black On Black#2",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/15d71ad7-e071-4013-930a-c259dc87ca81.jpg",
+   "reason": "detailfoto van frame en motor"
+  },
+  {
+   "slug": "talaria-komodo",
+   "role": "color:White On Green#1",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/58ca9ddc-fe60-49ae-b4f1-a2be2fe749de.webp",
+   "reason": "buitenfoto bij garages: randen rond spaken niet schoon"
+  },
+  {
+   "slug": "79bike-falcon-gt-occasion",
+   "role": "main",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc.jpeg",
+   "reason": "buitenfoto: spaken rafelig na uitknippen"
+  },
+  {
+   "slug": "79bike-falcon-pro-occasion",
+   "role": "main",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/0a2d7f89-de54-4482-8dc6-9e423131ae6d.jpeg",
+   "reason": "buitenfoto: spaken rafelig en resten achtergrond"
+  },
+  {
+   "slug": "sur-ron-ultra-bee-hp-2025",
+   "role": "main",
+   "original": "https://rsmmocshzkyhzdcfiamr.supabase.co/storage/v1/object/public/product-images/e7e4587b-a760-4c69-b666-e011bbe49268.jpeg",
+   "reason": "buitenfoto: spaken rafelig en resten achtergrond"
+  }
+ ]
+}
