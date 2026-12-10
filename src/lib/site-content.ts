@@ -117,7 +117,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         links: [
           { to: "/e-crossers", label: "Alle modellen" },
           { to: "/occasions", label: "Occasions" },
-          { to: "/elektrische-crossmotor-met-kenteken", label: "Met kenteken" },
+          { to: "/elektrische-crossmotor-met-kenteken", label: "Elektrische crossmotor met kenteken" },
           { to: "/e-crossers", label: "Instap modellen", search: { cat: "instap" } },
           { to: "/e-crossers", label: "Gevorderde modellen", search: { cat: "gevorderd" } },
           { to: "/e-crossers", label: "High-end modellen", search: { cat: "high-end" } },

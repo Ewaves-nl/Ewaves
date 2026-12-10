@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -85,6 +87,7 @@ function ProductsAdmin() {
     setOpen(true);
   }
 
+  const notifySearch = useServerFn(submitToSearchEngines);
   async function save() {
     if (!editing) return;
     const payload = { ...editing };
@@ -107,7 +110,14 @@ function ProductsAdmin() {
       ? await supabase.from("products").update(rest).eq("id", id)
       : await supabase.from("products").insert(rest);
     if (res.error) toast.error(res.error.message);
-    else { toast.success("Opgeslagen"); setOpen(false); load(); }
+    else {
+      toast.success("Opgeslagen"); setOpen(false); load();
+      // Tell Bing/Copilot/ChatGPT search about the changed page (best effort).
+      if (rest.is_visible !== false) {
+        const bike = rest.product_type === "e-crosser" || rest.product_type === "occasion";
+        notifySearch({ data: { paths: [bike ? `/e-crossers/${rest.slug}` : `/onderdeel/${rest.slug}`, bike ? (rest.product_type === "occasion" ? "/occasions" : "/e-crossers") : "/onderdelen"] } }).catch(() => undefined);
+      }
+    }
   }
 
   async function remove(p: Product) {

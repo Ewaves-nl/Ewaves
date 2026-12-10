@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -49,6 +51,17 @@ function SeoAdmin() {
     });
   }
 
+  const notifySearch = useServerFn(submitToSearchEngines);
+  const [sending, setSending] = useState(false);
+  async function sendToSearch() {
+    setSending(true);
+    try {
+      const r = await notifySearch({ data: {} });
+      if (r.ok) toast.success(r.message); else toast.error(r.message);
+    } catch { toast.error("Versturen is niet gelukt. Probeer het later opnieuw."); }
+    finally { setSending(false); }
+  }
+
   async function save() {
     try { await saveSiteContent(content); toast.success("Opgeslagen"); }
     catch (e: any) { toast.error(e.message); }
@@ -63,7 +76,10 @@ function SeoAdmin() {
           <h1 className="font-display text-3xl font-semibold">SEO & meta</h1>
           <p className="text-sm text-foreground/60 mt-1">Standaardwaarden voor titel/beschrijving en per-pagina overrides.</p>
         </div>
-        <Button onClick={save}>Opslaan</Button>
+        <div className="flex gap-2">
+          <Button variant="outline" disabled={sending} onClick={sendToSearch} title="Meldt alle pagina's uit de sitemap bij Bing, Copilot en ChatGPT (IndexNow)">{sending ? "Versturen…" : "Stuur naar zoekmachines"}</Button>
+          <Button onClick={save}>Opslaan</Button>
+        </div>
       </div>
 
       <Tabs defaultValue="defaults">

@@ -17,8 +17,12 @@ import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
+import { DEALER_LINE } from "@/lib/business-facts";
 
 const SITE_URL = "https://ewaves.nl";
+const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
+/** Dealer brands come from business-facts, so the snippet never names a brand we are not dealer of. */
+const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 const HERO_PRELOAD = heroPreloadLink(heroBgBike.url, "100vw");
 const BRAND_ROUTES: Record<string, string> = {
@@ -104,10 +108,10 @@ export const Route = createFileRoute("/")({
     return { products, posts: (blog.data ?? []) as BlogCard[], reviews: (reviews.data ?? []) as Testimonial[] };
   },
   head: ({ loaderData }) => {
-    const TITLE = "E-crosser kopen: Sur-Ron, Talaria, E-Ride Pro | EWaves";
+    const TITLE = HOME_TITLE;
     const products = loaderData?.products ?? [];
     const brands = brandSummaries(products.filter(isNew)).map((b) => b.brand);
-    const DESC = "Elektrische crossmotor kopen? Sur-Ron, Talaria, E-Ride Pro en meer, met kenteken (L1e/L3e) en eigen werkplaats in Heemstede. Bekijk het aanbod.";
+    const DESC = HOME_DESC;
     return {
       meta: [
         { title: TITLE },
@@ -382,7 +386,7 @@ function KentekenSection() {
           ))}
         </div>
         <div className="home-links">
-          <MoreLink href="/elektrische-crossmotor-met-kenteken">Alle modellen met kenteken</MoreLink>
+          <MoreLink href="/elektrische-crossmotor-met-kenteken">Elektrische crossmotor met kenteken</MoreLink>
           <MoreLink href="/blog/e-crosser-kenteken-l1e-l3e-uitleg">L1e en L3e uitgelegd</MoreLink>
           <MoreLink href="/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs">E-Ride Pro met kenteken</MoreLink>
         </div>

@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -28,6 +30,7 @@ function BlogsAdmin() {
   }
   useEffect(() => { load(); }, []);
 
+  const notifySearch = useServerFn(submitToSearchEngines);
   async function save() {
     if (!editing) return;
     if (!editing.slug || !editing.title) { toast.error("Slug en titel verplicht"); return; }
@@ -38,7 +41,11 @@ function BlogsAdmin() {
       ? await supabase.from("blog_posts").update(rest).eq("id", id)
       : await supabase.from("blog_posts").insert(rest);
     if (res.error) toast.error(res.error.message);
-    else { toast.success("Opgeslagen"); setOpen(false); load(); }
+    else {
+      toast.success("Opgeslagen"); setOpen(false); load();
+      // Tell Bing/Copilot/ChatGPT search about the changed article (best effort).
+      if (rest.is_published) notifySearch({ data: { paths: [`/blog/${rest.slug}`, "/blog"] } }).catch(() => undefined);
+    }
   }
 
   async function remove(p: any) {

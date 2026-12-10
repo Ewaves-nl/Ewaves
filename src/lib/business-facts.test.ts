@@ -37,3 +37,9 @@ test("brand and comparison links", () => {
   strictEqual(comparisonsFor("Apexx").length, 0);
   deepStrictEqual(comparisonsFor("Sur-Ron").map((c) => c.to), ["/vergelijken/talaria-vs-sur-ron", "/vergelijken/sur-ron-vs-79bike", "/vergelijken/sur-ron-vs-e-ride-pro"]);
 });
+
+import { DEALER_LINE as _DL } from "./business-facts";
+test("home description names every dealer brand and fits a Google snippet (140–160)", () => {
+  const desc = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${_DL}. Heemstede, op afspraak`;
+  ok(desc.length >= 140 && desc.length <= 160, String(desc.length));
+});

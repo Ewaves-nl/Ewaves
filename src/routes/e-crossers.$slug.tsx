@@ -17,7 +17,7 @@ import { DetailBuyBar, DetailFaq, DetailGallery, DetailHelp, DetailKeySpecs, Det
 import { occasionSpecs, sortOccasions } from "@/lib/occasion-display";
 import { useSiteContent } from "@/lib/site-content";
 import { trackEvent } from "@/lib/track";
-import { MOTOR_DELIVERY_LINE, VISIT_LINE, brandPage as brandPageFor, comparisonsFor, motorReturnPolicy } from "@/lib/business-facts";
+import { MOTOR_DELIVERY_LINE, PLATE_PAGE, VISIT_LINE, brandPage as brandPageFor, comparisonsFor, motorReturnPolicy } from "@/lib/business-facts";
 
 // Price with always-visible cents, e.g. € 149,99 (formatPrice hides decimals for round amounts).
 function formatPriceExact(n: number): string {
@@ -64,13 +64,6 @@ export const Route = createFileRoute("/e-crossers/$slug")({
       .eq("is_visible", true)
       .maybeSingle();
     if (!data) throw notFound();
-    const { data: reviewsData } = await supabase
-      .from("testimonials")
-      .select("name,location,rating,quote,created_at")
-      .eq("product_ref", params.slug)
-      .eq("is_visible", true)
-      .order("sort_order", { ascending: true });
-    const reviews = (reviewsData ?? []).filter((r) => typeof r.rating === "number" && r.quote);
     const brandSlug = String(data.brand ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     let brandPosts: { slug: string; title: string }[] = [];
     if (brandSlug) {
@@ -83,7 +76,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
         .limit(3);
       brandPosts = posts ?? [];
     }
-    return { product: mapDbProduct(data), reviews, brandPosts };
+    return { product: mapDbProduct(data), brandPosts };
   },
 
   head: ({ loaderData, params }) => {
@@ -96,11 +89,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
     const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Uit voorraad of op bestelling, met garantie en service van EWaves in Heemstede.`, 158);
     const faqs = buildProductFaqs(p);
-    const reviews = loaderData.reviews ?? [];
-    const ratings = reviews.map((r) => r.rating as number);
-    const ratingCount = ratings.length;
     const isUsed = p.productType === "occasion" || !!p.isOccasion;
-    const ratingValue = ratingCount > 0 ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratingCount) * 10) / 10 : 0;
 
     return {
       meta: [
@@ -158,29 +147,7 @@ export const Route = createFileRoute("/e-crossers/$slug")({
                   // Motorcycles: statutory 14-day withdrawal only; delivery costs are agreed per order, so no shippingDetails.
                   hasMerchantReturnPolicy: motorReturnPolicy(),
                 },
-                ...(ratingCount > 0
-                  ? {
-                      aggregateRating: {
-                        "@type": "AggregateRating",
-                        ratingValue,
-                        reviewCount: ratingCount,
-                        bestRating: 5,
-                        worstRating: 1,
-                      },
-                      review: reviews.slice(0, 10).map((r) => ({
-                        "@type": "Review",
-                        author: { "@type": "Person", name: r.name },
-                        reviewRating: {
-                          "@type": "Rating",
-                          ratingValue: r.rating,
-                          bestRating: 5,
-                          worstRating: 1,
-                        },
-                        reviewBody: r.quote,
-                        ...(r.created_at ? { datePublished: new Date(r.created_at).toISOString().slice(0, 10) } : {}),
-                      })),
-                    }
-                  : {}),
+                // No aggregateRating/review: the site only shows shop reviews from Google, which may not be marked up on a product.
               },
 
               {
@@ -368,6 +335,9 @@ function ProductDetail() {
                 <div><dt>Bezorging</dt><dd>NL · BE · DE in overleg</dd></div>
                 <div><dt>Onderhoud</dt><dd>Eigen werkplaats Heemstede</dd></div>
               </dl>
+              {reg.classes.length > 0 && (
+                <p className="ec-detail-note">Bekijk elke <Link to={PLATE_PAGE} className="underline">elektrische crossmotor met kenteken</Link> uit ons aanbod.</p>
+              )}
 
               {hasColors && color && (
                 <DetailOptionGroup label="Kleur" value={color.label} wrap>

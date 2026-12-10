@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { requestCallback } from "@/lib/callback.functions";
 import { trackEvent } from "@/lib/track";
+import { trackConversion } from "@/lib/rampify";
 import { Check, Loader2, Phone, X } from "lucide-react";
 import { useCart } from "@/lib/cart";
 
@@ -67,6 +68,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
         },
       });
       trackEvent("callback_request", { value: total, meta: { source } });
+      trackConversion("contact_callback");
       setDone(true);
     } catch {
       // Never pretend the request arrived: we would not know about it.

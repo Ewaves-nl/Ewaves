@@ -7,6 +7,7 @@ import { EcVideo } from "@/components/site/EcMedia";
 import { videoObjects } from "@/lib/video-schema";
 import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { contactConversion, trackConversion } from "@/lib/rampify";
 import { NAP, NAP_ADDRESS, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
 import { DealerBrands, LocationSection, ServiceList, VisitSteps } from "@/components/site/LocalInfo";
 import {
@@ -102,6 +103,7 @@ function Contact() {
     setFailed(false);
     try {
       await submitContactMessage({ data: { name, email, phone, topic, message } });
+      trackConversion(contactConversion(topic));
       setSent(true);
     } catch {
       // Never pretend the message arrived: keep the form filled and say what to do.

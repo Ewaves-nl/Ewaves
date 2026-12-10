@@ -1,3 +1,5 @@
+import { useServerFn } from "@tanstack/react-start";
+import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -148,6 +150,7 @@ function PartsCms() {
   }
 
   // ---- Product CRUD ----
+  const notifySearch = useServerFn(submitToSearchEngines);
   async function saveProduct() {
     if (!prodEditor || !selectedCat) return;
     const payload: any = { ...prodEditor, part_category_id: selectedCat.id, product_type: "onderdeel" };
@@ -172,6 +175,7 @@ function PartsCms() {
       : await supabase.from("products").insert(rest);
     if (res.error) { toast.error(res.error.message); return; }
     toast.success("Product opgeslagen");
+    if (rest.is_visible !== false) notifySearch({ data: { paths: [`/onderdeel/${rest.slug}`, `/onderdelen/${selectedCat.slug}`] } }).catch(() => undefined);
     setProdEditor(null);
     loadProducts(selectedCat.id);
     loadCategories();

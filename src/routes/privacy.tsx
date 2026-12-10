@@ -119,6 +119,7 @@ function PrivacyPage() {
             </p>
             <ul>
               <li>Hosting, statistieken & gegevensopslag: Lovable / Cloudflare.</li>
+              <li>Cookievrije websitestatistieken: Rampify.</li>
               <li>Bezorging: door {company.name} zelf of een transportpartner die wij selecteren.</li>
               <li>E-mail: onze e-mailprovider voor bestel- en contactberichten.</li>
             </ul>
@@ -152,6 +153,18 @@ function PrivacyPage() {
               Je kunt je keuze op iedere pagina wijzigen via Cookie-instellingen. Een weigering
               wordt 183 dagen bewaard; toestemming 365 dagen. Het privacysignaal van je browser
               (Global Privacy Control) gaat altijd voor en schakelt analytische tracking uit.
+            </p>
+          </Section>
+
+          <Section title="Cookievrije statistieken (Rampify)">
+            <p>
+              Daarnaast gebruiken we Rampify om te zien via welke bron bezoekers binnenkomen en
+              welke pagina’s tot contact of een bestelling leiden. Rampify registreert
+              paginabezoeken, uitgaande klikken en conversies: een verzonden contactformulier of
+              terugbelverzoek, een klik op WhatsApp of ons telefoonnummer, een aangevraagde
+              proefrit en een afgeronde bestelling. Daarbij worden geen persoonsgegevens
+              meegestuurd. Deze meting plaatst geen cookies en valt daarom buiten de
+              cookiebanner. Op de inlog- en beheerpagina’s is ze niet actief.
             </p>
           </Section>
 

@@ -30,6 +30,7 @@ function buildFaqs(products: Product[]) {
       q: "Welke elektrische crossmotoren met kenteken verkoopt EWaves?",
       a: `Met L1e-kenteken: ${names(l1e) || "neem contact op"}. Met L3e-kenteken: ${names(l3e) || "neem contact op"}.${both.length ? ` De ${names(both)} ${both.length === 1 ? "is" : "zijn"} als L1e of L3e leverbaar; je kiest bij bestelling.` : ""}`,
     },
+    { q: "Is een dirtbike met kenteken hetzelfde als een elektrische crossmotor met kenteken?", a: "Ja. Dirtbike, crossmotor en e-crosser zijn verschillende namen voor hetzelfde type motor. Een elektrische dirtbike met kenteken heeft een L1e- of L3e-typegoedkeuring en is bij de RDW ingeschreven, zodat je ermee op de openbare weg mag." },
     { q: "Wat is het verschil tussen L1e en L3e?", a: "L1e is de categorie voor lichte tweewielers (bromfietsen) met een maximumsnelheid van 45 km/u. L3e is de categorie voor motorfietsen. Voor L1e heb je een AM-rijbewijs nodig, voor L3e een motorrijbewijs (A1, A2 of A)." },
     { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L1e-kenteken?", a: `Rijbewijs AM. De minimumleeftijd is ${LICENCES.AM.minAge} jaar (bron: RDW).` },
     { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L3e-kenteken?", a: `Een motorrijbewijs. ${A1_LINE}. ${A2_LINE}. A is voor onbeperkt vermogen: ${A_LINE.charAt(0).toLowerCase()}${A_LINE.slice(1)} (bron: RDW). De benodigde categorie per model staat op het kentekenbewijs/COC; EWaves adviseert je per model.` },
@@ -123,7 +124,7 @@ function PlatePage() {
           eyebrow="Kenteken · L1e en L3e"
           title="Elektrische crossmotor met kenteken kopen"
           accent="met kenteken"
-          intro="Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag. Hieronder staan alle modellen uit ons aanbod die met kenteken leverbaar zijn — wij regelen de registratie en leveren rijklaar af."
+          intro="Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag — ook wel een elektrische dirtbike met kenteken genoemd. Hieronder staan alle modellen uit ons aanbod die met kenteken leverbaar zijn — wij regelen de registratie en leveren rijklaar af."
           media={shot ? <EcProductShot product={shot} eager /> : undefined}
         >
           <div className="home-hero-actions">

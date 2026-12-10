@@ -14,7 +14,7 @@ export const Route = createFileRoute("/vergelijken/sur-ron-vs-79bike")({
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-79bike",
     title: "Sur-Ron vs 79Bike — gevestigd vs uitdager | EWaves",
-    desc: "Sur-Ron Light Bee X vs 79Bike Falcon Pro. Aftermarket, wederverkoopwaarde, specs en prijs vergeleken door EWaves.",
+    desc: "Sur-Ron Light Bee X vs 79Bike Falcon Pro: aftermarket, wederverkoopwaarde, specs en prijs naast elkaar. Eerlijke vergelijking van dealer EWaves in Heemstede.",
     leftBrand: "Sur-Ron",
     rightBrand: "79Bike",
     faqs: FAQS,

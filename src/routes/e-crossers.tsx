@@ -34,7 +34,7 @@ export const Route = createFileRoute("/e-crossers")({
     if (matches[matches.length - 1]?.routeId !== "/e-crossers") return {};
     const list = loaderData?.productList ?? [];
     const url = `${SITE_URL}/e-crossers`;
-    const TITLE = "E-crossers kopen — Sur-Ron, Talaria & E-Ride Pro | EWaves";
+    const TITLE = "E-crossers kopen: alle elektrische crossmotoren | EWaves";
     const DESC = "Elektrische crossmotoren van Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx, uit voorraad of op bestelling. Officieel dealer met eigen werkplaats.";
     return {
       meta: [
@@ -137,7 +137,7 @@ function ECrossersOverview() {
             <h1>Elektrische <span>crossmotoren</span> kopen</h1>
             <p className="ec-hero-intro">Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor. Van je eerste rit tot maximale performance: ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
             <p className="ec-hero-intro ec-hero-brands">
-              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Bekijk alle <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotoren met kenteken</Link>.
+              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>.
             </p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>

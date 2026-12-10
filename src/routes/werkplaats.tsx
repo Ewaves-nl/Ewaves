@@ -46,7 +46,7 @@ export const Route = createFileRoute("/werkplaats")({
   head: () => {
     const url = "https://ewaves.nl/werkplaats";
     const TITLE = "Werkplaats e-crosser — onderhoud & reparatie | EWaves";
-    const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantie van Sur-Ron, Talaria, E-Ride Pro en 79Bike.";
+    const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantie van Sur-Ron, Talaria, E-Ride Pro en 79Bike. Uitsluitend op afspraak; plan je beurt.";
     return {
       meta: [
         { title: TITLE },

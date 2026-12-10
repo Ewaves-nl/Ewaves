@@ -14,7 +14,7 @@ export const Route = createFileRoute("/vergelijken/79bike-vs-e-ride-pro")({
   head: () => compareHubHead({
     path: "/vergelijken/79bike-vs-e-ride-pro",
     title: "79Bike vs E-Ride Pro — Falcon Pro of 3.0? | EWaves",
-    desc: "79Bike Falcon Pro vs E-Ride Pro 3.0 en SR. Vermogen, accu, gewicht, kenteken en prijs eerlijk vergeleken door EWaves.",
+    desc: "79Bike Falcon Pro vs E-Ride Pro 3.0 en SR: vermogen, accu, gewicht, kenteken en prijs eerlijk vergeleken. Advies en proefrit op afspraak bij EWaves Heemstede.",
     leftBrand: "79Bike",
     rightBrand: "E-Ride Pro",
     faqs: FAQS,

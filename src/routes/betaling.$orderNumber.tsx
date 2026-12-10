@@ -11,6 +11,7 @@ import { methodLabel, isPayLaterMethod } from "@/lib/payment-methods";
 import { NAP } from "@/lib/business-facts";
 import { useCart } from "@/lib/cart";
 import { trackEvent } from "@/lib/track";
+import { trackConversion } from "@/lib/rampify";
 
 export const Route = createFileRoute("/betaling/$orderNumber")({
   head: () => ({
@@ -115,6 +116,7 @@ function PaymentStatus() {
         const meta = { order_number: order.order_number, method: order.payment_method, state: order.state };
         trackEvent("purchase", { value: order.total, meta });
         trackEvent("checkout_complete", { value: order.total, meta });
+        trackConversion("purchase_order");
       }
     } catch { /* storage unavailable: nothing to clean up */ }
   }, [order, clear]);

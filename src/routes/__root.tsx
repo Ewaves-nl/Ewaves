@@ -19,6 +19,7 @@ import { businessAddress, socialLinks, telE164 } from "@/lib/business-schema";
 import { brandPage, DEALER_BRANDS, DEALER_LINE, NAP, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE } from "@/lib/business-facts";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
+import { isUntrackedPath, linkConversion, RAMPIFY_SITE_ID, RAMPIFY_SRC, RAMPIFY_STUB, trackConversion } from "@/lib/rampify";
 
 function NotFoundComponent() {
   return (
@@ -99,6 +100,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       const x = m as { status?: string; _notFound?: boolean; globalNotFound?: boolean };
       return x.status === "notFound" || !!x._notFound || !!x.globalNotFound;
     });
+    const untracked = (matches ?? []).some((m) => isUntrackedPath((m as { pathname?: string }).pathname ?? ""));
     const company = loaderData?.company ?? DEFAULT_CONTENT.company;
     const socials = socialLinks(loaderData?.socials ?? DEFAULT_CONTENT.socials);
     const tel = telE164(company.phone);
@@ -149,6 +151,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       scripts: [
         { children: consentDefaults },
+        // Cookieless Rampify statistics: outside the cookie banner, never on admin or sign-in pages.
+        ...(untracked ? [] : [{ children: RAMPIFY_STUB }, { src: RAMPIFY_SRC, defer: true, "data-site-id": RAMPIFY_SITE_ID } as { src: string; defer: boolean }]),
         {
           type: "application/ld+json",
           children: JSON.stringify({
@@ -279,6 +283,17 @@ function RootComponent() {
     trackPageview(pathname);
     return onConsentChange(() => { trackPageview(pathname); });
   }, [pathname]);
+
+  // Phone and WhatsApp clicks anywhere on the site count as a conversion.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+      const label = linkConversion(a?.getAttribute("href"));
+      if (label) trackConversion(label);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
