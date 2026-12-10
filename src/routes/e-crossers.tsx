@@ -7,7 +7,8 @@ import { ArrowUpRight, MessageCircle, PackageCheck, Search as SearchIcon, Shield
 import { useSiteContent } from "@/lib/site-content";
 import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
-import { BRAND_PAGES, ON_REQUEST_BRANDS, brandPage } from "@/lib/business-facts";
+import { BRAND_PAGES, ON_REQUEST_BRANDS, SHOWROOM_LINE, brandPage } from "@/lib/business-facts";
+import { ECROSSERS_ANSWER } from "@/content/answer-blocks";
 
 type Search = { cat?: "instap" | "gevorderd" | "high-end"; brand?: string };
 
@@ -135,9 +136,9 @@ function ECrossersOverview() {
           <div className="ec-container relative">
             <p className="ec-eyebrow">E-crossers · met kenteken</p>
             <h1>Elektrische <span>crossmotoren</span> kopen</h1>
-            <p className="ec-hero-intro">Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor. Van je eerste rit tot maximale performance: ontdek alle modellen, vergelijk de specs en vind jouw elektrische crossmotor.</p>
+            <p className="ec-hero-intro">{ECROSSERS_ANSWER} Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.</p>
             <p className="ec-hero-intro ec-hero-brands">
-              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>.
+              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>. {SHOWROOM_LINE}
             </p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>

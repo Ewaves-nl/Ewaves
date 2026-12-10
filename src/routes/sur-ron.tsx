@@ -7,7 +7,7 @@ const EYEBROW = "Officieel Sur-Ron-dealer in Nederland";
 const FAQS: BrandFaq[] = [
   { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de bekendste e-crossers, met een bewezen track record." },
   { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
-  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel; de Hyper Bee (50,4V 25Ah, 5 kW, 39 kg, L1e) is nog lichter. De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
+  { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel; de Hyper Bee (50,4V 25Ah, 5 kW, 39 kg, alleen offroad) is nog lichter. De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
   { q: "Mag een Sur-Ron op de openbare weg?", a: "Alleen met geldige typegoedkeuring (L1e of L3e), kenteken en bijpassend rijbewijs. De Ultra Bee HP is in bepaalde uitvoeringen als L3e te leveren. Vraag ons naar de actuele status per model." },
   { q: "Wat is de actieradius van een Sur-Ron?", a: "Het bereik hangt af van model en rijstijl. Met sport-stand en zwaar offroad-gebruik daalt het bereik aanzienlijk; in eco-stand op vlakke ondergrond haal je het maximum." },
   { q: "Wat kost het onderhoud van een Sur-Ron?", a: "Beduidend lager dan een benzinecrosser. Geen olie, geen versnellingsbak, geen luchtfilter. Remmen, banden en ketting zijn de belangrijkste slijtdelen." },
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/sur-ron")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "sur-ron",
-    title: "Sur-Ron kopen Nederland — Light Bee, Ultra Bee | EWaves",
+    title: "Sur-Ron kopen | officieel dealer | EWaves",
     desc: "Officieel Sur-Ron-dealer in Nederland. Hyper Bee en Ultra Bee HP 2025 uit voorraad of op bestelling; Light Bee X en Storm Bee op aanvraag leverbaar.",
     breadcrumbName: "Sur-Ron",
     faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
@@ -93,7 +93,7 @@ function SurRonPage() {
           <h2>Sur-Ron modellen — welke past bij jou?</h2>
           <h3>Sur-Ron Light Bee X &amp; Hyper Bee</h3>
           <p>
-            De <strong>Light Bee X</strong> is het instapmodel van Sur-Ron en bij EWaves op aanvraag leverbaar. Hij voelt eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. Voor de actuele specificaties: zie het actuele aanbod hierboven. De <strong>Hyper Bee</strong> heeft een 50,4V 25Ah accu, 5 kW vermogen, weegt 39 kg en is leverbaar met L1e-kenteken.
+            De <strong>Light Bee X</strong> is het instapmodel van Sur-Ron en bij EWaves op aanvraag leverbaar. Hij voelt eerder als een zware fiets dan als een motor. Ideaal voor jonge rijders (12+), voor trail-gebruik, of als tweede motor in de schuur. Voor de actuele specificaties: zie het actuele aanbod hierboven. De <strong>Hyper Bee</strong> heeft een 50,4V 25Ah accu, 5 kW vermogen, weegt 39 kg en is uitsluitend als offroad-uitvoering leverbaar.
           </p>
           <h3>Sur-Ron Storm Bee (F / S)</h3>
           <p>
@@ -136,7 +136,7 @@ function SurRonPage() {
         { label: "Sur-Ron vs Talaria — vergelijking", to: "/vergelijken/talaria-vs-sur-ron" },
         { label: "Sur-Ron vs 79Bike", to: "/vergelijken/sur-ron-vs-79bike" },
         { label: "Sur-Ron vs E-Ride Pro", to: "/vergelijken/sur-ron-vs-e-ride-pro" },
-        { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "Beste elektrische crossmotor 2027", to: "/vergelijken" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Werkplaats & service", to: "/werkplaats" },
       ]}

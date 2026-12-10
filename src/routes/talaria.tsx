@@ -29,7 +29,7 @@ export const Route = createFileRoute("/talaria")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "talaria",
-    title: "Talaria kopen Nederland — alle modellen | EWaves",
+    title: "Talaria kopen | officieel dealer | EWaves",
     desc: "Officieel Talaria-dealer in Nederland. Sting MX5 en Komodo uit voorraad of op bestelling; XXX en X3 op aanvraag leverbaar. Eigen werkplaats en garantie.",
     breadcrumbName: "Talaria",
     faqs: withModelFaq(FAQS, loaderData?.productList?.map((p) => p.name)),
@@ -128,7 +128,7 @@ function TalariaPage() {
         { label: "Talaria vs Sur-Ron — welke kies je?", to: "/vergelijken/talaria-vs-sur-ron" },
         { label: "Talaria vs 79Bike", to: "/vergelijken/talaria-vs-79bike" },
         { label: "Talaria vs E-Ride Pro", to: "/vergelijken/talaria-vs-e-ride-pro" },
-        { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "Beste elektrische crossmotor 2027", to: "/vergelijken" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Onze werkplaats", to: "/werkplaats" },
       ]}

@@ -10,6 +10,7 @@ import { fetchDbProducts, useDbProducts, type Product } from "@/lib/products";
 import { isNewModel } from "@/lib/brand-media";
 import { BRAND_PAGES, MOTOR_DELIVERY_LINE, PLATE_GUIDE, PLATE_PAGE, SITE_URL, VISIT_LINE } from "@/lib/business-facts";
 import { plateGroups } from "@/lib/plate-landing";
+import { PLATE_ANSWER } from "@/content/answer-blocks";
 import { PLATE_FEE } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
 import { A1_LINE, A2_LINE, AM_LINE, A_LINE, LICENCES, RDW_LICENCES_URL } from "@/lib/licence-rules";
@@ -124,9 +125,10 @@ function PlatePage() {
           eyebrow="Kenteken · L1e en L3e"
           title="Elektrische crossmotor met kenteken kopen"
           accent="met kenteken"
-          intro="Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag — ook wel een elektrische dirtbike met kenteken genoemd. Hieronder staan alle modellen uit ons aanbod die met kenteken leverbaar zijn — wij regelen de registratie en leveren rijklaar af."
+          intro={PLATE_ANSWER}
           media={shot ? <EcProductShot product={shot} eager /> : undefined}
         >
+          <p className="ec-hero-intro">Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag — ook wel een elektrische dirtbike met kenteken genoemd.</p>
           <div className="home-hero-actions">
             <a href="#l1e" className="ec-action"><span>L1e-modellen <ArrowRight aria-hidden="true" /></span></a>
             <a href="#l3e" className="ec-action ec-outline"><span>L3e-modellen</span></a>

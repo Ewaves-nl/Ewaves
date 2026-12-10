@@ -18,6 +18,7 @@ import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
 import { DEALER_LINE } from "@/lib/business-facts";
+import { HOME_ANSWER } from "@/content/answer-blocks";
 
 const SITE_URL = "https://ewaves.nl";
 const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
@@ -165,7 +166,7 @@ function Home() {
   return (
     <Layout>
       <div className="ewaves-theme ec-overview">
-        <Hero brands={brandSummaries(newProducts).map((b) => b.brand)} reviews={reviews} />
+        <Hero reviews={reviews} />
         <BrandsSection products={newProducts} />
         <ERideSection products={newProducts.filter((p) => p.brand === "E-Ride Pro").sort((a, b) => a.price - b.price)} />
         <CategoriesSection products={newProducts} />
@@ -183,7 +184,7 @@ function Home() {
   );
 }
 
-function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] }) {
+function Hero({ reviews }: { reviews: Testimonial[] }) {
   const avg = reviews.length ? Math.round((reviews.reduce((a, r) => a + (r.rating || 0), 0) / reviews.length) * 10) / 10 : 0;
   const trust = [
     { icon: Wrench, label: "Eigen werkplaats Heemstede" },
@@ -213,8 +214,8 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
           Elektrische crossmotor kopen — <span>met kenteken</span>
         </h1>
         <p className="ec-hero-intro">
-          Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.{" "}
-          {brands.length ? `${brands.join(", ")} — ` : ""}uit voorraad of op aanvraag. Advies, aflevering en onderhoud vanuit onze eigen werkplaats.
+          {HOME_ANSWER}{" "}
+          Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.
         </p>
         <div className="home-hero-actions">
           <Link to="/e-crossers" className="ec-action">

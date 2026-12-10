@@ -1,9 +1,10 @@
+import blogFaqs from "@/content/blog-faqs.json";
 /**
  * Extra schema.org nodes per blog slug.
  * Merged into the Article/BreadcrumbList @graph on the blog detail route.
  * Keep steps concrete and matched to what the actual article covers.
  */
-export const BLOG_EXTRA_SCHEMA: Record<string, unknown[]> = {
+const BASE_SCHEMA: Record<string, unknown[]> = {
   "79bike-falcon-pro-tuning-upgrades": [
     {
       "@type": "HowTo",
@@ -78,3 +79,15 @@ export const BLOG_EXTRA_SCHEMA: Record<string, unknown[]> = {
     },
   ],
 };
+
+/** FAQPage for articles whose content shows the same questions (src/content/blog-faqs.json mirrors the article's FAQ block). */
+const FAQ_SCHEMA: Record<string, unknown[]> = Object.fromEntries(
+  Object.entries(blogFaqs as Record<string, { q: string; a: string }[]>).map(([slug, faqs]) => [
+    slug,
+    [{ "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }],
+  ]),
+);
+
+export const BLOG_EXTRA_SCHEMA: Record<string, unknown[]> = Object.fromEntries(
+  Array.from(new Set([...Object.keys(BASE_SCHEMA), ...Object.keys(FAQ_SCHEMA)])).map((slug) => [slug, [...(BASE_SCHEMA[slug] ?? []), ...(FAQ_SCHEMA[slug] ?? [])]]),
+);

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/apexx")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "apexx",
-    title: "Apexx Maverick kopen — elektrische crossmotor | EWaves",
+    title: "Apexx kopen | officieel dealer | EWaves",
     desc: "Officieel Apexx-dealer in Nederland. Apexx Maverick met 7,5 kW piek, Samsung 72V 25Ah accu en Fast Ace-vering, uit voorraad of op bestelling.",
     breadcrumbName: "Apexx",
     faqs: FAQS,

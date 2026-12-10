@@ -10,6 +10,20 @@ import type { ReactNode } from "react";
 import { EcPhoto, EcProductShot, EcTextBlocks, EcVideo } from "./EcMedia";
 import { BRAND_VIDEOS, brandGallery, pickFlagship } from "@/lib/brand-media";
 import { videoObjects } from "@/lib/video-schema";
+import { brandAnswer, brandPriceFaq } from "@/content/answer-blocks";
+import { formatPrice } from "@/lib/products";
+import { registrationLabel } from "@/lib/registration";
+import { PLATE_FEE } from "@/lib/cart";
+
+const PLATE_FEE_LABEL = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(PLATE_FEE);
+
+/** Brand FAQ with the price question first, built from the same model prices in head() and on the page. */
+function withPriceFaq(faqs: BrandFaq[], brand: string, models: { name: string; price?: number | null }[]): BrandFaq[] {
+  const priceFaq = brandPriceFaq(brand, models.map((m) => ({ name: m.name, price: Number(m.price ?? 0) })), PLATE_FEE_LABEL);
+  return priceFaq ? [priceFaq, ...faqs] : faqs;
+}
+
+export type BrandPost = { slug: string; title: string };
 
 export type BrandFaq = { q: string; a: string };
 
@@ -41,6 +55,10 @@ export type BrandHubProps = {
   showHelp?: boolean;
   /** Extra sections directly after the model grid (e.g. a model comparison from product data). */
   afterModels?: ReactNode;
+  /** Model/plate/price table after the model grid; off when the page has its own comparison table. */
+  showPriceTable?: boolean;
+  /** Brand blog tiles under "Verder lezen"; off when the page already lists its blogs. */
+  showBlogLinks?: boolean;
 };
 
 
@@ -53,10 +71,14 @@ const ICONS = {
   map: MapPin,
 };
 
-export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true, showHelp = showPromotionalClaims, afterModels }: BrandHubProps) {
-  const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
+export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extendedSections, highlights, bullets, faqs, relatedLinks, spotlight, showPromotionalClaims = true, showHelp = showPromotionalClaims, afterModels, showPriceTable = true, showBlogLinks = true }: BrandHubProps) {
+  const loaderData = useLoaderData({ strict: false }) as { products?: Product[]; posts?: BrandPost[] } | undefined;
+  const posts = showBlogLinks ? loaderData?.posts ?? [] : [];
   const products = useDbProducts(["e-crosser", "occasion"], loaderData?.products) ?? [];
   const brandProducts = products.filter((p) => String(p.brand).toLowerCase() === brand.toLowerCase());
+  // New models only: same set as the schema list in head(), so answer, table and FAQ show the same prices.
+  const newModels = brandProducts.filter((p) => !p.isOccasion && p.productType !== "occasion");
+  const allFaqs = withPriceFaq(faqs, brand, newModels);
   const flagship = pickFlagship(products, brand);
   const videos = BRAND_VIDEOS[brand.toLowerCase()] ?? [];
   const gallery = brandGallery(products, brand, 10);
@@ -73,7 +95,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           title={title}
           accent={title.includes(brand) ? brand : undefined}
           tagline={tagline}
-          intro={intro}
+          intro={brandAnswer(brand, newModels)}
           media={flagship ? <EcProductShot product={flagship} eager /> : undefined}
         >
           <div className="home-hero-actions">
@@ -112,6 +134,28 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           </section>
         )}
 
+        {showPriceTable && newModels.length > 0 && (
+          <section className="ec-section" aria-labelledby="merk-prijzen">
+            <div className="ec-container">
+              <SectionHead id="merk-prijzen" eyebrow="Prijzen" title={`${brand} prijzen en kenteken`} accent="prijzen" intro={`De actuele ${brand}-modellen in ons aanbod met kentekenklasse en prijs (incl. BTW).`} />
+              <div className="ec-table-wrap">
+                <table className="ec-table">
+                  <thead><tr><th scope="col">Model</th><th scope="col">Kenteken</th><th scope="col">Prijs</th></tr></thead>
+                  <tbody>
+                    {[...newModels].sort((a, b) => a.price - b.price).map((p) => (
+                      <tr key={p.slug}>
+                        <td><Link to="/e-crossers/$slug" params={{ slug: p.slug }}>{p.name}</Link></td>
+                        <td>{registrationLabel(p) ?? (String(p.street ?? "").toLowerCase() === "offroad" ? "Offroad (geen kenteken)" : "Op aanvraag")}</td>
+                        <td className="is-price">{formatPrice(p.price)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        )}
+
         {afterModels}
 
         {spotlight && (
@@ -143,6 +187,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
               <div className="min-w-0">
                 <p className="ec-eyebrow">Over {brand}</p>
                 <div className="prose ec-readable mt-4">
+                  <p>{intro}</p>
                   {about}
                 </div>
                 <ul className="ec-list cols-2 mt-8">
@@ -197,7 +242,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
         <section className="ec-section mt-16">
           <div className="ec-container ec-narrow">
             <SectionHead eyebrow="FAQ" title={`Veelgestelde vragen over ${brand}`} accent={brand} />
-            <DetailFaq faqs={faqs} />
+            <DetailFaq faqs={allFaqs} />
           </div>
         </section>
 
@@ -210,6 +255,12 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
                   <h3 className="!text-[16px]">{l.label}</h3>
                   <ArrowRight aria-hidden="true" />
                 </a>
+              ))}
+              {posts.map((b) => (
+                <Link key={b.slug} to="/blog/$slug" params={{ slug: b.slug }} className="ec-link-tile">
+                  <h3 className="!text-[16px]">{b.title}</h3>
+                  <ArrowRight aria-hidden="true" />
+                </Link>
               ))}
             </div>
 
@@ -241,6 +292,7 @@ export function brandHubHead({
 }) {
   const SITE = "https://ewaves.nl";
   const url = `${SITE}/${slug}`;
+  faqs = withPriceFaq(faqs, breadcrumbName, products ?? []);
   const graph: unknown[] = [
     {
       "@type": "CollectionPage",
@@ -331,6 +383,20 @@ export async function loadBrandProducts(brand: string): Promise<BrandProductForS
 
 /** Brand route loader: schema list for head() plus full product rows for server-rendered cards. */
 export async function loadBrandHubData(brand: string) {
-  const [productList, products] = await Promise.all([loadBrandProducts(brand), fetchDbProducts(["e-crosser", "occasion"])]);
-  return { productList, products };
+  const [productList, products, posts] = await Promise.all([loadBrandProducts(brand), fetchDbProducts(["e-crosser", "occasion"]), loadBrandPosts(brand)]);
+  return { productList, products, posts };
+}
+
+/** Published blog articles about the brand (slug contains the brand slug), newest first. */
+async function loadBrandPosts(brand: string): Promise<BrandPost[]> {
+  const { supabase } = await import("@/integrations/supabase/client");
+  const key = brand.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("slug,title")
+    .eq("is_published", true)
+    .ilike("slug", `%${key}%`)
+    .order("published_at", { ascending: false })
+    .limit(6);
+  return data ?? [];
 }

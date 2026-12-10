@@ -6,7 +6,7 @@ import { registrationLabel } from "@/lib/registration";
 import { MOTOR_DELIVERY_LINE, PLATE_GUIDE, PLATE_PAGE, VISIT_LINE } from "@/lib/business-facts";
 
 const EYEBROW = "Officieel Altis-dealer in Nederland";
-const TITLE = "Altis kopen in Nederland — Sigma & Omega | EWaves";
+const TITLE = "Altis kopen | officieel dealer | EWaves";
 const DESC = "Officieel Altis-dealer in Nederland: Altis Sigma en Altis Omega met L3e-kenteken, originele Altis-onderdelen en onderhoud in eigen werkplaats.";
 const MODEL_SLUGS = { sigma: "altis-sigma", omega: "altis-omega" } as const;
 
@@ -134,6 +134,7 @@ function AltisPage() {
         "Bezorging in NL, BE en DE in overleg (kosten op aanvraag)",
         "Showroom in Heemstede, uitsluitend op afspraak",
       ]}
+      showPriceTable={false}
       afterModels={<AltisComparison products={products} />}
       about={
         <>
@@ -176,7 +177,7 @@ function AltisPage() {
         { label: "Kenteken: L1e of L3e uitgelegd", to: PLATE_GUIDE },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Onze werkplaats", to: "/werkplaats" },
-        { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "Beste elektrische crossmotor 2027", to: "/vergelijken" },
       ]}
     />
   );

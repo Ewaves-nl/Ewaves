@@ -11,6 +11,7 @@ import { getRegistration, registrationLabel, roadLegalAnswer } from "@/lib/regis
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { PRODUCT_SLUG_REDIRECTS, isBikeType } from "@/lib/product-url";
 import { productTypeForSlug } from "@/lib/product-url.functions";
+import { OCCASION_NEW_MODEL, PRODUCT_INTROS, fillIntro, occasionIntro } from "@/content/product-intros";
 import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -298,6 +299,13 @@ function ProductDetail() {
     ? (Number.isInteger(total) ? formatPrice(total) : formatPriceExact(total))
     : formatPrice(product.price);
   const addToCart = () => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); };
+  // Intro above the description: written copy for models that only had a spec list, own record facts for occasions.
+  const plateFeeLabel = formatPriceExact(PLATE_FEE);
+  const newModelSlug = isOccasion ? OCCASION_NEW_MODEL[product.slug] : undefined;
+  const introSource = isOccasion
+    ? (newModelSlug ? occasionIntro(product.name, occasionSpecs(product).slice(0, 2).filter((f): f is { label: string; value: string } => !!f.value)) : [])
+    : PRODUCT_INTROS[product.slug] ?? [];
+  const intro = introSource.map((t) => fillIntro(t, formatPrice(product.price), plateFeeLabel));
   const listLink = isOccasion ? { label: "Occasions", to: "/occasions" } : { label: "E-crossers", to: "/e-crossers" };
   const crumbs = [
     { label: "Home", to: "/" },
@@ -404,13 +412,19 @@ function ProductDetail() {
 
         <div className="ec-container ec-detail-body">
           <div className="ec-detail-split">
-            {product.longDescription ? (
+            {product.longDescription || intro.length > 0 ? (
               <DetailSection title={isOccasion ? "Over deze occasion" : "Over dit model"}>
-                <div className="ec-detail-text">{product.longDescription}</div>
+                {intro.length > 0 && (
+                  <div className="ec-detail-text ec-detail-lead">
+                    {intro.map((t) => <p key={t}>{t}</p>)}
+                    {newModelSlug && <p>Liever nieuw? Bekijk de <Link to="/e-crossers/$slug" params={{ slug: newModelSlug }}>nieuwe {product.name}</Link>.</p>}
+                  </div>
+                )}
+                {product.longDescription && <div className="ec-detail-text">{product.longDescription}</div>}
               </DetailSection>
             ) : null}
-            <DetailSection title="Specificaties" sub={product.name} className={product.longDescription ? "" : "lg:col-span-2"}>
-              <DetailSpecTable rows={specs} wide={!product.longDescription} />
+            <DetailSection title="Specificaties" sub={product.name} className={product.longDescription || intro.length > 0 ? "" : "lg:col-span-2"}>
+              <DetailSpecTable rows={specs} wide={!product.longDescription && intro.length === 0} />
             </DetailSection>
           </div>
 

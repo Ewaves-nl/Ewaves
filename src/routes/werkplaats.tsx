@@ -3,6 +3,7 @@ import { videoObjects } from "@/lib/video-schema";
 import { NAP, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
+import { WORKSHOP_ANSWER } from "@/content/answer-blocks";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { ArrowUpRight, Gauge, MessageCircle, ShieldCheck, Wrench, Zap } from "lucide-react";
@@ -122,7 +123,7 @@ function Werkplaats() {
           title="Werkplaats voor elektrische crossmotoren in Heemstede"
           accent="Werkplaats"
           tagline="Eigen werkplaats voor jouw e-crosser."
-          intro="In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers. Van klein onderhoud tot complete tuning."
+          intro={`${WORKSHOP_ANSWER} In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers.`}
         />
         <section className="ec-section">
           <div className="ec-container ec-split">

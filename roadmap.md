@@ -1,5 +1,14 @@
 # Roadmap
 
+## SEO fase 3 — content (10 december 2026)
+- [x] Antwoordblokken onder de H1 (home, e-crossers, kentekenpagina, vergelijken, werkplaats, 6 merkpagina's)
+- [x] Intro's voor 8 modellen + 4 occasions (src/content/product-intros.ts)
+- [x] Twee conceptartikelen in blog_posts (niet gepubliceerd): prijzen 2027, Falcon Pro vs Falcon GT
+- [x] /vergelijken → "Beste elektrische crossmotor 2027" met keuze per situatie uit de data
+- [x] Merkpagina's: titel, prijstabel, prijsvraag in FAQ, bloglinks
+- [ ] TODO's eigenaar (eigen ervaring, staat/historie occasions, categorie Falcon GT, topsnelheid Falcon GT, kenteken Hyper Bee/Lynx/Sigma) — wacht op eigenaar
+- [x] Niet zelf gepubliceerd
+
 ## SEO fase 2 — paginastructuur (10 december 2026)
 - [x] Onderdelen/accessoires onder /e-crossers → 301 naar /onderdeel; sitemap en ItemList alleen modellen
 - [x] Light Bee-artikelen samengevoegd, X-artikel offline + 301

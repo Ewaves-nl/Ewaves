@@ -40,7 +40,7 @@ export const Route = createFileRoute("/e-ride-pro")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "e-ride-pro",
-    title: "E-Ride Pro kopen — 2.0 SE, 3.0, 4.0, SR & Mini R | EWaves",
+    title: "E-Ride Pro kopen | officieel dealer | EWaves",
     desc: "Officieel E-Ride Pro-dealer in Nederland: 2.0 SE, 3.0, 4.0, SR en Mini R, uit voorraad of op bestelling. Met L1e- of L3e-kenteken en eigen werkplaats.",
     breadcrumbName: "E-Ride Pro",
     faqs: FAQS,
@@ -52,6 +52,7 @@ function ERidePage() {
   return (
     <BrandHub
       brand="E-Ride Pro"
+      showBlogLinks={false}
       eyebrow={EYEBROW}
       title="E-Ride Pro kopen — met kenteken"
       tagline="Elektrische crossmotoren met kenteken."
@@ -121,7 +122,7 @@ function ERidePage() {
       relatedLinks={[
         { label: "E-Ride Pro vs Talaria", to: "/vergelijken/talaria-vs-e-ride-pro" },
         { label: "E-Ride Pro vs Sur-Ron", to: "/vergelijken/sur-ron-vs-e-ride-pro" },
-        { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "Beste elektrische crossmotor 2027", to: "/vergelijken" },
         { label: "Waar let je op bij het kopen van een E-Ride Pro?", to: "/blog/e-ride-pro-kopen-nederland" },
         { label: "Kenteken: L1e of L3e", to: "/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs" },
         { label: "Alle e-crossers", to: "/e-crossers" },

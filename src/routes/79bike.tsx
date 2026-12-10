@@ -19,7 +19,7 @@ export const Route = createFileRoute("/79bike")({
   head: ({ loaderData }) => brandHubHead({
     products: loaderData?.productList,
     slug: "79bike",
-    title: "79Bike Falcon kopen Nederland — Falcon Pro & GT | EWaves",
+    title: "79Bike kopen | officieel dealer | EWaves",
     desc: "Officieel 79Bike-dealer in Nederland. Falcon Pro met L1e-kenteken uit voorraad of op bestelling, overige modellen op aanvraag. Garantie en eigen werkplaats.",
     breadcrumbName: "79Bike",
     faqs: FAQS,
@@ -131,7 +131,7 @@ function BikePage79() {
         { label: "79Bike Falcon Pro tuning & upgrades", to: "/blog/79bike-falcon-pro-tuning-upgrades" },
         { label: "79Bike vs Talaria", to: "/vergelijken/talaria-vs-79bike" },
         { label: "79Bike vs Sur-Ron", to: "/vergelijken/sur-ron-vs-79bike" },
-        { label: "Beste e-crosser 2026", to: "/vergelijken" },
+        { label: "Beste elektrische crossmotor 2027", to: "/vergelijken" },
         { label: "Alle e-crossers", to: "/e-crossers" },
         { label: "Werkplaats", to: "/werkplaats" },
       ]}

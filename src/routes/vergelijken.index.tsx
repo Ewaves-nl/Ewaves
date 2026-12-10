@@ -7,10 +7,14 @@ import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
 import { EcVersus, loadCompareData } from "@/components/site/CompareHub";
 import { useDbProducts, type Product } from "@/lib/products";
 import { brandFromPath, pickFlagship } from "@/lib/brand-media";
+import { formatPrice } from "@/lib/products";
+import { registrationLabel } from "@/lib/registration";
+import { bestPicks, type BestPick } from "@/lib/best-picks";
+import { COMPARE_ANSWER } from "@/content/answer-blocks";
 
 const SITE = "https://ewaves.nl";
-const TITLE = "Beste elektrische crosser 2026: vergelijking | EWaves";
-const DESC = "Welke e-crosser past bij jou? Sur-Ron, Talaria, 79Bike en E-Ride Pro vergeleken op vermogen, accu, prijs en homologatie. Lees ons eerlijke koopadvies.";
+const TITLE = "Beste elektrische crossmotor 2027: alle modellen vergeleken";
+const DESC = "Beste elektrische crossmotor 2027: per situatie het voordeligste model uit ons aanbod, van instap tot high-end, met L1e- of L3e-kenteken. Vergelijk de modellen.";
 
 const FAQS = [
   { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste' — de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },
@@ -73,14 +77,17 @@ const COMPARES = [
   { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee outsiders in een door Sur-Ron gedomineerde markt." },
 ];
 
-const RANKING = [
-  { tier: "Beste instap (< €5.500)", winner: "Sur-Ron Light Bee X", reason: "Bewezen techniek, grootste aftermarket, lichtgewicht en speels. 79Bike Falcon is een sterk alternatief voor wie meer specs zoekt." },
-  { tier: "Beste prijs/kwaliteit", winner: "79Bike Falcon Pro", reason: "10 kW, 72V/35Ah LG-accu en L1e mogelijk — voordeliger dan vergelijkbare merken." },
-  { tier: "Beste gevorderden", winner: "Talaria Sting MX5", reason: "Doorontwikkeld platform, 40Ah accu, sterker uit lage snelheden dan Sur-Ron Ultra Bee in dezelfde prijsklasse." },
-  { tier: "Beste high-end offroad", winner: "E-Ride Pro SR", reason: "25 kW piekvermogen, 72V 50Ah accu, 83 kg, leverbaar als L1e of L3e. Voor ervaren rijders die maximaal vermogen willen." },
-  { tier: "Beste op kenteken (L1e)", winner: "Sur-Ron Light Bee Z / Talaria Sting L1e", reason: "Beide breed leverbaar, beproefde homologatie, gemakkelijk te verzekeren via standaard bromfietsverzekering." },
-  { tier: "Beste op kenteken (L3e — openbare weg motor)", winner: "Sur-Ron Ultra Bee HP 2025", reason: "L3e-uitvoering met motorfiets-rijbewijs, snelheden tot 110+ km/u." },
-];
+/** Situation labels for the data-derived picks (lib/best-picks.ts): the lowest-priced available model per group. */
+const PICK_LABELS: Record<BestPick["key"], { tier: string; rule: string }> = {
+  instap: { tier: "Instap", rule: "Voordeligste model in de categorie instap in ons aanbod." },
+  gevorderd: { tier: "Gevorderd", rule: "Voordeligste model in de categorie gevorderd in ons aanbod." },
+  "high-end": { tier: "High-end", rule: "Voordeligste model in de categorie high-end in ons aanbod." },
+  l1e: { tier: "Met kenteken L1e (bromfiets, max. 45 km/u)", rule: "Voordeligste model in ons aanbod dat met L1e-kenteken leverbaar is." },
+  l3e: { tier: "Met kenteken L3e (motorfiets)", rule: "Voordeligste model in ons aanbod dat met L3e-kenteken leverbaar is." },
+  budget: { tier: "Budget", rule: "Laagste prijs van alle nieuwe modellen in ons aanbod." },
+};
+// TODO (eigenaar): dit overzicht volgt alleen uit categorie, kenteken en prijs. Wil je per situatie een eigen aanrader met
+// onderbouwing uit de werkplaats/showroom (rijgedrag, betrouwbaarheid), lever die tekst dan aan; die mag hier bij.
 
 /** Flagship photo per side of a "<brand>-vs-<brand>" slug. */
 function compareShots(products: Product[], slug: string) {
@@ -93,18 +100,38 @@ function compareShots(products: Product[], slug: string) {
 function Page() {
   const products = useDbProducts("e-crosser", Route.useLoaderData()?.products) ?? [];
   const top = compareShots(products, "talaria-vs-sur-ron");
+  const picks = bestPicks(products);
   return (
     <Layout>
       <div className="ewaves-theme ec-overview">
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken" }]}
-          eyebrow="Koopgids 2026"
-          title="Beste elektrische crosser 2026"
-          accent="2026"
-          tagline="Onze ranglijst."
-          intro="Een e-crosser is een elektrische crossmotor die wordt aangedreven door een accu en een elektromotor. Wij verkopen, rijden en repareren elke e-crosser in dit overzicht. Geen affiliate-onzin: dit is wat onze werkplaats en showroom dagelijks zien."
+          eyebrow="Koopgids 2027"
+          title="Beste elektrische crossmotor 2027: alle modellen vergeleken"
+          accent="2027"
+          intro={COMPARE_ANSWER}
           media={top.left || top.right ? <EcVersus left={top.left} right={top.right} /> : undefined}
-        />
+        >
+          <p className="ec-hero-intro">Een e-crosser is een elektrische crossmotor die wordt aangedreven door een accu en een elektromotor.</p>
+        </EcPageHero>
+
+        <section className="ec-section is-band" aria-labelledby="beste-keuze">
+          <div className="ec-container ec-narrow">
+            <SectionHead id="beste-keuze" eyebrow="Overzicht" title="Beste keuze per situatie" accent="per situatie" intro="Per situatie het voordeligste leverbare model in ons aanbod, afgeleid uit categorie, kentekenklasse en prijs. De andere modellen in dezelfde groep staan erbij." />
+            <div className="ec-card-grid">
+              {picks.map(({ key, winner, others }) => (
+                <div key={key} className="ec-panel">
+                  <p className="ec-eyebrow">{PICK_LABELS[key].tier}</p>
+                  <h3 className="flex items-start gap-2.5"><Trophy className="size-5 mt-0.5 shrink-0 text-[var(--header-accent)]" aria-hidden="true" /><Link to="/e-crossers/$slug" params={{ slug: winner.slug }}>{winner.name}</Link></h3>
+                  <p>{PICK_LABELS[key].rule} Prijs: {formatPrice(winner.price)}{registrationLabel(winner) ? `, kenteken: ${registrationLabel(winner)}` : ""}.</p>
+                  {others.length > 0 && (
+                    <p>Ook in deze groep: {(key === "budget" ? others.slice(0, 3) : others).map((o, i) => <span key={o.slug}>{i > 0 && ", "}<Link to="/e-crossers/$slug" params={{ slug: o.slug }}>{o.name}</Link> ({formatPrice(o.price)})</span>)}.</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="ec-container">
           <div className="ec-text-cols prose pt-10">
@@ -112,23 +139,8 @@ function Page() {
               De Nederlandse e-crosser markt is in 2026 volwassen geworden. Waar je vijf jaar geleden vrijwel alleen Sur-Ron Light Bee zag, kun je nu kiezen uit tientallen modellen verdeeld over Sur-Ron, Talaria, 79Bike, E-Ride Pro en kleinere merken. Tegelijk is de keuze daardoor moeilijker geworden: de specs lijken op papier sterk op elkaar, de prijsverschillen zijn klein, en marketingclaims geven geen eerlijk beeld van het daadwerkelijke rijgedrag.
             </p>
             <p>
-              Onderstaande ranglijst is gebaseerd op wat we in onze showroom in Heemstede dagelijks zien. Dit is geen affiliate-content — het is ons advies aan iemand die binnen wil lopen en vraagt: <em>"welke moet ik kopen?"</em>
+              Het overzicht hierboven volgt daarom alleen uit de gegevens van de modellen in ons aanbod: categorie, kentekenklasse en prijs. Twijfel je tussen modellen? In de directe vergelijkingen hieronder zetten we de merken naast elkaar, en voor persoonlijk advies kun je op afspraak langskomen in Heemstede.
             </p>
-          </div>
-        </section>
-
-        <section className="ec-section is-band mt-16">
-          <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Ranglijst" title="De winnaars per categorie" accent="winnaars" />
-            <div className="ec-card-grid">
-              {RANKING.map((r) => (
-                <div key={r.tier} className="ec-panel">
-                  <p className="ec-eyebrow">{r.tier}</p>
-                  <h3 className="flex items-start gap-2.5"><Trophy className="size-5 mt-0.5 shrink-0 text-[var(--header-accent)]" aria-hidden="true" />{r.winner}</h3>
-                  <p>{r.reason}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 

@@ -486,6 +486,9 @@
 .ec-detail-section h2 { font-size: 26px; line-height: 1.2; }
 .ec-detail-section .ec-category-heading { margin-bottom: 22px; }
 .ec-detail-text { color: color-mix(in oklab, var(--header-foreground) 82%, transparent); font-size: 16px; line-height: 1.8; white-space: pre-line; max-width: 760px; }
+.ec-detail-lead { white-space: normal; margin-bottom: 24px; }
+.ec-detail-lead p + p { margin-top: 14px; }
+.ec-detail-lead a { color: var(--header-accent); text-decoration: underline; text-underline-offset: 3px; }
 .ec-detail-specs { border-top: 1px solid var(--header-border); }
 .ec-detail-specs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--header-border); }
 .ec-detail-specs dt { color: var(--header-muted); font-size: 13px; }
