@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, MessageCircle, Search, X } from "lucide-react";
 import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
+import { FULL_WIDTHS } from "@/lib/images";
 import { useSiteContent } from "@/lib/site-content";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
@@ -125,7 +126,7 @@ function PartCategoryPage() {
         <section className={`ec-hero${cat.banner_url ? " parts-cat-hero" : ""}`}>
           {cat.banner_url && (
             <div className="parts-cat-banner">
-              <SignedImg src={cat.banner_url} alt={`${cat.title} – onderdelen voor elektrische crossmotoren bij EWaves`} sizes="100vw" width={1600} height={600} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
+              <SignedImg src={cat.banner_url} alt={`${cat.title} – onderdelen voor elektrische crossmotoren bij EWaves`} sizes="100vw" widths={FULL_WIDTHS} width={1600} height={600} priority className="h-full w-full object-cover" />
             </div>
           )}
           <div className="ec-container relative">
@@ -184,7 +185,7 @@ function PartCategoryPage() {
           ) : (
             <section className="ec-category" aria-labelledby="parts-cat-offer">
               <div className="ec-category-heading"><div><h2 id="parts-cat-offer">{brand ? `${brand.label} ${cat.title.toLowerCase()}` : cat.title}</h2><p>{brand ? brand.tagline : "79Bike · Altis"}</p></div><span>{label}</span></div>
-              <div className="ec-model-grid parts-grid">{products.map((p, i) => <PartModelCard key={p.id} product={p} eager={i < 4} />)}</div>
+              <div className="ec-model-grid parts-grid">{products.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
             </section>
           )}
 

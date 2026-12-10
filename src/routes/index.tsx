@@ -8,7 +8,8 @@ import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { AccentTitle } from "@/components/site/EcPageHero";
 import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { categories, fetchDbProducts, formatPrice, useDbProducts, type Product } from "@/lib/products";
-import { storageImg, storageSrcSet, getProductImage } from "@/lib/images";
+import { getProductImage, heroPreloadLink, FULL_WIDTHS, SIZES } from "@/lib/images";
+import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
 import instapImg from "@/assets/instap-falcon.png.asset.json";
@@ -18,6 +19,8 @@ import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
 
 const SITE_URL = "https://ewaves.nl";
+/** Preloads the hero photo (LCP); sizes must match the hero <img>. */
+const HERO_PRELOAD = heroPreloadLink(heroBgBike.url, "100vw");
 const BRAND_ROUTES: Record<string, string> = {
   "Sur-Ron": "/sur-ron",
   Talaria: "/talaria",
@@ -117,7 +120,7 @@ export const Route = createFileRoute("/")({
         { name: "twitter:title", content: TITLE },
         { name: "twitter:description", content: DESC },
       ],
-      links: [{ rel: "canonical", href: SITE_URL }],
+      links: [{ rel: "canonical", href: SITE_URL }, ...(HERO_PRELOAD ? [HERO_PRELOAD] : [])],
       scripts: [
         {
           type: "application/ld+json",
@@ -186,16 +189,14 @@ function Hero({ brands, reviews }: { brands: string[]; reviews: Testimonial[] })
   return (
     <section className="ec-hero home-hero flex flex-col-reverse lg:block">
       <div className="relative lg:static">
-        <img
-          src={storageImg(heroBgBike.url, 1024)}
-          srcSet={storageSrcSet(heroBgBike.url)}
+        <ResponsiveImg
+          src={heroBgBike.url}
+          widths={FULL_WIDTHS}
           sizes="100vw"
           width={1080}
           height={1080}
           alt="Elektrische crossmotor in de EWaves showroom"
-          loading="eager"
-          fetchPriority="high"
-          decoding="async"
+          priority
           className="block w-full aspect-[4/3] object-cover object-center lg:absolute lg:inset-0 lg:size-full lg:aspect-auto lg:opacity-50"
         />
         <div className="hidden lg:block absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background/30" />
@@ -243,7 +244,7 @@ function BrandsSection({ products }: { products: Product[] }) {
           {list.map((b) => (
             <a key={b.brand} href={brandHref(b.brand)} className={`${SNAP_ITEM} ec-model-card is-link`}>
               <div className="ec-model-image">
-                <Placeholder aspect="size-full" className="ec-card-photo" src={b.photoUrl || b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} imageClassName="object-contain" />
+                <Placeholder aspect="size-full" className="ec-card-photo" src={b.photoUrl || b.photo?.imageUrl || getProductImage(b.photo?.slug ?? "", b.brand)} alt={`${b.photo?.name ?? b.brand} — ${b.brand} e-crosser`} sizes={SIZES.homeCard} imageClassName="object-contain" />
               </div>
               <div className="ec-model-content">
                 <h3>{b.brand}</h3>
@@ -276,7 +277,7 @@ function ERideSection({ products }: { products: Product[] }) {
           {products.map((p) => (
             <Link key={p.slug} to="/e-crossers/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
               <div className="ec-model-image">
-                <Placeholder aspect="size-full" className="ec-card-photo" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} imageClassName="object-contain" />
+                <Placeholder aspect="size-full" className="ec-card-photo" src={p.imageUrl || getProductImage(p.slug, p.brand)} alt={`${p.name} elektrische crossmotor`} sizes={SIZES.homeCard5} imageClassName="object-contain" />
               </div>
               <div className="ec-model-content">
                 <p className="ec-eyebrow">{p.brand}</p>
@@ -328,7 +329,7 @@ function CategoriesSection({ products }: { products: Product[] }) {
             return (
               <Link key={c.id} to="/e-crossers" search={{ cat: c.id }} className={`${SNAP_ITEM} ec-model-card is-link`} aria-label={`Bekijk ${c.label}`}>
                 <div className="ec-model-image">
-                  <Placeholder aspect="size-full" className="ec-card-photo" src={[instapImg.url, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} imageClassName="object-contain" />
+                  <Placeholder aspect="size-full" className="ec-card-photo" src={[instapImg.url, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} sizes={SIZES.homeCard} imageClassName="object-contain" />
                 </div>
                 <div className="ec-model-content">
                   {range && <p className="ec-eyebrow">{range}</p>}
@@ -454,7 +455,7 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
             <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
               <div className="ec-model-image ec-card-cover">
                 {p.cover_image && (
-                  <img src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image, [400, 800, 1200])} sizes="(min-width:640px) 33vw, 82vw" alt={p.title} loading="lazy" decoding="async" width={800} height={500} />
+                  <ResponsiveImg src={p.cover_image} sizes="(min-width:1600px) 500px, (min-width:640px) 31vw, 82vw" alt={p.title} width={800} height={500} />
                 )}
               </div>
               <div className="ec-model-content">

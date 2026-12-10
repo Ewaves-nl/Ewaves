@@ -7,6 +7,7 @@ import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { fetchDbProducts, useDbProducts } from "@/lib/products";
 import { popularProducts } from "@/lib/brand-media";
 import { Placeholder } from "@/components/site/Placeholder";
+import { THUMB_WIDTHS } from "@/lib/images";
 import { useCart, lineUnitPrice, PLATE_FEE } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
@@ -95,7 +96,7 @@ function Winkelwagen() {
                   return (
                     <li key={i.slug} className="ec-cart-line">
                       <div className="ec-cart-thumb">
-                        <Placeholder aspect="size-full" className="ec-card-photo" src={img} alt={i.product.name} sizes="112px" imageClassName="object-contain" />
+                        <Placeholder aspect="size-full" className="ec-card-photo" src={img} alt={i.product.name} sizes="112px" widths={THUMB_WIDTHS} imageClassName="object-contain" />
                       </div>
                       <div className="ec-cart-info">
                         <p className="ec-eyebrow">{i.product.brand}</p>

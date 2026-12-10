@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Minus, Plus, X, type LucideIcon } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { FULL_WIDTHS, SIZES, THUMB_WIDTHS } from "@/lib/images";
 
 /**
  * Shared building blocks for product detail pages (.ewaves-theme.ec-overview.ec-detail).
@@ -52,15 +52,13 @@ export function DetailGallery({
       >
         {hero ? (
           <SignedImg
-            src={storageImg(hero, 800)}
-            srcSet={storageSrcSet(hero)}
-            sizes="(min-width:1024px) 55vw, 100vw"
+            src={hero}
+            widths={FULL_WIDTHS}
+            sizes={SIZES.detailStage}
             width={1200}
             height={900}
             alt={alt}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
+            priority
           />
         ) : (
           <span className="ec-image-missing">Geen foto</span>
@@ -87,7 +85,7 @@ export function DetailGallery({
               aria-label={`Toon afbeelding ${i + 1}`}
               aria-pressed={i === activeIdx}
             >
-              <SignedImg src={storageImg(src, 240)} srcSet={storageSrcSet(src, [120, 240])} sizes="120px" width={120} height={120} alt={`${alt} – foto ${i + 1}`} loading="lazy" decoding="async" />
+              <SignedImg src={src} widths={THUMB_WIDTHS} sizes="(min-width:1024px) 120px, 16vw" width={120} height={120} alt={`${alt} – foto ${i + 1}`} />
             </button>
           ))}
         </div>
@@ -102,7 +100,7 @@ export function DetailGallery({
               <button type="button" className="ec-detail-lb-btn is-next" onClick={(e) => { e.stopPropagation(); setLightbox((i) => ((i ?? 0) + 1) % images.length); }} aria-label="Volgende"><ChevronRight /></button>
             </>
           )}
-          <SignedImg src={storageImg(images[lightbox], 1600)} srcSet={storageSrcSet(images[lightbox])} sizes="100vw" alt={alt} onClick={(e) => e.stopPropagation()} />
+          <SignedImg src={images[lightbox]} widths={FULL_WIDTHS} sizes="100vw" loading="eager" alt={alt} onClick={(e) => e.stopPropagation()} />
           {images.length > 1 && <div className="ec-detail-lb-count">{lightbox + 1} / {images.length}</div>}
         </div>
       )}

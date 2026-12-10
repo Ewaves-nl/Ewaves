@@ -7,7 +7,7 @@ import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { ArrowUpRight } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { storageImg, FULL_WIDTHS, SIZES } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 
@@ -173,7 +173,7 @@ function BlogPost() {
         <div className="ec-container">
           <article className="ec-article">
             {post.cover_image && (
-              <SignedImg src={storageImg(post.cover_image, 800)} srcSet={storageSrcSet(post.cover_image)} sizes="(min-width:768px) 760px, 100vw" width={1600} height={900} loading="eager" fetchPriority="high" decoding="async" alt={post.title} className="ec-article-cover" />
+              <SignedImg src={post.cover_image} widths={FULL_WIDTHS} sizes={SIZES.article} width={1600} height={900} priority alt={post.title} className="ec-article-cover" />
             )}
             {post.excerpt && <p className="ec-article-lead">{post.excerpt}</p>}
             <div
@@ -210,7 +210,7 @@ function BlogPost() {
                     <Link to="/blog/$slug" params={{ slug: r.slug }} className="ec-model-card is-link w-full">
                       <div className="ec-model-image ec-card-cover">
                         {r.cover_image && (
-                          <SignedImg src={storageImg(r.cover_image, 800)} srcSet={storageSrcSet(r.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={450} loading="lazy" decoding="async" alt={r.title} />
+                          <SignedImg src={r.cover_image} sizes={SIZES.modelCard} width={800} height={450} alt={r.title} />
                         )}
                       </div>
                       <div className="ec-model-content">

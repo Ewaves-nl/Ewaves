@@ -118,7 +118,7 @@ function Onderdelen() {
         </div>
       </section> : <section className="ec-category" aria-labelledby="parts-offer">
         <div className="ec-category-heading"><div><h2 id="parts-offer">{activeCat ? activeCat.title : brand ? `${brand.label} onderdelen` : "Het onderdelenaanbod"}</h2><p>{brand ? brand.tagline : "79Bike · Altis"}</p></div><span>{label}</span></div>
-        <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i < 4} />)}</div>
+        <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
         <div><p className="ec-eyebrow">Bestellen · Heemstede</p><h2 className="mt-3">Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>

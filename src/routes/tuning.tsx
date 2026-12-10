@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp, ArrowUpRight, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { heroPreloadLink } from "@/lib/images";
+import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
@@ -23,6 +24,9 @@ const COMING: { icon: LucideIcon; label: string }[] = [
   { icon: Palette, label: "Styling" },
 ];
 
+/** Width of the "coming soon" photo: half the container on desktop, full width below 1024px. */
+const TUNING_HERO_SIZES = "(min-width:1680px) 740px, (min-width:1024px) 46vw, 92vw";
+
 export const Route = createFileRoute("/tuning")({
   validateSearch: (s: Record<string, unknown>): TuningSearch => ({
     cat: typeof s.cat === "string" ? s.cat : undefined,
@@ -35,8 +39,10 @@ export const Route = createFileRoute("/tuning")({
       .order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
     return { products: (data ?? []) as any as PartProduct[] };
   },
-  head: () => {
+  head: ({ loaderData }) => {
     const url = "https://ewaves.nl/tuning";
+    // The hero photo is only on the page while there are no tuning products yet.
+    const preload = loaderData && loaderData.products.length === 0 ? heroPreloadLink(heroBgBike.url, TUNING_HERO_SIZES) : undefined;
     const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
     const DESC = "Aftermarket tuning van externe topmerken voor Sur-Ron, Talaria, 79Bike en E-Ride Pro: controllers, accu's, vering en wielen. Vraag advies in Heemstede.";
     return {
@@ -49,7 +55,7 @@ export const Route = createFileRoute("/tuning")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [{ rel: "canonical", href: url }, ...(preload ? [preload] : [])],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
@@ -148,7 +154,7 @@ function Tuning() {
         </div>
       </section> : <section className="ec-category" aria-labelledby="tuning-offer">
         <div className="ec-category-heading"><div><h2 id="tuning-offer">{search.cat ?? "Alle upgrades"}</h2><p>Aftermarket · topmerken</p></div><span>{label}</span></div>
-        <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i < 4} />)}</div>
+        <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
         <div><p className="ec-eyebrow">Upgrades · Heemstede</p><h2 className="mt-3">Op zoek naar een specifieke upgrade?</h2><p>We kunnen vrijwel elk aftermarket onderdeel bestellen bij externe merken, en monteren en afstellen het in onze eigen werkplaats.</p></div>
@@ -168,7 +174,7 @@ function TuningComingSoon({ wa }: { wa: string }) {
     <section className="tuning-soon" aria-labelledby="tuning-soon-heading">
       <div className="tuning-soon-hero">
         <div className="tuning-soon-media">
-          <img src={storageImg(heroBgBike.url, 1024)} srcSet={storageSrcSet(heroBgBike.url)} sizes="(min-width:1024px) 50vw, 100vw" alt="Elektrische crossmotor in de EWaves showroom" width={1080} height={1080} loading="eager" decoding="async" />
+          <ResponsiveImg src={heroBgBike.url} sizes={TUNING_HERO_SIZES} alt="Elektrische crossmotor in de EWaves showroom" width={1080} height={1080} priority />
         </div>
         <div className="tuning-soon-copy">
           <p className="ec-eyebrow">Binnenkort online</p>

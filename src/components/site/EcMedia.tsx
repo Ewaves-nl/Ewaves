@@ -2,13 +2,15 @@ import { Children, Fragment, isValidElement, useId, useState, type ReactElement,
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { FULL_WIDTHS, SIZES } from "@/lib/images";
+import { videoPoster } from "@/lib/video-posters";
+import { ResponsiveImg } from "./ResponsiveImg";
 import type { Product } from "@/lib/products";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 
 /** Muted looping showroom/brand video. */
 export function EcVideo({ src, label, className = "" }: { src: string; label: string; className?: string }) {
-  return <video className={`ec-media-video ${className}`} src={src} autoPlay muted loop playsInline preload="metadata" aria-label={label} />;
+  return <video className={`ec-media-video ${className}`} src={src} poster={videoPoster(src)} autoPlay muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
 /** Photo frame for storage/gallery photos (cropped to fill). */
@@ -28,11 +30,11 @@ export function EcProductShot({ product, eager, caption = true }: { product: Pro
         <SignedImg
           src={product.imageUrl}
           alt={`${product.name} elektrische crossmotor`}
-          sizes="(min-width:1024px) 45vw, 100vw"
+          sizes={SIZES.heroSide}
+          widths={FULL_WIDTHS}
           width={800}
           height={600}
-          loading={eager ? "eager" : "lazy"}
-          {...(eager ? { fetchPriority: "high" as const } : {})}
+          priority={!!eager}
         />
       </div>
       {caption && (
@@ -49,7 +51,7 @@ export function EcProductShot({ product, eager, caption = true }: { product: Pro
 export function EcBackdrop() {
   return (
     <div className="ec-backdrop" aria-hidden="true">
-      <img src={storageImg(heroBgBike.url, 1024)} srcSet={storageSrcSet(heroBgBike.url)} sizes="100vw" alt="" aria-hidden="true" width={1080} height={1080} decoding="async" />
+      <ResponsiveImg src={heroBgBike.url} widths={FULL_WIDTHS} sizes={SIZES.backdrop} alt="" aria-hidden="true" width={1080} height={1080} />
     </div>
   );
 }

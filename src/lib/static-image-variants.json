@@ -4,16 +4,34 @@
   "h": 1024,
   "variants": [
    {
-    "w": 640,
-    "url": "/__l5e/assets-v1/3cd59abc-e470-4b96-89f8-6bef46574e4b/79bike-falcon-pro-640.webp"
+    "w": 400,
+    "url": "/__l5e/assets-v1/110c7b77-03e1-4484-b316-9cfebaf125f5/79bike-falcon-pro-400.webp",
+    "avif": "/__l5e/assets-v1/68122032-480c-40f2-bae5-2b832581f28b/79bike-falcon-pro-400.avif"
    },
    {
-    "w": 1024,
-    "url": "/__l5e/assets-v1/21ce0313-6191-411f-a0cc-5ffd204b2e88/79bike-falcon-pro-1024.webp"
+    "w": 640,
+    "url": "/__l5e/assets-v1/3cd59abc-e470-4b96-89f8-6bef46574e4b/79bike-falcon-pro-640.webp",
+    "avif": "/__l5e/assets-v1/3a091109-098b-4c03-ac41-d1c0866e3493/79bike-falcon-pro-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/__l5e/assets-v1/85f3a754-05ee-46fd-b7d7-199566a62233/79bike-falcon-pro-828.webp",
+    "avif": "/__l5e/assets-v1/07c2f35e-190a-4c1b-9b4d-83addff2fed2/79bike-falcon-pro-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/__l5e/assets-v1/e6b2a646-a039-4430-8e07-4477e1e32e71/79bike-falcon-pro-1080.webp",
+    "avif": "/__l5e/assets-v1/f8816022-e4fe-4255-8ec2-b512c8f150a2/79bike-falcon-pro-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/__l5e/assets-v1/5ef72d39-ddc6-4af3-b56c-82b963fa8cb7/79bike-falcon-pro-1280.webp",
+    "avif": "/__l5e/assets-v1/045e02d7-4a73-44d0-b534-43f392503c7b/79bike-falcon-pro-1280.avif"
    },
    {
     "w": 1536,
-    "url": "/__l5e/assets-v1/e75ed4db-8e17-41cd-b8f9-988df9fc1b83/79bike-falcon-pro-1536.webp"
+    "url": "/__l5e/assets-v1/e75ed4db-8e17-41cd-b8f9-988df9fc1b83/79bike-falcon-pro-1536.webp",
+    "avif": "/__l5e/assets-v1/64bbfd74-0997-439f-89af-51dab9c2c86e/79bike-falcon-pro-1536.avif"
    }
   ]
  },
@@ -22,12 +40,19 @@
   "h": 823,
   "variants": [
    {
+    "w": 400,
+    "url": "/__l5e/assets-v1/c37cceac-8260-4672-8d82-d8fa76a2f383/onderdelen-cover-400.webp",
+    "avif": "/__l5e/assets-v1/005a79ad-4831-4244-9f19-eab147104de5/onderdelen-cover-400.avif"
+   },
+   {
     "w": 640,
-    "url": "/__l5e/assets-v1/548cbb56-9ed2-47ba-aac3-c13265b6cb47/onderdelen-cover-640.webp"
+    "url": "/__l5e/assets-v1/548cbb56-9ed2-47ba-aac3-c13265b6cb47/onderdelen-cover-640.webp",
+    "avif": "/__l5e/assets-v1/66511cf9-f898-4ab3-9d9e-760529c27772/onderdelen-cover-640.avif"
    },
    {
     "w": 823,
-    "url": "/__l5e/assets-v1/7784f7e3-5994-4ae3-bd6d-23d709827591/onderdelen-cover-823.webp"
+    "url": "/__l5e/assets-v1/7784f7e3-5994-4ae3-bd6d-23d709827591/onderdelen-cover-823.webp",
+    "avif": "/__l5e/assets-v1/1cac5904-8d16-4af0-b48e-88f6074b2d2d/onderdelen-cover-823.avif"
    }
   ]
  },
@@ -36,12 +61,19 @@
   "h": 823,
   "variants": [
    {
+    "w": 400,
+    "url": "/__l5e/assets-v1/ade4ebb6-8dc1-408e-9550-5d9db85f6509/accessoires-cover-400.webp",
+    "avif": "/__l5e/assets-v1/6eaa878b-da11-469e-9cc7-6f2176b5497b/accessoires-cover-400.avif"
+   },
+   {
     "w": 640,
-    "url": "/__l5e/assets-v1/5d17d0db-c0af-4dfe-a9fe-9a9df158e524/accessoires-cover-640.webp"
+    "url": "/__l5e/assets-v1/5d17d0db-c0af-4dfe-a9fe-9a9df158e524/accessoires-cover-640.webp",
+    "avif": "/__l5e/assets-v1/fd6f9aeb-6285-4abd-9681-5c58c356b9ee/accessoires-cover-640.avif"
    },
    {
     "w": 823,
-    "url": "/__l5e/assets-v1/bebed35b-3be9-450c-90b7-b93fac6bc451/accessoires-cover-823.webp"
+    "url": "/__l5e/assets-v1/bebed35b-3be9-450c-90b7-b93fac6bc451/accessoires-cover-823.webp",
+    "avif": "/__l5e/assets-v1/9824529b-f4f7-48b0-99a2-054a5d7f8cc0/accessoires-cover-823.avif"
    }
   ]
  },
@@ -50,8 +82,14 @@
   "h": 600,
   "variants": [
    {
+    "w": 400,
+    "url": "/__l5e/assets-v1/7b81e473-c92a-4f9c-9d16-df3d3bd39e59/occasions-cover-400.webp",
+    "avif": "/__l5e/assets-v1/a65a53db-c5f5-40f4-b566-7b311749b87e/occasions-cover-400.avif"
+   },
+   {
     "w": 600,
-    "url": "/__l5e/assets-v1/67929ec7-6c6f-40ad-b54e-263a8707e950/occasions-cover-600.webp"
+    "url": "/__l5e/assets-v1/67929ec7-6c6f-40ad-b54e-263a8707e950/occasions-cover-600.webp",
+    "avif": "/__l5e/assets-v1/fcec09bd-f702-4500-bdc4-adf3d590be28/occasions-cover-600.avif"
    }
   ]
  },
@@ -60,12 +98,19 @@
   "h": 688,
   "variants": [
    {
+    "w": 400,
+    "url": "/__l5e/assets-v1/2f9d0ff6-99d2-4427-b4ea-ae0ce1ff9bd4/instap-falcon-400.webp",
+    "avif": "/__l5e/assets-v1/e3ec215b-51d4-4fa6-8738-2abd6305ad3d/instap-falcon-400.avif"
+   },
+   {
     "w": 640,
-    "url": "/__l5e/assets-v1/59f19b51-4068-4ac4-987c-2a6faeac1922/instap-falcon-640.webp"
+    "url": "/__l5e/assets-v1/59f19b51-4068-4ac4-987c-2a6faeac1922/instap-falcon-640.webp",
+    "avif": "/__l5e/assets-v1/d6efbfcf-dde5-4475-961c-a61974bea3e5/instap-falcon-640.avif"
    },
    {
     "w": 823,
-    "url": "/__l5e/assets-v1/04c87f95-56b1-4c66-8c7c-35901a394bb6/instap-falcon-823.webp"
+    "url": "/__l5e/assets-v1/04c87f95-56b1-4c66-8c7c-35901a394bb6/instap-falcon-823.webp",
+    "avif": "/__l5e/assets-v1/f4489304-d089-4858-917e-98bc6597b62c/instap-falcon-823.avif"
    }
   ]
  },
@@ -74,12 +119,19 @@
   "h": 823,
   "variants": [
    {
+    "w": 400,
+    "url": "/__l5e/assets-v1/e9fc7bb0-1324-4066-ba96-736a78a5f046/gevorderd-cover-400.webp",
+    "avif": "/__l5e/assets-v1/be04a0fe-56e2-4306-abb9-02913c7640e6/gevorderd-cover-400.avif"
+   },
+   {
     "w": 640,
-    "url": "/__l5e/assets-v1/c4597473-19c4-442a-aa8d-4c714f9d224e/gevorderd-cover-640.webp"
+    "url": "/__l5e/assets-v1/c4597473-19c4-442a-aa8d-4c714f9d224e/gevorderd-cover-640.webp",
+    "avif": "/__l5e/assets-v1/9e1253d3-de9d-481f-9c79-3c19f513a3ff/gevorderd-cover-640.avif"
    },
    {
     "w": 823,
-    "url": "/__l5e/assets-v1/6389e595-3791-4538-b356-04a36456eb57/gevorderd-cover-823.webp"
+    "url": "/__l5e/assets-v1/6389e595-3791-4538-b356-04a36456eb57/gevorderd-cover-823.webp",
+    "avif": "/__l5e/assets-v1/a4c48f3f-f115-40ff-a564-ada9f45af7e8/gevorderd-cover-823.avif"
    }
   ]
  },
@@ -88,16 +140,29 @@
   "h": 1335,
   "variants": [
    {
-    "w": 640,
-    "url": "/__l5e/assets-v1/c74c58c8-c0a1-4a9d-ba25-f01eb41fc56b/highend-cover-640.webp"
+    "w": 400,
+    "url": "/__l5e/assets-v1/acf4b621-dafc-4ba3-9026-126cc4fa48fc/highend-cover-400.webp",
+    "avif": "/__l5e/assets-v1/232f4b78-1ffa-46b1-8761-63f6aff928b2/highend-cover-400.avif"
    },
    {
-    "w": 1024,
-    "url": "/__l5e/assets-v1/9e5b761d-06d3-4ca4-aace-7d7879289883/highend-cover-1024.webp"
+    "w": 640,
+    "url": "/__l5e/assets-v1/c74c58c8-c0a1-4a9d-ba25-f01eb41fc56b/highend-cover-640.webp",
+    "avif": "/__l5e/assets-v1/2a86e5db-bacc-4687-9bec-a12adab5e5de/highend-cover-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/__l5e/assets-v1/c92e4048-964f-4a2c-9b29-32d6de031d8d/highend-cover-828.webp",
+    "avif": "/__l5e/assets-v1/40422c44-a93e-4270-93d4-39f61fefd0e5/highend-cover-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/__l5e/assets-v1/907b8c0a-119f-4939-b8b4-95f1853cf855/highend-cover-1080.webp",
+    "avif": "/__l5e/assets-v1/6d0a3a32-afbb-4ae7-bc48-1dbfbf953647/highend-cover-1080.avif"
    },
    {
     "w": 1335,
-    "url": "/__l5e/assets-v1/eb234789-3b72-4963-aee2-2a220cd92167/highend-cover-1335.webp"
+    "url": "/__l5e/assets-v1/eb234789-3b72-4963-aee2-2a220cd92167/highend-cover-1335.webp",
+    "avif": "/__l5e/assets-v1/669bfe4e-4190-4040-a83f-b9bd31b7c484/highend-cover-1335.avif"
    }
   ]
  },
@@ -106,16 +171,24 @@
   "h": 1080,
   "variants": [
    {
-    "w": 640,
-    "url": "/__l5e/assets-v1/7f673680-c9dd-48ad-b950-d53933773205/hero-varg-640.webp"
+    "w": 400,
+    "url": "/__l5e/assets-v1/b0bddaa2-bcac-4e14-9864-854ecf542c25/hero-varg-400.webp",
+    "avif": "/__l5e/assets-v1/d103a6ac-bf40-42ce-aab4-70c65f1de133/hero-varg-400.avif"
    },
    {
-    "w": 1024,
-    "url": "/__l5e/assets-v1/fc4660d5-95bb-4bba-b0ff-723693cbbbc5/hero-varg-1024.webp"
+    "w": 640,
+    "url": "/__l5e/assets-v1/7f673680-c9dd-48ad-b950-d53933773205/hero-varg-640.webp",
+    "avif": "/__l5e/assets-v1/e7dca524-1bc5-4d70-b2f0-5657c3dfa23a/hero-varg-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/__l5e/assets-v1/82f1f8fb-34e3-41a2-b6c7-6fb353400d98/hero-varg-828.webp",
+    "avif": "/__l5e/assets-v1/3375af20-1e47-483b-b5ca-36ede9fdc8f5/hero-varg-828.avif"
    },
    {
     "w": 1080,
-    "url": "/__l5e/assets-v1/6c61d5a2-809f-4fb1-8d70-59367a079d45/hero-varg-1080.webp"
+    "url": "/__l5e/assets-v1/6c61d5a2-809f-4fb1-8d70-59367a079d45/hero-varg-1080.webp",
+    "avif": "/__l5e/assets-v1/53241e41-ad34-4783-948b-e9537c2a04cb/hero-varg-1080.avif"
    }
   ]
  },
@@ -124,16 +197,24 @@
   "h": 1080,
   "variants": [
    {
-    "w": 640,
-    "url": "/__l5e/assets-v1/febf51ac-849c-453e-ba91-3144656f1eac/hero-bg-bike-640.webp"
+    "w": 400,
+    "url": "/__l5e/assets-v1/d63955b2-33e8-4db5-926a-4d4e74e7f34f/hero-bg-bike-400.webp",
+    "avif": "/__l5e/assets-v1/f8191500-81a7-487c-b87b-b68340e7bcbf/hero-bg-bike-400.avif"
    },
    {
-    "w": 1024,
-    "url": "/__l5e/assets-v1/68c5d07e-5630-40d1-bcdb-d18d95c6c9e6/hero-bg-bike-1024.webp"
+    "w": 640,
+    "url": "/__l5e/assets-v1/febf51ac-849c-453e-ba91-3144656f1eac/hero-bg-bike-640.webp",
+    "avif": "/__l5e/assets-v1/1eb84a9a-de97-4014-a229-a2c023c55664/hero-bg-bike-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/__l5e/assets-v1/05fcced1-3af8-4395-9936-94719c0c1469/hero-bg-bike-828.webp",
+    "avif": "/__l5e/assets-v1/716d6a49-0efb-4316-83a2-cc2fbd8a5549/hero-bg-bike-828.avif"
    },
    {
     "w": 1080,
-    "url": "/__l5e/assets-v1/eb1bcbf5-515c-4e8f-a44c-4605608f3e19/hero-bg-bike-1080.webp"
+    "url": "/__l5e/assets-v1/eb1bcbf5-515c-4e8f-a44c-4605608f3e19/hero-bg-bike-1080.webp",
+    "avif": "/__l5e/assets-v1/8f09f66c-ffd9-4025-93ee-9088e0be980f/hero-bg-bike-1080.avif"
    }
   ]
  }

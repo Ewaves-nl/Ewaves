@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { Pencil, Plus, Trash2, Search, Upload, X, GripVertical } from "lucide-react";
 import { formatPrice } from "@/lib/products";
 import { SignedImg } from "@/components/SignedImg";
+import { uploadImageFile } from "@/lib/upload";
 
 export const Route = createFileRoute("/_authenticated/admin/producten")({
   component: ProductsAdmin,
@@ -42,12 +43,8 @@ function slugify(s: string) {
 }
 
 async function uploadImage(file: File): Promise<string | null> {
-  const ext = file.name.split(".").pop();
-  const path = `${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from("product-images").upload(path, file, { upsert: false });
-  if (error) { toast.error(error.message); return null; }
-  const { data } = supabase.storage.from("product-images").getPublicUrl(path);
-  return data.publicUrl;
+  // Max 3840 px, opgeslagen als WebP (transparante PNG's en SVG's blijven ongewijzigd).
+  return (await uploadImageFile(file, "product-images"))?.url ?? null;
 }
 
 function normalizeColor(c: ColorVariant): ColorVariant {

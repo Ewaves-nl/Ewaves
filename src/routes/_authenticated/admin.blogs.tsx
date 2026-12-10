@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { uploadImageFile } from "@/lib/upload";
 import { Pencil, Plus, Trash2, Upload } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/blogs")({
@@ -48,11 +49,8 @@ function BlogsAdmin() {
   }
 
   async function uploadCover(file: File): Promise<string | null> {
-    const ext = file.name.split(".").pop();
-    const path = `${crypto.randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from("blog-images").upload(path, file);
-    if (error) { toast.error(error.message); return null; }
-    return supabase.storage.from("blog-images").getPublicUrl(path).data.publicUrl;
+    // Max 3840 px, opgeslagen als WebP (transparante PNG's en SVG's blijven ongewijzigd).
+    return (await uploadImageFile(file, "blog-images"))?.url ?? null;
   }
 
   return (

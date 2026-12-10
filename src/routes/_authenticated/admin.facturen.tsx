@@ -572,7 +572,7 @@ function InvoiceEditor({
 
   async function uploadLogo(file: File) {
     setUploadingLogo(true);
-    const url = await uploadToBucket(file, "product-images");
+    const url = await uploadToBucket(file, "product-images", { optimize: false });
     setUploadingLogo(false);
     if (url) {
       const next = { ...fRef.current, company_logo_url: url };

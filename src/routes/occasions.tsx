@@ -130,7 +130,7 @@ function Occasions() {
         </div>
       </section> : <section className="ec-category" aria-labelledby="occasion-offer">
         <div className="ec-category-heading"><div><h2 id="occasion-offer">{search.cat ? `${search.cat === "gevorderd" ? "Gevorderde" : search.cat} occasions` : "Het occasionaanbod"}</h2><p>Inruil · demo · testmodellen</p></div><span>{filtered.length} occasions</span></div>
-        <div className="ec-model-grid">{filtered.map((p, i) => <OccasionModelCard key={p.slug} product={p} eager={i < 4} />)}</div>
+        <div className="ec-model-grid">{filtered.map((p, i) => <OccasionModelCard key={p.slug} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
         <div><p className="ec-eyebrow">Inruil · Heemstede</p><h2 className="mt-3">Wil je jouw e-crosser inruilen?</h2><p>Stuur ons het model, de kilometerstand en een paar duidelijke foto's. We bespreken graag de mogelijkheden voor jouw volgende e-crosser.</p></div>

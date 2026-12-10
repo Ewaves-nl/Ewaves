@@ -1,6 +1,7 @@
 import { ImageIcon } from "lucide-react";
 import { useSignedSrc } from "@/lib/signed-image";
-import { isResizable, staticImageSize, storageImg, storageSrcSet } from "@/lib/images";
+import { isResizable, staticImageSize } from "@/lib/images";
+import { ResponsiveImg } from "./ResponsiveImg";
 
 type Props = {
   label?: string;
@@ -15,6 +16,8 @@ type Props = {
   sizes?: string;
   width?: number;
   height?: number;
+  /** srcset widths; defaults to the short card list. */
+  widths?: number[];
 };
 
 /**
@@ -33,26 +36,30 @@ export function Placeholder({
   sizes,
   width,
   height,
+  widths,
 }: Props) {
   const auto = !srcSet && isResizable(src);
-  const signedSrc = useSignedSrc(auto ? storageImg(src, 800) : src);
-  const set = srcSet ?? (auto ? storageSrcSet(src) : undefined);
+  const signedSrc = useSignedSrc(src);
+  const imgClass = `absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`;
   const dims = src ? staticImageSize(src) : undefined;
   if (src) {
     return (
       <div className={`relative ${aspect} ${className} overflow-hidden rounded-2xl bg-surface border border-border`}>
-        {signedSrc && (
+        {signedSrc && auto && (
+          <ResponsiveImg src={src} widths={widths} sizes={sizes} width={width ?? dims?.width ?? 800} height={height ?? dims?.height ?? 600} priority={priority} alt={alt ?? label} className={imgClass} />
+        )}
+        {signedSrc && !auto && (
           <img
             src={signedSrc}
-            srcSet={set}
-            sizes={set ? sizes ?? "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" : undefined}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes ?? "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" : undefined}
             width={width ?? dims?.width ?? 800}
             height={height ?? dims?.height ?? 600}
             {...(priority ? { fetchPriority: "high" as const } : {})}
             alt={alt ?? label}
             loading={priority ? "eager" : "lazy"}
             decoding="async"
-            className={`absolute inset-0 size-full ${imageClassName} transition-transform duration-[1200ms] hover:scale-[1.04]`}
+            className={imgClass}
           />
         )}
       </div>

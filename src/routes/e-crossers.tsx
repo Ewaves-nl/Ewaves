@@ -126,7 +126,7 @@ function ECrossersOverview() {
   const setBrand = (value: string | undefined) => navigate({ search: { ...search, brand: value }, hash, replace: true });
   const resetAll = () => { setQuery(""); void navigate({ search: {}, hash: "", replace: true }); };
   const hasFilters = !!cat || !!brand || !!query;
-  const eagerSlugs = new Set(categories.flatMap((c) => filtered.filter((p) => p.category === c.id)).slice(0, 4).map((p) => p.slug));
+  const eagerSlugs = new Set(categories.flatMap((c) => filtered.filter((p) => p.category === c.id)).slice(0, 1).map((p) => p.slug));
 
   return (
     <Layout>

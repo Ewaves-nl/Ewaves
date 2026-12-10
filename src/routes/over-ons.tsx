@@ -10,6 +10,7 @@ import altisSigma from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
 import bike79Falcon from "@/assets/79bike-falcon.mp4.asset.json";
+import { videoPoster } from "@/lib/video-posters";
 
 const showroomVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, bike79Falcon.url];
 
@@ -20,6 +21,8 @@ function VideoGrid() {
         <video
           key={src}
           src={src}
+          poster={videoPoster(src)}
+          preload="metadata"
           autoPlay
           muted
           loop

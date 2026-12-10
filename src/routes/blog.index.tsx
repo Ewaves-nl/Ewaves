@@ -5,7 +5,7 @@ import { EcPageHero } from "@/components/site/EcPageHero";
 import { ArrowUpRight } from "lucide-react";
 import { Placeholder } from "@/components/site/Placeholder";
 import { SignedImg } from "@/components/SignedImg";
-import { storageImg, storageSrcSet } from "@/lib/images";
+import { SIZES } from "@/lib/images";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -120,7 +120,7 @@ function Blog() {
               >
                 <div className="ec-model-image ec-card-cover">
                   {p.cover_image ? (
-                    <SignedImg src={storageImg(p.cover_image, 800)} srcSet={storageSrcSet(p.cover_image)} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" width={800} height={500} loading="lazy" decoding="async" alt={p.title} />
+                    <SignedImg src={p.cover_image} sizes={SIZES.modelCard} width={800} height={500} alt={p.title} />
                   ) : (
                     <Placeholder aspect="size-full" className="ec-card-photo" label="Artikel" alt={p.title} />
                   )}

@@ -18,17 +18,17 @@ export async function loadCompareData() {
 /** Two product photos side by side with an orange "VS" between them. */
 export function EcVersus({ left, right, compact }: { left?: Product; right?: Product; compact?: boolean }) {
   if (!left && !right) return null;
-  const item = (p?: Product) => p ? (
+  const item = (p?: Product, first = false) => p ? (
     <figure className="ec-versus-item">
       <div className="ec-versus-photo">
-        <SignedImg src={p.imageUrl} alt={`${p.name} elektrische crossmotor`} sizes={compact ? "200px" : "(min-width:1024px) 25vw, 50vw"} width={800} height={600} loading={compact ? "lazy" : "eager"} />
+        <SignedImg src={p.imageUrl} alt={`${p.name} elektrische crossmotor`} sizes={compact ? "200px" : "(min-width:1024px) 25vw, 50vw"} width={800} height={600} priority={first && !compact} />
       </div>
       {!compact && <figcaption><small>{p.brand}</small>{p.name}</figcaption>}
     </figure>
   ) : <div className="ec-versus-item is-empty" />;
   return (
     <div className={`ec-versus${compact ? " is-compact" : ""}`}>
-      {item(left)}
+      {item(left, true)}
       <span className="ec-versus-badge" aria-hidden="true"><span>VS</span></span>
       {item(right)}
     </div>
