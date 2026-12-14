@@ -1,5 +1,6 @@
 import { products as staticProducts } from "./products";
 import { scopeForProduct, round2, type DiscountLine } from "./discount-calc";
+import { RESERVATION_DEPOSIT, reservedFullPrice } from "./reservation";
 
 type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 export const PLATE_FEE = 149.99;
@@ -9,7 +10,7 @@ export type PricedItem = { slug: string; name: string; brand: string; qty: numbe
 /** Rebuilds the cart from trusted server-side prices. */
 export async function buildPricedLines(
   admin: Admin,
-  items: Array<{ slug: string; qty: number; options?: { withPlate?: boolean } | null }>,
+  items: Array<{ slug: string; qty: number; options?: { withPlate?: boolean; reservation?: boolean } | null }>,
 ) {
   const slugs = Array.from(new Set(items.map((i) => i.slug)));
   const { data: dbProducts, error } = await admin
@@ -30,6 +31,17 @@ export async function buildPricedLines(
   for (const item of items) {
     const p = map.get(item.slug);
     if (!p) throw new Error(`Onbekend product: ${item.slug}`);
+    if (item.options?.reservation === true) {
+      // Deposit line: one motorcycle, fixed amount, no discount; the full price travels along for the shop and the mails.
+      if (p.scope !== "e-crosser" && p.scope !== "occasion") throw new Error(`Reserveren kan alleen voor motoren: ${item.slug}`);
+      const full = reservedFullPrice(p.price, item.options.withPlate === true, PLATE_FEE);
+      subtotal += RESERVATION_DEPOSIT;
+      validatedItems.push({
+        slug: item.slug, name: `Aanbetaling reservering ${p.name}`, brand: p.brand, qty: 1, price: RESERVATION_DEPOSIT,
+        options: { ...item.options, reservation: true, full_price: full, remaining: round2(full - RESERVATION_DEPOSIT) },
+      });
+      continue;
+    }
     const unit = round2(p.price + (item.options?.withPlate === true ? PLATE_FEE : 0));
     const lineTotal = round2(unit * item.qty);
     subtotal += lineTotal;

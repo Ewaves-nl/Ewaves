@@ -34,7 +34,13 @@ const EMAIL = NAP.email;
 const ADDRESS = NAP_ADDRESS;
 const ROUTE_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ADDRESS)}`;
 
+const TOPICS_FROM_SEARCH = ["Proefrit", "Modeladvies", "Service & reparatie", "Onderdelen", "Anders"] as const;
+
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): { onderwerp?: (typeof TOPICS_FROM_SEARCH)[number]; model?: string } => ({
+    ...(TOPICS_FROM_SEARCH.includes(search.onderwerp as never) ? { onderwerp: search.onderwerp as (typeof TOPICS_FROM_SEARCH)[number] } : {}),
+    ...(typeof search.model === "string" && search.model.length <= 120 ? { model: search.model } : {}),
+  }),
   head: () => {
     const url = "https://ewaves.nl/contact";
     const TITLE = "Contact EWaves | Bel, app of plan een proefrit";
@@ -91,11 +97,14 @@ function Contact() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [topic, setTopic] = useState<Topic>("Proefrit");
+  const search = Route.useSearch();
+  const [topic, setTopic] = useState<Topic>(search.onderwerp ?? "Proefrit");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    search.model ? ((search.onderwerp ?? "Proefrit") === "Proefrit" ? `Ik wil graag een proefrit plannen met de ${search.model}. ` : `Ik heb een vraag over de ${search.model}: `) : "",
+  );
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

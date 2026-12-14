@@ -12,6 +12,12 @@ export const NAP = {
   mapsUrl: "https://maps.app.goo.gl/T9GL78ig2EojF2nv7",
 } as const;
 
+/**
+ * Where customers write a Google review. TODO (eigenaar): vervang door de directe link uit je Google-bedrijfsprofiel
+ * ("Vraag om reviews"), zodat het reviewvenster meteen opent; nu opent het bedrijfsprofiel in Google Maps.
+ */
+export const GOOGLE_REVIEW_URL = NAP.mapsUrl;
+
 export const NAP_ADDRESS = `${NAP.street}, ${NAP.postalCode} ${NAP.city}`;
 
 /** Brands EWaves is official dealer of, in the agreed order. */

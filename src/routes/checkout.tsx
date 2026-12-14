@@ -13,6 +13,7 @@ import { trackEvent } from "@/lib/track";
 import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
 import { ArrowLeft, ArrowUpRight, Check, CreditCard, Loader2, MessageCircle, Phone, RefreshCcw, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
 import { onlineMethodsFor } from "@/lib/payment-methods";
+import { RESERVATION_DEPOSIT } from "@/lib/reservation";
 import { NAP } from "@/lib/business-facts";
 import { CallbackButton } from "@/components/site/CallbackButton";
 import { DiscountBox } from "@/components/site/DiscountBox";
@@ -294,6 +295,11 @@ function Checkout() {
                     ))}
                   </ul>
                 )}
+                {form.payment === "mollie" && methods.available.some((m) => m.id === "klarna" || m.id === "in3" || m.id === "riverty") && (
+                  <p className="ec-summary-note" data-testid="paylater-note">
+                    Kies je Klarna of in3? Die doen bij het afrekenen een korte kredietcheck. Wordt je aanvraag niet goedgekeurd, dan is er niets afgeschreven en kun je meteen een andere methode kiezen, of je motor reserveren met {formatPrice(RESERVATION_DEPOSIT)} aanbetaling.
+                  </p>
+                )}
 
                 <div className="mt-6">
                   <Field label="Opmerkingen (optioneel)">
@@ -308,11 +314,14 @@ function Checkout() {
               <ul className="ec-summary-items">
                 {detailed.map((i) => (
                   <li key={i.slug}>
-                    <span>{i.qty}× {i.product.name}{i.options?.withPlate ? " (met kenteken)" : ""}</span>
+                    <span>{i.options?.reservation ? `Aanbetaling reservering ${i.product.name}` : `${i.qty}× ${i.product.name}`}{i.options?.withPlate ? " (met kenteken)" : ""}</span>
                     <span>{formatPrice(lineUnitPrice(i.product.price, i.options) * i.qty)}</span>
                   </li>
                 ))}
               </ul>
+              {detailed.some((i) => i.options?.reservation) && (
+                <p className="ec-summary-note">Je betaalt nu alleen de aanbetaling. Het restbedrag betaal je bij het ophalen of de levering; we bellen je om dat af te spreken.</p>
+              )}
               <DiscountBox className="ec-summary-block" applied={discount.applied} error={discount.error} loading={discount.loading} onApply={discount.apply} onRemove={discount.remove} />
               <dl className="ec-summary-rows ec-summary-block">
                 <div><dt>Subtotaal</dt><dd>{formatPrice(total)}</dd></div>

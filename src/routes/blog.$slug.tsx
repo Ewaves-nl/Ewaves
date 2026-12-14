@@ -11,6 +11,9 @@ import { storageImg, FULL_WIDTHS, SIZES } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 import { BLOG_SLUG_REDIRECTS, blogModels } from "@/lib/product-url";
+import { fetchDbProducts } from "@/lib/products";
+import { blogPicks } from "@/lib/blog-picks";
+import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
   "altis": { label: "Bekijk alle Altis modellen", to: "/altis", blurb: "Altis Sigma en Altis Omega met L3e-kenteken, uit voorraad of op bestelling, met originele Altis-onderdelen en service via onze eigen werkplaats." },
@@ -78,8 +81,10 @@ export const Route = createFileRoute("/blog/$slug")({
       .eq("product_type", "e-crosser")
       .order("sort_order");
     const models = blogModels(params.slug, data.title, bikes ?? []);
+    // General articles (no brand or model of their own) end with bikes that fit the question.
+    const picks = !brand && models.length === 0 ? blogPicks(params.slug, data.title, await fetchDbProducts("e-crosser").catch(() => [])) : null;
 
-    return { post: data, related, brand, models };
+    return { post: data, related, brand, models, picks };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
@@ -172,7 +177,7 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post, related, brand, models } = Route.useLoaderData();
+  const { post, related, brand, models, picks } = Route.useLoaderData();
   const brandCta = brand ? BRAND_ROUTES[brand] : null;
   const html = sanitizeHtml(post.content ?? "", {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
@@ -231,6 +236,17 @@ function BlogPost() {
             )}
           </article>
         </div>
+
+        {picks && picks.picks.length > 0 && (
+          <section className="ec-section" aria-labelledby="picks-heading">
+            <div className="ec-container">
+              <SectionHead id="picks-heading" eyebrow="Uit ons aanbod" title={picks.heading} action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+              <div className="ec-model-grid">
+                {picks.picks.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
+              </div>
+            </div>
+          </section>
+        )}
 
         {related.length > 0 && (
           <section className="ec-section mt-16" aria-labelledby="related-heading">

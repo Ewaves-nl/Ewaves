@@ -69,6 +69,11 @@ const OrderConfirmation = (data: OrderMailData) => {
         </Text>
       )}
 
+      {data.reservationRemaining && variant !== "failed" && (
+        <Text style={text}>
+          {variant === "paid" ? "Je motor is voor je gereserveerd." : "Zodra de aanbetaling binnen is, is je motor voor je gereserveerd."} Het restbedrag van <strong>{data.reservationRemaining}</strong> betaal je bij het ophalen of de levering. We bellen je om een moment af te spreken.
+        </Text>
+      )}
       {variant === "failed" && (
         <>
           <Text style={text}>

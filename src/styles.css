@@ -465,7 +465,7 @@
 .ec-detail-option small { margin-top: 3px; font-size: 11px; font-weight: 600; text-transform: none; color: var(--header-muted); }
 .ec-overview .ec-chip.ec-detail-option.is-active :is(strong, small) { color: var(--header-background); }
 .ec-detail-swatch { width: 16px; height: 16px; border-radius: 2px; border: 1px solid var(--header-border); flex-shrink: 0; }
-.ec-detail-buy { display: flex; align-items: center; gap: 12px; margin-top: 28px; padding-inline: 5px; }
+.ec-detail-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; padding-inline: 5px; }
 .ec-overview .ec-detail-buy .ec-action { flex: 1; height: 54px; font-size: 13px; }
 .ec-detail-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; padding-inline: 5px; }
 .ec-overview .ec-detail-secondary .ec-action { width: 100%; }
@@ -862,6 +862,7 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .home-compare { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--header-border, rgba(255,255,255,0.08)); }
 .home-compare .home-links { margin-top: 10px; }
 .home-seo .ec-readmore-body { max-height: 110px; }
+.ec-summary-note { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--header-muted); }
 .home-seo .ec-readmore-actions { justify-content: flex-start; padding-inline: 0; }
 .home-visit-address { display: flex; align-items: center; gap: 8px; }
 .home-visit-address svg { width: 16px; height: 16px; color: var(--header-accent); flex-shrink: 0; }

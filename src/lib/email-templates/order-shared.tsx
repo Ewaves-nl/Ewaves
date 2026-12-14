@@ -22,6 +22,8 @@ export type OrderMailData = {
   failReason?: string;
   customerWhatsapp?: string;
   payLater?: boolean;
+  /** Set when the order reserves a motorcycle with a deposit: the amount still due at pickup. */
+  reservationRemaining?: string;
   /** paid | authorized | banktransfer | afspraak | failed */
   variant?: string;
   bank?: { iban?: string; name?: string };

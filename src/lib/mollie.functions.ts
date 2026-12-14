@@ -9,6 +9,7 @@ const OptionsSchema = z
     colorLabel: z.string().max(120).optional(),
     withPlate: z.boolean().optional(),
     fulfillment: z.enum(["deliver", "pickup"]).optional(),
+    reservation: z.boolean().optional(),
   })
   .nullable()
   .optional();

@@ -30,6 +30,9 @@ const OrderNotification = (data: OrderMailData) => {
           {data.customerPhone ? <><br /><br />Bellen: <a href={`tel:${data.customerPhone.replace(/\s/g, "")}`}>{data.customerPhone}</a>{data.customerWhatsapp ? <> · <a href={`https://wa.me/${data.customerWhatsapp}`}>WhatsApp</a></> : null}</> : null}
         </Text>
       )}
+      {data.reservationRemaining && (
+        <Text style={text}><strong>Reservering met aanbetaling.</strong> Restbedrag bij ophalen/levering: <strong>{data.reservationRemaining}</strong>. Zet de motor apart en bel de klant voor een afspraak.</Text>
+      )}
       {data.paymentNote ? <Text style={{ ...text, color: "#b42318" }}><strong>Betaalnotitie:</strong> {data.paymentNote}</Text> : null}
       <Section style={box}>
         <Text style={label}>Klant</Text>

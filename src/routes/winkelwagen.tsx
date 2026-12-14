@@ -110,12 +110,19 @@ function Winkelwagen() {
                             {i.product.name}
                           </Link>
                         )}
-                        <p className="ec-cart-unit">
-                          {formatPrice(i.product.price)}
-                          {i.options?.withPlate && <span> + {formatPrice(PLATE_FEE)} kenteken</span>}
-                        </p>
-                        {i.options && (i.options.colorLabel || typeof i.options.withPlate === "boolean" || i.options.fulfillment) && (
+                        {i.options?.reservation ? (
+                          <p className="ec-cart-unit">
+                            Aanbetaling {formatPrice(lineUnitPrice(i.product.price, i.options))} · restbedrag {formatPrice(i.product.price + (i.options.withPlate ? PLATE_FEE : 0) - lineUnitPrice(i.product.price, i.options))} bij ophalen
+                          </p>
+                        ) : (
+                          <p className="ec-cart-unit">
+                            {formatPrice(i.product.price)}
+                            {i.options?.withPlate && <span> + {formatPrice(PLATE_FEE)} kenteken</span>}
+                          </p>
+                        )}
+                        {i.options && (i.options.reservation || i.options.colorLabel || typeof i.options.withPlate === "boolean" || i.options.fulfillment) && (
                           <div className="ec-tags">
+                            {i.options.reservation && <span>Reservering</span>}
                             {i.options.colorLabel && <span>Kleur: {i.options.colorLabel}</span>}
                             {typeof i.options.withPlate === "boolean" && <span>{i.options.withPlate ? "Mét kenteken" : "Zonder kenteken"}</span>}
                             {i.options.fulfillment && <span>{i.options.fulfillment === "deliver" ? "Bezorgen" : "Ophalen"}</span>}

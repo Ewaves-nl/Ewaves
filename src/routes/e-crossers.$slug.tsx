@@ -10,6 +10,8 @@ import { getProductImage, storageImg } from "@/lib/images";
 import { truncateWords } from "@/lib/seo-text";
 import { getRegistration, registrationLabel, roadLegalAnswer } from "@/lib/registration";
 import { useCart, PLATE_FEE } from "@/lib/cart";
+import { RESERVATION_DEPOSIT } from "@/lib/reservation";
+import { instalmentOptions, INSTALMENTS_MAX } from "@/lib/financing";
 import { PRODUCT_SLUG_REDIRECTS, isBikeType } from "@/lib/product-url";
 import { productTypeForSlug } from "@/lib/product-url.functions";
 import { OCCASION_NEW_MODEL, PRODUCT_INTROS, fillIntro, occasionIntro } from "@/content/product-intros";
@@ -217,7 +219,8 @@ function ProductDetail() {
   const { add } = useCart();
   const navigate = useNavigate();
   const { company } = useSiteContent();
-  const wa = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`;
+  const waBase = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`;
+  const wa = `${waBase}?text=${encodeURIComponent(`Hoi EWaves, ik heb een vraag over de ${product.name}: `)}`;
   const buyRef = useRef<HTMLDivElement>(null);
   const [notify, setNotify] = useState(false);
 
@@ -300,6 +303,10 @@ function ProductDetail() {
     ? (Number.isInteger(total) ? formatPrice(total) : formatPriceExact(total))
     : formatPrice(product.price);
   const addToCart = () => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment }); navigate({ to: "/winkelwagen" }); };
+  const reserve = () => { add(product.slug, 1, { colorId: color?.id, colorLabel: color?.label, withPlate: supportsPlate ? withPlate : undefined, fulfillment, reservation: true }); navigate({ to: "/winkelwagen" }); };
+  const instalments = instalmentOptions(total);
+  const leadTime = (product.specs ?? []).find((s: { label: string; value: string }) => /^levertijd$/i.test(s.label.trim()))?.value;
+  const testRide = { onderwerp: "Proefrit" as const, model: product.name };
   // Intro above the description: written copy for models that only had a spec list, own record facts for occasions.
   const plateFeeLabel = formatPriceExact(PLATE_FEE);
   const newModelSlug = isOccasion ? OCCASION_NEW_MODEL[product.slug] : undefined;
@@ -344,9 +351,23 @@ function ProductDetail() {
                 <span>incl. BTW</span>
               </div>
               {supportsPlate && withPlate && (
-                <p className="ec-detail-note">Incl. {formatPriceExact(PLATE_FEE)} kenteken & registratie (motor {formatPrice(product.price)})</p>
+                <p className="ec-detail-note"><strong>Rijklaarprijs</strong>: incl. {formatPriceExact(PLATE_FEE)} kenteken en registratie (motor {formatPrice(product.price)})</p>
               )}
-              {!soldOut && <p className="ec-detail-stock">{product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede · bekijken op afspraak" : "Op bestelling leverbaar · levertijd in overleg"}</p>}
+              {!soldOut && (
+                <p className="ec-detail-note">
+                  {instalments
+                    ? <>Gespreid betalen: 3 termijnen van <strong>{formatPriceExact(instalments.per)}</strong> via {instalments.methods.join(" of ")}, na een korte kredietcheck.</>
+                    : total > INSTALMENTS_MAX
+                      ? <>Gespreid betalen kan online tot {formatPrice(INSTALMENTS_MAX)}. Reserveer deze motor met {formatPrice(RESERVATION_DEPOSIT)} aanbetaling en betaal de rest bij ophalen.</>
+                      : null}
+                </p>
+              )}
+              {!soldOut && (
+                <p className="ec-detail-stock">
+                  {product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede · bekijken op afspraak" : "Op bestelling leverbaar"}
+                  {leadTime ? ` · levertijd ${leadTime}` : product.stock != null && product.stock > 0 ? "" : " · levertijd in overleg"}
+                </p>
+              )}
               <dl className="ec-detail-facts">
                 <div><dt>Kenteken</dt><dd>{plateFact}</dd></div>
                 <div><dt>Bezorging</dt><dd>NL · BE · DE in overleg</dd></div>
@@ -381,18 +402,24 @@ function ProductDetail() {
                     <span>{notify ? <>Bedankt, we mailen je <Check aria-hidden="true" /></> : <><Bell aria-hidden="true" /> Houd mij op de hoogte</>}</span>
                   </Button>
                 ) : (
-                  <Button className="ec-action" onClick={addToCart}>
-                    <span><ShoppingCart aria-hidden="true" /> In winkelwagen</span>
-                  </Button>
+                  <>
+                    <Button className="ec-action" onClick={addToCart}>
+                      <span><ShoppingCart aria-hidden="true" /> In winkelwagen</span>
+                    </Button>
+                    <Button className="ec-action ec-outline" onClick={reserve} data-testid="reserve">
+                      <span>Reserveer voor {formatPrice(RESERVATION_DEPOSIT)}</span>
+                    </Button>
+                  </>
                 )}
               </div>
+              {!soldOut && <p className="ec-detail-note">Reserveren: je betaalt nu {formatPrice(RESERVATION_DEPOSIT)} aanbetaling, de motor wordt voor je apart gezet en het restbedrag betaal je bij ophalen of levering.</p>}
               <div className="ec-detail-secondary">
                 {soldOut ? (
                   <Button asChild className="ec-action ec-outline"><Link to="/contact"><span>Vraag beschikbaarheid</span></Link></Button>
                 ) : (
-                  <Button asChild className="ec-action ec-outline"><Link to="/contact"><span><CalendarDays aria-hidden="true" /> Plan proefrit</span></Link></Button>
+                  <Button asChild className="ec-action ec-outline"><Link to="/contact" search={testRide}><span><CalendarDays aria-hidden="true" /> Plan proefrit</span></Link></Button>
                 )}
-                <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
+                <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp over dit model</span></a></Button>
               </div>
 
               <DetailUsps items={[
@@ -466,7 +493,7 @@ function ProductDetail() {
             title={isOccasion ? "Vragen over deze occasion?" : "Vragen over dit model?"}
             text="Bel, mail of WhatsApp voor eerlijk advies, of plan een proefrit op afspraak in onze showroom in Heemstede."
           >
-            <Button asChild className="ec-action"><Link to="/contact"><span>Plan een proefrit <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            <Button asChild className="ec-action"><Link to="/contact" search={testRide}><span>Plan een proefrit <ArrowUpRight aria-hidden="true" /></span></Link></Button>
             <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
           </DetailHelp>
         </div>

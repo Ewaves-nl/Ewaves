@@ -12,9 +12,9 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Printer, Pencil, Trash2, Plus, X, AlertTriangle, Clock, ExternalLink, RefreshCcw, FlaskConical, PhoneCall, Check } from "lucide-react";
+import { Printer, Pencil, Trash2, Plus, X, AlertTriangle, Clock, ExternalLink, RefreshCcw, FlaskConical, PhoneCall, Check, Star } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
-import { captureOrderPayment, refreshOrderPayment } from "@/lib/order-admin.functions";
+import { captureOrderPayment, refreshOrderPayment, requestOrderReview } from "@/lib/order-admin.functions";
 import { methodLabel } from "@/lib/payment-methods";
 import { isOrderPaid, captureDeadline, daysUntil } from "@/lib/payment-state";
 import { toast } from "sonner";
@@ -102,6 +102,7 @@ function OrdersPage() {
   const [showTest, setShowTest] = useState(false);
   const capture = useServerFn(captureOrderPayment);
   const refresh = useServerFn(refreshOrderPayment);
+  const review = useServerFn(requestOrderReview);
 
   async function load() {
     const { data, error } = await supabase.from("orders").select("*").order("created_at", { ascending: false });
@@ -260,6 +261,7 @@ function OrdersPage() {
                 onCapture={() => setCapturing(o)}
                 onRefresh={() => run(refresh, o)}
                 onToggleTest={() => toggleTest(o)}
+                onReview={() => run(review, o)}
               />
             ))}
           </tbody>
@@ -312,10 +314,10 @@ function OrdersPage() {
 }
 
 function OrderRow({
-  order: o, open, busy, onToggle, onStatus, onEdit, onDelete, onCapture, onRefresh, onToggleTest,
+  order: o, open, busy, onToggle, onStatus, onEdit, onDelete, onCapture, onRefresh, onToggleTest, onReview,
 }: {
   order: any; open: boolean; busy: boolean; onToggle: () => void; onStatus: (s: string) => void;
-  onEdit: () => void; onDelete: () => void; onCapture: () => void; onRefresh: () => void; onToggleTest: () => void;
+  onEdit: () => void; onDelete: () => void; onCapture: () => void; onRefresh: () => void; onToggleTest: () => void; onReview: () => void;
 }) {
   const isAuthorized = bucket(o) === "authorized";
   const left = isAuthorized ? daysLeft(o) : null;
@@ -374,6 +376,11 @@ function OrderRow({
             {o.mollie_payment_id && (
               <Button size="icon" variant="ghost" onClick={onRefresh} disabled={busy} title="Betaalstatus ophalen bij Mollie">
                 <RefreshCcw className="w-4 h-4" />
+              </Button>
+            )}
+            {(isOrderPaid(o) || o.status === "shipped") && !o.is_test && (
+              <Button size="icon" variant="ghost" onClick={onReview} disabled={busy} title="Vraag de klant om een Google-review (één keer per bestelling)">
+                <Star className="w-4 h-4" />
               </Button>
             )}
             <Button size="icon" variant="ghost" onClick={onToggleTest} title={o.is_test ? "Niet meer als test markeren" : "Markeren als testbestelling"} className={o.is_test ? "text-brand" : undefined}>

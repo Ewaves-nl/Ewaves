@@ -2,17 +2,21 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { products as staticProducts, mapDbProduct, type Product } from "./products";
 import { supabase } from "@/integrations/supabase/client";
 import { trackEvent } from "./track";
+import { RESERVATION_DEPOSIT } from "./reservation";
 
 export type CartOptions = {
   colorId?: string;
   colorLabel?: string;
   withPlate?: boolean;
   fulfillment?: "deliver" | "pickup";
+  /** Reserve with a deposit: only the deposit is paid now, the rest at pickup. */
+  reservation?: boolean;
 };
 export type CartItem = { slug: string; qty: number; options?: CartOptions };
 
 export const PLATE_FEE = 149.99;
 export function lineUnitPrice(basePrice: number, options?: CartOptions) {
+  if (options?.reservation) return RESERVATION_DEPOSIT;
   return basePrice + (options?.withPlate ? PLATE_FEE : 0);
 }
 
@@ -60,14 +64,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const add = useCallback((slug: string, qty = 1, options?: CartOptions) => {
     setItems((prev) => {
       const ex = prev.find((i) => i.slug === slug);
-      if (ex) return prev.map((i) => i.slug === slug ? { ...i, qty: i.qty + qty, options: options ?? i.options } : i);
+      // A reservation is always one motorcycle; switching between buying and reserving replaces the line.
+      if (ex) return prev.map((i) => i.slug === slug ? { ...i, qty: options?.reservation || i.options?.reservation !== options?.reservation ? qty : i.qty + qty, options: options ?? i.options } : i);
       return [...prev, { slug, qty, options }];
     });
     trackEvent("add_to_cart", { product_slug: slug, value: qty });
   }, []);
   const remove = useCallback((slug: string) => setItems((p) => p.filter((i) => i.slug !== slug)), []);
   const setQty = useCallback((slug: string, qty: number) => {
-    setItems((p) => qty <= 0 ? p.filter((i) => i.slug !== slug) : p.map((i) => i.slug === slug ? { ...i, qty } : i));
+    setItems((p) => qty <= 0 ? p.filter((i) => i.slug !== slug) : p.map((i) => i.slug === slug ? { ...i, qty: i.options?.reservation ? 1 : qty } : i));
   }, []);
   const clear = useCallback(() => setItems([]), []);
 

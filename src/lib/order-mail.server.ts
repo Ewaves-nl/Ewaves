@@ -3,7 +3,7 @@ import { render } from "@react-email/render";
 import { TEMPLATES } from "./email-templates/registry";
 import type { OrderMailData } from "./email-templates/order-shared";
 import { DEFAULT_CONTENT } from "./site-content";
-import { NAP_ADDRESS, SITE_URL } from "./business-facts";
+import { NAP_ADDRESS, SITE_URL, GOOGLE_REVIEW_URL } from "./business-facts";
 import { methodLabel } from "./payment-methods";
 
 type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
@@ -130,7 +130,8 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
       if (Array.isArray(other) && other.length) return;
     }
     const company = await loadCompany(admin);
-    const items = (Array.isArray(o.items) ? o.items : []) as Array<{ name?: string; brand?: string; qty?: number; quantity?: number; price?: number; options?: { withPlate?: boolean; colorLabel?: string } | null }>;
+    const items = (Array.isArray(o.items) ? o.items : []) as Array<{ name?: string; brand?: string; qty?: number; quantity?: number; price?: number; options?: { withPlate?: boolean; colorLabel?: string; reservation?: boolean; full_price?: number; remaining?: number } | null }>;
+    const reserved = items.filter((it) => it.options?.reservation);
     const variant = kind === "manual" ? (o.payment_method === "afspraak" ? "afspraak" : "banktransfer") : kind;
     const waDigits = (o.customer_phone ?? "").replace(/\D/g, "").replace(/^0(?=6)/, "31").replace(/^00/, "");
     const base: OrderMailData = {
@@ -142,7 +143,9 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
         const price = Number(it.price ?? 0);
         return {
           title: `${it.brand ? `${it.brand} ` : ""}${it.name ?? "Product"}`,
-          detail: `${qty}× ${eur(price)}${it.options?.withPlate ? " · met kenteken" : ""}${it.options?.colorLabel ? ` · ${it.options.colorLabel}` : ""}`,
+          detail: it.options?.reservation
+            ? `Aanbetaling · motorprijs ${eur(Number(it.options.full_price ?? 0))}${it.options.withPlate ? " incl. kenteken" : ""} · restbedrag ${eur(Number(it.options.remaining ?? 0))} bij ophalen`
+            : `${qty}× ${eur(price)}${it.options?.withPlate ? " · met kenteken" : ""}${it.options?.colorLabel ? ` · ${it.options.colorLabel}` : ""}`,
           total: eur(price * qty),
         };
       }),
@@ -152,6 +155,7 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
         : {}),
       total: eur(Number(o.total)),
       methodLabel: methodLabel(o.payment_method),
+      ...(reserved.length ? { reservationRemaining: eur(reserved.reduce((s, it) => s + Number(it.options?.remaining ?? 0), 0)) } : {}),
       payLater: ["klarna", "in3", "riverty"].includes(o.payment_method),
       statusUrl: `${SITE_URL}/betaling/${encodeURIComponent(o.order_number)}?t=${encodeURIComponent(o.access_token)}`,
       bank: { ...(company.iban ? { iban: company.iban } : {}), ...(company.iban_name ? { name: company.iban_name } : {}) },
@@ -196,4 +200,31 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
   } catch (e) {
     console.error("[order-mail] unexpected", e);
   }
+}
+
+/**
+ * Asks the customer for a Google review, at most once per order (claim "review_request").
+ * Returns a Dutch message for the admin.
+ */
+export async function sendReviewRequest(admin: Admin, orderId: string): Promise<{ ok: boolean; message: string }> {
+  const { data: row } = await admin.from("orders").select("*").eq("id", orderId).maybeSingle();
+  const o = row as unknown as { id: string; customer_name: string; customer_email: string; items: unknown } | null;
+  if (!o?.customer_email) return { ok: false, message: "Bestelling of e-mailadres niet gevonden." };
+  const claims = admin as unknown as { from: (t: string) => any };
+  const { error: claimErr } = await claims.from("order_emails").insert({ order_id: o.id, kind: "review_request" });
+  if (claimErr) return claimErr.code === "23505" ? { ok: false, message: "Voor deze bestelling is al om een review gevraagd." } : { ok: false, message: "Reviewverzoek versturen is niet gelukt." };
+  const company = await loadCompany(admin);
+  const items = (Array.isArray(o.items) ? o.items : []) as Array<{ name?: string; brand?: string; options?: { reservation?: boolean } | null }>;
+  const bike = items.find((it) => it?.name);
+  const productName = bike?.name?.replace(/^Aanbetaling reservering /, "");
+  const data = {
+    customerName: o.customer_name, productName, reviewUrl: GOOGLE_REVIEW_URL,
+    company: { name: company.name, email: company.email, phone: company.phone, whatsapp: company.whatsapp, address: NAP_ADDRESS },
+  } as unknown as OrderMailData;
+  const sent = await enqueue(admin, "review-request", o.customer_email, data, `order-${o.id}-review_request`, o.id, "review_request").catch(() => false);
+  if (!sent) {
+    await claims.from("order_emails").delete().eq("order_id", o.id).eq("kind", "review_request");
+    return { ok: false, message: "Reviewverzoek versturen is niet gelukt." };
+  }
+  return { ok: true, message: "Reviewverzoek verstuurd." };
 }

@@ -2,7 +2,7 @@ import { buildPricedLines, type PricedItem } from "./pricing.server";
 import { evaluateDiscount } from "./discount.server";
 
 type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
-type CartInput = Array<{ slug: string; qty: number; options?: { withPlate?: boolean } | null }>;
+type CartInput = Array<{ slug: string; qty: number; options?: { withPlate?: boolean; reservation?: boolean } | null }>;
 
 export type PricedCart =
   | { ok: true; items: PricedItem[]; subtotal: number; total: number; discount: { code: string; type: string; value: number; amount: number } | null }

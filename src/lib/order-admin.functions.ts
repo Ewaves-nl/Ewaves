@@ -60,3 +60,14 @@ export const refreshOrderPayment = createServerFn({ method: "POST" })
     if (r.kind === "mollie_not_found") return { ok: false, message: "Mollie kent deze betaling niet (meer)." };
     return { ok: true, message: r.kind === "updated" ? "Betaalstatus bijgewerkt." : "Betaalstatus was al actueel." };
   });
+
+/** Sends the customer a Google review request, once per order. Admins only. */
+export const requestOrderReview = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => Schema.parse(d))
+  .handler(async ({ data, context }): Promise<Result> => {
+    if (!(await isAdmin(context as never))) return { ok: false, message: "Alleen admins kunnen dit doen." };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { sendReviewRequest } = await import("./order-mail.server");
+    return sendReviewRequest(supabaseAdmin, data.order_id);
+  });
