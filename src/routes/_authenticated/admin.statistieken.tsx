@@ -34,6 +34,8 @@ type Ev = {
   visitor_id: string;
   session_id: string;
   event_type: string;
+  path?: string | null;
+  meta?: { label?: string } | null;
   product_slug: string | null;
   value: number | null;
   quality: Quality;
@@ -114,7 +116,7 @@ function Statistieken() {
       ),
       fetchAll<Ev>((from, to) =>
         supabase.from("analytics_events")
-          .select("visitor_id,session_id,event_type,product_slug,value,quality,created_at")
+          .select("visitor_id,session_id,event_type,path,meta,product_slug,value,quality,created_at")
           .gte("created_at", since).order("created_at", { ascending: true }).range(from, to) as unknown as PromiseLike<{ data: unknown[] | null }>,
       ),
       supabase.from("orders").select("id,total,created_at,status").gte("created_at", since),
@@ -162,6 +164,23 @@ function Statistieken() {
   const stats = useMemo(() => computeStats(pvs, orders ?? [], events, sinceDate), [pvs, orders, events, sinceDate]);
   const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
   const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
+  const leads = useMemo(() => {
+    const byType = new Map<string, number>();
+    const byPage = new Map<string, number>();
+    let total = 0;
+    for (const e of events) {
+      if (e.event_type !== "lead" && e.event_type !== "callback_request") continue;
+      const label = e.event_type === "callback_request" ? "contact_callback" : (e.meta?.label ?? "onbekend");
+      if (e.event_type === "callback_request" && events.some((x) => x.event_type === "lead" && x.session_id === e.session_id && x.meta?.label === "contact_callback")) continue;
+      total++;
+      byType.set(label, (byType.get(label) ?? 0) + 1);
+      const page = e.path || "onbekend";
+      byPage.set(page, (byPage.get(page) ?? 0) + 1);
+    }
+    const NAMES: Record<string, string> = { contact_whatsapp: "WhatsApp", contact_phone: "Bellen", contact_form: "Contactformulier", booking_visit: "Proefrit aangevraagd", contact_callback: "Terugbelverzoek" };
+    const rows = (m: Map<string, number>, name?: (k: string) => string) => Array.from(m.entries()).map(([k, count]) => ({ label: name ? name(k) : k, count })).sort((a, b) => b.count - a.count).slice(0, 12);
+    return { total, byType: rows(byType, (k) => NAMES[k] ?? k), byPage: rows(byPage) };
+  }, [events]);
   const cartAdds = useMemo(() => {
     const counts = new Map<string, number>();
     for (const e of events) {
@@ -266,6 +285,13 @@ function Statistieken() {
             <Kpi icon={ShoppingBag} label="Add-to-cart events" value={funnel.addToCart.toLocaleString("nl-NL")} />
             <Kpi icon={MousePointerClick} label="Checkout gestart" value={funnel.checkoutStart.toLocaleString("nl-NL")} />
           </div>
+
+          <Section title={`Leads: WhatsApp, bellen en formulieren (${leads.total})`} icon={Users}>
+            <div className="grid lg:grid-cols-2 gap-6">
+              <BarList rows={leads.byType} unit="leads" empty="Nog geen leads gemeten in deze periode (meting loopt sinds de overstap naar Vercel)." />
+              <BarList rows={leads.byPage} unit="leads" empty="Nog geen leads per pagina." />
+            </div>
+          </Section>
 
           {/* Funnel */}
           <Section title="Conversiefunnel" icon={MousePointerClick}>

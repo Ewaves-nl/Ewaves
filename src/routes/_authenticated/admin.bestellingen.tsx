@@ -12,7 +12,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Printer, Pencil, Trash2, Plus, X, AlertTriangle, Clock, ExternalLink, RefreshCcw, FlaskConical } from "lucide-react";
+import { Printer, Pencil, Trash2, Plus, X, AlertTriangle, Clock, ExternalLink, RefreshCcw, FlaskConical, PhoneCall, Check } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { captureOrderPayment, refreshOrderPayment } from "@/lib/order-admin.functions";
 import { methodLabel } from "@/lib/payment-methods";
@@ -73,6 +73,19 @@ function waitingForTransfer(o: any): boolean {
   return o.status === "pending" && !o.mollie_payment_id && o.payment_method === "banktransfer"
     && Date.now() - new Date(o.created_at).getTime() > WAIT_HOURS * 3600000;
 }
+const FOLLOW_UP_DAYS = 14;
+/** Failed or cancelled payment in the last two weeks that nobody has called back yet. */
+function needsFollowUp(o: any): boolean {
+  return bucket(o) === "failed" && !o.followed_up_at && !o.is_test
+    && Date.now() - new Date(o.created_at).getTime() < FOLLOW_UP_DAYS * 86400000;
+}
+function waLink(phone: string | null | undefined): string | null {
+  const d = (phone ?? "").replace(/\D/g, "").replace(/^0(?=6)/, "31").replace(/^00/, "");
+  return d.length >= 9 ? `https://wa.me/${d}` : null;
+}
+function itemNames(o: any): string {
+  return (Array.isArray(o.items) ? o.items : []).map((i: any) => i?.name).filter(Boolean).join(", ");
+}
 function daysLeft(o: any): number | null {
   const deadline = captureDeadline(o);
   return deadline ? daysUntil(deadline) : null;
@@ -102,6 +115,12 @@ function OrdersPage() {
     const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) toast.error("Status opslaan is niet gelukt.");
     else { toast.success("Status bijgewerkt"); load(); }
+  }
+
+  async function markFollowedUp(o: any) {
+    const { error } = await supabase.from("orders").update({ followed_up_at: new Date().toISOString() } as never).eq("id", o.id);
+    if (error) toast.error("Opslaan is niet gelukt.");
+    else { toast.success("Gemarkeerd als opgevolgd"); load(); }
   }
 
   async function toggleTest(o: any) {
@@ -135,6 +154,7 @@ function OrdersPage() {
   const authorized = real.filter((o) => bucket(o) === "authorized");
   const expiring = authorized.filter((o) => { const d = daysLeft(o); return d !== null && d <= 7; });
   const waiting = real.filter(waitingForTransfer);
+  const followUp = orders.filter(needsFollowUp);
   const visible = real
     .filter((o) => filter === "all" || bucket(o) === filter)
     // Authorized orders first (they still have to be collected), then newest first.
@@ -153,6 +173,31 @@ function OrdersPage() {
                 <span className="font-mono text-xs">{o.order_number}</span> · {o.customer_name} · {formatPrice(Number(o.total))} · nog {Math.max(0, daysLeft(o) ?? 0)} dag(en). Inn de betaling, anders vervalt hij.
               </li>
             ))}
+          </ul>
+        </div>
+      )}
+
+      {followUp.length > 0 && (
+        <div className="mb-4 rounded-lg border border-brand/50 bg-brand/10 p-4 text-sm" data-testid="follow-up">
+          <div className="flex items-center gap-2 font-semibold"><PhoneCall className="w-4 h-4" /> Afgebroken bestellingen: nog opvolgen ({followUp.length})</div>
+          <p className="mt-1 text-foreground/70">Deze klanten wilden bestellen, maar de betaling is niet afgerond. Ze hebben een mail met alternatieven gekregen; een telefoontje sluit vaak alsnog de koop.</p>
+          <ul className="mt-3 space-y-2">
+            {followUp.map((o) => {
+              const wa = waLink(o.customer_phone);
+              return (
+                <li key={o.id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-mono text-xs">{o.order_number}</span>
+                  <span className="font-medium">{o.customer_name}</span>
+                  <span>{itemNames(o) || "—"}</span>
+                  <span>{formatPrice(Number(o.total))}</span>
+                  <span className="text-foreground/60">{methodLabel(o.payment_method)} · {new Date(o.created_at).toLocaleDateString("nl-NL")}</span>
+                  {o.customer_phone && <a className="underline" href={`tel:${String(o.customer_phone).replace(/\s/g, "")}`}>{o.customer_phone}</a>}
+                  {wa && <a className="underline" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+                  <a className="underline" href={`mailto:${o.customer_email}`}>Mail</a>
+                  <Button size="sm" variant="outline" className="ml-auto" onClick={() => markFollowedUp(o)}><Check className="w-3.5 h-3.5 mr-1" />Opgevolgd</Button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

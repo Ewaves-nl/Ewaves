@@ -7,9 +7,11 @@ const STATE: Record<string, string> = {
   authorized: "Geautoriseerd: nog innen (capture)",
   banktransfer: "Wacht op overboeking",
   afspraak: "Betaling bij afspraak",
+  failed: "Betaling niet gelukt, bel de klant",
 };
 
 function subject(data: Record<string, any>) {
+  if (data["variant"] === "failed") return `Afgebroken bestelling ${data["orderNumber"] ?? ""}: bel ${data["customerName"] ?? "de klant"} (${data["total"] ?? ""})`;
   return `Nieuwe bestelling ${data["orderNumber"] ?? ""}: ${STATE[String(data["variant"])] ?? "nieuw"} (${data["total"] ?? ""})`;
 }
 
@@ -20,6 +22,12 @@ const OrderNotification = (data: OrderMailData) => {
       {variant === "authorized" && (
         <Text style={text}>
           <strong>Let op:</strong> deze betaling is goedgekeurd maar nog niet geïnd. Inn het bedrag in het admin-dashboard voordat de autorisatie verloopt.
+        </Text>
+      )}
+      {variant === "failed" && (
+        <Text style={text}>
+          <strong>Opvolgen:</strong> {data.customerName} wilde bestellen, maar de betaling is niet afgerond ({data.failReason ?? "onbekende reden"}). Er is niets betaald. Bel of app vandaag nog: vaak lukt het alsnog met een overboeking, aanbetaling of afspraak. De klant heeft een mail met deze alternatieven gekregen.
+          {data.customerPhone ? <><br /><br />Bellen: <a href={`tel:${data.customerPhone.replace(/\s/g, "")}`}>{data.customerPhone}</a>{data.customerWhatsapp ? <> · <a href={`https://wa.me/${data.customerWhatsapp}`}>WhatsApp</a></> : null}</> : null}
         </Text>
       )}
       {data.paymentNote ? <Text style={{ ...text, color: "#b42318" }}><strong>Betaalnotitie:</strong> {data.paymentNote}</Text> : null}

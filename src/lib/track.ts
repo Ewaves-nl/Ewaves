@@ -74,7 +74,8 @@ export type TrackEventType =
   | "purchase"
   | "checkout_error"
   | "checkout_fallback"
-  | "callback_request";
+  | "callback_request"
+  | "lead";
 
 export async function trackEvent(
   event_type: TrackEventType,

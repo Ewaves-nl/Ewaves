@@ -4,7 +4,7 @@ import { z } from "zod";
 const Schema = z.object({
   visitor_id: z.string().min(8).max(64),
   session_id: z.string().min(8).max(64),
-  event_type: z.enum(["product_view", "add_to_cart", "checkout_start", "checkout_complete", "checkout_redirect_payment", "purchase", "checkout_error", "checkout_fallback", "callback_request", "scroll", "click"]),
+  event_type: z.enum(["product_view", "add_to_cart", "checkout_start", "checkout_complete", "checkout_redirect_payment", "purchase", "checkout_error", "checkout_fallback", "callback_request", "lead", "scroll", "click"]),
   path: z.string().max(500).optional().nullable(),
   product_slug: z.string().max(200).optional().nullable(),
   value: z.number().optional().nullable(),

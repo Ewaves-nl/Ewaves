@@ -18,7 +18,11 @@ export type OrderMailData = {
   statusUrl?: string;
   adminUrl?: string;
   paymentNote?: string;
-  /** paid | authorized | banktransfer | afspraak */
+  /** Failed payments: why it failed (shop mail), the customer's WhatsApp number, and whether it was a pay-later method. */
+  failReason?: string;
+  customerWhatsapp?: string;
+  payLater?: boolean;
+  /** paid | authorized | banktransfer | afspraak | failed */
   variant?: string;
   bank?: { iban?: string; name?: string };
   company?: { name?: string; email?: string; phone?: string; whatsapp?: string; address?: string };

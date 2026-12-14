@@ -5,7 +5,7 @@ import { sendOrderMails } from "./order-mail.server";
 type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["supabaseAdmin"];
 
 const COLUMNS =
-  "id, order_number, status, payment_status, payment_method, mollie_payment_id, total, paid_at, authorized_at, capture_before, payment_note, amount_refunded, amount_charged_back";
+  "id, order_number, created_at, status, payment_status, payment_method, mollie_payment_id, total, paid_at, authorized_at, capture_before, payment_note, amount_refunded, amount_charged_back";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Confirmation mails are only sent for fresh payments, never for old orders that get a late notification (e.g. a refund).
 const MAIL_WINDOW_MS = 7 * 86400000;
@@ -82,6 +82,8 @@ export async function syncMolliePayment(admin: Admin, apiKey: string, paymentId:
   const fresh = (iso: string | null) => !!iso && Date.now() - new Date(iso).getTime() < MAIL_WINDOW_MS;
   if (isOrderPaid(after) && fresh(after.paid_at)) await sendOrderMails(admin, order.id, "paid");
   else if (after.status === "authorized" && fresh(after.authorized_at)) await sendOrderMails(admin, order.id, "authorized");
+  // A payment that just failed, expired or was cancelled: the shop gets a call-back alert, the customer the alternatives.
+  else if (patch?.status === "cancelled" && fresh(order.created_at ?? null)) await sendOrderMails(admin, order.id, "failed", payment.status);
 
   return { kind: patch ? "updated" : "unchanged", orderId: order.id };
 }

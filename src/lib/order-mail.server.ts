@@ -12,7 +12,9 @@ type Admin = Awaited<typeof import("@/integrations/supabase/client.server")>["su
 const SENDER_DOMAIN = "info.ewaves.nl";
 const FROM = `EWaves <noreply@${SENDER_DOMAIN}>`;
 
-export type OrderMailKind = "paid" | "authorized" | "manual";
+export type OrderMailKind = "paid" | "authorized" | "manual" | "failed";
+
+const FAIL_REASONS: Record<string, string> = { failed: "betaling mislukt of afgewezen", expired: "betaling verlopen (niet afgerond)", canceled: "betaling geannuleerd door de klant" };
 
 const eur = (n: number) => new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR" }).format(n);
 
@@ -109,7 +111,7 @@ async function enqueue(admin: Admin, templateName: string, to: string, data: Ord
  * most once per order and kind: the order_emails row is the claim, and it is
  * released again when queueing fails so a later call can retry. Never throws.
  */
-export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderMailKind): Promise<void> {
+export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderMailKind, failReason?: string): Promise<void> {
   try {
     const { data: row } = await admin.from("orders").select("*").eq("id", orderId).maybeSingle();
     if (!row) return;
@@ -117,11 +119,20 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
       id: string; order_number: string; access_token: string; customer_name: string; customer_email: string; customer_phone: string;
       billing_address: string; billing_postal_code: string; billing_city: string; billing_country: string;
       payment_method: string; items: unknown; subtotal: number; total: number; notes: string | null;
-      discount_code: string | null; discount_amount: number; payment_note: string | null;
+      discount_code: string | null; discount_amount: number; payment_note: string | null; created_at: string;
     };
+    if (kind === "failed") {
+      // The customer already paid another order (e.g. started again from scratch): no follow-up needed.
+      const since = new Date(new Date(o.created_at).getTime() - 2 * 86400000).toISOString();
+      const { data: other } = await (admin as unknown as { from: (t: string) => any }).from("orders").select("id")
+        .ilike("customer_email", o.customer_email).neq("id", o.id).gte("created_at", since)
+        .or("paid_at.not.is.null,status.in.(authorized,paid,processing,shipped)").limit(1);
+      if (Array.isArray(other) && other.length) return;
+    }
     const company = await loadCompany(admin);
     const items = (Array.isArray(o.items) ? o.items : []) as Array<{ name?: string; brand?: string; qty?: number; quantity?: number; price?: number; options?: { withPlate?: boolean; colorLabel?: string } | null }>;
     const variant = kind === "manual" ? (o.payment_method === "afspraak" ? "afspraak" : "banktransfer") : kind;
+    const waDigits = (o.customer_phone ?? "").replace(/\D/g, "").replace(/^0(?=6)/, "31").replace(/^00/, "");
     const base: OrderMailData = {
       variant,
       orderNumber: o.order_number,
@@ -141,6 +152,7 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
         : {}),
       total: eur(Number(o.total)),
       methodLabel: methodLabel(o.payment_method),
+      payLater: ["klarna", "in3", "riverty"].includes(o.payment_method),
       statusUrl: `${SITE_URL}/betaling/${encodeURIComponent(o.order_number)}?t=${encodeURIComponent(o.access_token)}`,
       bank: { ...(company.iban ? { iban: company.iban } : {}), ...(company.iban_name ? { name: company.iban_name } : {}) },
       company: { name: company.name, email: company.email, phone: company.phone, whatsapp: company.whatsapp, address: NAP_ADDRESS },
@@ -160,6 +172,7 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
           adminUrl: `${SITE_URL}/admin/bestellingen`,
           ...(o.notes ? { notes: o.notes } : {}),
           ...(o.payment_note ? { paymentNote: o.payment_note } : {}),
+          ...(kind === "failed" ? { failReason: FAIL_REASONS[failReason ?? ""] ?? "betaling niet afgerond", customerWhatsapp: waDigits } : {}),
         },
       },
     ];

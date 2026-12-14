@@ -7,6 +7,7 @@ const TITLES: Record<string, string> = {
   authorized: "Je bestelling is goedgekeurd",
   banktransfer: "Bedankt voor je bestelling",
   afspraak: "Bedankt voor je bestelling",
+  failed: "Je betaling is niet gelukt",
 };
 
 function subject(data: Record<string, any>) {
@@ -15,6 +16,7 @@ function subject(data: Record<string, any>) {
     case "paid": return `Betaling ontvangen: bestelling ${nr}`;
     case "authorized": return `Je bestelling ${nr} is goedgekeurd`;
     case "banktransfer": return `Bestelling ${nr}: betaalinstructies`;
+    case "failed": return `Je bestelling ${nr} is nog niet betaald`;
     default: return `Bevestiging van je bestelling ${nr}`;
   }
 }
@@ -67,12 +69,33 @@ const OrderConfirmation = (data: OrderMailData) => {
         </Text>
       )}
 
+      {variant === "failed" && (
+        <>
+          <Text style={text}>
+            Je betaling voor bestelling <strong>{data.orderNumber}</strong> is niet afgerond. Er is niets afgeschreven. Wil je de motor nog steeds? Dan zijn er een paar eenvoudige manieren:
+          </Text>
+          {data.payLater && (
+            <Text style={text}>
+              Werd je aanvraag bij {data.methodLabel ?? "achteraf betalen"} niet goedgekeurd? Dat gebeurt vaker bij grote bedragen en zegt niets over jou. Met een overboeking, een aanbetaling of betalen bij de afspraak lukt het meestal wel.
+            </Text>
+          )}
+          <Section style={box}>
+            <Text style={label}>Zo kun je verder</Text>
+            <Text style={{ ...text, margin: 0 }}>
+              <strong>1. Opnieuw betalen</strong>, eventueel met een andere methode, via de knop hieronder.<br />
+              <strong>2. Overmaken</strong>{data.bank?.iban ? <>: <strong>{data.total}</strong> naar <strong>{data.bank.iban}</strong>{data.bank.name ? <> t.n.v. {data.bank.name}</> : null}, omschrijving <strong>{data.orderNumber}</strong>.</> : <>: laat het ons weten, dan sturen we je de gegevens.</>}<br />
+              <strong>3. Reserveren met € 250 aanbetaling</strong> en de rest betalen bij het ophalen, of alles betalen bij een afspraak in de showroom. Bel of app ons, dan regelen we het.
+            </Text>
+          </Section>
+        </>
+      )}
+
       <OrderSummary data={data} />
 
       {data.statusUrl ? (
         <>
           <ButtonLink href={data.statusUrl}>
-            {variant === "banktransfer" || variant === "afspraak" ? "Bekijk je bestelling" : "Bekijk je bestelling en status"}
+            {variant === "failed" ? "Opnieuw betalen" : variant === "banktransfer" || variant === "afspraak" ? "Bekijk je bestelling" : "Bekijk je bestelling en status"}
           </ButtonLink>
           {(variant === "banktransfer" || variant === "afspraak") && (
             <Text style={{ ...text, fontSize: 13 }}>Liever direct online betalen? Dat kan via dezelfde pagina.</Text>
