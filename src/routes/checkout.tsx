@@ -21,9 +21,9 @@ import { useDiscount } from "@/lib/use-discount";
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — EWaves" },
+      { title: "Checkout | EWaves" },
       { name: "description", content: "Rond je bestelling af bij EWaves." },
-      { property: "og:title", content: "Checkout — EWaves" },
+      { property: "og:title", content: "Checkout | EWaves" },
       { property: "og:description", content: "Rond je bestelling af bij EWaves." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -91,7 +91,7 @@ function Checkout() {
       <Layout>
         <div className="ewaves-theme ec-overview ec-shop has-backdrop">
           <EcBackdrop />
-          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg." accent="leeg" />
+          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg" accent="leeg" />
           <div className="ec-container">
             <div className="ec-empty">
               <div className="ec-status-icon"><ShoppingCart /></div>
@@ -206,7 +206,7 @@ function Checkout() {
   return (
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop">
-        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Bestelling afronden." accent="afronden" />
+        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Bestelling afronden" accent="afronden" />
         <div className="ec-container">
           <div className="ec-shop-grid">
             <div className="ec-shop-main">
@@ -326,7 +326,7 @@ function Checkout() {
                 <strong data-testid="checkout-total">{formatPrice(finalTotal)}</strong>
               </div>
               <p className="ec-summary-note is-left mt-5">
-                <ShieldCheck aria-hidden="true" /> Veilig afrekenen — gegevens versleuteld.
+                <ShieldCheck aria-hidden="true" /> Veilig afrekenen, gegevens versleuteld.
               </p>
               <div className="hidden lg:block ec-summary-block">
                 <p className="ec-summary-note !text-left !mt-0 mb-3">
@@ -351,7 +351,7 @@ function Checkout() {
 
               <div className="ec-trust-row">
                 <span><ShieldCheck aria-hidden="true" /> Veilig betalen via iDEAL | Wero</span>
-                {klarnaInstalmentsAvailable(finalTotal) && <span className="is-tag">Klarna — achteraf of in 3× betalen</span>}
+                {klarnaInstalmentsAvailable(finalTotal) && <span className="is-tag">Klarna: achteraf of in 3× betalen</span>}
                 <span><Check aria-hidden="true" /> 14 dagen bedenktijd</span>
                 <span><Check aria-hidden="true" /> Fabrieksgarantie</span>
               </div>
@@ -359,7 +359,7 @@ function Checkout() {
               <button type="button" disabled={submitting} onClick={submit} className="ec-action ec-submit ec-full" data-testid="place-order">
                 <span>
                   {submitting ? <Loader2 className="animate-spin" aria-hidden="true" /> : <Check aria-hidden="true" />}
-                  {form.payment === "mollie" ? "Verder naar betalen" : "Bestelling plaatsen"} — {formatPrice(finalTotal)}
+                  {form.payment === "mollie" ? "Verder naar betalen" : "Bestelling plaatsen"}, {formatPrice(finalTotal)}
                 </span>
               </button>
               <p className="ec-summary-note !mt-0">

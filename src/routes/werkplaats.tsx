@@ -37,16 +37,16 @@ function VideoGrid() {
 
 const WERKPLAATS_FAQS = [
   { q: "Wat kost een onderhoudsbeurt voor mijn Sur-Ron of Talaria?", a: "Een standaard onderhoudsbeurt omvat een complete check van banden, ketting, remmen, accu-diagnose en softwarecheck. Extra onderdelen worden vooraf besproken." },
-  { q: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", a: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer) — ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." },
+  { q: "Repareren jullie ook e-crossers die ergens anders zijn gekocht?", a: "Ja. We werken aan alle merken (Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer), ook grijze import. Garantieafhandeling geldt alleen voor bij ons gekochte modellen." },
   { q: "Hoe lang duurt een reparatie gemiddeld?", a: "Kleine reparaties zijn vaak dezelfde dag klaar. Complexe diagnose of onderdelen op bestelling kan 3-10 werkdagen duren; we koppelen altijd een verwachte einddatum terug." },
-  { q: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", a: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit — inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." },
+  { q: "Kunnen jullie mijn Sur-Ron ombouwen naar 72V?", a: "Ja, 72V-conversies voor de Light Bee X voeren we regelmatig uit, inclusief passende controller, accu-upgrade en herprogrammering. Vraag een offerte op maat." },
   { q: "Krijg ik een vervangende motor tijdens de reparatie?", a: "Op aanvraag en afhankelijk van beschikbaarheid kunnen we een leen-e-crosser regelen bij grote reparaties of langere garantietrajecten." },
 ];
 
 export const Route = createFileRoute("/werkplaats")({
   head: () => {
     const url = "https://ewaves.nl/werkplaats";
-    const TITLE = "Werkplaats e-crosser — onderhoud & reparatie | EWaves";
+    const TITLE = "Werkplaats e-crosser: onderhoud en reparatie | EWaves";
     const DESC = "Eigen werkplaats in Heemstede voor onderhoud, reparatie, tuning en garantie van Sur-Ron, Talaria, E-Ride Pro en 79Bike. Uitsluitend op afspraak; plan je beurt.";
     return {
       meta: [
@@ -104,7 +104,7 @@ const RATES = [
   { label: "Uurtarief werkplaats", value: "€ 100 excl. BTW (€ 121 incl. BTW)" },
   { label: "Prijsberekening", value: "Werktijd × uurtarief, afgerond op € 5" },
   { label: "Minimumbedrag", value: "€ 20" },
-  { label: "Onderdelen", value: "Niet inbegrepen — apart berekend" },
+  { label: "Onderdelen", value: "Niet inbegrepen, wordt apart berekend" },
 ];
 
 function Werkplaats() {
@@ -122,14 +122,14 @@ function Werkplaats() {
           eyebrow="Werkplaats"
           title="Werkplaats voor elektrische crossmotoren in Heemstede"
           accent="Werkplaats"
-          tagline="Eigen werkplaats voor jouw e-crosser."
+          tagline="Eigen werkplaats voor jouw e-crosser"
           intro={`${WORKSHOP_ANSWER} In onze werkplaats werken specialisten met jarenlange ervaring in tweewielers.`}
         />
         <section className="ec-section">
           <div className="ec-container ec-split">
             <VideoGrid />
             <div>
-              <SectionHead eyebrow="Werkplaats Heemstede" title="Service zoals het hoort." accent="zoals het hoort" />
+              <SectionHead eyebrow="Werkplaats Heemstede" title="Service zoals het hoort" accent="zoals het hoort" />
               <p className="ec-lead -mt-4">
                 Wij combineren technische kennis uit 6+ jaar tweewielerervaring met
                 specialisatie in elektrische aandrijflijnen. Snelle doorlooptijden,
@@ -171,14 +171,14 @@ function Werkplaats() {
 
         <section className="ec-section">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over de werkplaats." accent="werkplaats" />
+            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over de werkplaats" accent="werkplaats" />
             <DetailFaq faqs={WERKPLAATS_FAQS} />
           </div>
         </section>
 
         <div className="ec-container">
           <section className="ec-help">
-            <div><p className="ec-eyebrow">Afspraak maken</p><h2 className="mt-3">Plan je onderhoud of reparatie.</h2><p>Van klein onderhoud tot complete tuning — bel, app of stuur een bericht en we plannen je e-crosser in. {VISIT_LINE}</p></div>
+            <div><p className="ec-eyebrow">Afspraak maken</p><h2 className="mt-3">Plan je onderhoud of reparatie.</h2><p>Van klein onderhoud tot complete tuning, bel, app of stuur een bericht en we plannen je e-crosser in. {VISIT_LINE}</p></div>
             <div className="ec-help-actions">
               <Link to="/contact" className="ec-action"><span>Maak een afspraak <ArrowUpRight aria-hidden="true" /></span></Link>
               <a href="https://wa.me/31613793079" target="_blank" rel="noopener noreferrer" className="ec-action ec-outline"><span><MessageCircle aria-hidden="true" />WhatsApp</span></a>

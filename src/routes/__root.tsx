@@ -25,7 +25,7 @@ function NotFoundComponent() {
   return (
     <EcMessagePage
       eyebrow="404"
-      title="Pagina niet gevonden."
+      title="Pagina niet gevonden"
       accent="niet gevonden"
       text="De pagina die je zoekt bestaat niet of is verplaatst."
       actions={
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     const socials = socialLinks(loaderData?.socials ?? DEFAULT_CONTENT.socials);
     const tel = telE164(company.phone);
     const SITE_URL = "https://ewaves.nl";
-    const TITLE = "EWaves — E-crosser dealer in Heemstede";
+    const TITLE = "EWaves | E-crosser dealer in Heemstede";
     const DESC = `${DEALER_LINE}. ${SHOWROOM_LINE}`;
     // Structured data carries the full facts; no openingHoursSpecification because there are no fixed hours.
     const ORG_DESC = `${DEALER_LINE}. ${ON_REQUEST_LINE} ${SHOWROOM_LINE}`;

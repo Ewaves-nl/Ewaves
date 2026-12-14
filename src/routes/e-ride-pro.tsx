@@ -11,7 +11,7 @@ const FAQS: BrandFaq[] = [
   { q: "Hoeveel vermogen heeft een E-Ride Pro?", a: "Van 8 kW piek (Mini R) en 10 kW (2.0 SE) via 15,8 kW (3.0) en 18 kW (4.0) tot 25 kW piekvermogen voor de SR." },
   { q: "Wat is het bereik van een E-Ride Pro?", a: "De fabrikant geeft voor de 3.0, 4.0 en SR ongeveer 100 km op bij een constante 40 km/u. In de praktijk hangt het bereik af van rijstijl, gewicht, snelheid, temperatuur en ondergrond." },
   { q: "Hoe lang duurt het opladen?", a: "Volgens fabrieksopgave ongeveer 3,5 uur van 20 naar 90% voor de 3.0, 4.0 en SR. De accu is uitneembaar, zodat je hem binnen kunt opladen." },
-  { q: "Kan ik een E-Ride Pro proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
+  { q: "Kan ik een E-Ride Pro proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak, plan via WhatsApp, telefoon of het contactformulier." },
 ];
 
 const MODELS = [
@@ -54,8 +54,8 @@ function ERidePage() {
       brand="E-Ride Pro"
       showBlogLinks={false}
       eyebrow={EYEBROW}
-      title="E-Ride Pro kopen — met kenteken"
-      tagline="Elektrische crossmotoren met kenteken."
+      title="E-Ride Pro kopen: met kenteken"
+      tagline="Elektrische crossmotoren met kenteken"
       intro="E-Ride Pro (E RIDE PRO) is een merk van elektrische crossmotoren, van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V · 2.100–3.600 Wh" },

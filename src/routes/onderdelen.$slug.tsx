@@ -30,7 +30,7 @@ export const Route = createFileRoute("/onderdelen/$slug")({
     const cat = loaderData?.cat;
     const list = loaderData?.prodList ?? [];
     const catTitle = cat?.title ?? params.slug;
-    const TITLE = cat?.seo_title || `${catTitle} — onderdelen voor e-crossers | EWaves`;
+    const TITLE = cat?.seo_title || `${catTitle}: onderdelen voor e-crossers | EWaves`;
     const DESC = cat?.meta_description || cat?.short_description || `Bekijk alle beschikbare ${catTitle.toLowerCase()} voor Sur-Ron, Talaria, 79Bike en E-Ride Pro. Snelle levering vanuit onze werkplaats in Heemstede.`;
     return {
       meta: [
@@ -79,7 +79,7 @@ export const Route = createFileRoute("/onderdelen/$slug")({
     };
   },
   component: PartCategoryPage,
-  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis." accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis" accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />,
   notFoundComponent: () => (
     <EcMessagePage eyebrow="Onderdelen" title="Categorie niet gevonden" accent="niet gevonden" actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />
   ),

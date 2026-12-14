@@ -4,7 +4,7 @@ import { getRegistration, normalizeStreet, registrationLabel, roadLegalAnswer } 
 
 test("uppercase street values from the admin count as plates (79Bike Falcon Pro = L1E)", () => {
   strictEqual(registrationLabel({ street: "L1E" }), "L1e");
-  match(roadLegalAnswer({ street: "L1E" }), /^Ja — dit model is als L1e/);
+  match(roadLegalAnswer({ street: "L1E" }), /^Ja, dit model is als L1e/);
   strictEqual(normalizeStreet("L3E"), "L3e");
   strictEqual(normalizeStreet("OFFROAD"), "offroad");
 });
@@ -16,7 +16,7 @@ test("a Kenteken spec row listing both classes gives L1e/L3e", () => {
 });
 test("offroad models say no plate and never claim road use", () => {
   strictEqual(registrationLabel({ street: "OFFROAD" }), null);
-  match(roadLegalAnswer({ street: "offroad" }), /^Nee — dit model is een offroad-uitvoering/);
+  match(roadLegalAnswer({ street: "offroad" }), /^Nee, dit model is een offroad-uitvoering/);
 });
 test("missing street data does not invent a classification", () => {
   strictEqual(registrationLabel({}), null);

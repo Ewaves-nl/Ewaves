@@ -8,7 +8,7 @@ const FAQS: BrandFaq[] = [
   { q: "Mag de Apexx Maverick op de openbare weg?", a: "Nee. De Maverick heeft geen kenteken en is bedoeld voor offroad gebruik, zoals op een crossbaan of afgesloten privéterrein." },
   { q: "Hoe snel is de Apexx Maverick?", a: "Volgens de fabrikant haalt de Maverick een topsnelheid van meer dan 60 mph, ongeveer 96 km/u." },
   { q: "Welke wielmaten heeft de Maverick?", a: 'Apexx levert de Maverick in 17"/14" en 14"/12". EWaves voert de 17"/14" met banden 70/100-17 voor en 90/100-14 achter.' },
-  { q: "Kan ik de Apexx Maverick proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
+  { q: "Kan ik de Apexx Maverick proefrijden?", a: "Ja, in onze showroom in Heemstede. Bezoek uitsluitend op afspraak, plan via WhatsApp, telefoon of het contactformulier." },
 ];
 
 const SPECIFICATIONS = [
@@ -45,7 +45,7 @@ function ApexxPage() {
       showPromotionalClaims={false}
       eyebrow={EYEBROW}
       title="Apexx Maverick kopen"
-      tagline="De Maverick e-crosser."
+      tagline="De Maverick e-crosser"
       intro="Apexx is een Brits merk dat zijn elektrische crossmotoren in het Verenigd Koninkrijk ontwerpt en test. De Maverick is een lichte offroad e-crosser van 63 kg met 7,5 kW piekvermogen en een Samsung 72V-accu."
       highlights={[
         { icon: "battery", label: "Accu", value: "Samsung 72V 25Ah" },

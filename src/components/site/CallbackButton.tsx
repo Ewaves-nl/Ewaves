@@ -90,7 +90,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
             <div className="ec-status-icon"><Check /></div>
             <h2 id="callback-title" className="!pr-0">Bedankt!</h2>
             <p className="ec-modal-intro">
-              We bellen je binnen één werkdag terug om alles persoonlijk door te nemen — geen
+              We bellen je binnen één werkdag terug om alles persoonlijk door te nemen, geen
               verplichting, geen aanbetaling.
             </p>
             <button type="button" onClick={onClose} className="ec-action">

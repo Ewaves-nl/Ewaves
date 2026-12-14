@@ -24,7 +24,7 @@ export const Route = createFileRoute("/onderdelen/")({
   },
   head: () => {
     const url = "https://ewaves.nl/onderdelen";
-    const TITLE = "Onderdelen e-crossers — 79Bike & Altis Sigma | EWaves";
+    const TITLE = "Onderdelen e-crossers: 79Bike en Altis Sigma | EWaves";
     const DESC = "Originele onderdelen voor 79Bike Falcon Pro/GT en Altis Sigma: accu's, remmen, banden en verlichting. Bestel online of laat monteren in Heemstede.";
     return {
       meta: [
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/onderdelen/")({
     };
   },
   component: Onderdelen,
-  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis." accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." />,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis" accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." />,
   notFoundComponent: () => <EcMessagePage eyebrow="Onderdelen" title="Niet gevonden" accent="gevonden" />,
 });
 
@@ -81,7 +81,7 @@ function Onderdelen() {
     <section className="ec-hero"><div className="ec-container relative">
       <p className="ec-eyebrow">Onderdelen · origineel</p>
       <h1><span>Onderdelen</span> voor elektrische crossmotoren</h1>
-      <p className="ec-hero-intro">Originele onderdelen voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer — ook voor montage in onze eigen werkplaats in Heemstede.</p>
+      <p className="ec-hero-intro">Originele onderdelen voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer, ook voor montage in onze eigen werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><PackageCheck aria-hidden="true" />Originele onderdelen</span>
         <span><Zap aria-hidden="true" />Snel geleverd</span>
@@ -110,7 +110,7 @@ function Onderdelen() {
       </div>
       {all === null ? <div className="ec-empty" role="status">Onderdelen laden…</div> : filtered.length === 0 ? <section className="ec-empty occasion-empty parts-empty">
         <h2>Geen onderdelen gevonden</h2>
-        <p>Er zijn geen onderdelen die passen bij deze filters. Wij leveren vrijwel elk onderdeel — vraag het ons gerust.</p>
+        <p>Er zijn geen onderdelen die passen bij deze filters. Wij leveren vrijwel elk onderdeel, vraag het ons gerust.</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         <div className="parts-actions">
           <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>

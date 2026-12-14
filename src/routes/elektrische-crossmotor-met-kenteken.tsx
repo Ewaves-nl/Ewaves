@@ -128,7 +128,7 @@ function PlatePage() {
           intro={PLATE_ANSWER}
           media={shot ? <EcProductShot product={shot} eager /> : undefined}
         >
-          <p className="ec-hero-intro">Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag — ook wel een elektrische dirtbike met kenteken genoemd.</p>
+          <p className="ec-hero-intro">Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag, ook wel een elektrische dirtbike met kenteken genoemd.</p>
           <div className="home-hero-actions">
             <a href="#l1e" className="ec-action"><span>L1e-modellen <ArrowRight aria-hidden="true" /></span></a>
             <a href="#l3e" className="ec-action ec-outline"><span>L3e-modellen</span></a>
@@ -162,7 +162,7 @@ function PlatePage() {
             </div>
             <div className="prose ec-readable mt-8 ec-local">
               <p>
-                De benodigde rijbewijscategorie per model staat op het kentekenbewijs/COC. Twijfel je welk rijbewijs bij welk model past? EWaves adviseert je per model. Bronnen: RDW — <a href={RDW_CATEGORIES} target="_blank" rel="noopener noreferrer">voertuigcategorieën</a> en <a href={RDW_LICENCES} target="_blank" rel="noopener noreferrer">rijbewijscategorieën</a>.
+                De benodigde rijbewijscategorie per model staat op het kentekenbewijs/COC. Twijfel je welk rijbewijs bij welk model past? EWaves adviseert je per model. Bronnen: RDW, <a href={RDW_CATEGORIES} target="_blank" rel="noopener noreferrer">voertuigcategorieën</a> en <a href={RDW_LICENCES} target="_blank" rel="noopener noreferrer">rijbewijscategorieën</a>.
               </p>
               <p>
                 Uitgebreider lezen? In de <a href={PLATE_GUIDE}>kentekengids: L1e of L3e uitgelegd</a> lees je alles over de categorieën. Over verzekeren lees je meer in <Link to="/blog/$slug" params={{ slug: "verzekering-elektrische-crossmotor" }}>verzekering voor een elektrische crossmotor</Link>, en over leeftijden in <Link to="/blog/$slug" params={{ slug: "hoe-oud-moet-je-zijn-voor-een-elektrische-crossmotor" }}>hoe oud moet je zijn voor een elektrische crossmotor</Link>.

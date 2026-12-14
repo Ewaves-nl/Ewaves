@@ -13,7 +13,7 @@ export const Route = createFileRoute("/vergelijken/79bike-vs-e-ride-pro")({
   loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/79bike-vs-e-ride-pro",
-    title: "79Bike vs E-Ride Pro — Falcon Pro of 3.0? | EWaves",
+    title: "79Bike vs E-Ride Pro: Falcon Pro of 3.0? | EWaves",
     desc: "79Bike Falcon Pro vs E-Ride Pro 3.0 en SR: vermogen, accu, gewicht, kenteken en prijs eerlijk vergeleken. Advies en proefrit op afspraak bij EWaves Heemstede.",
     leftBrand: "79Bike",
     rightBrand: "E-Ride Pro",
@@ -26,7 +26,7 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="79Bike vs E-Ride Pro — twee outsiders."
+      title="79Bike vs E-Ride Pro: twee uitdagers"
       intro="Beide merken willen marktaandeel pakken van Sur-Ron en Talaria. 79Bike doet dat op prijs, E-Ride Pro met modellen tot 25 kW piek. Hier de directe vergelijking."
       leftBrand="79Bike Falcon Pro"
       rightBrand="E-Ride Pro 3.0"

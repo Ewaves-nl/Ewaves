@@ -139,7 +139,7 @@ export const Route = createFileRoute("/onderdeel/$slug")({
   },
   component: PartDetailPage,
   errorComponent: ({ error }) => (
-    <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis." accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />
+    <EcMessagePage eyebrow="Onderdelen" title="Er ging iets mis" accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />
   ),
   notFoundComponent: () => (
     <EcMessagePage eyebrow="Onderdelen" title="Product niet gevonden" accent="niet gevonden" actions={<Link to="/onderdelen" search={{}} className="ec-action"><span>← Terug naar onderdelen</span></Link>} />
@@ -247,7 +247,7 @@ function PartDetailPage() {
                 <span>incl. {Number(product.vat_percent ?? 21)}% btw</span>
               </div>
               <p className={`ec-detail-stock${inStock ? "" : " is-muted"}`}>
-                {inStock ? "Op voorraad — snel verzonden" : product.delivery_time || "Op aanvraag"}
+                {inStock ? "Op voorraad, snel verzonden" : product.delivery_time || "Op aanvraag"}
               </p>
 
               {colors.length > 0 && (

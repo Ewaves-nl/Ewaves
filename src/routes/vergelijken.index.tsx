@@ -17,11 +17,11 @@ const TITLE = "Beste elektrische crossmotor 2027: alle modellen vergeleken";
 const DESC = "Beste elektrische crossmotor 2027: per situatie het voordeligste model uit ons aanbod, van instap tot high-end, met L1e- of L3e-kenteken. Vergelijk de modellen.";
 
 const FAQS = [
-  { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste' — de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },
+  { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste', de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },
   { q: "Wat is het verschil tussen Sur-Ron en Talaria?", a: "Sur-Ron is voorspelbaarder en heeft een grote aftermarket. Talaria heeft meer koppel en grotere accu's. In het instapsegment voelt Sur-Ron speelser; in het mid-segment trekt Talaria sterker uit lage snelheden." },
   { q: "Is 79Bike net zo goed als Sur-Ron of Talaria?", a: "Op specs concurrerend en bouwkwaliteit hoog. Aftermarket is kleiner, maar onderdelen leverbaar via EWaves. Vooral interessant als prijs/kwaliteit voor jou zwaarder weegt dan badge-prestige." },
   { q: "Welke e-crosser kan op kenteken?", a: "L1e-uitvoeringen (45 km/u): Sur-Ron Light Bee Z, Talaria Sting/XXX L1e, 79Bike Falcon Pro L1e. L3e (motor): bepaalde Sur-Ron Ultra Bee HP uitvoeringen. EWaves regelt registratie." },
-  { q: "Wat is de gemiddelde levensduur van een e-crosser accu?", a: "Bij normaal gebruik tussen 500 en 1.000 volledige laadcycli — vergelijkbaar met 30.000–60.000 km. Vermijd langdurig op 100% laten staan en lage temperaturen om de levensduur te verlengen." },
+  { q: "Wat is de gemiddelde levensduur van een e-crosser accu?", a: "Bij normaal gebruik tussen 500 en 1.000 volledige laadcycli, vergelijkbaar met 30.000–60.000 km. Vermijd langdurig op 100% laten staan en lage temperaturen om de levensduur te verlengen." },
 ];
 
 export const Route = createFileRoute("/vergelijken/")({
@@ -70,11 +70,11 @@ export const Route = createFileRoute("/vergelijken/")({
 
 const COMPARES = [
   { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "Twee bekende namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
-  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria's premium vs 79Bike's prijs/kwaliteit — wie wint per categorie?" },
+  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria's premium tegenover 79Bike's prijs/kwaliteit: wie wint per categorie?" },
   { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Talaria Sting MX5 en Komodo tegenover E-Ride Pro 3.0 en SR." },
   { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "De gevestigde naam tegen de uitdager. Aftermarket, specs en wederverkoopwaarde." },
   { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Light Bee en Ultra Bee tegen E-Ride Pro 2.0 SE, 3.0, 4.0 en SR." },
-  { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee outsiders in een door Sur-Ron gedomineerde markt." },
+  { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee uitdagers in een markt waar Sur-Ron de maat zet." },
 ];
 
 /** Situation labels for the data-derived picks (lib/best-picks.ts): the lowest-priced available model per group. */

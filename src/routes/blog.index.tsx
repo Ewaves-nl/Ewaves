@@ -21,7 +21,7 @@ export const Route = createFileRoute("/blog/")({
   },
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/blog";
-    const TITLE = "Blog EWaves — reviews & tests elektrische crossmotoren";
+    const TITLE = "Blog EWaves | Reviews en tests van elektrische crossmotoren";
     const DESC = "Eerlijke tests, reviews en updates over Sur-Ron, Talaria, E-Ride Pro, 79Bike en Altis. Praktijkervaring van het EWaves-team.";
     const posts = loaderData?.postList ?? [];
     return {
@@ -77,8 +77,8 @@ export const Route = createFileRoute("/blog/")({
 
 const fallbackPosts = [
   { slug: "surron-ultra-bee", title: "Onze ervaring met de Sur-Ron Ultra Bee HP 2025", excerpt: "Sinds vandaag hebben wij de nieuwe Sur-Ron Ultra Bee HP 2025 aan ons assortiment toegevoegd.", cover_image: null },
-  { slug: "altis-sigma", title: "Altis Sigma — E-crosser review (98V 23kW)", excerpt: "Een model dat op het eerste gezicht kleiner oogt dan hij daadwerkelijk is.", cover_image: null },
-  { slug: "surron-kopen-nederland", title: "Surron kopen in Nederland — dit is gewoon mogelijk", excerpt: "Waar veel mensen denken dat het lastig of niet toegestaan is, zien wij juist dat de vraag is gegroeid.", cover_image: null },
+  { slug: "altis-sigma", title: "Altis Sigma: e-crosser review (98V, 23 kW)", excerpt: "Een model dat op het eerste gezicht kleiner oogt dan hij daadwerkelijk is.", cover_image: null },
+  { slug: "surron-kopen-nederland", title: "Surron kopen in Nederland: zo werkt het", excerpt: "Waar veel mensen denken dat het lastig of niet toegestaan is, zien wij juist dat de vraag is gegroeid.", cover_image: null },
 ];
 
 function Blog() {
@@ -102,7 +102,7 @@ function Blog() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog" }]}
           eyebrow="Blog & nieuws"
-          title="Tests, reviews en updates."
+          title="Tests, reviews en updates"
           accent="updates"
           intro="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
         />

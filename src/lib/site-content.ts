@@ -83,7 +83,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     title_main: "Elektrisch crossen,",
     title_accent: "met kenteken",
     subtitle:
-      "Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx — uit voorraad of op aanvraag. Mét kenteken, mét fabrieksgarantie, mét eigen werkplaats — op afspraak te bekijken in Heemstede.",
+      "Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en Apexx, uit voorraad of op aanvraag. Mét kenteken, mét fabrieksgarantie, mét eigen werkplaats, op afspraak te bekijken in Heemstede.",
     primary_cta_label: "Bekijk motoren",
     primary_cta_to: "/e-crossers",
     secondary_cta_label: "Plan proefrit",
@@ -168,7 +168,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     copyright_extra: "Bezorging in Nederland, België en Duitsland.",
   },
   seo: {
-    default_title: "EWaves — Specialist in elektrische crossmotoren",
+    default_title: "EWaves | Specialist in elektrische crossmotoren",
     default_description:
       "EWaves is dé Nederlandse specialist in elektrische crossmotoren. Sur-Ron, Talaria, E-Ride Pro, 79Bike, Altis en meer.",
     keywords: "Sur-Ron, Talaria, E-Ride Pro, 79Bike, elektrische crossmotor",

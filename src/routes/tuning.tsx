@@ -72,7 +72,7 @@ export const Route = createFileRoute("/tuning")({
     };
   },
   component: Tuning,
-  errorComponent: ({ error }) => <EcMessagePage eyebrow="Tuning" title="Er ging iets mis." accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." />,
+  errorComponent: ({ error }) => <EcMessagePage eyebrow="Tuning" title="Er ging iets mis" accent="mis" alert text="Deze pagina kon niet geladen worden. Probeer het opnieuw of neem contact met ons op." />,
   notFoundComponent: () => <EcMessagePage eyebrow="Tuning" title="Niet gevonden" accent="gevonden" />,
 });
 
@@ -113,7 +113,7 @@ function Tuning() {
     <section className="ec-hero"><div className="ec-container relative">
       <p className="ec-eyebrow">Tuning · aftermarket</p>
       <h1>Tuning &amp; <span>upgrades</span></h1>
-      <p className="ec-hero-intro">Haal meer uit je e-crosser met aftermarket upgrades van topmerken — meer vermogen, betere vering, meer bereik en een eigen look. Desgewenst gemonteerd en afgesteld in onze werkplaats in Heemstede.</p>
+      <p className="ec-hero-intro">Haal meer uit je e-crosser met aftermarket upgrades van topmerken, meer vermogen, betere vering, meer bereik en een eigen look. Desgewenst gemonteerd en afgesteld in onze werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><Award aria-hidden="true" />Topmerken aftermarket</span>
         <span><Wrench aria-hidden="true" />Montage &amp; afstelling in eigen werkplaats</span>
@@ -146,7 +146,7 @@ function Tuning() {
       </div>}
       {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : all.length === 0 ? <TuningComingSoon wa={wa} /> : filtered.length === 0 ? <section className="ec-empty parts-empty">
         <h2>Geen tuningproducten gevonden</h2>
-        <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust — we bestellen vrijwel elk aftermarket onderdeel."}</p>
+        <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust, we bestellen vrijwel elk aftermarket onderdeel."}</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         <div className="parts-actions">
           <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
@@ -179,7 +179,7 @@ function TuningComingSoon({ wa }: { wa: string }) {
         <div className="tuning-soon-copy">
           <p className="ec-eyebrow">Binnenkort online</p>
           <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>
-          <p>Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons — we bestellen vrijwel elk aftermarket onderdeel.</p>
+          <p>Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel.</p>
           <div className="parts-actions">
             <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
             <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>

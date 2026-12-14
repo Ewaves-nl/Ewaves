@@ -33,10 +33,10 @@ export function registrationLabel(p: Pick<Product, "street" | "specs">): string 
 export function roadLegalAnswer(p: Pick<Product, "street" | "specs">): string {
   const { classes, offroad } = getRegistration(p);
   if (classes.length === 2) {
-    return "Ja — dit model is leverbaar als L1e (45 km/u, met AM-rijbewijs) of als L3e (met motorrijbewijs), met kenteken voor de openbare weg. Je kiest de uitvoering bij bestelling.";
+    return "Ja, dit model is leverbaar als L1e (45 km/u, met AM-rijbewijs) of als L3e (met motorrijbewijs), met kenteken voor de openbare weg. Je kiest de uitvoering bij bestelling.";
   }
-  if (classes[0] === "L1e") return "Ja — dit model is als L1e (45 km/u) gehomologeerd en mag met kentekenplaat en AM-rijbewijs op de openbare weg.";
-  if (classes[0] === "L3e") return "Ja — dit model is in L3e uitvoering leverbaar voor de openbare weg, met motorrijbewijs en kenteken.";
-  if (offroad) return "Nee — dit model is een offroad-uitvoering zonder kenteken en is bedoeld voor privéterrein of circuit.";
+  if (classes[0] === "L1e") return "Ja, dit model is als L1e (45 km/u) gehomologeerd en mag met kentekenplaat en AM-rijbewijs op de openbare weg.";
+  if (classes[0] === "L3e") return "Ja, dit model is in L3e uitvoering leverbaar voor de openbare weg, met motorrijbewijs en kenteken.";
+  if (offroad) return "Nee, dit model is een offroad-uitvoering zonder kenteken en is bedoeld voor privéterrein of circuit.";
   return "Neem contact op met EWaves voor de kentekenmogelijkheden van dit model.";
 }

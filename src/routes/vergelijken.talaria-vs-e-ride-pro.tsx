@@ -13,7 +13,7 @@ export const Route = createFileRoute("/vergelijken/talaria-vs-e-ride-pro")({
   loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-e-ride-pro",
-    title: "Talaria vs E-Ride Pro — Sting MX5 of 3.0? | EWaves",
+    title: "Talaria vs E-Ride Pro: Sting MX5 of 3.0? | EWaves",
     desc: "Talaria Sting MX5 vs E-Ride Pro 3.0 én Talaria Komodo vs E-Ride Pro SR. Vermogen, accu, gewicht en kenteken eerlijk vergeleken.",
     leftBrand: "Talaria",
     rightBrand: "E-Ride Pro",
@@ -26,7 +26,7 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Talaria vs E-Ride Pro — welke past bij jou?"
+      title="Talaria vs E-Ride Pro: welke past bij jou?"
       intro="Talaria mikt op allround offroad-rijden; E-Ride Pro biedt modellen van 10 tot 25 kW piek. Hier de directe vergelijking."
       leftBrand="Talaria Sting MX5"
       rightBrand="E-Ride Pro 3.0"

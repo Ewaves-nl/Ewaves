@@ -39,9 +39,9 @@ function PrivacyPage() {
       <EcPageHero
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Privacy" }]}
         eyebrow="Privacy & beveiliging"
-        title="Helder over jouw gegevens."
+        title="Helder over jouw gegevens"
         accent="jouw gegevens"
-        intro={`Deze pagina wordt onderhouden door ${company.name} en beschrijft hoe wij omgaan met persoonsgegevens en beveiliging van onze website en bestellingen. Geen certificering of onafhankelijke audit — gewoon transparant uitgelegd.`}
+        intro={`Deze pagina wordt onderhouden door ${company.name} en beschrijft hoe wij omgaan met persoonsgegevens en beveiliging van onze website en bestellingen. Geen certificering of onafhankelijke audit, gewoon transparant uitgelegd.`}
       />
 
       <section className="ec-container">
@@ -102,7 +102,7 @@ function PrivacyPage() {
                 hebben toegang tot bestel- en klantgegevens.
               </li>
               <li>
-                Wachtwoorden worden niet door ons opgeslagen — authenticatie verloopt via onze
+                Wachtwoorden worden niet door ons opgeslagen, authenticatie verloopt via onze
                 hostingprovider die wachtwoorden versleuteld bewaart.
               </li>
               <li>

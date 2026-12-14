@@ -11,8 +11,8 @@ import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck, Truck, type LucideIco
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
   { q: "Hoe lang is de garantie op de accu?", a: "De garantie bedraagt maximaal 12 maanden, ook op de accu. Wij informeren je vooraf over de exacte voorwaarden van het gekozen model." },
-  { q: "Verzorgt EWaves ook bezorging?", a: "Ja. Bezorging van motoren in NL, BE en DE gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland — geen anonieme pakketdienst." },
-  { q: "Kan ik proefrijden voordat ik koop?", a: "Ja, bij serieuze interesse in Heemstede. Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier." },
+  { q: "Verzorgt EWaves ook bezorging?", a: "Ja. Bezorging van motoren in NL, BE en DE gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland, geen anonieme pakketdienst." },
+  { q: "Kan ik proefrijden voordat ik koop?", a: "Ja, bij serieuze interesse in Heemstede. Bezoek uitsluitend op afspraak, plan via WhatsApp, telefoon of het contactformulier." },
   { q: "Hoe vraag ik advies aan over een model?", a: "Bel, mail of WhatsApp ons direct. We adviseren persoonlijk op basis van je rijniveau, gebruik en budget." },
 ];
 
@@ -96,7 +96,7 @@ function Service() {
           eyebrow="Service & garantie"
           title="Service en garantie voor je e-crosser"
           accent="garantie"
-          tagline="Service staat bij ons voorop."
+          tagline="Service staat bij ons voorop"
           intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
           media={<EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />}
           mediaMode="background"
@@ -107,7 +107,7 @@ function Service() {
               <Block
                 icon={ShieldCheck}
                 title="Garantie"
-                text="Alle nieuwe modellen die wij verkopen worden geleverd met garantie. Garantieafhandeling verloopt rechtstreeks via onze werkplaats — geen omwegen, snelle communicatie."
+                text="Alle nieuwe modellen die wij verkopen worden geleverd met garantie. Garantieafhandeling verloopt rechtstreeks via onze werkplaats, geen omwegen, snelle communicatie."
               />
               <Block
                 icon={MessageCircle}
@@ -117,7 +117,7 @@ function Service() {
               <Block
                 icon={Truck}
                 title="Bezorging"
-                text="Wij verzorgen persoonlijke bezorging door heel Nederland, België en Duitsland. Bezorging van motoren gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland — geen standaard pakketdienst."
+                text="Wij verzorgen persoonlijke bezorging door heel Nederland, België en Duitsland. Bezorging van motoren gebeurt in overleg (kosten op aanvraag) en wordt persoonlijk ingepland, geen standaard pakketdienst."
               />
               <Block
                 icon={MapPin}
@@ -137,7 +137,7 @@ function Service() {
         </section>
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over service en garantie." accent="garantie" />
+            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over service en garantie" accent="garantie" />
             <DetailFaq faqs={SERVICE_FAQS} />
           </div>
         </section>

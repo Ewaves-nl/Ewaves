@@ -27,7 +27,7 @@ export function Footer() {
       <div className="ec-container">
         <div className="ec-footer-top" style={{ ["--footer-cols" as string]: Math.max(1, footer.columns.length) }}>
           <div className="ec-footer-brand">
-            <Link to="/" className="ec-footer-logo" aria-label="EWaves.nl — naar de homepage">
+            <Link to="/" className="ec-footer-logo" aria-label="EWaves.nl: naar de homepage">
               <img src={ewavesLogo} alt="EWaves.nl" width={921} height={417} loading="lazy" decoding="async" />
             </Link>
             <p className="ec-footer-desc">{footer.description}</p>

@@ -2,18 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
 
 const FAQS: CompareFaq[] = [
-  { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is 79Bike Falcon Pro een serieuze optie. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor minder geld." },
+  { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is de 79Bike Falcon Pro een goed alternatief. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor minder geld." },
   { q: "Welke heeft betere aftermarket?", a: "Talaria heeft een grotere aftermarket, vooral voor vering en accu-upgrades. 79Bike groeit, maar voor specifieke tuning-onderdelen is Talaria nog leverbaarder." },
   { q: "Welke is sneller?", a: "Talaria Sting trekt in de praktijk iets sterker uit lage snelheden. Topsnelheid is vergelijkbaar (~85–95 km/u). Op rechte stukken voelen ze gelijkwaardig." },
   { q: "Welke krijgt makkelijker een kenteken?", a: "Beide leverbaar in L1e uitvoering. EWaves regelt registratie voor zowel Talaria Sting L1e als 79Bike Falcon Pro L1e." },
-  { q: "Welke heeft hogere wederverkoopwaarde?", a: "Talaria — de naam staat steviger in de tweedehands markt. 79Bike houdt waarde redelijk, maar minder dan Talaria of Sur-Ron." },
+  { q: "Welke heeft hogere wederverkoopwaarde?", a: "Talaria, de naam staat steviger in de tweedehands markt. 79Bike houdt waarde redelijk, maar minder dan Talaria of Sur-Ron." },
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-79bike")({
   loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/talaria-vs-79bike",
-    title: "Talaria vs 79Bike — specs, prijs, verdict | EWaves",
+    title: "Talaria vs 79Bike: specs, prijs en conclusie | EWaves",
     desc: "Talaria Sting MX5 vs 79Bike Falcon Pro vergeleken. Vermogen, accu, prijs, kenteken en wederverkoopwaarde. Wie wint per categorie?",
     leftBrand: "Talaria",
     rightBrand: "79Bike",
@@ -26,7 +26,7 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Talaria vs 79Bike — premium of prijs/kwaliteit?"
+      title="Talaria vs 79Bike: premium of prijs/kwaliteit?"
       intro="Talaria heeft het premium-imago, 79Bike biedt vergelijkbare specs voor minder geld. Welke wint per categorie?"
       leftBrand="Talaria Sting MX5"
       rightBrand="79Bike Falcon Pro"
@@ -57,7 +57,7 @@ function Page() {
         "Je wilt de meeste specs voor je geld",
         "LG-accucellen en hoog voltage trekken je",
         "Lichtere bike voor wendbaarheid",
-        "Geen merkfetisj — pure value-for-money",
+        "Geen merkfetisj, pure value-for-money",
       ]}
       verdict={
         <>

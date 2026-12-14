@@ -37,7 +37,7 @@ function VideoGrid() {
 export const Route = createFileRoute("/over-ons")({
   head: () => {
     const url = "https://ewaves.nl/over-ons";
-    const TITLE = "Over EWaves — e-crosser dealer in Heemstede";
+    const TITLE = "Over EWaves | E-crosser dealer in Heemstede";
     const DESC = `${DEALER_LINE}. ${SHOWROOM_LINE} Lees wie we zijn.`;
     return {
       meta: [
@@ -76,7 +76,7 @@ function OverOns() {
   const points = [
     { icon: Wrench, t: "Eigen werkplaats", d: "Onderhoud, reparatie en tuning onder één dak. Snelle doorlooptijden." },
     { icon: MessageCircle, t: "Eerlijk advies", d: "Eerlijk advies over de merken die wij verkopen." },
-    { icon: Truck, t: "Persoonlijke bezorging", d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE — in overleg, kosten op aanvraag." },
+    { icon: Truck, t: "Persoonlijke bezorging", d: "Geen pakketdienst, wel persoonlijke levering door heel NL, BE en DE, in overleg, kosten op aanvraag." },
   ];
   return (
     <Layout>
@@ -84,9 +84,9 @@ function OverOns() {
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Over ons" }]}
           eyebrow="Over ons"
-          title="Over EWaves — e-crosser specialist in Heemstede"
+          title="Over EWaves: e-crosser specialist in Heemstede"
           accent="e-crosser specialist"
-          tagline="Specialist in elektrische crossmotoren."
+          tagline="Specialist in elektrische crossmotoren"
           intro="EWaves staat voor moderne elektrische mobiliteit. Vakmanschap, techniek en persoonlijke service onder één dak."
         />
         <section className="ec-section">
@@ -107,7 +107,7 @@ function OverOns() {
                 werkplaats zijn uitsluitend op afspraak open.
               </p>
               <p className="ec-lead is-strong">
-                Stiller, slimmer en sneller — elektrisch rijden zoals het hoort.
+                Stiller, slimmer en sneller, elektrisch rijden zoals het hoort.
               </p>
             </div>
           </div>
@@ -130,16 +130,16 @@ function OverOns() {
 
         <section className="ec-section ec-local">
           <div className="ec-container">
-            <SectionHead eyebrow="Wat we doen" title="Alles voor je e-crosser onder één dak." accent="één dak" intro="Van de aankoop tot het onderhoud: bij EWaves regel je het op één plek in Heemstede." />
+            <SectionHead eyebrow="Wat we doen" title="Alles voor je e-crosser onder één dak" accent="één dak" intro="Van de aankoop tot het onderhoud: bij EWaves regel je het op één plek in Heemstede." />
             <ServiceList />
           </div>
         </section>
 
-        <LocationSection eyebrow="Waar we zitten" title="Gevestigd in Heemstede." />
+        <LocationSection eyebrow="Waar we zitten" title="Gevestigd in Heemstede" />
 
         <section className="ec-section is-band ec-local">
           <div className="ec-container">
-            <SectionHead eyebrow="Afspraak & proefrit" title="Langskomen gaat op afspraak." accent="op afspraak" intro="Er zijn geen vaste openingstijden. Zo plan je een bezoek aan de showroom of werkplaats." />
+            <SectionHead eyebrow="Afspraak & proefrit" title="Langskomen gaat op afspraak" accent="op afspraak" intro="Er zijn geen vaste openingstijden. Zo plan je een bezoek aan de showroom of werkplaats." />
             <VisitSteps />
             <div className="ec-panel-actions">
               <Link to="/contact" className="ec-action">

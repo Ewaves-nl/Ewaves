@@ -6,14 +6,14 @@ const FAQS: CompareFaq[] = [
   { q: "Welke is sneller?", a: "Op papier 79Bike Falcon Pro (10 kW, 72V, 95 km/u) tegen Sur-Ron Light Bee X (6 kW, 60V, 75 km/u). 79Bike trekt sneller weg en haalt hogere topsnelheid. Sur-Ron Ultra Bee zit dichter bij 79Bike Falcon Pro qua prestaties." },
   { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, met grote afstand. Voor 79Bike vind je standaard onderdelen via EWaves, maar tuning-aftermarket is beperkt." },
   { q: "Wat is de wederverkoopwaarde?", a: "Sur-Ron Light Bee X houdt waarde uitstekend. 79Bike is jonger op de markt; de wederverkoopwaarde is redelijk maar lager dan Sur-Ron." },
-  { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X — voorspelbaarder gedrag, lichter (~60 kg) en grote community om mee te leren." },
+  { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X, voorspelbaarder gedrag, lichter (~60 kg) en grote community om mee te leren." },
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-79bike")({
   loader: () => loadCompareData(),
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-79bike",
-    title: "Sur-Ron vs 79Bike — gevestigd vs uitdager | EWaves",
+    title: "Sur-Ron vs 79Bike: gevestigd merk tegen uitdager | EWaves",
     desc: "Sur-Ron Light Bee X vs 79Bike Falcon Pro: aftermarket, wederverkoopwaarde, specs en prijs naast elkaar. Eerlijke vergelijking van dealer EWaves in Heemstede.",
     leftBrand: "Sur-Ron",
     rightBrand: "79Bike",
@@ -26,7 +26,7 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Sur-Ron vs 79Bike — pionier tegen uitdager."
+      title="Sur-Ron vs 79Bike: pionier tegen uitdager"
       intro="Sur-Ron heeft de markt gemaakt; 79Bike wil hem opnieuw definiëren. Wie wint per categorie?"
       leftBrand="Sur-Ron Light Bee X"
       rightBrand="79Bike Falcon Pro"
@@ -47,7 +47,7 @@ function Page() {
         </p>
       }
       whoLeft={[
-        "Je bent beginner — voorspelbaar en lichter karakter",
+        "Je bent beginner, voorspelbaar en lichter karakter",
         "Wederverkoopwaarde is je belangrijk",
         "Je wilt later tunen / uitbreiden",
         "Je waardeert een grote community",
@@ -60,7 +60,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Voor <strong>beginners en lange-termijn-bezitters</strong>: Sur-Ron Light Bee X. Voor <strong>pure value-for-money en wie meer power wil</strong>: 79Bike Falcon Pro. In het hogere segment is Sur-Ron Ultra Bee een logischere vergelijking met 79Bike Falcon GT — beide krachtigere modellen.
+          Voor <strong>beginners en lange-termijn-bezitters</strong>: Sur-Ron Light Bee X. Voor <strong>pure value-for-money en wie meer power wil</strong>: 79Bike Falcon Pro. In het hogere segment is Sur-Ron Ultra Bee een logischere vergelijking met 79Bike Falcon GT, beide krachtigere modellen.
         </p>
       }
       faqs={FAQS}

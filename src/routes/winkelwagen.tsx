@@ -20,7 +20,7 @@ import { useDiscount } from "@/lib/use-discount";
 export const Route = createFileRoute("/winkelwagen")({
   head: () => ({
     meta: [
-      { title: "Winkelwagen — EWaves" },
+      { title: "Winkelwagen | EWaves" },
       { name: "description", content: "Jouw winkelwagen bij EWaves." },
     ],
   }),
@@ -48,7 +48,7 @@ function Winkelwagen() {
       <Layout>
         <div className="ewaves-theme ec-overview ec-shop has-backdrop">
           <EcBackdrop />
-          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling." accent="bestelling" usps={USPS} />
+          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" accent="bestelling" usps={USPS} />
           <div className="ec-container">
             <div className="ec-empty" data-testid="cart-empty">
               <div className="ec-status-icon"><ShoppingCart /></div>
@@ -62,7 +62,7 @@ function Winkelwagen() {
           {popular.length > 0 && (
             <section className="ec-section ec-cart-popular mt-16" aria-labelledby="cart-popular-heading">
               <div className="ec-container">
-                <SectionHead id="cart-popular-heading" eyebrow="Populair & nieuw binnen" title="Uit onze showroom." accent="showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+                <SectionHead id="cart-popular-heading" eyebrow="Populair & nieuw binnen" title="Uit onze showroom" accent="showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
                 <div className="ec-model-grid is-four">
                   {popular.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
                 </div>
@@ -77,7 +77,7 @@ function Winkelwagen() {
   return (
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop">
-        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling." accent="bestelling" usps={USPS} />
+        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" accent="bestelling" usps={USPS} />
         <div className="ec-container">
           <div className="ec-shop-grid">
             <div className="ec-shop-main">
@@ -167,10 +167,10 @@ function Winkelwagen() {
                 <CallbackButton source="winkelwagen" variant="outline" className="ec-full" />
               </div>
               <p className="ec-summary-note">
-                Liever even sparren? We bellen je terug — geen aanbetaling, geen verplichting.
+                Liever even sparren? We bellen je terug, geen aanbetaling, geen verplichting.
               </p>
               <p className="ec-summary-note">
-                Veilig afrekenen — we nemen contact op om bezorging af te stemmen.
+                Veilig afrekenen, we nemen contact op om bezorging af te stemmen.
               </p>
             </aside>
           </div>

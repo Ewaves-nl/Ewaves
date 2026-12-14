@@ -37,7 +37,7 @@ const ROUTE_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeUR
 export const Route = createFileRoute("/contact")({
   head: () => {
     const url = "https://ewaves.nl/contact";
-    const TITLE = "Contact EWaves — bel, app of plan een proefrit";
+    const TITLE = "Contact EWaves | Bel, app of plan een proefrit";
     const DESC = "Contact met EWaves, Cruquiusweg 114A-04 in Heemstede. Showroom en werkplaats uitsluitend op afspraak: plan via WhatsApp, telefoon of formulier.";
     return {
       meta: [
@@ -156,12 +156,12 @@ function Contact() {
           </div>
         </section>
 
-        {/* MAIN — info + form */}
+        {/* MAIN, info + form */}
         <section className="ec-section mt-16 scroll-mt-28" id="contactform">
           <div className="ec-container ec-split is-top">
             {/* LEFT: details */}
             <div>
-              <SectionHead eyebrow="Showroom & werkplaats" title="Kom langs in Heemstede." accent="Heemstede" />
+              <SectionHead eyebrow="Showroom & werkplaats" title="Kom langs in Heemstede" accent="Heemstede" />
               <ul className="ec-contact-list">
                 <Info icon={MapPin} title="Adres">
                   Cruquiusweg 114A-04<br />2103 LT Heemstede
@@ -210,7 +210,7 @@ function Contact() {
               <div>
                 <h2 className="ec-bar-heading text-[24px]">Stuur ons een bericht</h2>
                 <p className="mt-2 text-sm text-[var(--header-muted)]">
-                  Laat hieronder een bericht achter — we komen er snel op terug.
+                  Laat hieronder een bericht achter, we komen er snel op terug.
                 </p>
               </div>
 
@@ -244,7 +244,7 @@ function Contact() {
                 <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={255} autoComplete="email" className="ec-field" />
               </Field>
 
-              <Field label={`Bericht — ${topic.toLowerCase()}`} required>
+              <Field label={`Bericht, ${topic.toLowerCase()}`} required>
                 <textarea
                   required
                   rows={5}
@@ -268,13 +268,13 @@ function Contact() {
               <button type="submit" disabled={sent || sending} className="ec-action ec-submit ec-full">
                 <span>
                   {!sent && !sending && <Send aria-hidden="true" />}
-                  {sent ? "Bericht verstuurd — we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
+                  {sent ? "Bericht verstuurd, we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
                 </span>
               </button>
 
               <p className="ec-summary-note !mt-0 inline-flex items-center justify-center gap-2">
                 <ShieldCheck className="size-3.5 text-[var(--header-accent)]" aria-hidden="true" />
-                Reactie binnen 1 werkdag — meestal sneller.
+                Reactie binnen 1 werkdag, meestal sneller.
               </p>
             </form>
           </div>
@@ -282,12 +282,12 @@ function Contact() {
 
         <section className="ec-section is-band ec-local">
           <div className="ec-container">
-            <SectionHead eyebrow="Afspraak & proefrit" title="Zo werkt een bezoek." accent="bezoek" intro="Showroom en werkplaats zijn uitsluitend op afspraak open. Zo plan je een bezichtiging, proefrit of werkplaatsbezoek." />
+            <SectionHead eyebrow="Afspraak & proefrit" title="Zo werkt een bezoek" accent="bezoek" intro="Showroom en werkplaats zijn uitsluitend op afspraak open. Zo plan je een bezichtiging, proefrit of werkplaatsbezoek." />
             <VisitSteps />
           </div>
         </section>
 
-        <LocationSection eyebrow="Waar vind je ons" title="Showroom en werkplaats in Heemstede." />
+        <LocationSection eyebrow="Waar vind je ons" title="Showroom en werkplaats in Heemstede" />
 
         <section className="ec-section is-band ec-local">
           <div className="ec-container ec-split is-top">
@@ -296,7 +296,7 @@ function Contact() {
               <ServiceList />
             </div>
             <div className="min-w-0">
-              <SectionHead eyebrow="Merken" title="Officieel dealer." accent="dealer" />
+              <SectionHead eyebrow="Merken" title="Officieel dealer" accent="dealer" />
               <p className="ec-lead"><DealerBrands /></p>
               <p className="ec-lead">Vraag je naar een model dat niet in de webshop staat? Neem contact op; andere modellen van onze merken zijn op aanvraag leverbaar.</p>
             </div>

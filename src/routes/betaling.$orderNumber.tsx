@@ -16,9 +16,9 @@ import { trackConversion } from "@/lib/rampify";
 export const Route = createFileRoute("/betaling/$orderNumber")({
   head: () => ({
     meta: [
-      { title: "Betalingsstatus — EWaves" },
+      { title: "Betalingsstatus | EWaves" },
       { name: "description", content: "Bekijk de betaalstatus van je EWaves-bestelling en hervat veilig je betaling." },
-      { property: "og:title", content: "Betalingsstatus — EWaves" },
+      { property: "og:title", content: "Betalingsstatus | EWaves" },
       { property: "og:description", content: "Bekijk de betaalstatus van je EWaves-bestelling en hervat veilig je betaling." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

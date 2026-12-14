@@ -112,7 +112,7 @@ export const brands: { name: Brand; tagline: string }[] = [
 export const products: Product[] = [
   {
     slug: "79bike-falcon-pro",
-    name: "79Bike Falcon Pro — L1e",
+    name: "79Bike Falcon Pro: L1e",
     brand: "79Bike",
     price: 4490,
     oldPrice: 4999,
@@ -126,7 +126,7 @@ export const products: Product[] = [
     weight: "59 kg",
     battery: "72V 35Ah (LG)",
     shortDescription:
-      "Krachtige elektrische crosser met perfecte balans tussen performance en controle.",
+      "Krachtige elektrische crosser met een goede balans tussen vermogen en controle.",
   },
   {
     slug: "79bike-gt",
@@ -184,7 +184,7 @@ export const products: Product[] = [
   },
   {
     slug: "surron-ultra-bee-hp-2025-l3e",
-    name: "Sur-Ron Ultra Bee HP 2025 — L3e",
+    name: "Sur-Ron Ultra Bee HP 2025: L3e",
     brand: "Sur-Ron",
     price: 7199,
     status: "available",
@@ -260,7 +260,7 @@ export const products: Product[] = [
   },
   {
     slug: "stark-varg-alpha-80pk",
-    name: "Stark VARG Alpha — 80pk",
+    name: "Stark VARG Alpha: 80pk",
     brand: "Stark",
     price: 9999,
     status: "sold-out",
@@ -272,9 +272,9 @@ export const products: Product[] = [
 ];
 
 export const categories = [
-  { id: "instap", label: "Instap modellen", power: "4 kW — 14 kW" },
-  { id: "gevorderd", label: "Gevorderde modellen", power: "16 kW — 28 kW" },
-  { id: "high-end", label: "High-end modellen", power: "25 kW — 60 kW" },
+  { id: "instap", label: "Instap modellen", power: "4–14 kW" },
+  { id: "gevorderd", label: "Gevorderde modellen", power: "16–28 kW" },
+  { id: "high-end", label: "High-end modellen", power: "25–60 kW" },
 ] as const;
 
 export function formatPrice(n: number) {
