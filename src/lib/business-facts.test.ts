@@ -11,7 +11,7 @@ test("Ventus and Stark are on request only", () => {
 });
 
 test("visits are by appointment only, without fixed times", () => {
-  strictEqual(VISIT_LINE, "Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier.");
+  strictEqual(VISIT_LINE, "Bezoek uitsluitend op afspraak: plan via WhatsApp, telefoon of het contactformulier.");
   doesNotMatch(VISIT_LINE, /\d{1,2}[:.]\d{2}/);
 });
 
