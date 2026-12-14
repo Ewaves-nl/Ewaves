@@ -11,8 +11,8 @@ const DELIVERY = MOTOR_DELIVERY_LINE.charAt(0).toLowerCase() + MOTOR_DELIVERY_LI
 
 // TODO (eigenaar): vul hier eventueel één zin eigen ervaring aan (bijv. hoeveel motoren jullie per jaar afleveren); nu staan er alleen controleerbare feiten.
 export const HOME_ANSWER =
-  `Een elektrische crossmotor koop je bij EWaves in Heemstede: officieel dealer van ${BRANDS}, met modellen voor offroad en met L1e- of L3e-kenteken voor de openbare weg. ` +
-  `Showroom en werkplaats zijn uitsluitend op afspraak geopend; ${DELIVERY}.`;
+  `Officieel dealer van ${BRANDS}. Elektrische crossmotoren voor offroad of met L1e- of L3e-kenteken, met een eigen werkplaats in Heemstede. ` +
+  `Showroom en werkplaats op afspraak; ${DELIVERY}.`;
 
 export const ECROSSERS_ANSWER =
   "Hieronder staan alle elektrische crossmotoren uit ons aanbod, van instapmodel tot high-end, voor offroad of met L1e- of L3e-kenteken, met prijs en specificaties per model.";

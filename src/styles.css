@@ -859,6 +859,10 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .home-plate-head { display: flex; align-items: baseline; gap: 12px; }
 .home-plate-head span { color: var(--header-muted); font-size: 13px; font-weight: 800; text-transform: uppercase; }
 .home-links { display: flex; flex-wrap: wrap; gap: 0 32px; margin-top: 20px; }
+.home-compare { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--header-border, rgba(255,255,255,0.08)); }
+.home-compare .home-links { margin-top: 10px; }
+.home-seo .ec-readmore-body { max-height: 110px; }
+.home-seo .ec-readmore-actions { justify-content: flex-start; padding-inline: 0; }
 .home-visit-address { display: flex; align-items: center; gap: 8px; }
 .home-visit-address svg { width: 16px; height: 16px; color: var(--header-accent); flex-shrink: 0; }
 
