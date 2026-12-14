@@ -73,11 +73,7 @@ import { Route as AuthenticatedAdminStatistiekenRouteImport } from './routes/_au
 import { Route as ApiPublicMollieWebhookRouteImport } from './routes/api/public/mollie-webhook'
 import { Route as ApiPublicTrackRouteImport } from './routes/api/public/track'
 import { Route as ApiPublicTrackEventRouteImport } from './routes/api/public/track-event'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as AuthenticatedAdminFactuurIdRouteImport } from './routes/_authenticated/admin.factuur.$id'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 import { Route as AuthenticatedAdminFacturenIdPrintRouteImport } from './routes/_authenticated/admin.facturen.$id.print'
 
 const IndexRoute = IndexRouteImport.update({
@@ -420,34 +416,11 @@ const ApiPublicTrackEventRoute = ApiPublicTrackEventRouteImport.update({
   path: '/api/public/track-event',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedAdminFactuurIdRoute =
   AuthenticatedAdminFactuurIdRouteImport.update({
     id: '/factuur/$id',
     path: '/factuur/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailTransactionalPreviewRoute =
-  LovableEmailTransactionalPreviewRouteImport.update({
-    id: '/lovable/email/transactional/preview',
-    path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
-    getParentRoute: () => rootRouteImport,
   } as any)
 const AuthenticatedAdminFacturenIdPrintRoute =
   AuthenticatedAdminFacturenIdPrintRouteImport.update({
@@ -519,12 +492,8 @@ export interface FileRoutesByFullPath {
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesByTo {
@@ -588,12 +557,8 @@ export interface FileRoutesByTo {
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRoutesById {
@@ -661,12 +626,8 @@ export interface FileRoutesById {
   '/api/public/mollie-webhook': typeof ApiPublicMollieWebhookRoute
   '/api/public/track': typeof ApiPublicTrackRoute
   '/api/public/track-event': typeof ApiPublicTrackEventRoute
-  '/lovable/email/suppression': typeof LovableEmailSuppressionRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/factuur/$id': typeof AuthenticatedAdminFactuurIdRoute
-  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
-  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
-  '/lovable/email/transactional/send': typeof LovableEmailTransactionalSendRoute
   '/_authenticated/admin/facturen/$id/print': typeof AuthenticatedAdminFacturenIdPrintRoute
 }
 export interface FileRouteTypes {
@@ -734,12 +695,8 @@ export interface FileRouteTypes {
     | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
-    | '/lovable/email/suppression'
     | '/admin/'
     | '/admin/factuur/$id'
-    | '/lovable/email/queue/process'
-    | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/admin/facturen/$id/print'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -803,12 +760,8 @@ export interface FileRouteTypes {
     | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
-    | '/lovable/email/suppression'
     | '/admin'
     | '/admin/factuur/$id'
-    | '/lovable/email/queue/process'
-    | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/admin/facturen/$id/print'
   id:
     | '__root__'
@@ -875,12 +828,8 @@ export interface FileRouteTypes {
     | '/api/public/mollie-webhook'
     | '/api/public/track'
     | '/api/public/track-event'
-    | '/lovable/email/suppression'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/factuur/$id'
-    | '/lovable/email/queue/process'
-    | '/lovable/email/transactional/preview'
-    | '/lovable/email/transactional/send'
     | '/_authenticated/admin/facturen/$id/print'
   fileRoutesById: FileRoutesById
 }
@@ -926,10 +875,6 @@ export interface RootRouteChildren {
   ApiPublicMollieWebhookRoute: typeof ApiPublicMollieWebhookRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
   ApiPublicTrackEventRoute: typeof ApiPublicTrackEventRoute
-  LovableEmailSuppressionRoute: typeof LovableEmailSuppressionRoute
-  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
-  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
-  LovableEmailTransactionalSendRoute: typeof LovableEmailTransactionalSendRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1382,40 +1327,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicTrackEventRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated/admin/factuur/$id': {
       id: '/_authenticated/admin/factuur/$id'
       path: '/factuur/$id'
       fullPath: '/admin/factuur/$id'
       preLoaderRoute: typeof AuthenticatedAdminFactuurIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
-    }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/facturen/$id/print': {
       id: '/_authenticated/admin/facturen/$id/print'
@@ -1570,10 +1487,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicMollieWebhookRoute: ApiPublicMollieWebhookRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,
   ApiPublicTrackEventRoute: ApiPublicTrackEventRoute,
-  LovableEmailSuppressionRoute: LovableEmailSuppressionRoute,
-  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
-  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
-  LovableEmailTransactionalSendRoute: LovableEmailTransactionalSendRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

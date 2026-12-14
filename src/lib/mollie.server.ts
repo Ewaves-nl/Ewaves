@@ -12,7 +12,7 @@ export function safeOrigin(input: string): string {
   try {
     const u = new URL(input);
     const h = u.hostname.toLowerCase();
-    const ok = u.protocol === "https:" && (h === "ewaves.nl" || h === "www.ewaves.nl" || h.endsWith(".lovable.app"));
+    const ok = u.protocol === "https:" && (h === "ewaves.nl" || h === "www.ewaves.nl");
     return ok ? u.origin : PROD_ORIGIN;
   } catch {
     return PROD_ORIGIN;

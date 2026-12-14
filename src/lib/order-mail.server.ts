@@ -28,7 +28,7 @@ export async function loadCompany(admin: Admin) {
   return { ...DEFAULT_CONTENT.company, ...stored };
 }
 
-/** Renders a registered template and puts it on the email queue. Returns false when nothing was queued. */
+/** Renders a registered template and sends it through Resend. Returns false when nothing was sent. */
 async function enqueue(admin: Admin, templateName: string, to: string, data: OrderMailData, idempotencyKey: string, orderId: string, kind: string): Promise<boolean> {
   const template = TEMPLATES[templateName];
   if (!template) return false;
@@ -59,30 +59,48 @@ async function enqueue(admin: Admin, templateName: string, to: string, data: Ord
   const text = await render(element, { plainText: true });
   const subject = typeof template.subject === "function" ? template.subject(data as Record<string, any>) : template.subject;
 
-  await log("pending");
-  const { error } = await db.rpc("enqueue_email", {
-    queue_name: "transactional_emails",
-    payload: {
-      message_id: messageId,
-      to: recipient,
-      from: FROM,
-      sender_domain: SENDER_DOMAIN,
-      reply_to: data.company?.email,
-      subject,
-      html,
-      text,
-      purpose: "transactional",
-      label: templateName,
-      idempotency_key: idempotencyKey,
-      unsubscribe_token: token,
-      queued_at: new Date().toISOString(),
-    },
-  });
-  if (error) {
-    console.error("[order-mail] enqueue failed", error.message);
-    await log("failed", "Failed to enqueue email");
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error("[order-mail] RESEND_API_KEY is not set");
+    await log("failed", "RESEND_API_KEY missing");
     return false;
   }
+
+  const unsubscribeUrl = `${SITE_URL}/email/unsubscribe?token=${encodeURIComponent(token)}`;
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": idempotencyKey,
+      },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || FROM,
+        to: [recipient],
+        ...(data.company?.email ? { reply_to: data.company.email } : {}),
+        subject,
+        html,
+        text,
+        headers: {
+          "List-Unsubscribe": `<${unsubscribeUrl}>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      }),
+    });
+  } catch (e) {
+    console.error("[order-mail] send threw", e);
+    await log("failed", "Network error while sending");
+    return false;
+  }
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    console.error("[order-mail] Resend rejected", res.status, body.slice(0, 300));
+    await log("failed", `Resend ${res.status}: ${body.slice(0, 200)}`);
+    return false;
+  }
+  await log("sent");
   return true;
 }
 
