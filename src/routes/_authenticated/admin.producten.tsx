@@ -1,5 +1,6 @@
 import { useServerFn } from "@tanstack/react-start";
 import { isBikeType, productPath } from "@/lib/product-url";
+import { productIssues } from "@/lib/product-check";
 import { submitToSearchEngines } from "@/lib/indexnow.functions";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -229,6 +230,11 @@ function ProductsAdmin() {
                       <td className="px-4 py-3">
                         <div className="font-medium">{p.name}</div>
                         <div className="text-xs text-foreground/50">{p.brand} · {p.slug}</div>
+                        {p.is_visible && productIssues(p).length > 0 && (
+                          <ul className="mt-1 text-xs text-amber-600 space-y-0.5" aria-label="Controleer deze gegevens">
+                            {productIssues(p).map((m) => <li key={m}>⚠ {m}</li>)}
+                          </ul>
+                        )}
                       </td>
                       <td className="px-4 py-3 text-xs">{p.product_type}</td>
                       <td className="px-4 py-3">

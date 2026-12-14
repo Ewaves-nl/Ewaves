@@ -21,26 +21,27 @@ type NavGroup = { title: string; items: NavItem[] };
 
 const GROUPS: NavGroup[] = [
   {
-    title: "Overzicht",
+    title: "Dagelijks",
     items: [
       { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+      { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
+      { to: "/admin/berichten", label: "Berichten", icon: Mail },
+      { to: "/admin/service", label: "Service/Onderhoud", icon: Wrench },
+      { to: "/admin/facturen", label: "Facturen", icon: Receipt },
       { to: "/admin/statistieken", label: "Statistieken", icon: BarChart3 },
     ],
   },
   {
-    title: "Verkoop",
+    title: "Aanbod",
     items: [
-      { to: "/admin/bestellingen", label: "Bestellingen", icon: ShoppingBag },
-      { to: "/admin/facturen", label: "Facturen", icon: Receipt },
-      { to: "/admin/service", label: "Service/Onderhoud", icon: Wrench },
-      { to: "/admin/montage", label: "Montage Uitleg", icon: BookOpen },
       { to: "/admin/producten", label: "Producten", icon: Package },
-      { to: "/admin/onderdelen", label: "Onderdelen CMS", icon: Package },
+      { to: "/admin/onderdelen", label: "Onderdelen", icon: Package },
       { to: "/admin/kortingen", label: "Kortingscodes", icon: Tag },
+      { to: "/admin/montage", label: "Montage-uitleg", icon: BookOpen },
     ],
   },
   {
-    title: "Content",
+    title: "Website",
     items: [
       { to: "/admin/inhoud", label: "Pagina-inhoud", icon: LayoutTemplate },
       { to: "/admin/navigatie", label: "Navigatie & Footer", icon: Menu },
@@ -49,10 +50,6 @@ const GROUPS: NavGroup[] = [
       { to: "/admin/blogs", label: "Blogs", icon: FileText },
       { to: "/admin/media", label: "Mediabibliotheek", icon: ImageIcon },
     ],
-  },
-  {
-    title: "Klanten",
-    items: [{ to: "/admin/berichten", label: "Berichten", icon: Mail }],
   },
   {
     title: "Instellingen",

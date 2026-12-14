@@ -17,6 +17,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { captureOrderPayment, refreshOrderPayment, requestOrderReview } from "@/lib/order-admin.functions";
 import { methodLabel } from "@/lib/payment-methods";
 import { isOrderPaid, captureDeadline, daysUntil } from "@/lib/payment-state";
+import { isReservation, reservationRemaining, reservationToSchedule } from "@/lib/admin-metrics";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/bestellingen")({
@@ -52,17 +53,18 @@ function paymentStatusColor(s: string) {
   return "text-foreground/60";
 }
 
-type Filter = "all" | "paid" | "authorized" | "open" | "failed";
+type Filter = "all" | "paid" | "authorized" | "open" | "failed" | "reservation";
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "Alles" },
   { id: "paid", label: "Alleen betaald" },
   { id: "authorized", label: "Geautoriseerd" },
   { id: "open", label: "Open" },
   { id: "failed", label: "Mislukt" },
+  { id: "reservation", label: "Reserveringen" },
 ];
 
 /** Payment bucket of an order, used by the filter and the sort order. */
-function bucket(o: any): Exclude<Filter, "all"> {
+function bucket(o: any): Exclude<Filter, "all" | "reservation"> {
   if (isOrderPaid(o)) return "paid";
   if (o.status === "authorized") return "authorized";
   if (o.status === "cancelled" || ["failed", "canceled", "expired"].includes(o.payment_status ?? "")) return "failed";
@@ -100,6 +102,7 @@ function OrdersPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [showTest, setShowTest] = useState(false);
+  const [query, setQuery] = useState("");
   const capture = useServerFn(captureOrderPayment);
   const refresh = useServerFn(refreshOrderPayment);
   const review = useServerFn(requestOrderReview);
@@ -157,7 +160,13 @@ function OrdersPage() {
   const waiting = real.filter(waitingForTransfer);
   const followUp = orders.filter(needsFollowUp);
   const visible = real
-    .filter((o) => filter === "all" || bucket(o) === filter)
+    .filter((o) => filter === "all" || (filter === "reservation" ? isReservation(o) : bucket(o) === filter))
+    .filter((o) => {
+      const q = query.trim().toLowerCase();
+      if (!q) return true;
+      return [o.order_number, o.customer_name, o.customer_email, o.customer_phone]
+        .some((v) => String(v ?? "").toLowerCase().includes(q));
+    })
     // Authorized orders first (they still have to be collected), then newest first.
     .sort((a, b) => Number(bucket(b) === "authorized") - Number(bucket(a) === "authorized"));
 
@@ -220,9 +229,10 @@ function OrdersPage() {
         {FILTERS.map((f) => (
           <Button key={f.id} size="sm" variant={filter === f.id ? "default" : "outline"} onClick={() => setFilter(f.id)}>
             {f.label}
-            {f.id !== "all" && <span className="ml-1 opacity-70">({real.filter((o) => bucket(o) === f.id).length})</span>}
+            {f.id !== "all" && <span className="ml-1 opacity-70">({real.filter((o) => f.id === "reservation" ? isReservation(o) : bucket(o) === f.id).length})</span>}
           </Button>
         ))}
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek op naam, e-mail, telefoon of ordernummer" className="h-8 w-72" aria-label="Bestellingen zoeken" />
         <label className="ml-auto flex items-center gap-2 text-sm text-foreground/70">
           <input type="checkbox" checked={showTest} onChange={(e) => setShowTest(e.target.checked)} />
           Testbestellingen tonen ({testCount})
@@ -332,7 +342,12 @@ function OrderRow({
           {o.is_test && <div className="mt-1 inline-block rounded bg-muted px-1.5 py-0.5 text-[10px] uppercase tracking-wide">Test</div>}
         </td>
         <td className="px-4 py-3">{o.customer_name}<div className="text-xs text-foreground/50">{o.customer_email}</div>{o.discount_code && <div className="text-[10px] font-mono text-brand">{o.discount_code}</div>}</td>
-        <td className="px-4 py-3 whitespace-nowrap">{formatPrice(Number(o.total))}</td>
+        <td className="px-4 py-3 whitespace-nowrap">
+          {formatPrice(Number(o.total))}
+          {isReservation(o) && (
+            <div className={`text-xs ${reservationToSchedule(o) ? "text-brand" : "text-foreground/50"}`}>Reservering · rest {formatPrice(reservationRemaining(o))}</div>
+          )}
+        </td>
         <td className="px-4 py-3">
           <div className={paymentStatusColor(o.payment_status ?? "")}>
             {o.payment_status ? formatPaymentStatus(o.payment_status) : isOrderPaid(o) ? "Betaald" : "—"}

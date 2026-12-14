@@ -29,7 +29,7 @@ type PV = {
   quality_reason: string | null;
   created_at: string;
 };
-type Order = { id: string; total: number; created_at: string; status: string };
+type Order = AdminOrder & { total: number };
 type Ev = {
   visitor_id: string;
   session_id: string;
@@ -41,6 +41,9 @@ type Ev = {
   quality: Quality;
   created_at: string;
 };
+
+import { type AdminOrder, isSale, isAuthorized, likelyBotSessions, methodBreakdown, itemsOf, qtyOf } from "@/lib/admin-metrics";
+import { methodLabel } from "@/lib/payment-methods";
 
 const RANGES: { id: Range; label: string; days: number }[] = [
   { id: "today", label: "Vandaag", days: 1 },
@@ -119,7 +122,7 @@ function Statistieken() {
           .select("visitor_id,session_id,event_type,path,meta,product_slug,value,quality,created_at")
           .gte("created_at", since).order("created_at", { ascending: true }).range(from, to) as unknown as PromiseLike<{ data: unknown[] | null }>,
       ),
-      supabase.from("orders").select("id,total,created_at,status").gte("created_at", since),
+      supabase.from("orders").select("id,total,created_at,status,payment_status,paid_at,payment_method,mollie_payment_id,is_test,items").gte("created_at", since),
     ]).then(([pv, ev, ord]) => {
       if (!alive) return;
       setPvsAll(pv);
@@ -145,14 +148,18 @@ function Statistieken() {
     return () => { alive = false; clearInterval(t); };
   }, []);
 
+  // Bot filter: the user-agent check at ingestion, plus one-page direct desktop visits from outside NL/BE/DE/LU.
+  const botSessions = useMemo(() => likelyBotSessions((pvsAll ?? []).filter((p) => p.quality === "human")), [pvsAll]);
   const pvs = useMemo(
-    () => (pvsAll ?? []).filter((p) => showBots ? true : p.quality === "human"),
-    [pvsAll, showBots],
+    () => (pvsAll ?? []).filter((p) => showBots ? true : p.quality === "human" && !botSessions.has(p.session_id)),
+    [pvsAll, showBots, botSessions],
   );
   const events = useMemo(
-    () => (eventsAll ?? []).filter((e) => showBots ? true : e.quality === "human"),
-    [eventsAll, showBots],
+    () => (eventsAll ?? []).filter((e) => showBots ? true : e.quality === "human" && !botSessions.has(e.session_id)),
+    [eventsAll, showBots, botSessions],
   );
+  const realOrders = useMemo(() => (orders ?? []).filter((o) => !o.is_test), [orders]);
+  const paidOrders = useMemo(() => realOrders.filter((o) => isSale(o) || isAuthorized(o)), [realOrders]);
 
   const qualityBreakdown = useMemo(() => {
     const all = pvsAll ?? [];
@@ -161,8 +168,11 @@ function Statistieken() {
     return b;
   }, [pvsAll]);
 
-  const stats = useMemo(() => computeStats(pvs, orders ?? [], events, sinceDate), [pvs, orders, events, sinceDate]);
-  const funnel = useMemo(() => computeFunnel(pvs, events, orders ?? []), [pvs, events, orders]);
+  const stats = useMemo(() => computeStats(pvs, paidOrders, events, sinceDate), [pvs, paidOrders, events, sinceDate]);
+  const funnel = useMemo(() => computeFunnel(pvs, events, realOrders, paidOrders), [pvs, events, realOrders, paidOrders]);
+  const perModel = useMemo(() => computePerModel(pvs, events, paidOrders), [pvs, events, paidOrders]);
+  const landing = useMemo(() => computeLanding(pvs, events), [pvs, events]);
+  const methods = useMemo(() => methodBreakdown(realOrders), [realOrders]);
   const geoQuality = useMemo(() => computeGeoQuality(pvsAll ?? []), [pvsAll]);
   const leads = useMemo(() => {
     const byType = new Map<string, number>();
@@ -235,6 +245,10 @@ function Statistieken() {
           <Bot className="size-4 text-foreground/50" />
           <span className="text-sm"><b>{qualityBreakdown.bot.toLocaleString("nl-NL")}</b> bots/crawlers</span>
         </div>
+        <div className="flex items-center gap-2">
+          <Bot className="size-4 text-foreground/50" />
+          <span className="text-sm" title="Eén pagina, geen verwijzing, desktop, van buiten NL/BE/DE/LU"><b>{botSessions.size.toLocaleString("nl-NL")}</b> sessies waarschijnlijk bot (buitenland, 1 pagina)</span>
+        </div>
         <div className="ml-auto flex items-center gap-2">
           <label className="text-xs text-foreground/60">Toon ook bots & verdacht verkeer</label>
           <button
@@ -269,7 +283,7 @@ function Statistieken() {
             <Kpi icon={Users} label="Unieke bezoekers" value={stats.uniqueVisitors.toLocaleString("nl-NL")} />
             <Kpi icon={Activity} label="Sessies" value={stats.sessions.toLocaleString("nl-NL")} />
             <Kpi icon={FileText} label="Paginaweergaven" value={stats.pageviews.toLocaleString("nl-NL")} />
-            <Kpi icon={ShoppingBag} label="Bestellingen" value={stats.orderCount.toLocaleString("nl-NL")} sub={`€ ${stats.revenue.toLocaleString("nl-NL")}`} />
+            <Kpi icon={ShoppingBag} label="Betaalde bestellingen" value={stats.orderCount.toLocaleString("nl-NL")} sub={`€ ${stats.revenue.toLocaleString("nl-NL")}`} />
           </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
@@ -285,6 +299,23 @@ function Statistieken() {
             <Kpi icon={ShoppingBag} label="Add-to-cart events" value={funnel.addToCart.toLocaleString("nl-NL")} />
             <Kpi icon={MousePointerClick} label="Checkout gestart" value={funnel.checkoutStart.toLocaleString("nl-NL")} />
           </div>
+
+          <Section title="Per model" icon={ShoppingBag}>
+            <ModelTable rows={perModel} />
+          </Section>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            <Section title="Landingspagina's: waar komen leads vandaan?" icon={FileText}>
+              <LeadTable rows={landing.pages} first="Eerste pagina" />
+            </Section>
+            <Section title="Bronnen: welk verkeer levert leads op?" icon={Compass}>
+              <LeadTable rows={landing.sources} first="Bron" />
+            </Section>
+          </div>
+
+          <Section title="Betaalmethodes: waar haken klanten af?" icon={MousePointerClick}>
+            <MethodTable rows={methods} />
+          </Section>
 
           <Section title={`Leads: WhatsApp, bellen en formulieren (${leads.total})`} icon={Users}>
             <div className="grid lg:grid-cols-2 gap-6">
@@ -422,9 +453,10 @@ function FunnelView({ funnel }: { funnel: ReturnType<typeof computeFunnel> }) {
   const steps = [
     { label: "Bezoekers", count: funnel.visitors, color: "bg-brand/30" },
     { label: "Product bekeken", count: funnel.productView, color: "bg-brand/40" },
-    { label: "Toegevoegd aan winkelwagen", count: funnel.addToCart, color: "bg-brand/55" },
-    { label: "Checkout gestart", count: funnel.checkoutStart, color: "bg-brand/70" },
-    { label: "Bestelling geplaatst", count: funnel.checkoutComplete, color: "bg-brand" },
+    { label: "Contact opgenomen of in winkelwagen", count: funnel.engaged, color: "bg-brand/55" },
+    { label: "Checkout gestart", count: funnel.checkoutStart, color: "bg-brand/65" },
+    { label: "Bestelling geplaatst (ook afgebroken)", count: funnel.checkoutComplete, color: "bg-brand/80" },
+    { label: "Betaald of goedgekeurd", count: funnel.paid, color: "bg-brand" },
   ];
   const max = Math.max(1, ...steps.map((s) => s.count));
   return (
@@ -454,7 +486,8 @@ function FunnelView({ funnel }: { funnel: ReturnType<typeof computeFunnel> }) {
         );
       })}
       <p className="text-xs text-foreground/50 pt-2">
-        Totale conversie (bezoeker → bestelling): <b>{funnel.visitors ? ((funnel.checkoutComplete / funnel.visitors) * 100).toFixed(2) : "0.00"}%</b>
+        Totale conversie (bezoeker → betaald): <b>{funnel.visitors ? ((funnel.paid / funnel.visitors) * 100).toFixed(2) : "0.00"}%</b>
+        {" · "}bezoeker → contact of winkelwagen: <b>{funnel.visitors ? ((funnel.engaged / funnel.visitors) * 100).toFixed(1) : "0.0"}%</b>
       </p>
     </div>
   );
@@ -613,13 +646,15 @@ function computeStats(pvs: PV[], orders: Order[], _events: Ev[], sinceDate?: Dat
   };
 }
 
-function computeFunnel(pvs: PV[], events: Ev[], orders: Order[]) {
+function computeFunnel(pvs: PV[], events: Ev[], orders: Order[], paid: Order[]) {
   const visitors = new Set(pvs.map((p) => p.visitor_id));
   const productViewers = new Set<string>();
   const cartAdders = new Set<string>();
   const checkoutStarters = new Set<string>();
   const checkoutCompleters = new Set<string>();
+  const engaged = new Set<string>();
   for (const e of events) {
+    if (e.event_type === "lead" || e.event_type === "callback_request" || e.event_type === "add_to_cart") engaged.add(e.visitor_id);
     if (e.event_type === "product_view") productViewers.add(e.visitor_id);
     else if (e.event_type === "add_to_cart") cartAdders.add(e.visitor_id);
     else if (e.event_type === "checkout_start") checkoutStarters.add(e.visitor_id);
@@ -634,8 +669,10 @@ function computeFunnel(pvs: PV[], events: Ev[], orders: Order[]) {
     productView: productViewers.size,
     addToCart: cartAdders.size,
     checkoutStart: checkoutStarters.size,
+    engaged: engaged.size,
     // Orders trump explicit tracking events
     checkoutComplete: Math.max(checkoutCompleters.size, orders.length),
+    paid: paid.length,
   };
 }
 
@@ -652,4 +689,118 @@ function computeGeoQuality(pvsAll: PV[]) {
   return Array.from(m.values())
     .map((e) => ({ country: e.country, human: e.human.size, bot: e.bot.size, suspicious: e.suspicious.size }))
     .sort((a, b) => (b.human + b.bot + b.suspicious) - (a.human + a.bot + a.suspicious));
+}
+
+
+type ModelRow = { slug: string; views: number; leads: number; carts: number; sold: number };
+
+/** Per model: unique viewers, leads started on its page, cart adds and units sold. */
+function computePerModel(pvs: PV[], events: Ev[], paid: Order[]): ModelRow[] {
+  const m = new Map<string, { views: Set<string>; leads: number; carts: number; sold: number }>();
+  const get = (slug: string) => { let e = m.get(slug); if (!e) { e = { views: new Set(), leads: 0, carts: 0, sold: 0 }; m.set(slug, e); } return e; };
+  const slugOf = (path?: string | null) => (path ?? "").match(/^\/e-crossers\/([^/?#]+)/)?.[1];
+  for (const p of pvs) { const s = slugOf(p.path); if (s) get(s).views.add(p.visitor_id); }
+  for (const e of events) {
+    if (e.event_type === "product_view" && e.product_slug) get(e.product_slug).views.add(e.visitor_id);
+    else if (e.event_type === "add_to_cart" && e.product_slug) get(e.product_slug).carts++;
+    else if (e.event_type === "lead" || e.event_type === "callback_request") { const s = slugOf(e.path); if (s) get(s).leads++; }
+  }
+  for (const o of paid) for (const it of itemsOf(o)) if (it.slug && m.has(it.slug) && !it.options?.reservation) get(it.slug).sold += qtyOf(it);
+  return [...m.entries()].map(([slug, e]) => ({ slug, views: e.views.size, leads: e.leads, carts: e.carts, sold: e.sold }))
+    .sort((a, b) => b.views - a.views).slice(0, 25);
+}
+
+type LeadRow = { label: string; sessions: number; leads: number };
+
+/** Sessions per first page and per source, with how many of those sessions produced a lead. */
+function computeLanding(pvs: PV[], events: Ev[]) {
+  const leadSessions = new Set(events.filter((e) => e.event_type === "lead" || e.event_type === "callback_request").map((e) => e.session_id));
+  const first = new Map<string, PV>();
+  for (const p of [...pvs].sort((a, b) => a.created_at.localeCompare(b.created_at))) if (!first.has(p.session_id)) first.set(p.session_id, p);
+  const pages = new Map<string, LeadRow>();
+  const sources = new Map<string, LeadRow>();
+  const add = (map: Map<string, LeadRow>, key: string, lead: boolean) => {
+    const r = map.get(key) ?? { label: key, sessions: 0, leads: 0 };
+    r.sessions++;
+    if (lead) r.leads++;
+    map.set(key, r);
+  };
+  for (const [sid, p] of first) {
+    add(pages, p.path, leadSessions.has(sid));
+    add(sources, p.source ?? "Onbekend", leadSessions.has(sid));
+  }
+  const sort = (m: Map<string, LeadRow>) => [...m.values()].sort((a, b) => b.leads - a.leads || b.sessions - a.sessions).slice(0, 15);
+  return { pages: sort(pages), sources: sort(sources) };
+}
+
+const pct = (a: number, b: number) => (b > 0 ? `${((a / b) * 100).toFixed(1)}%` : "—");
+const nameOf = (slug: string) => slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+function ModelTable({ rows }: { rows: ModelRow[] }) {
+  if (!rows.length) return <p className="text-sm text-foreground/50">Nog geen modelpagina's bekeken in deze periode.</p>;
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead className="text-left text-xs uppercase tracking-wide text-foreground/60">
+          <tr><th className="py-2 pr-4">Model</th><th className="py-2 pr-4 text-right">Bekeken</th><th className="py-2 pr-4 text-right">Leads</th><th className="py-2 pr-4 text-right">Winkelwagen</th><th className="py-2 pr-4 text-right">Verkocht</th><th className="py-2 text-right">Bekeken → lead</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.slug} className="border-t border-border">
+              <td className="py-2 pr-4"><a className="hover:underline" href={`/e-crossers/${r.slug}`} target="_blank" rel="noopener noreferrer">{nameOf(r.slug)}</a></td>
+              <td className="py-2 pr-4 text-right tabular-nums">{r.views}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{r.leads}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{r.carts}</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{r.sold}</td>
+              <td className={`py-2 text-right tabular-nums ${r.views >= 30 && r.leads + r.carts === 0 ? "text-rose-500" : ""}`}>{pct(r.leads, r.views)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-xs text-foreground/50 pt-2">Rood: veel bekeken maar geen enkele lead of winkelwagen. Kijk daar naar prijs, foto's en tekst.</p>
+    </div>
+  );
+}
+
+function LeadTable({ rows, first }: { rows: LeadRow[]; first: string }) {
+  if (!rows.length) return <p className="text-sm text-foreground/50">Geen data in deze periode.</p>;
+  return (
+    <table className="w-full text-sm">
+      <thead className="text-left text-xs uppercase tracking-wide text-foreground/60">
+        <tr><th className="py-2 pr-4">{first}</th><th className="py-2 pr-4 text-right">Sessies</th><th className="py-2 pr-4 text-right">Met lead</th><th className="py-2 text-right">%</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.label} className="border-t border-border">
+            <td className="py-2 pr-4 truncate max-w-[260px]" title={r.label}>{r.label}</td>
+            <td className="py-2 pr-4 text-right tabular-nums">{r.sessions}</td>
+            <td className="py-2 pr-4 text-right tabular-nums">{r.leads}</td>
+            <td className="py-2 text-right tabular-nums">{pct(r.leads, r.sessions)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function MethodTable({ rows }: { rows: ReturnType<typeof methodBreakdown> }) {
+  if (!rows.length) return <p className="text-sm text-foreground/50">Nog geen bestellingen in deze periode.</p>;
+  return (
+    <table className="w-full text-sm">
+      <thead className="text-left text-xs uppercase tracking-wide text-foreground/60">
+        <tr><th className="py-2 pr-4">Methode</th><th className="py-2 pr-4 text-right">Gestart</th><th className="py-2 pr-4 text-right">Betaald/goedgekeurd</th><th className="py-2 pr-4 text-right">Afgebroken</th><th className="py-2 text-right">Slaagt</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.method} className="border-t border-border">
+            <td className="py-2 pr-4">{methodLabel(r.method)}</td>
+            <td className="py-2 pr-4 text-right tabular-nums">{r.started}</td>
+            <td className="py-2 pr-4 text-right tabular-nums">{r.paid}</td>
+            <td className="py-2 pr-4 text-right tabular-nums">{r.failed}</td>
+            <td className={`py-2 text-right tabular-nums ${r.started >= 3 && r.paid / r.started < 0.3 ? "text-rose-500" : ""}`}>{pct(r.paid, r.started)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }
