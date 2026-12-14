@@ -14,7 +14,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import type { PartProduct } from "@/lib/parts";
 import { toast } from "sonner";
-import { ArrowLeft, Hash, Layers, MessageCircle, Phone, RotateCcw, ShoppingCart, Tag, Truck, Wrench } from "lucide-react";
+import { Hash, Layers, MessageCircle, Phone, RotateCcw, ShoppingCart, Tag, Truck, Wrench } from "lucide-react";
 
 const PHONE_TEL = "+31613793079";
 
@@ -231,7 +231,7 @@ function PartDetailPage() {
             />
 
             <div className="ec-detail-info">
-              <p className="ec-eyebrow">{[product.brand, category?.title].filter(Boolean).join(" · ") || "Onderdeel"}</p>
+              <p className="ec-eyebrow">{[product.brand, category?.title].filter(Boolean).join(", ") || "Onderdeel"}</p>
               <h1>{product.name}</h1>
               {product.short_description && <p className="ec-detail-intro">{product.short_description}</p>}
 
@@ -275,12 +275,12 @@ function PartDetailPage() {
                 <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
               </div>
               <button type="button" className="ec-detail-back" onClick={() => window.history.back()}>
-                <ArrowLeft aria-hidden="true" /> Terug
+                Terug
               </button>
 
               <DetailUsps items={[
                 { icon: Wrench, label: "Eigen werkplaats in Heemstede" },
-                { icon: Truck, label: "Bezorging in NL · BE · DE" },
+                { icon: Truck, label: "Bezorging in NL, BE, DE" },
                 { icon: RotateCcw, label: "14 dagen bedenktijd" },
                 { icon: MessageCircle, label: "Vragen? Bel of WhatsApp ons" },
               ]} />
@@ -319,7 +319,7 @@ function PartDetailPage() {
             {related.length > 0 && (
               <DetailSection
                 title={category ? `Meer ${category.title}` : "Gerelateerde onderdelen"}
-                aside={category ? <Link to="/onderdelen/$slug" params={{ slug: category.slug }} className="ec-detail-more">Alles in {category.title} →</Link> : undefined}
+                aside={category ? <Link to="/onderdelen/$slug" params={{ slug: category.slug }} className="ec-detail-more">Alles in {category.title}</Link> : undefined}
               >
                 <div className="parts-overview">
                   <div className="ec-model-grid parts-grid">
@@ -333,7 +333,7 @@ function PartDetailPage() {
 
         <div className="ec-container">
           <DetailHelp
-            eyebrow="Werkplaats · Heemstede"
+            eyebrow="Werkplaats, Heemstede"
             title="Vragen over dit onderdeel?"
             text="Twijfel je of dit onderdeel op jouw model past? Stuur ons een bericht via WhatsApp of bel ons."
           >

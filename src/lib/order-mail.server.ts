@@ -144,8 +144,8 @@ export async function sendOrderMails(admin: Admin, orderId: string, kind: OrderM
         return {
           title: `${it.brand ? `${it.brand} ` : ""}${it.name ?? "Product"}`,
           detail: it.options?.reservation
-            ? `Aanbetaling · motorprijs ${eur(Number(it.options.full_price ?? 0))}${it.options.withPlate ? " incl. kenteken" : ""} · restbedrag ${eur(Number(it.options.remaining ?? 0))} bij ophalen`
-            : `${qty}× ${eur(price)}${it.options?.withPlate ? " · met kenteken" : ""}${it.options?.colorLabel ? ` · ${it.options.colorLabel}` : ""}`,
+            ? `Aanbetaling, motorprijs ${eur(Number(it.options.full_price ?? 0))}${it.options.withPlate ? " incl. kenteken" : ""}, restbedrag ${eur(Number(it.options.remaining ?? 0))} bij ophalen`
+            : `${qty}× ${eur(price)}${it.options?.withPlate ? ", met kenteken" : ""}${it.options?.colorLabel ? `, ${it.options.colorLabel}` : ""}`,
           total: eur(price * qty),
         };
       }),

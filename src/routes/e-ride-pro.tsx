@@ -15,11 +15,11 @@ const FAQS: BrandFaq[] = [
 ];
 
 const MODELS = [
-  ["Mini R", "8 kW", "72V 30Ah · 2.100 Wh", "53,5 kg", "Offroad"],
-  ["2.0 SE", "10 kW", "72V 40Ah · 2.880 Wh", "65 kg", "L1e"],
-  ["3.0", "15,8 kW", "72V 50Ah · 3.600 Wh", "76 kg", "L1e of L3e"],
-  ["4.0", "18 kW", "72V 50Ah · 3.600 Wh", "73 kg", "L1e of L3e"],
-  ["SR", "25 kW", "72V 50Ah · 3.600 Wh", "83 kg", "L1e of L3e"],
+  ["Mini R", "8 kW", "72V 30Ah, 2.100 Wh", "53,5 kg", "Offroad"],
+  ["2.0 SE", "10 kW", "72V 40Ah, 2.880 Wh", "65 kg", "L1e"],
+  ["3.0", "15,8 kW", "72V 50Ah, 3.600 Wh", "76 kg", "L1e of L3e"],
+  ["4.0", "18 kW", "72V 50Ah, 3.600 Wh", "73 kg", "L1e of L3e"],
+  ["SR", "25 kW", "72V 50Ah, 3.600 Wh", "83 kg", "L1e of L3e"],
 ];
 
 const BLOGS: Array<[string, string]> = [
@@ -55,15 +55,14 @@ function ERidePage() {
       showBlogLinks={false}
       eyebrow={EYEBROW}
       title="E-Ride Pro kopen: met kenteken"
-      tagline="Elektrische crossmotoren met kenteken"
       intro="E-Ride Pro (E RIDE PRO) is een merk van elektrische crossmotoren, van de compacte Mini R tot het 25 kW-vlaggenschip SR. Bij EWaves koop je ze met L1e- of L3e-kenteken, met garantie en service vanuit onze eigen werkplaats in Heemstede."
       highlights={[
-        { icon: "battery", label: "Accu", value: "72V · 2.100–3.600 Wh" },
+        { icon: "battery", label: "Accu", value: "72V, 2.100–3.600 Wh" },
         { icon: "gauge", label: "Vermogen", value: "8 tot 25 kW piek" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e / offroad" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         "Vijf modellen: Mini R, 2.0 SE, 3.0, 4.0 en SR",

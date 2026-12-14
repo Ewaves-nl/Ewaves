@@ -3,13 +3,13 @@ import manual from "@/assets/talaria-mx5-l1e-montage-de-2026.pdf.asset.json";
 
 const sourceId = "talaria-mx5-l1e-de-2026";
 const torque = (component: string, group: string, value: string, page: number, condition: string): TorqueSpec => ({
-  component, group, torque: value, condition, sourceId, section: `Duitse montagehandleiding · p. ${page}`,
+  component, group, torque: value, condition, sourceId, section: `Duitse montagehandleiding, p. ${page}`,
 });
 
 export const talariaMx5L1e: AssemblyReference = {
   brand: "Talaria",
   model: "Talaria Sting MX5 L1e",
-  sources: [{ id: sourceId, title: "Talaria EU · MX5 L1e montagehandleiding (Duits, aangeleverd bestand 2026)", url: manual.url, applicability: "De titelpagina noemt TALARIA MX5 L1E. Alleen voor de in deze handleiding afgebeelde L1e-configuratie; niet automatisch voor MX/offroad of een andere voorvork. De bestandsnaam noemt 2026; het document vermeldt geen afzonderlijk revisienummer." }],
+  sources: [{ id: sourceId, title: "Talaria EU, MX5 L1e montagehandleiding (Duits, aangeleverd bestand 2026)", url: manual.url, applicability: "De titelpagina noemt TALARIA MX5 L1E. Alleen voor de in deze handleiding afgebeelde L1e-configuratie; niet automatisch voor MX/offroad of een andere voorvork. De bestandsnaam noemt 2026; het document vermeldt geen afzonderlijk revisienummer." }],
   notes: [
     "Nederlandse vertaling van de aangeleverde Talaria EU-hermontagehandleiding (16 pagina’s). Controleer vóór montage uitvoering en onderdelen tegen de originele afbeeldingen.",
     "Dit is een hermontagehandleiding, geen volledige werkplaatshandleiding voor elke bout. Voor achteras, remklauwen, remschijven, motor en achtervering worden hier geen Nm-waarden gegeven.",

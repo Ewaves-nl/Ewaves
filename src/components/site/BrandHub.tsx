@@ -5,7 +5,7 @@ import { SectionHead } from "./EcSection";
 import { DetailFaq } from "./ProductDetailKit";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { fetchDbProducts, useDbProducts, type Brand, type Product } from "@/lib/products";
-import { ArrowRight, ArrowUpRight, ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge } from "lucide-react";
+import { ShieldCheck, Wrench, Truck, MapPin, BatteryCharging, Gauge } from "lucide-react";
 import type { ReactNode } from "react";
 import { EcPhoto, EcProductShot, EcTextBlocks, EcVideo } from "./EcMedia";
 import { BRAND_VIDEOS, brandGallery, pickFlagship } from "@/lib/brand-media";
@@ -93,13 +93,12 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: brand }]}
           eyebrow={eyebrow}
           title={title}
-          accent={title.includes(brand) ? brand : undefined}
           tagline={tagline}
           intro={brandAnswer(brand, newModels)}
           media={flagship ? <EcProductShot product={flagship} eager /> : undefined}
         >
           <div className="home-hero-actions">
-            {brandProducts.length > 0 && <a href="#modellen" className="ec-action"><span>Bekijk modellen <ArrowRight aria-hidden="true" /></span></a>}
+            {brandProducts.length > 0 && <a href="#modellen" className="ec-action"><span>Bekijk modellen</span></a>}
             <Link to="/contact" className="ec-action ec-outline"><span>Persoonlijk advies</span></Link>
           </div>
         </EcPageHero>
@@ -122,10 +121,8 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           <section id="modellen" className="ec-section ec-brand-models scroll-mt-28">
             <div className="ec-container">
               <SectionHead
-                eyebrow="Modellen"
                 title={`${brand} modellen bij EWaves`}
-                accent={brand}
-                action={<Link to="/e-crossers" search={{ brand }} className="ec-more">Alle {brand} modellen <ArrowRight aria-hidden="true" /></Link>}
+                action={<Link to="/e-crossers" search={{ brand }} className="ec-more">Alle {brand} modellen</Link>}
               />
               <div className="ec-model-grid">
                 {brandProducts.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
@@ -137,7 +134,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
         {showPriceTable && newModels.length > 0 && (
           <section className="ec-section" aria-labelledby="merk-prijzen">
             <div className="ec-container">
-              <SectionHead id="merk-prijzen" eyebrow="Prijzen" title={`${brand} prijzen en kenteken`} accent="prijzen" intro={`De actuele ${brand}-modellen in ons aanbod met kentekenklasse en prijs (incl. BTW).`} />
+              <SectionHead id="merk-prijzen" title={`${brand} prijzen en kenteken`} intro={`De actuele ${brand}-modellen in ons aanbod met kentekenklasse en prijs (incl. BTW).`} />
               <div className="ec-table-wrap">
                 <table className="ec-table">
                   <thead><tr><th scope="col">Model</th><th scope="col">Kenteken</th><th scope="col">Prijs</th></tr></thead>
@@ -161,7 +158,6 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
         {spotlight && (
           <section className="ec-container pt-4">
             <div className="ec-panel is-accent lg:!p-12">
-              <p className="ec-eyebrow">{spotlight.eyebrow}</p>
               <h2 className="text-[30px] lg:text-[44px] leading-[1.08]">{spotlight.title}</h2>
               <p className="!text-[17px] max-w-2xl">{spotlight.subtitle}</p>
               <ul className="ec-list cols-2 max-w-3xl">
@@ -169,7 +165,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
               </ul>
               <div className="ec-panel-actions">
                 <Link to={spotlight.primaryCta.to} className="ec-action">
-                  <span>{spotlight.primaryCta.label} <ArrowRight aria-hidden="true" /></span>
+                  <span>{spotlight.primaryCta.label}</span>
                 </Link>
                 {spotlight.secondaryCta && (
                   <Link to={spotlight.secondaryCta.to} className="ec-action ec-outline">
@@ -185,7 +181,7 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           <div className="ec-container">
             <div className={`ec-split is-top${videos.length || aboutPhotos.length ? "" : " is-single"}`}>
               <div className="min-w-0">
-                <p className="ec-eyebrow">Over {brand}</p>
+                <h2 className="ec-about-heading">Over {brand}</h2>
                 <div className="prose ec-readable mt-4">
                   <p>{intro}</p>
                   {about}
@@ -224,15 +220,14 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
           <div className="ec-container">
             <section className="ec-help">
               <div>
-                <p className="ec-eyebrow">Ook interessant</p>
-                <h2 className="mt-3">Zoek je vergelijkbare specs voor minder geld?</h2>
+                <h2>Zoek je vergelijkbare specs voor minder geld?</h2>
                 <p>
                   De <strong>79Bike Falcon Pro</strong> levert 10 kW, 72V/35Ah LG-accu en L1e-kenteken, vaak voordeliger dan een vergelijkbare {brand}. Bij ons het meest verkochte model van 2026.
                 </p>
               </div>
               <div className="ec-help-actions">
                 <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="ec-action">
-                  <span>Bekijk Falcon Pro <ArrowRight aria-hidden="true" /></span>
+                  <span>Bekijk Falcon Pro</span>
                 </Link>
               </div>
             </section>
@@ -241,34 +236,32 @@ export function BrandHub({ brand, eyebrow, title, tagline, intro, about, extende
 
         <section className="ec-section mt-16">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="FAQ" title={`Veelgestelde vragen over ${brand}`} accent={brand} />
+            <SectionHead title={`Veelgestelde vragen over ${brand}`} />
             <DetailFaq faqs={allFaqs} />
           </div>
         </section>
 
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Meer over e-crossers" title="Verder lezen" accent="lezen" />
+            <SectionHead title="Verder lezen" />
             <div className="ec-card-grid cols-3">
               {relatedLinks.map((l) => (
                 <a key={l.to} href={l.to} className="ec-link-tile">
                   <h3 className="!text-[16px]">{l.label}</h3>
-                  <ArrowRight aria-hidden="true" />
                 </a>
               ))}
               {posts.map((b) => (
                 <Link key={b.slug} to="/blog/$slug" params={{ slug: b.slug }} className="ec-link-tile">
                   <h3 className="!text-[16px]">{b.title}</h3>
-                  <ArrowRight aria-hidden="true" />
                 </Link>
               ))}
             </div>
 
             {showHelp && <section className="ec-help">
-              <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
+              <div><h2>Twijfel je tussen modellen?</h2><p>Bel, mail of WhatsApp voor eerlijk advies over {brand}, of plan een proefrit op afspraak.</p></div>
               <div className="ec-help-actions">
-                <Link to="/contact" className="ec-action"><span>Persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link>
-                <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
+                <Link to="/contact" className="ec-action"><span>Persoonlijk advies</span></Link>
+                <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids</Link>
               </div>
             </section>}
           </div>

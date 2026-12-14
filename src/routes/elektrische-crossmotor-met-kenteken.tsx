@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
@@ -98,7 +98,7 @@ function ModelSection({ id, eyebrow, title, accent, intro, list, both }: { id: s
   return (
     <section id={id} className="ec-section scroll-mt-28">
       <div className="ec-container">
-        <SectionHead eyebrow={eyebrow} title={title} accent={accent} intro={intro} />
+        <SectionHead eyebrow={eyebrow} title={title} intro={intro} />
         <div className="ec-model-grid">
           {list.map((p) => <ECrosserModelCard key={p.slug} product={p} plateText={both.has(p.slug) ? "L1e of L3e" : undefined} />)}
         </div>
@@ -122,25 +122,24 @@ function PlatePage() {
       <div className="ewaves-theme ec-overview ec-plate">
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "E-crossers", to: "/e-crossers" }, { label: "Met kenteken" }]}
-          eyebrow="Kenteken · L1e en L3e"
+          eyebrow="Kenteken, L1e en L3e"
           title="Elektrische crossmotor met kenteken kopen"
-          accent="met kenteken"
           intro={PLATE_ANSWER}
           media={shot ? <EcProductShot product={shot} eager /> : undefined}
         >
           <p className="ec-hero-intro">Een elektrische crossmotor met kenteken is een e-crosser met een Europese typegoedkeuring (L1e of L3e) die bij de RDW is ingeschreven, zodat je er legaal mee op de openbare weg mag, ook wel een elektrische dirtbike met kenteken genoemd.</p>
           <div className="home-hero-actions">
-            <a href="#l1e" className="ec-action"><span>L1e-modellen <ArrowRight aria-hidden="true" /></span></a>
+            <a href="#l1e" className="ec-action"><span>L1e-modellen</span></a>
             <a href="#l3e" className="ec-action ec-outline"><span>L3e-modellen</span></a>
           </div>
         </EcPageHero>
 
-        <ModelSection id="l1e" eyebrow="L1e · bromfiets" title="Met L1e-kenteken (bromfiets, max. 45 km/u)" accent="L1e-kenteken" intro="Lichte tweewielers met een maximumsnelheid van 45 km/u, te rijden met een AM-rijbewijs." list={l1e} both={bothSlugs} />
-        <ModelSection id="l3e" eyebrow="L3e · motorfiets" title="Met L3e-kenteken (motorfiets)" accent="L3e-kenteken" intro="Motorfietsen voor de openbare weg, te rijden met een motorrijbewijs (A1, A2 of A)." list={l3e} both={bothSlugs} />
+        <ModelSection id="l1e" eyebrow="L1e, bromfiets" title="Met L1e-kenteken (bromfiets, max. 45 km/u)" accent="L1e-kenteken" intro="Lichte tweewielers met een maximumsnelheid van 45 km/u, te rijden met een AM-rijbewijs." list={l1e} both={bothSlugs} />
+        <ModelSection id="l3e" eyebrow="L3e, motorfiets" title="Met L3e-kenteken (motorfiets)" accent="L3e-kenteken" intro="Motorfietsen voor de openbare weg, te rijden met een motorrijbewijs (A1, A2 of A)." list={l3e} both={bothSlugs} />
 
         <section className="ec-section is-band" aria-labelledby="l1e-vs-l3e">
           <div className="ec-container">
-            <SectionHead id="l1e-vs-l3e" eyebrow="Uitleg" title="L1e of L3e: wat is het verschil?" accent="L1e of L3e" />
+            <SectionHead id="l1e-vs-l3e" title="L1e of L3e: wat is het verschil?" />
             <div className="ec-card-grid">
               <div className="ec-panel">
                 <p className="ec-eyebrow">L1e</p>
@@ -173,7 +172,7 @@ function PlatePage() {
 
         <section className="ec-section" aria-labelledby="ewaves-regelt">
           <div className="ec-container">
-            <SectionHead id="ewaves-regelt" eyebrow="Rijklaar" title="Wat EWaves voor je regelt" accent="regelt" />
+            <SectionHead id="ewaves-regelt" title="Wat EWaves voor je regelt" />
             <ul className="ec-list cols-2 max-w-4xl">
               <li>Kenteken en RDW-registratie ({fee} bij een model met kentekenoptie)</li>
               <li>Rijklaar afgeleverd, vooraf gecontroleerd in onze eigen werkplaats</li>
@@ -182,12 +181,11 @@ function PlatePage() {
             </ul>
             <section className="ec-help mt-10">
               <div>
-                <p className="ec-eyebrow">Proefrit · Heemstede</p>
                 <h2 className="mt-3">Plan een proefrit op afspraak</h2>
                 <p>{VISIT_LINE}</p>
               </div>
               <div className="ec-help-actions">
-                <Link to="/contact" className="ec-action"><span>Plan proefrit <ArrowUpRight aria-hidden="true" /></span></Link>
+                <Link to="/contact" className="ec-action"><span>Plan proefrit</span></Link>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a>
               </div>
             </section>
@@ -196,20 +194,20 @@ function PlatePage() {
 
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="FAQ" title="Veelgestelde vragen over e-crossers met kenteken" accent="kenteken" />
+            <SectionHead title="Veelgestelde vragen over e-crossers met kenteken" />
             <DetailFaq faqs={faqs} />
           </div>
         </section>
 
         <section className="ec-section">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Verder kijken" title="Merken en meer" accent="Merken" />
+            <SectionHead title="Merken en meer" />
             <div className="ec-card-grid cols-3">
-              <a href="/e-crossers" className="ec-link-tile"><h3 className="!text-[16px]">Alle e-crossers</h3><ArrowRight aria-hidden="true" /></a>
+              <a href="/e-crossers" className="ec-link-tile"><h3 className="!text-[16px]">Alle e-crossers</h3></a>
               {BRAND_PAGES.map((b) => (
-                <a key={b.to} href={b.to} className="ec-link-tile"><h3 className="!text-[16px]">{b.brand}</h3><ArrowRight aria-hidden="true" /></a>
+                <a key={b.to} href={b.to} className="ec-link-tile"><h3 className="!text-[16px]">{b.brand}</h3></a>
               ))}
-              <a href={PLATE_GUIDE} className="ec-link-tile"><h3 className="!text-[16px]">Kentekengids L1e/L3e</h3><ArrowRight aria-hidden="true" /></a>
+              <a href={PLATE_GUIDE} className="ec-link-tile"><h3 className="!text-[16px]">Kentekengids L1e/L3e</h3></a>
             </div>
           </div>
         </section>

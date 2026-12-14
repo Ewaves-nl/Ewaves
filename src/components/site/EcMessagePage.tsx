@@ -9,7 +9,7 @@ export function EcMessagePage({ eyebrow = "Melding", title, accent, text, action
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop has-backdrop">
         <EcBackdrop />
-        <EcPageHero eyebrow={eyebrow} title={title} accent={accent} />
+        <EcPageHero eyebrow={eyebrow} title={title} />
         <div className="ec-container">
           <div className="ec-empty" role={alert ? "alert" : undefined}>
             {text && <p>{text}</p>}

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MapPin, Wrench, Package, Gauge, Recycle, MessageCircle, ShieldCheck, Star, Truck } from "lucide-react";
+import { MapPin, Wrench, Package, Gauge, Recycle, MessageCircle, ShieldCheck, Star, Truck } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { ReviewsSection, type Testimonial } from "@/components/site/ReviewsSection";
 import { Placeholder } from "@/components/site/Placeholder";
@@ -156,7 +156,7 @@ const SNAP = "flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 -mx-5
 const SNAP_ITEM = "snap-start shrink-0 w-[82%] sm:w-auto";
 
 function CardCta({ children = "Bekijk" }: { children?: React.ReactNode }) {
-  return <span className="ec-card-cta">{children} <ArrowUpRight aria-hidden="true" /></span>;
+  return <span className="ec-card-cta">{children}</span>;
 }
 
 function Home() {
@@ -209,26 +209,21 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
         <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent lg:hidden" />
       </div>
       <div className="ec-container relative home-hero-inner">
-        <p className="ec-eyebrow">E-crosser dealer in Heemstede</p>
         <h1 className="text-balance">
-          Elektrische crossmotor kopen <span>met kenteken</span>
+          Elektrische crossmotor kopen met kenteken
         </h1>
         <p className="ec-hero-intro">{HOME_ANSWER}</p>
         <div className="home-hero-actions">
           <Link to="/e-crossers" className="ec-action">
-            <span>Bekijk e-crossers <ArrowRight aria-hidden="true" /></span>
+            <span>Bekijk e-crossers</span>
           </Link>
           <Link to="/contact" className="ec-action ec-outline">
             <span>Plan een bezoek</span>
           </Link>
         </div>
         <ul className="ec-usps" aria-label="Waarom EWaves">
-          {trust.map(({ icon: Icon, label }) => (
-            <li key={label}><Icon aria-hidden="true" />{label}</li>
-          ))}
-          {avg > 0 && (
-            <li><Star className="fill-current" aria-hidden="true" />Google {avg.toFixed(1).replace(".", ",")}/5</li>
-          )}
+          {trust.map(({ label }) => <li key={label}>{label}</li>)}
+          {avg > 0 && <li>Google-beoordeling {avg.toFixed(1).replace(".", ",")} uit 5</li>}
         </ul>
       </div>
     </section>
@@ -241,7 +236,7 @@ function BrandsSection({ products }: { products: Product[] }) {
   return (
     <section className="ec-section is-band">
       <div className="ec-container">
-        <SectionHead eyebrow="Merken" title={`Officieel dealer van ${list.length} merken`} accent={`${list.length} merken`} action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+        <SectionHead title={`Officieel dealer van ${list.length} merken`} accent={`${list.length} merken`} action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
         <div className={`${SNAP} sm:grid-cols-2 lg:grid-cols-3`}>
           {list.map((b) => (
             <a key={b.brand} href={brandHref(b.brand)} className={`${SNAP_ITEM} ec-model-card is-link`}>
@@ -251,7 +246,7 @@ function BrandsSection({ products }: { products: Product[] }) {
               <div className="ec-model-content">
                 <h3>{b.brand}</h3>
                 <div className="ec-card-meta">
-                  <span>{b.models} {b.models === 1 ? "model" : "modellen"}{b.from > 0 ? ` · vanaf ${formatPrice(b.from)}` : ""}</span>
+                  <span>{b.models} {b.models === 1 ? "model" : "modellen"}{b.from > 0 ? `, vanaf ${formatPrice(b.from)}` : ""}</span>
                   <CardCta>Modellen</CardCta>
                 </div>
               </div>
@@ -269,9 +264,7 @@ function ERideSection({ products }: { products: Product[] }) {
     <section className="ec-section home-eride">
       <div className="ec-container">
         <SectionHead
-          eyebrow="E-Ride Pro"
           title="Alle E-Ride Pro-modellen op een rij"
-          accent="op een rij"
           intro="Piekvermogen, accu, gewicht en kenteken van alle E-Ride Pro-modellen die wij leveren."
           action={<><MoreLink href="/e-ride-pro">Alles over E-Ride Pro</MoreLink><MoreLink href="/blog/e-ride-pro-modellen-vergeleken">Modellen vergeleken</MoreLink></>}
         />
@@ -321,7 +314,7 @@ function CategoriesSection({ products }: { products: Product[] }) {
   return (
     <section className="ec-section is-band">
       <div className="ec-container">
-        <SectionHead eyebrow="Op niveau" title="Van instapmodel tot high-end" accent="high-end" />
+        <SectionHead title="Van instapmodel tot high-end" />
         <div className={`${SNAP} sm:grid-cols-3`}>
           {categories.map((c, idx) => {
             const inCat = products.filter((p) => p.category === c.id);
@@ -337,7 +330,7 @@ function CategoriesSection({ products }: { products: Product[] }) {
                   {range && <p className="ec-eyebrow">{range}</p>}
                   <h3>{c.label}</h3>
                   <div className="ec-card-meta">
-                    <span>{count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}${prices.length ? ` · vanaf ${formatPrice(Math.min(...prices))}` : ""}` : "Op aanvraag"}</span>
+                    <span>{count > 0 ? `${count} ${count === 1 ? "model" : "modellen"}${prices.length ? `, vanaf ${formatPrice(Math.min(...prices))}` : ""}` : "Op aanvraag"}</span>
                     <CardCta>Modellen</CardCta>
                   </div>
                 </div>
@@ -355,7 +348,7 @@ function PopularSection({ products }: { products: Product[] }) {
   return (
     <section className="ec-section home-popular" aria-labelledby="popular-heading">
       <div className="ec-container">
-        <SectionHead id="popular-heading" eyebrow="Showroom" title="Populair en nieuw binnen" accent="nieuw binnen" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+        <SectionHead id="popular-heading" title="Populair en nieuw binnen" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
         <div className="ec-model-grid">
           {products.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
         </div>
@@ -372,7 +365,7 @@ function KentekenSection() {
   return (
     <section className="ec-section is-band home-plate">
       <div className="ec-container">
-        <SectionHead eyebrow="Kenteken" title="L1e of L3e?" accent="L3e" intro="Voor de openbare weg heb je een gehomologeerde e-crosser met kenteken nodig. Het verschil in het kort:" />
+        <SectionHead title="L1e of L3e?" intro="Voor de openbare weg heb je een gehomologeerde e-crosser met kenteken nodig. Het verschil in het kort:" />
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
           {rows.map((r) => (
             <div key={r.t} className="ec-panel">
@@ -389,7 +382,6 @@ function KentekenSection() {
           <MoreLink href="/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs">E-Ride Pro met kenteken</MoreLink>
         </div>
         <div className="home-compare">
-          <p className="ec-eyebrow">Merken vergelijken</p>
           <div className="home-links">
             {COMPARES.map(([label, href]) => <MoreLink key={href} href={href}>{label}</MoreLink>)}
             <MoreLink href="/vergelijken">Alle vergelijkingen</MoreLink>
@@ -419,14 +411,13 @@ function ShopSection() {
   return (
     <section className="ec-section is-band">
       <div className="ec-container">
-        <SectionHead eyebrow="Werkplaats en shop" title="Ook na aankoop bij ons terecht" accent="na aankoop" />
+        <SectionHead title="Ook na aankoop bij ons terecht" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {items.map(({ icon: I, title, text, href }) => (
             <a key={href} href={href} className="ec-link-tile is-stack">
-              <span className="ec-icon-box"><I aria-hidden="true" /></span>
               <h3>{title}</h3>
               <p>{text}</p>
-              <span className="ec-card-cta mt-auto pt-5">Meer over {title.toLowerCase()} <ArrowUpRight aria-hidden="true" /></span>
+              <span className="ec-card-cta mt-auto pt-5">Meer over {title.toLowerCase()}</span>
             </a>
           ))}
         </div>
@@ -440,7 +431,7 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
   return (
     <section className="ec-section is-band home-blog">
       <div className="ec-container">
-        <SectionHead eyebrow="Blog" title="Uitleg, vergelijkingen en nieuws" accent="nieuws" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
+        <SectionHead title="Uitleg, vergelijkingen en nieuws" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
         <div className={`${SNAP} sm:grid-cols-3`}>
           {posts.map((p) => (
             <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
@@ -466,7 +457,7 @@ function HomeFAQ({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <section className="ec-section">
       <div className="ec-container ec-narrow">
-        <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over e-crossers" accent="e-crossers" />
+        <SectionHead title="Vragen over e-crossers" />
         <DetailFaq faqs={faqs} />
       </div>
     </section>
@@ -493,7 +484,7 @@ function SeoText({ products }: { products: Product[] }) {
             Wil je de weg op? Kies dan een L1e-model (45 km/u, AM-rijbewijs) of een L3e-model (motorkenteken, A1/A2/A-rijbewijs). Wij helpen bij de keuze en leveren in Nederland, België en Duitsland.
           </p>
           <p>
-            Na aankoop kun je voor onderhoud, reparaties, onderdelen en tuning terecht in onze eigen werkplaats. Kom langs op afspraak om de modellen in het echt te bekijken.
+            Na aankoop kun je voor onderhoud, reparaties, onderdelen en tuning terecht in onze eigen werkplaats. Kom langs op afspraak om de modellen zelf te bekijken.
           </p>
           </ReadMore>
         </div>
@@ -509,14 +500,13 @@ function VisitCTA() {
     <div className="ec-container">
       <section className="ec-help ec-detail-help home-visit" aria-labelledby="visit-heading">
         <div>
-          <p className="ec-eyebrow">Bezoek op afspraak</p>
           <h2 id="visit-heading" className="mt-3"><AccentTitle text="Eerst zelf zien? Kom langs" accent="Kom langs" /></h2>
           <p className="home-visit-address">
-            <MapPin aria-hidden="true" />Cruquiusweg 114A-04, 2103 LT Heemstede · op afspraak
+            <MapPin aria-hidden="true" />Cruquiusweg 114A-04, 2103 LT Heemstede, op afspraak
           </p>
         </div>
         <div className="ec-help-actions">
-          <Link to="/contact" className="ec-action"><span>Plan een bezoek <ArrowUpRight aria-hidden="true" /></span></Link>
+          <Link to="/contact" className="ec-action"><span>Plan een bezoek</span></Link>
           <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className="ec-action ec-outline">
             <span><MessageCircle aria-hidden="true" />WhatsApp</span>
           </a>

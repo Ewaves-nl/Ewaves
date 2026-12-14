@@ -121,7 +121,7 @@ export const template = {
     variant: "paid",
     orderNumber: "EW-261209-abc123",
     customerName: "Jan Jansen",
-    lines: [{ title: "Talaria Sting MX5", detail: "1× € 4.499,00 · met kenteken", total: "€ 4.648,99" }],
+    lines: [{ title: "Talaria Sting MX5", detail: "1× € 4.499,00, met kenteken", total: "€ 4.648,99" }],
     total: "€ 4.648,99",
     methodLabel: "iDEAL | Wero",
     statusUrl: "https://ewaves.nl/betaling/EW-261209-abc123?t=00000000-0000-0000-0000-000000000000",

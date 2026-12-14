@@ -33,15 +33,14 @@ function BikePage79() {
       brand="79Bike"
       eyebrow={EYEBROW}
       title="79Bike Falcon kopen in Nederland"
-      tagline="Meeste specs voor je geld"
       intro="79Bike is een merk van elektrische crossmotoren (opgericht in 2020) en de uitdager van de gevestigde e-crossermerken. Hoge build-kwaliteit, sterke accu, krachtige motor, en een prijs onder vergelijkbare Sur-Ron en Talaria modellen ligt."
       highlights={[
         { icon: "battery", label: "Accu", value: "72V 35Ah (LG)" },
         { icon: "gauge", label: "Vermogen", value: "tot 10 kW" },
         { icon: "shield", label: "Homologatie", value: "L1e (Falcon Pro)" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         "Beste prijs/kwaliteit-verhouding in onze line-up",
@@ -114,11 +113,11 @@ function BikePage79() {
         title: "79Bike Falcon Pro: sterke prijs/kwaliteit in de L1e-klasse",
         subtitle: "10 kW motor, 72V/35Ah LG-accu, Fast ACE vering en L1e-kenteken. Rijgevoel tussen Sur-Ron Ultra Bee en Talaria Sting, voor minder geld. Uit voorraad of op bestelling via EWaves in Heemstede.",
         bullets: [
-          "72V · 35Ah LG-accu, 70 tot 120 km bereik",
+          "72V, 35Ah LG-accu, 70 tot 120 km bereik",
           "10 kW piek, 0-50 km/u in ~3 sec",
           "L1e uitvoering met kenteken (openbare weg)",
-          "Fast ACE USD-voorvork · hydraulische remmen",
-          "Uit voorraad of op bestelling · bezorging NL · BE · DE in overleg",
+          "Fast ACE USD-voorvork, hydraulische remmen",
+          "Uit voorraad of op bestelling, bezorging NL, BE, DE in overleg",
           "Volledige service & garantie via eigen werkplaats",
         ],
         primaryCta: { label: "Bekijk de Falcon Pro", to: "/e-crossers/79bike-falcon-pro" },

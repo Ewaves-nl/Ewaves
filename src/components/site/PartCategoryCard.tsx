@@ -73,7 +73,7 @@ export function PartCategoryCard({ category, brandSlug }: Props) {
               vanaf <span className="font-semibold text-foreground">{formatPrice(category.minPrice)}</span>
             </div>
           ) : <span className="text-xs text-foreground/40">Binnenkort</span>}
-          <span className="text-xs text-brand font-semibold uppercase tracking-wider">Bekijk →</span>
+          <span className="text-xs text-brand font-semibold uppercase tracking-wider">Bekijk</span>
         </div>
       </div>
     </Link>

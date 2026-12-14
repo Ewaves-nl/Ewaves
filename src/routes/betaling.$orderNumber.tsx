@@ -160,7 +160,6 @@ function PaymentStatus() {
             breadcrumbs={[{ label: "Home", to: "/" }, { label: "Betaling" }]}
             eyebrow="Betaling"
             title={broken ? "Deze link werkt niet." : "Status ophalen lukt niet."}
-            accent={broken ? "werkt niet" : "lukt niet"}
           />
           <div className="ec-container">
             <div className="ec-status" data-testid="payment-invalid">
@@ -213,7 +212,7 @@ function PaymentStatus() {
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop has-backdrop">
         <EcBackdrop />
-        <EcPageHero breadcrumbs={[{ label: "Home", to: "/" }, { label: "Betaling" }]} eyebrow="Betaling" title={head.title} accent={head.accent} />
+        <EcPageHero breadcrumbs={[{ label: "Home", to: "/" }, { label: "Betaling" }]} eyebrow="Betaling" title={head.title} />
         <div className="ec-container">
           <div className="ec-status" data-testid="payment-status" data-state={state ?? "loading"}>
             <div className={`ec-status-icon${success ? " is-success" : state === "failed" ? " is-danger" : ""}`}>
@@ -292,8 +291,8 @@ function PaymentStatus() {
                             <b>{it.brand ? `${it.brand} ` : ""}{it.name}</b>
                             <small>
                               {qty}× {formatPrice(it.price)}
-                              {it.options?.withPlate ? " · met kenteken" : ""}
-                              {it.options?.colorLabel ? ` · ${it.options.colorLabel}` : ""}
+                              {it.options?.withPlate ? ", met kenteken" : ""}
+                              {it.options?.colorLabel ? `, ${it.options.colorLabel}` : ""}
                             </small>
                           </div>
                           <span>{formatPrice(it.price * qty)}</span>

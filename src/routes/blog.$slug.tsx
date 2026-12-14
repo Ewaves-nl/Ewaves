@@ -5,7 +5,6 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { SectionHead, MoreLink } from "@/components/site/EcSection";
-import { ArrowUpRight } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { storageImg, FULL_WIDTHS, SIZES } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
@@ -161,7 +160,7 @@ export const Route = createFileRoute("/blog/$slug")({
       title="Artikel niet gevonden"
       accent="niet gevonden"
       text="Artikel niet gevonden."
-      actions={<Link to="/blog" className="ec-action"><span>Naar de blog <ArrowUpRight aria-hidden="true" /></span></Link>}
+      actions={<Link to="/blog" className="ec-action"><span>Naar de blog</span></Link>}
     />
   ),
   errorComponent: () => (
@@ -171,7 +170,7 @@ export const Route = createFileRoute("/blog/$slug")({
       accent="mis"
       alert
       text="Er ging iets mis."
-      actions={<Link to="/blog" className="ec-action"><span>Naar de blog <ArrowUpRight aria-hidden="true" /></span></Link>}
+      actions={<Link to="/blog" className="ec-action"><span>Naar de blog</span></Link>}
     />
   ),
 });
@@ -196,7 +195,7 @@ function BlogPost() {
     <div className="ec-help-actions blog-model-links">
       {models.map((m) => (
         <Link key={m.slug} to="/e-crossers/$slug" params={{ slug: m.slug }} className="ec-action">
-          <span>Bekijk de {m.name} <ArrowUpRight aria-hidden="true" /></span>
+          <span>Bekijk de {m.name}</span>
         </Link>
       ))}
     </div>
@@ -208,7 +207,7 @@ function BlogPost() {
         <EcPageHero
           className="is-article"
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
-          eyebrow={`Blog${post.published_at ? ` · ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
+          eyebrow={`Blog${post.published_at ? `, ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
           title={post.title}
         />
         <div className="ec-container">
@@ -223,14 +222,14 @@ function BlogPost() {
 
             {brandCta && (
               <aside className="ec-help blog-cta">
-                <div><p className="ec-eyebrow">Direct kopen</p><h2 className="mt-3">{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
+                <div><h2>{brandCta.label}</h2><p>{brandCta.blurb}</p></div>
                 <div className="ec-help-actions">
                   {models.map((m) => (
                     <Link key={m.slug} to="/e-crossers/$slug" params={{ slug: m.slug }} className="ec-action">
-                      <span>Bekijk de {m.name} <ArrowUpRight aria-hidden="true" /></span>
+                      <span>Bekijk de {m.name}</span>
                     </Link>
                   ))}
-                  <Link to={brandCta.to} className="ec-action"><span>{brandCta.label} <ArrowUpRight aria-hidden="true" /></span></Link>
+                  <Link to={brandCta.to} className="ec-action"><span>{brandCta.label}</span></Link>
                 </div>
               </aside>
             )}
@@ -240,7 +239,7 @@ function BlogPost() {
         {picks && picks.picks.length > 0 && (
           <section className="ec-section" aria-labelledby="picks-heading">
             <div className="ec-container">
-              <SectionHead id="picks-heading" eyebrow="Uit ons aanbod" title={picks.heading} action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+              <SectionHead id="picks-heading" title={picks.heading} action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
               <div className="ec-model-grid">
                 {picks.picks.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
               </div>
@@ -251,7 +250,7 @@ function BlogPost() {
         {related.length > 0 && (
           <section className="ec-section mt-16" aria-labelledby="related-heading">
             <div className="ec-container">
-              <SectionHead id="related-heading" eyebrow="Blog" title="Lees ook" accent="ook" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
+              <SectionHead id="related-heading" title="Lees ook" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
               <ul className="ec-model-grid">
                 {related.map((r: { slug: string; title: string; excerpt: string | null; cover_image: string | null }) => (
                   <li key={r.slug} className="flex">
@@ -264,7 +263,7 @@ function BlogPost() {
                       <div className="ec-model-content">
                         <h3 className="text-[18px] leading-snug">{r.title}</h3>
                         {r.excerpt && <p className="ec-model-description">{r.excerpt}</p>}
-                        <div className="ec-card-meta"><span>Artikel</span><span className="ec-card-cta">Lees <ArrowUpRight aria-hidden="true" /></span></div>
+                        <div className="ec-card-meta"><span>Artikel</span><span className="ec-card-cta">Lees</span></div>
                       </div>
                     </Link>
                   </li>

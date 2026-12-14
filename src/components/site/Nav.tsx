@@ -6,8 +6,7 @@ import {
   ShoppingBag,
   Phone,
   MessageCircle,
-  ArrowUpRight,
-} from "lucide-react";
+  } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
 import ewavesLogo from "@/assets/ewaves-logo.svg";
@@ -134,7 +133,6 @@ export function Nav() {
                 href={content.nav.cta_to}
               >
                 <span>{content.nav.cta_label}</span>
-                <ArrowUpRight />
               </a></Button>
             )}
 
@@ -166,9 +164,6 @@ export function Nav() {
                   className={`ewaves-mobile-link flex items-center justify-between py-3 text-2xl sm:text-3xl font-bold uppercase ${active ? "is-active" : ""}`}
                 >
                   <span>{l.label}</span>
-                  <ArrowUpRight
-                    className={`size-4 ${active ? "opacity-100" : "opacity-40"}`}
-                  />
                 </a>
               );
             })}
@@ -189,7 +184,7 @@ export function Nav() {
                 <span>WhatsApp</span>
               </a></Button>
               </div>
-              {content.nav.cta_label && <Button asChild variant="ghost" className="ewaves-header-cta ewaves-mobile-cta"><a href={content.nav.cta_to} onClick={() => setOpen(false)}><span>{content.nav.cta_label}</span><ArrowUpRight /></a></Button>}
+              {content.nav.cta_label && <Button asChild variant="ghost" className="ewaves-header-cta ewaves-mobile-cta"><a href={content.nav.cta_to} onClick={() => setOpen(false)}><span>{content.nav.cta_label}</span></a></Button>}
             </div>
         </div>
       )}

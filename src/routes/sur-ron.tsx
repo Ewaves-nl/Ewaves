@@ -5,7 +5,7 @@ import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/compo
 const EYEBROW = "Officieel Sur-Ron-dealer in Nederland";
 
 const FAQS: BrandFaq[] = [
-  { q: "Is een Sur-Ron echt zo betrouwbaar als iedereen zegt?", a: "Ja. Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de bekendste e-crossers, en heeft zich in de praktijk ruim bewezen." },
+  { q: "Hoe betrouwbaar is een Sur-Ron?", a: "Sur-Ron is sinds 2018 in Europa actief en heeft inmiddels een uitgebreid netwerk van onderdelen en aftermarket-support. De Light Bee X is een van de bekendste e-crossers, en heeft zich in de praktijk ruim bewezen." },
   { q: "Welke Sur-Ron modellen verkoopt EWaves?", a: "Zie het actuele aanbod hierboven." },
   { q: "Wat is het verschil tussen Sur-Ron Light Bee en Ultra Bee?", a: "De Light Bee X is het lichte instapmodel; de Hyper Bee (50,4V 25Ah, 5 kW, 39 kg, alleen offroad) is nog lichter. De Ultra Bee HP 2025 weegt 85 kg, heeft 18 kW (21 kW turbo), een 74V 60Ah accu, L3e-kenteken en bredere offroad-banden. De Ultra Bee voelt meer als een echte motorcross." },
   { q: "Mag een Sur-Ron op de openbare weg?", a: "Alleen met geldige typegoedkeuring (L1e of L3e), kenteken en bijpassend rijbewijs. De Ultra Bee HP is in bepaalde uitvoeringen als L3e te leveren. Vraag ons naar de actuele status per model." },
@@ -46,15 +46,14 @@ function SurRonPage() {
       brand="Sur-Ron"
       eyebrow={EYEBROW}
       title="Sur-Ron kopen in Nederland"
-      tagline="Het merk dat de e-crosser groot maakte"
       intro="Sur-Ron is een Chinees merk van elektrische crossmotoren, opgericht in 2014 in Chongqing, en sinds de Light Bee uit 2018 een van de bekendste namen binnen de e-crosser scene. Bewezen techniek, breed onderdelennetwerk en een aftermarket waar je vrijwel alles voor kunt vinden. Van compacte Light Bee tot zware Ultra Bee."
       highlights={[
         { icon: "battery", label: "Accu", value: "50–74V (tot 60Ah)" },
         { icon: "gauge", label: "Vermogen", value: "5–18 kW (21 kW turbo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e (per model)" },
         { icon: "wrench", label: "Onderdelen", value: "Ruim op voorraad" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         "Een van de eerste e-crossermerken, met bewezen techniek",
@@ -73,7 +72,7 @@ function SurRonPage() {
             Voor wie meer wil, zijn er de zwaardere modellen. De <strong>Sur-Ron Storm Bee</strong> en met name de <strong>Ultra Bee</strong> en <strong>Ultra Bee HP 2025</strong> zijn volwaardige offroad-motoren met USD-vering en grote 19/21" wielen. De Ultra Bee HP 2025 levert 18 kW (21 kW turbo), heeft een 74V 60Ah accu, weegt 85 kg en is leverbaar als L3e.
           </p>
           <p>
-            <strong>Sur-Ron in Nederland</strong> wordt vaak gekocht door rijders die zekerheid willen. Het merk bestaat lang, parts zijn overal te krijgen, en de community deelt actief kennis. Bij EWaves regelen we kenteken, garantie, ombouw en service onder één dak. Of je nu een Light Bee voor op de trail wilt of een Ultra Bee HP met L3e-kenteken, we leveren rijklaar.
+            <strong>Sur-Ron in Nederland</strong> past bij rijders die zekerheid willen. Het merk bestaat lang, parts zijn overal te krijgen, en de community deelt actief kennis. Bij EWaves regelen we kenteken, garantie, ombouw en service onder één dak. Of je nu een Light Bee voor op de trail wilt of een Ultra Bee HP met L3e-kenteken, we leveren rijklaar.
           </p>
           <p>
             <strong>Vergelijking met andere merken:</strong> Sur-Ron is conservatiever afgesteld dan een Talaria of E-Ride Pro, maar daardoor ook voorspelbaarder en betrouwbaarder. Voor wie minder ervaring heeft of een trouwe daily wil, is Sur-Ron vaak de veiligste keuze. Wie maximaal koppel zoekt, kijkt eerder naar Talaria of E-Ride Pro SR.

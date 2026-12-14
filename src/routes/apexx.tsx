@@ -45,15 +45,14 @@ function ApexxPage() {
       showPromotionalClaims={false}
       eyebrow={EYEBROW}
       title="Apexx Maverick kopen"
-      tagline="De Maverick e-crosser"
       intro="Apexx is een Brits merk dat zijn elektrische crossmotoren in het Verenigd Koninkrijk ontwerpt en test. De Maverick is een lichte offroad e-crosser van 63 kg met 7,5 kW piekvermogen en een Samsung 72V-accu."
       highlights={[
         { icon: "battery", label: "Accu", value: "Samsung 72V 25Ah" },
         { icon: "gauge", label: "Vermogen", value: "7,5 kW piek" },
         { icon: "shield", label: "Gebruik", value: "Offroad" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         'Maverick 17"/14": 7.500 W piekvermogen',

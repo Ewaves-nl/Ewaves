@@ -51,7 +51,6 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   return (
     <div className="ewaves-theme ec-overview ec-fallback">
       <div className="ec-empty">
-        <p className="ec-eyebrow mb-3">Melding</p>
         <h1>Deze pagina laadde niet.</h1>
         <p>Er ging aan onze kant iets mis. Probeer het opnieuw of ga terug naar de homepage.</p>
         <div className="ec-empty-actions">

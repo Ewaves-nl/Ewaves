@@ -79,7 +79,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     youtube: "https://youtube.com/@ewaves",
   },
   hero: {
-    eyebrow: "E-Crosser dealer · Heemstede",
+    eyebrow: "E-Crosser dealer, Heemstede",
     title_main: "Elektrisch crossen,",
     title_accent: "met kenteken",
     subtitle:
@@ -90,7 +90,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     secondary_cta_to: "/contact",
   },
   usps: [
-    { icon: "Truck", label: "Bezorging NL · BE · DE" },
+    { icon: "Truck", label: "Bezorging NL, BE, DE" },
     { icon: "Shield", label: "Garantie op nieuwe modellen" },
     { icon: "Wrench", label: "Eigen werkplaats" },
     { icon: "MapPin", label: "Showroom op afspraak" },

@@ -1,6 +1,6 @@
 import { Children, Fragment, isValidElement, useId, useState, type ReactElement, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { SignedImg } from "@/components/SignedImg";
 import { FULL_WIDTHS, SIZES } from "@/lib/images";
 import { videoPoster } from "@/lib/video-posters";
@@ -40,7 +40,6 @@ export function EcProductShot({ product, eager, caption = true }: { product: Pro
       {caption && (
         <span className="ec-shot-caption">
           <span><small>{product.brand}</small>{product.name}</span>
-          <ArrowUpRight aria-hidden="true" />
         </span>
       )}
     </Link>

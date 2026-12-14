@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Phone, MessageCircle, ArrowRight, Tag } from "lucide-react";
+import { Phone, MessageCircle, Tag } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 
 /**
@@ -38,7 +38,7 @@ export function MobileStickyBar() {
         <a href={`tel:${phoneTel}`} aria-label="Bel ons"><Phone aria-hidden="true" />Bellen</a>
         <a href={`whatsapp://send?phone=${wa}`} aria-label="WhatsApp ons"><MessageCircle aria-hidden="true" />WhatsApp</a>
         <a href="/occasions" aria-label="Bekijk occasions"><Tag aria-hidden="true" />Occas.</a>
-        <a href="/e-crossers" className="is-primary" aria-label="Bekijk motoren"><ArrowRight aria-hidden="true" />Motoren</a>
+        <a href="/e-crossers" className="is-primary" aria-label="Bekijk motoren">Motoren</a>
       </nav>
     </div>
   );

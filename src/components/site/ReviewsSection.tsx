@@ -38,8 +38,7 @@ export function ReviewsSection({ initial }: { initial?: Testimonial[] | null } =
       <div className="ec-container">
         <div className="ec-section-head">
           <div>
-            <p className="ec-eyebrow">Reviews</p>
-            <h2 id="reviews-heading">Wat klanten over ons <span>zeggen</span></h2>
+            <h2 id="reviews-heading">Wat klanten over ons zeggen</h2>
           </div>
           <div className="ec-section-links">
             <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="ec-rating" aria-label="Bekijk Google-reviews van EWaves">

@@ -44,7 +44,6 @@ export function VisitSteps() {
     <div className="ec-card-grid cols-3">
       {steps.map(({ icon: Icon, t, d }) => (
         <div key={t} className="ec-panel">
-          <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
           <h3>{t}</h3>
           <p>{d}</p>
         </div>
@@ -58,7 +57,7 @@ export function LocationSection({ eyebrow = "Locatie", title = "Showroom en werk
   return (
     <section className="ec-section ec-local">
       <div className="ec-container">
-        <SectionHead eyebrow={eyebrow} title={title} accent="Heemstede" />
+        <SectionHead eyebrow={eyebrow} title={title} />
         <div className="ec-copy">
           <p>
             EWaves zit aan de <strong>{NAP_ADDRESS}</strong>. Heemstede ligt in Zuid-Kennemerland, vlakbij Haarlem. Daardoor zijn we goed bereikbaar vanuit Haarlem, Amsterdam en de rest van Noord-Holland.
@@ -68,7 +67,7 @@ export function LocationSection({ eyebrow = "Locatie", title = "Showroom en werk
             Woon je verder weg, in België of in Duitsland? Dan leveren we ook daar. Bezorging van motoren gebeurt in overleg (kosten op aanvraag); ophalen in onze showroom kan ook, op afspraak.
           </p>
           <p>
-            <a href={NAP.mapsUrl} target="_blank" rel="noopener noreferrer">Bekijk EWaves op Google Maps →</a>
+            <a href={NAP.mapsUrl} target="_blank" rel="noopener noreferrer">Bekijk EWaves op Google Maps</a>
           </p>
         </div>
       </div>

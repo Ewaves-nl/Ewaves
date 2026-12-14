@@ -10,7 +10,7 @@ const TITLE = "Altis kopen | officieel dealer | EWaves";
 const DESC = "Officieel Altis-dealer in Nederland: Altis Sigma en Altis Omega met L3e-kenteken, originele Altis-onderdelen en onderhoud in eigen werkplaats.";
 const MODEL_SLUGS = { sigma: "altis-sigma", omega: "altis-omega" } as const;
 
-/** Display tidy-up of stored spec text only ("+- 23.000 W" → "± 23.000 W", drops a leading "Accu:"). */
+/** Display tidy-up of stored spec text only ("+- 23.000 W" "± 23.000 W", drops a leading "Accu:"). */
 const tidy = (v?: string) => (v ?? "").replace(/^\s*accu:\s*/i, "").replace(/\+\s*-\s*/g, "± ").trim();
 
 type Lite = Pick<Product, "slug" | "name" | "power" | "battery" | "weight" | "topSpeed" | "street" | "specs" | "price">;
@@ -71,7 +71,7 @@ function AltisComparison({ products }: { products: Lite[] }) {
   return (
     <section className="ec-section" aria-labelledby="altis-verschil">
       <div className="ec-container">
-        <SectionHead id="altis-verschil" eyebrow="Sigma vs Omega" title="Het verschil tussen Altis Sigma en Omega" accent="Sigma en Omega" intro="De belangrijkste gegevens van beide modellen naast elkaar, zoals ze in ons aanbod staan." />
+        <SectionHead id="altis-verschil" title="Het verschil tussen Altis Sigma en Omega" intro="De belangrijkste gegevens van beide modellen naast elkaar, zoals ze in ons aanbod staan." />
         <div className="ec-table-wrap">
           <table className="ec-table">
             <thead>
@@ -116,15 +116,14 @@ function AltisPage() {
       showHelp
       eyebrow={EYEBROW}
       title="Altis kopen in Nederland"
-      tagline="Robuust en serieus"
       intro="Altis (Altis Powersports) is een merk van high-performance elektrische crossmotoren. EWaves is officieel Altis-dealer en verkoopt de Altis Sigma en het topmodel Altis Omega, met L3e-kenteken, originele onderdelen en service in onze eigen werkplaats in Heemstede."
       highlights={[
         { icon: "battery", label: "Accu", value: "97,2V of 144V (35Ah)" },
         { icon: "gauge", label: "Vermogen", value: "± 23 kW tot 51/61 kW" },
         { icon: "shield", label: "Kenteken", value: "L3e" },
         { icon: "wrench", label: "Onderdelen", value: "Originele Altis-onderdelen" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         "Altis Sigma en Altis Omega in onze webshop",
@@ -166,7 +165,7 @@ function AltisPage() {
 
           <h2>Altis-onderdelen</h2>
           <p>
-            In onze webshop vind je originele Altis Powersports-onderdelen voor de Sigma en Sigma MX (2025, Limited en 2026). Bestel ze online of laat ze monteren in onze werkplaats. <Link to="/onderdelen" search={{ merk: "altis" }} className="text-brand hover:underline">Bekijk alle Altis-onderdelen →</Link>
+            In onze webshop vind je originele Altis Powersports-onderdelen voor de Sigma en Sigma MX (2025, Limited en 2026). Bestel ze online of laat ze monteren in onze werkplaats. <Link to="/onderdelen" search={{ merk: "altis" }} className="text-brand hover:underline">Bekijk alle Altis-onderdelen</Link>
           </p>
         </>
       }

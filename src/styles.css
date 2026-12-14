@@ -99,15 +99,6 @@
 
 @utility text-balance { text-wrap: balance; }
 
-@utility glow-brand {
-  box-shadow: 0 8px 30px -8px color-mix(in oklab, var(--brand) 45%, transparent),
-              0 0 80px -30px color-mix(in oklab, var(--brand) 50%, transparent);
-}
-
-@utility text-glow-brand {
-  text-shadow: 0 0 28px color-mix(in oklab, var(--brand) 40%, transparent);
-}
-
 @utility grid-bg {
   background-image:
     linear-gradient(to right, oklch(1 0 0 / 0.04) 1px, transparent 1px),
@@ -119,16 +110,6 @@
   mask-image: linear-gradient(to bottom, black 60%, transparent);
 }
 
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulse-glow {
-  0%,100% { opacity: .6; }
-  50% { opacity: 1; }
-}
-@utility animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-@utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 
 /* Scoped motorsport header: intentionally independent of the site palette. */
 .ewaves-header {
@@ -1185,3 +1166,39 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-detail .ec-detail-facts dt { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--header-muted); }
 .ec-detail .ec-detail-facts dd { margin-top: 2px; font-size: 13px; font-weight: 700; color: var(--header-foreground); line-height: 1.3; }
 @media (max-width: 479px) { .ec-detail .ec-detail-facts { gap: 6px; } .ec-detail .ec-detail-facts > div { padding: 8px; } .ec-detail .ec-detail-facts dt { font-size: 9px; } .ec-detail .ec-detail-facts dd { font-size: 12px; } }
+
+/* ------------------------------------------------------------------
+ * Plain, editorial layer (dec 2026): no template patterns.
+ * No glows, no highlighted word in headings, no decorative icon boxes,
+ * links and info blocks as lists instead of cards, no pills.
+ * ------------------------------------------------------------------ */
+:root, .ewaves-theme, .ewaves-header { --header-glow: none; }
+.ec-hero h1 span, .ec-section-head h2 span, .ec-hero-title-accent { color: inherit; }
+
+/* No glows or gradient light behind media */
+.ec-page-hero-media::before, .tuning-soon-media::after, .ec-shot-frame::after, .ec-panel.is-accent::before { display: none; }
+.ec-shot-frame, .ec-versus-photo { background: var(--header-surface); }
+
+/* Info blocks: open text, separated by a rule instead of boxed cards */
+.ec-panel, .ec-panel.is-outline { background: transparent; border: 0; border-top: 1px solid var(--header-border); border-radius: 0; padding: 24px 0 0; }
+.ec-panel.is-accent { border-color: var(--header-border); }
+
+/* Link tiles become a simple list of links */
+.ec-link-tile, .ec-link-tile.is-stack, .ec-link-tile.is-primary { background: transparent; border: 0; border-bottom: 1px solid var(--header-border); border-radius: 0; min-height: 0; padding: 16px 0; box-shadow: none; transform: none; }
+.ec-link-tile > svg { display: none; }
+.ec-link-tile.is-stack h3 { margin-top: 0; }
+.ec-link-tile:hover h3 { color: var(--header-accent); text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .ec-link-tile:hover { transform: none; box-shadow: none; border-color: var(--header-border); } }
+
+/* Decorative icons next to facts and selling points */
+.ec-icon-box, .ec-stat > svg, .ec-usps svg, .ec-detail-usps svg, .ec-trust svg, .ec-trust-row svg { display: none; }
+.ec-trust > div { background: transparent; border: 0; padding: 0; }
+
+/* Option labels as plain text, not pills */
+.ec-tags span, .ec-trust-row .is-tag { border: 0; padding: 0; border-radius: 0; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--header-muted); }
+.ec-tags { gap: 4px 14px; }
+
+/* Quotes: indented, without a coloured bar */
+.ec-page main :is(.prose, .blog-content) blockquote { border-left: 1px solid var(--header-border); }
+
+.ec-about-heading { font-size: 30px; line-height: 1.15; margin-bottom: 18px; }

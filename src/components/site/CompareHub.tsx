@@ -3,7 +3,7 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "./EcPageHero";
 import { SectionHead, MoreLink } from "./EcSection";
 import { DetailFaq } from "./ProductDetailKit";
-import { ArrowUpRight, Scale } from "lucide-react";
+import { Scale } from "lucide-react";
 import type { ReactNode } from "react";
 import { ECrosserModelCard } from "./ECrosserModelCard";
 import { SignedImg } from "@/components/SignedImg";
@@ -73,7 +73,6 @@ export function CompareHub({
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken", to: "/vergelijken" }, { label: `${leftBrand} vs ${rightBrand}` }]}
           eyebrow={eyebrow}
           title={title}
-          accent={title.includes(" vs ") ? "vs" : undefined}
           intro={intro}
           media={leftShot || rightShot ? <EcVersus left={leftShot} right={rightShot} /> : undefined}
         />
@@ -86,7 +85,7 @@ export function CompareHub({
 
         <section className="ec-section mt-16" aria-labelledby="compare-table-heading">
           <div className="ec-container ec-narrow">
-            <SectionHead id="compare-table-heading" eyebrow="Specificaties" title={`${leftBrand} vs ${rightBrand}`} accent="vs" />
+            <SectionHead id="compare-table-heading" title={`${leftBrand} vs ${rightBrand}`} />
             <div className="ec-table-wrap">
               <table className="ec-table">
                 <thead>
@@ -113,7 +112,7 @@ export function CompareHub({
         {(leftModels.length > 0 || rightModels.length > 0) && (
           <section className="ec-section is-band" aria-labelledby="compare-models-heading">
             <div className="ec-container">
-              <SectionHead id="compare-models-heading" eyebrow="Modellen bij EWaves" title={`${leftKey ?? leftBrand} en ${rightKey ?? rightBrand} modellen`} accent="modellen" />
+              <SectionHead id="compare-models-heading" title={`${leftKey ?? leftBrand} en ${rightKey ?? rightBrand} modellen`} />
               <div className="ec-compare-models">
                 <CompareColumn brand={leftKey ?? leftBrand} models={leftModels} link={leftLink} />
                 <CompareColumn brand={rightKey ?? rightBrand} models={rightModels} link={rightLink} />
@@ -138,11 +137,11 @@ export function CompareHub({
 
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="FAQ" title="Veelgestelde vragen" accent="vragen" />
+            <SectionHead title="Veelgestelde vragen" />
             <DetailFaq faqs={faqs} />
             <div className="ec-center-cta">
               <Link to="/contact" className="ec-action">
-                <span>Vraag persoonlijk advies <ArrowUpRight aria-hidden="true" /></span>
+                <span>Vraag persoonlijk advies</span>
               </Link>
             </div>
           </div>
@@ -157,7 +156,7 @@ function CompareColumn({ brand, models, link }: { brand: string; models: Product
     <div className="ec-compare-col">
       <div className="ec-category-heading">
         <div><h3 className="text-[24px]">{brand}</h3><p>{models.length} {models.length === 1 ? "model" : "modellen"}</p></div>
-        {link && <a href={link.to} className="ec-more ml-auto">{link.label} <ArrowUpRight aria-hidden="true" /></a>}
+        {link && <a href={link.to} className="ec-more ml-auto">{link.label}</a>}
       </div>
       {models.length > 0 ? (
         <div className="ec-model-grid">

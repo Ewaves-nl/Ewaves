@@ -2,17 +2,12 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
 
-/** Renders `text` with the (last) occurrence of `accent` in the header accent colour. */
-export function AccentTitle({ text, accent }: { text: string; accent?: string }) {
-  const at = accent ? text.lastIndexOf(accent) : -1;
-  if (!accent || at < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, at)}
-      <span className="ec-hero-title-accent">{accent}</span>
-      {text.slice(at + accent.length)}
-    </>
-  );
+/**
+ * Headings are plain text: no single highlighted word. `accent` is still accepted so existing
+ * call sites keep working, but it no longer changes the output.
+ */
+export function AccentTitle({ text }: { text: string; accent?: string }) {
+  return <>{text}</>;
 }
 
 export type EcUsp = { icon: LucideIcon; label: string };
@@ -53,15 +48,11 @@ export function EcPageHero({
   const bg = !!media && mediaMode === "background";
   const copy = (
     <>
-      {eyebrow && <p className="ec-eyebrow">{eyebrow}</p>}
       <h1><AccentTitle text={title} accent={accent} /></h1>
-      {tagline && <p className="ec-hero-tagline">{tagline}</p>}
       {intro && <p className="ec-hero-intro">{intro}</p>}
       {usps && usps.length > 0 && (
         <ul className="ec-usps">
-          {usps.map(({ icon: Icon, label }) => (
-            <li key={label}><Icon aria-hidden="true" />{label}</li>
-          ))}
+          {usps.map(({ label }) => <li key={label}>{label}</li>)}
         </ul>
       )}
       {children}

@@ -40,7 +40,6 @@ function PrivacyPage() {
         breadcrumbs={[{ label: "Home", to: "/" }, { label: "Privacy" }]}
         eyebrow="Privacy & beveiliging"
         title="Helder over jouw gegevens"
-        accent="jouw gegevens"
         intro={`Deze pagina wordt onderhouden door ${company.name} en beschrijft hoe wij omgaan met persoonsgegevens en beveiliging van onze website en bestellingen. Geen certificering of onafhankelijke audit, gewoon transparant uitgelegd.`}
       />
 

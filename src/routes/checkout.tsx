@@ -11,7 +11,7 @@ import { placeOrder } from "@/lib/orders.functions";
 import { createMolliePayment } from "@/lib/mollie.functions";
 import { trackEvent } from "@/lib/track";
 import { cleanPhone, countryToCode, normalizeEmail, normalizePostal } from "@/lib/contact-format";
-import { ArrowLeft, ArrowUpRight, Check, CreditCard, Loader2, MessageCircle, Phone, RefreshCcw, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
+import { Check, CreditCard, Loader2, MessageCircle, Phone, RefreshCcw, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
 import { onlineMethodsFor } from "@/lib/payment-methods";
 import { RESERVATION_DEPOSIT } from "@/lib/reservation";
 import { NAP } from "@/lib/business-facts";
@@ -92,13 +92,13 @@ function Checkout() {
       <Layout>
         <div className="ewaves-theme ec-overview ec-shop has-backdrop">
           <EcBackdrop />
-          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg" accent="leeg" />
+          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Je winkelwagen is leeg" />
           <div className="ec-container">
             <div className="ec-empty">
               <div className="ec-status-icon"><ShoppingCart /></div>
               <p>Voeg eerst een product toe om af te rekenen.</p>
               <div className="ec-empty-actions">
-                <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers <ArrowUpRight aria-hidden="true" /></span></Link>
+                <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers</span></Link>
               </div>
             </div>
           </div>
@@ -207,12 +207,12 @@ function Checkout() {
   return (
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop">
-        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Bestelling afronden" accent="afronden" />
+        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Checkout" title="Bestelling afronden" />
         <div className="ec-container">
           <div className="ec-shop-grid">
             <div className="ec-shop-main">
               <button type="button" onClick={() => navigate({ to: "/winkelwagen" })} className="ec-detail-back !mt-0 !px-0 justify-self-start">
-                <ArrowLeft aria-hidden="true" /> Terug naar winkelwagen
+                Terug naar winkelwagen
               </button>
 
               {/* Klant + adres */}
@@ -283,14 +283,14 @@ function Checkout() {
                         <Check aria-hidden="true" />
                         <span>
                           <b>{m.label}</b>
-                          {m.id === "klarna" && klarnaInstalmentsAvailable(finalTotal) ? " · achteraf of in 3 termijnen" : ""}
-                          {m.max !== null ? ` · tot ${formatPrice(m.max)}` : ""}
+                          {m.id === "klarna" && klarnaInstalmentsAvailable(finalTotal) ? ", achteraf of in 3 termijnen" : ""}
+                          {m.max !== null ? `, tot ${formatPrice(m.max)}` : ""}
                         </span>
                       </li>
                     ))}
                     {methods.unavailable.map((m) => (
                       <li key={m.id} className="is-off">
-                        <span><b>{m.label}</b> · niet beschikbaar boven {formatPrice(m.max ?? 0)}</span>
+                        <span><b>{m.label}</b>, niet beschikbaar boven {formatPrice(m.max ?? 0)}</span>
                       </li>
                     ))}
                   </ul>

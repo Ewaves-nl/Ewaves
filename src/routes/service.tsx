@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { EcVideo } from "@/components/site/EcMedia";
 import werkplaatsVideo from "@/assets/werkplaats-2.mp4.asset.json";
-import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
+import { MapPin, MessageCircle, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
 
 const SERVICE_FAQS = [
   { q: "Krijg ik garantie op een nieuwe e-crosser van EWaves?", a: "Ja. Elke nieuwe elektrische crossmotor wordt geleverd met fabrieksgarantie. Garantieafhandeling verloopt rechtstreeks via onze eigen werkplaats in Heemstede." },
@@ -95,8 +95,6 @@ function Service() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Service & garantie" }]}
           eyebrow="Service & garantie"
           title="Service en garantie voor je e-crosser"
-          accent="garantie"
-          tagline="Service staat bij ons voorop"
           intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
           media={<EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />}
           mediaMode="background"
@@ -127,7 +125,7 @@ function Service() {
             </div>
             <div className="ec-panel-actions">
               <Link to="/contact" className="ec-action">
-                <span>Neem contact op <ArrowUpRight aria-hidden="true" /></span>
+                <span>Neem contact op</span>
               </Link>
               <Link to="/werkplaats" className="ec-action ec-outline">
                 <span>Naar de werkplaats</span>
@@ -137,7 +135,7 @@ function Service() {
         </section>
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Veelgestelde vragen" title="Vragen over service en garantie" accent="garantie" />
+            <SectionHead title="Vragen over service en garantie" />
             <DetailFaq faqs={SERVICE_FAQS} />
           </div>
         </section>
@@ -149,7 +147,6 @@ function Service() {
 function Block({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
   return (
     <div className="ec-panel">
-      <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
       <h2 className="mt-[18px] text-[22px] leading-tight">{title}</h2>
       <p>{text}</p>
     </div>

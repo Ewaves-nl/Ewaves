@@ -12,7 +12,7 @@ import { THUMB_WIDTHS } from "@/lib/images";
 import { useCart, lineUnitPrice, PLATE_FEE } from "@/lib/cart";
 import { formatPrice } from "@/lib/products";
 import { getProductImage, productImage } from "@/lib/images";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, Trash2, Truck, Wrench } from "lucide-react";
+import { Minus, Plus, RotateCcw, ShieldCheck, ShoppingCart, Trash2, Truck, Wrench } from "lucide-react";
 import { CallbackButton } from "@/components/site/CallbackButton";
 import { DiscountBox } from "@/components/site/DiscountBox";
 import { useDiscount } from "@/lib/use-discount";
@@ -48,13 +48,13 @@ function Winkelwagen() {
       <Layout>
         <div className="ewaves-theme ec-overview ec-shop has-backdrop">
           <EcBackdrop />
-          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" accent="bestelling" usps={USPS} />
+          <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" usps={USPS} />
           <div className="ec-container">
             <div className="ec-empty" data-testid="cart-empty">
               <div className="ec-status-icon"><ShoppingCart /></div>
               <p>Je winkelwagen is leeg.</p>
               <div className="ec-empty-actions">
-                <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers <ArrowUpRight aria-hidden="true" /></span></Link>
+                <Link to="/e-crossers" className="ec-action"><span>Bekijk e-crossers</span></Link>
                 <Link to="/onderdelen" className="ec-action ec-outline"><span>Bekijk onderdelen</span></Link>
               </div>
             </div>
@@ -62,7 +62,7 @@ function Winkelwagen() {
           {popular.length > 0 && (
             <section className="ec-section ec-cart-popular mt-16" aria-labelledby="cart-popular-heading">
               <div className="ec-container">
-                <SectionHead id="cart-popular-heading" eyebrow="Populair & nieuw binnen" title="Uit onze showroom" accent="showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
+                <SectionHead id="cart-popular-heading" title="Uit onze showroom" action={<MoreLink href="/e-crossers">Alle e-crossers</MoreLink>} />
                 <div className="ec-model-grid is-four">
                   {popular.map((p) => <ECrosserModelCard key={p.slug} product={p} />)}
                 </div>
@@ -77,7 +77,7 @@ function Winkelwagen() {
   return (
     <Layout>
       <div className="ewaves-theme ec-overview ec-shop">
-        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" accent="bestelling" usps={USPS} />
+        <EcPageHero breadcrumbs={CRUMBS} eyebrow="Winkelwagen" title="Jouw bestelling" usps={USPS} />
         <div className="ec-container">
           <div className="ec-shop-grid">
             <div className="ec-shop-main">
@@ -112,7 +112,7 @@ function Winkelwagen() {
                         )}
                         {i.options?.reservation ? (
                           <p className="ec-cart-unit">
-                            Aanbetaling {formatPrice(lineUnitPrice(i.product.price, i.options))} · restbedrag {formatPrice(i.product.price + (i.options.withPlate ? PLATE_FEE : 0) - lineUnitPrice(i.product.price, i.options))} bij ophalen
+                            Aanbetaling {formatPrice(lineUnitPrice(i.product.price, i.options))}, restbedrag {formatPrice(i.product.price + (i.options.withPlate ? PLATE_FEE : 0) - lineUnitPrice(i.product.price, i.options))} bij ophalen
                           </p>
                         ) : (
                           <p className="ec-cart-unit">
@@ -145,7 +145,7 @@ function Winkelwagen() {
                 })}
               </ul>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Link to="/e-crossers" className="ec-detail-back !mt-0 !px-0"><ArrowLeft aria-hidden="true" />Verder winkelen</Link>
+                <Link to="/e-crossers" className="ec-detail-back !mt-0 !px-0">Verder winkelen</Link>
                 <button type="button" onClick={clear} className="ec-text-btn">
                   Winkelwagen leegmaken
                 </button>
@@ -169,7 +169,7 @@ function Winkelwagen() {
               <p className="mt-1 text-right text-[11px] text-header-muted">Incl. BTW</p>
               <div className="mt-6 grid gap-3">
                 <Link to="/checkout" className="ec-action ec-full">
-                  <span>Doorgaan naar checkout <ArrowRight aria-hidden="true" /></span>
+                  <span>Doorgaan naar checkout</span>
                 </Link>
                 <CallbackButton source="winkelwagen" variant="outline" className="ec-full" />
               </div>

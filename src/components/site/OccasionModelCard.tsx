@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, Gauge, Zap } from "lucide-react";
+import { CalendarDays, Gauge, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, type Product } from "@/lib/products";
 import { registrationLabel } from "@/lib/registration";
@@ -34,7 +34,7 @@ export function OccasionModelCard({ product, eager = false }: { product: Product
         return <div key={label}><dt><Icon aria-hidden="true" />{label}</dt><dd>{value || "—"}</dd></div>;
       })}</dl>
       <div className="ec-model-price"><div>{product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}<strong>{formatPrice(product.price)}</strong></div><span>incl. BTW</span></div>
-      <Button asChild className="ec-action ec-model-action"><Link to="/e-crossers/$slug" params={{ slug: product.slug }}><span>Bekijk occasion <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+      <Button asChild className="ec-action ec-model-action"><Link to="/e-crossers/$slug" params={{ slug: product.slug }}><span>Bekijk occasion</span></Link></Button>
     </div>
   </article>;
 }

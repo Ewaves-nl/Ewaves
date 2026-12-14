@@ -131,8 +131,6 @@ function Contact() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Contact" }]}
           eyebrow="Contact"
           title="Contact en showroom in Heemstede"
-          accent="Contact"
-          tagline="Even contact opnemen?"
           intro="Voor advies, een proefrit of een vraag over service: bel, app of mail. We reageren snel en denken graag met je mee."
         />
 
@@ -152,7 +150,7 @@ function Contact() {
             </div>
             <div className="ec-contact-media">
               <EcVideo src={showroomVideo.url} label="Video uit de EWaves showroom in Heemstede" />
-              <span className="ec-contact-media-tag"><MapPin aria-hidden="true" />Showroom &amp; werkplaats · Heemstede</span>
+              <span className="ec-contact-media-tag"><MapPin aria-hidden="true" />Showroom &amp; werkplaats, Heemstede</span>
             </div>
           </div>
           <div className="ec-container mt-4">
@@ -170,7 +168,7 @@ function Contact() {
           <div className="ec-container ec-split is-top">
             {/* LEFT: details */}
             <div>
-              <SectionHead eyebrow="Showroom & werkplaats" title="Kom langs in Heemstede" accent="Heemstede" />
+              <SectionHead title="Kom langs in Heemstede" />
               <ul className="ec-contact-list">
                 <Info icon={MapPin} title="Adres">
                   Cruquiusweg 114A-04<br />2103 LT Heemstede
@@ -283,7 +281,7 @@ function Contact() {
 
               <p className="ec-summary-note !mt-0 inline-flex items-center justify-center gap-2">
                 <ShieldCheck className="size-3.5 text-[var(--header-accent)]" aria-hidden="true" />
-                Reactie binnen 1 werkdag, meestal sneller.
+                We reageren binnen één werkdag.
               </p>
             </form>
           </div>
@@ -291,7 +289,7 @@ function Contact() {
 
         <section className="ec-section is-band ec-local">
           <div className="ec-container">
-            <SectionHead eyebrow="Afspraak & proefrit" title="Zo werkt een bezoek" accent="bezoek" intro="Showroom en werkplaats zijn uitsluitend op afspraak open. Zo plan je een bezichtiging, proefrit of werkplaatsbezoek." />
+            <SectionHead title="Zo werkt een bezoek" intro="Showroom en werkplaats zijn uitsluitend op afspraak open. Zo plan je een bezichtiging, proefrit of werkplaatsbezoek." />
             <VisitSteps />
           </div>
         </section>
@@ -301,11 +299,11 @@ function Contact() {
         <section className="ec-section is-band ec-local">
           <div className="ec-container ec-split is-top">
             <div className="min-w-0">
-              <SectionHead eyebrow="Diensten" title="Waarvoor kun je bij ons terecht?" accent="terecht" />
+              <SectionHead title="Waarvoor kun je bij ons terecht?" />
               <ServiceList />
             </div>
             <div className="min-w-0">
-              <SectionHead eyebrow="Merken" title="Officieel dealer" accent="dealer" />
+              <SectionHead title="Officieel dealer" />
               <p className="ec-lead"><DealerBrands /></p>
               <p className="ec-lead">Vraag je naar een model dat niet in de webshop staat? Neem contact op; andere modellen van onze merken zijn op aanvraag leverbaar.</p>
             </div>
@@ -341,7 +339,6 @@ function QuickCard({
       className={`ec-link-tile${primary ? " is-primary" : ""}`}
     >
       <div className="ec-tile-head">
-        <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
         <div className="min-w-0">
           <p className="ec-eyebrow">{label}</p>
           <h3>{value}</h3>
@@ -364,7 +361,6 @@ function TrustItem({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
 function Info({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <li className="ec-contact-item">
-      <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
       <div className="min-w-0">
         <small>{title}</small>
         <div className="ec-contact-value">{children}</div>

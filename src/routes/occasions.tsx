@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { Layout } from "@/components/site/Layout";
 import { OccasionModelCard } from "@/components/site/OccasionModelCard";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftRight, ArrowUpRight, MessageCircle, Search, ShieldCheck, Truck, Wrench, X } from "lucide-react";
+import { ArrowLeftRight, MessageCircle, Search, ShieldCheck, Truck, Wrench, X } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { sortOccasions } from "@/lib/occasion-display";
 import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
@@ -84,8 +84,7 @@ function Occasions() {
 
   return <Layout><div className="ewaves-theme ec-overview occasion-overview">
     <section className="ec-hero"><div className="ec-container relative">
-      <p className="ec-eyebrow">Occasions · gecontroleerd</p>
-      <h1><span>Occasions</span>, gebruikte elektrische crossmotoren</h1>
+      <h1>Occasions: gebruikte elektrische crossmotoren</h1>
       <p className="ec-hero-intro">Inruil-, demo- en testmodellen, gecontroleerd door onze eigen werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><Wrench aria-hidden="true" />Gecontroleerd door eigen werkplaats</span>
@@ -118,17 +117,17 @@ function Occasions() {
         <p>{items.length === 0 ? "Op zoek naar een specifiek inruil- of demomodel? Laat ons weten wat je zoekt, dan denken we met je mee." : "Er zijn geen occasions die passen bij deze filters. Bekijk het volledige aanbod of neem contact op."}</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         <div className="occasion-empty-actions">
-          <Button asChild className="ec-action"><Link to="/e-crossers"><span>Bekijk nieuwe e-crossers <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/e-crossers"><span>Bekijk nieuwe e-crossers</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><Link to="/contact"><span>Laat je op de hoogte houden</span></Link></Button>
         </div>
       </section> : <section className="ec-category" aria-labelledby="occasion-offer">
-        <div className="ec-category-heading"><div><h2 id="occasion-offer">{search.cat ? `${search.cat === "gevorderd" ? "Gevorderde" : search.cat} occasions` : "Het occasionaanbod"}</h2><p>Inruil · demo · testmodellen</p></div><span>{filtered.length} occasions</span></div>
+        <div className="ec-category-heading"><div><h2 id="occasion-offer">{search.cat ? `${search.cat === "gevorderd" ? "Gevorderde" : search.cat} occasions` : "Het occasionaanbod"}</h2><p>Inruil, demo, testmodellen</p></div><span>{filtered.length} occasions</span></div>
         <div className="ec-model-grid">{filtered.map((p, i) => <OccasionModelCard key={p.slug} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
-        <div><p className="ec-eyebrow">Inruil · Heemstede</p><h2 className="mt-3">Wil je jouw e-crosser inruilen?</h2><p>Stuur ons het model, de kilometerstand en een paar duidelijke foto's. We bespreken graag de mogelijkheden voor jouw volgende e-crosser.</p></div>
+        <div><h2>Wil je jouw e-crosser inruilen?</h2><p>Stuur ons het model, de kilometerstand en een paar duidelijke foto's. We bespreken graag de mogelijkheden voor jouw volgende e-crosser.</p></div>
         <div className="ec-help-actions">
-          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een inruilvoorstel <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een inruilvoorstel</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={`https://wa.me/${content.company.whatsapp}`} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
         </div>
       </section>

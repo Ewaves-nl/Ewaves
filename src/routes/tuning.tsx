@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownUp, ArrowUpRight, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
+import { ArrowDownUp, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
 import { heroPreloadLink } from "@/lib/images";
 import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
@@ -111,8 +111,7 @@ function Tuning() {
 
   return <Layout><div className="ewaves-theme ec-overview parts-overview tuning-overview">
     <section className="ec-hero"><div className="ec-container relative">
-      <p className="ec-eyebrow">Tuning · aftermarket</p>
-      <h1>Tuning &amp; <span>upgrades</span></h1>
+      <h1>Tuning &amp; upgrades</h1>
       <p className="ec-hero-intro">Haal meer uit je e-crosser met aftermarket upgrades van topmerken, meer vermogen, betere vering, meer bereik en een eigen look. Desgewenst gemonteerd en afgesteld in onze werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><Award aria-hidden="true" />Topmerken aftermarket</span>
@@ -149,17 +148,17 @@ function Tuning() {
         <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust, we bestellen vrijwel elk aftermarket onderdeel."}</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         <div className="parts-actions">
-          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
         </div>
       </section> : <section className="ec-category" aria-labelledby="tuning-offer">
-        <div className="ec-category-heading"><div><h2 id="tuning-offer">{search.cat ?? "Alle upgrades"}</h2><p>Aftermarket · topmerken</p></div><span>{label}</span></div>
+        <div className="ec-category-heading"><div><h2 id="tuning-offer">{search.cat ?? "Alle upgrades"}</h2><p>Aftermarket, topmerken</p></div><span>{label}</span></div>
         <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
-        <div><p className="ec-eyebrow">Upgrades · Heemstede</p><h2 className="mt-3">Op zoek naar een specifieke upgrade?</h2><p>We kunnen vrijwel elk aftermarket onderdeel bestellen bij externe merken, en monteren en afstellen het in onze eigen werkplaats.</p></div>
+        <div><h2>Op zoek naar een specifieke upgrade?</h2><p>We kunnen vrijwel elk aftermarket onderdeel bestellen bij externe merken, en monteren en afstellen het in onze eigen werkplaats.</p></div>
         <div className="ec-help-actions">
-          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
           <Link to="/werkplaats" className="ec-compare">Plan montage in de werkplaats</Link>
         </div>
@@ -177,23 +176,21 @@ function TuningComingSoon({ wa }: { wa: string }) {
           <ResponsiveImg src={heroBgBike.url} sizes={TUNING_HERO_SIZES} alt="Elektrische crossmotor in de EWaves showroom" width={1080} height={1080} priority />
         </div>
         <div className="tuning-soon-copy">
-          <p className="ec-eyebrow">Binnenkort online</p>
           <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>
           <p>Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel.</p>
           <div className="parts-actions">
-            <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
             <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
           </div>
         </div>
       </div>
-      <div className="ec-category-heading mt-14"><div><h2>Categorieën</h2><p>Binnenkort online · nu al op aanvraag</p></div></div>
+      <div className="ec-category-heading mt-14"><div><h2>Categorieën</h2><p>Binnenkort online, nu al op aanvraag</p></div></div>
       <ul className="tuning-soon-grid">
         {COMING.map(({ icon: Icon, label }) => (
           <li key={label}>
             <Link to="/contact" className="ec-link-tile is-stack">
-              <span className="ec-icon-box"><Icon aria-hidden="true" /></span>
               <h3>{label}</h3>
-              <span className="ec-card-cta mt-auto pt-4">Vraag aan <ArrowUpRight aria-hidden="true" /></span>
+              <span className="ec-card-cta mt-auto pt-4">Vraag aan</span>
             </Link>
           </li>
         ))}

@@ -68,7 +68,7 @@ function Page() {
       verdict={
         <>
           <p>
-            Wij verkopen beide merken in grote aantallen en de keuze is doorgaans simpel: <strong>beginners en wendbaarheid-zoekers → Sur-Ron Light Bee X</strong>. <strong>Riders die meer koppel en grotere accu willen → Talaria Sting MX5</strong>. In het high-end segment wint Sur-Ron Ultra Bee HP 2025 op completeness, maar Talaria Komodo komt er sterk overheen voor wie agressieve geometrie zoekt.
+            Wij verkopen beide merken, en meestal is de keuze snel gemaakt. Ben je beginner of zoek je vooral wendbaarheid, dan past de <strong>Sur-Ron Light Bee X</strong> het best. Wil je meer koppel en een grotere accu, kies dan de <strong>Talaria Sting MX5</strong>. In het high-end segment is de Sur-Ron Ultra Bee HP 2025 het meest compleet; de Talaria Komodo past beter bij wie een agressievere geometrie zoekt.
           </p>
           <p>
             Twijfel je? Plan een testrit in onze showroom, vijf minuten op beide en je weet welke bij je past.

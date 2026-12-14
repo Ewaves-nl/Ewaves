@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { EcBackdrop } from "@/components/site/EcMedia";
-import { ArrowLeft, Loader2, LogIn, Mail } from "lucide-react";
+import { Loader2, LogIn, Mail } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
@@ -67,7 +67,6 @@ function AuthPage() {
         <EcPageHero
           eyebrow="Beheer"
           title={mode === "signin" ? "Inloggen" : "Wachtwoord vergeten"}
-          accent={mode === "signin" ? "Inloggen" : "vergeten"}
           intro={mode === "signin" ? "Toegang tot het beheerpaneel." : "Vul je e-mail in, dan sturen we een herstellink."}
         />
         <div className="ec-container">
@@ -103,7 +102,7 @@ function AuthPage() {
                 {mode === "signin" ? "Wachtwoord vergeten?" : "← Terug naar inloggen"}
               </button>
               <Link to="/" className="ec-text-btn">
-                <ArrowLeft className="size-4" aria-hidden="true" /> Terug naar website
+                Terug naar website
               </Link>
             </div>
           </div>

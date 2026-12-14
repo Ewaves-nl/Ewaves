@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
-import { ArrowUpRight } from "lucide-react";
 import { Placeholder } from "@/components/site/Placeholder";
 import { SignedImg } from "@/components/SignedImg";
 import { SIZES } from "@/lib/images";
@@ -103,7 +102,6 @@ function Blog() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog" }]}
           eyebrow="Blog & nieuws"
           title="Tests, reviews en updates"
-          accent="updates"
           intro="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
         />
         <section className="ec-container pt-10">
@@ -133,7 +131,7 @@ function Blog() {
                   {p.excerpt && <p className="ec-model-description">{p.excerpt}</p>}
                   <div className="ec-card-meta">
                     <span>Artikel</span>
-                    <span className="ec-card-cta">Lees meer <ArrowUpRight aria-hidden="true" /></span>
+                    <span className="ec-card-cta">Lees meer</span>
                   </div>
                 </div>
               </Link>

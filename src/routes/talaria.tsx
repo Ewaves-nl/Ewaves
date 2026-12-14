@@ -45,15 +45,14 @@ function TalariaPage() {
       brand="Talaria"
       eyebrow={EYEBROW}
       title="Talaria kopen in Nederland"
-      tagline="Krachtig, licht en zonder franje"
       intro="Talaria is een Chinees merk van elektrische crossmotoren, opgericht in 2019, en uitgegroeid tot de directe concurrent van Sur-Ron in het mid- tot high-end segment. Meer koppel, grotere accu en stevigere bouw, gericht op rijders die meer willen dan een instapmodel."
       highlights={[
         { icon: "battery", label: "Accu", value: "72–97V (tot 45Ah)" },
         { icon: "gauge", label: "Vermogen", value: "tot 32 kW (Komodo)" },
         { icon: "shield", label: "Homologatie", value: "L1e / L3e" },
         { icon: "wrench", label: "Service", value: "Eigen werkplaats" },
-        { icon: "truck", label: "Levering", value: "NL · BE · DE in overleg" },
-        { icon: "map", label: "Showroom", value: "Heemstede · op afspraak" },
+        { icon: "truck", label: "Levering", value: "NL, BE, DE in overleg" },
+        { icon: "map", label: "Showroom", value: "Heemstede, op afspraak" },
       ]}
       bullets={[
         "Sting MX5 en Komodo uit voorraad of op bestelling; andere modellen op aanvraag",
@@ -83,7 +82,7 @@ function TalariaPage() {
         <>
           <h2>De opkomst van Talaria</h2>
           <p>
-            <strong>Talaria Electric</strong> werd opgericht in 2019 en groeide binnen drie jaar uit tot een van de best verkopende elektrische crossmerken in Europa. Waar Sur-Ron de pioniersrol vervulde, positioneerde Talaria zich bewust als <strong>"de sterkere alternatieve keuze"</strong>: grotere accu's, meer koppel op het achterwiel en een frame dat qua geometrie dichter bij een klassieke motocross ligt. Die strategie werkte: in landen als Nederland, Duitsland en Frankrijk is Talaria voor veel offroad-rijders inmiddels het merk van eerste keuze.
+            <strong>Talaria Electric</strong> werd opgericht in 2019. Waar Sur-Ron de pioniersrol vervulde, positioneerde Talaria zich bewust als <strong>"de sterkere alternatieve keuze"</strong>: grotere accu's, meer koppel op het achterwiel en een frame dat qua geometrie dichter bij een klassieke motocross ligt. Daardoor is Talaria vooral interessant voor offroad-rijders die meer willen dan een lichte instap-e-crosser.
           </p>
           <p>
             Talaria is opgezet als samenwerking tussen ex-ingenieurs van grote Chinese motorfabrikanten en Europese distributeurs. Dat verklaart waarom de kwaliteitsstandaarden (lasnaden, kabelrouting, IP-rating) merkbaar strakker liggen dan bij veel andere Aziatische e-crossmerken.

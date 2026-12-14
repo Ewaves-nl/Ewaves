@@ -5,7 +5,7 @@ import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, MessageCircle, Search, X } from "lucide-react";
+import { MessageCircle, Search, X } from "lucide-react";
 import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRANDS } from "@/lib/parts";
 import { SignedImg } from "@/components/SignedImg";
 import { FULL_WIDTHS } from "@/lib/images";
@@ -131,7 +131,6 @@ function PartCategoryPage() {
           )}
           <div className="ec-container relative">
             <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Onderdelen", to: "/onderdelen" }, { label: cat.title }]} className="ec-page-crumbs" />
-            <p className="ec-eyebrow">Onderdelen · {brand ? brand.label : "79Bike · Altis"}</p>
             <h1>{cat.title}</h1>
             {cat.short_description && <p className="ec-hero-intro">{cat.short_description}</p>}
           </div>
@@ -164,8 +163,8 @@ function PartCategoryPage() {
                   <SelectTrigger className="parts-sort" aria-label="Sorteren"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="default">Standaard</SelectItem>
-                    <SelectItem value="price-asc">Prijs: laag → hoog</SelectItem>
-                    <SelectItem value="price-desc">Prijs: hoog → laag</SelectItem>
+                    <SelectItem value="price-asc">Prijs oplopend</SelectItem>
+                    <SelectItem value="price-desc">Prijs aflopend</SelectItem>
                     <SelectItem value="name">Naam A-Z</SelectItem>
                   </SelectContent>
                 </Select>
@@ -179,20 +178,20 @@ function PartCategoryPage() {
               <p>{data.products.length === 0 ? "Neem contact op, dan zoeken we het juiste onderdeel voor je." : "Geen producten gevonden voor deze zoekopdracht."}</p>
               {query && <Button variant="ghost" className="ec-reset mb-4" onClick={() => setQuery("")}><X aria-hidden="true" />Wis zoekopdracht</Button>}
               <div className="parts-actions">
-                <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+                <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan</span></Link></Button>
               </div>
             </section>
           ) : (
             <section className="ec-category" aria-labelledby="parts-cat-offer">
-              <div className="ec-category-heading"><div><h2 id="parts-cat-offer">{brand ? `${brand.label} ${cat.title.toLowerCase()}` : cat.title}</h2><p>{brand ? brand.tagline : "79Bike · Altis"}</p></div><span>{label}</span></div>
+              <div className="ec-category-heading"><div><h2 id="parts-cat-offer">{brand ? `${brand.label} ${cat.title.toLowerCase()}` : cat.title}</h2><p>{brand ? brand.tagline : "79Bike, Altis"}</p></div><span>{label}</span></div>
               <div className="ec-model-grid parts-grid">{products.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
             </section>
           )}
 
           <section className="ec-help">
-            <div><p className="ec-eyebrow">Bestellen · Heemstede</p><h2 className="mt-3">Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>
+            <div><h2>Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>
             <div className="ec-help-actions">
-              <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+              <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan</span></Link></Button>
               <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
               <Link to="/onderdelen" className="ec-compare">Alle onderdelen bekijken</Link>
             </div>

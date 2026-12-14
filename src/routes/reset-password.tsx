@@ -64,7 +64,6 @@ function ResetPasswordPage() {
         <EcPageHero
           eyebrow="Beheer"
           title="Nieuw wachtwoord"
-          accent="wachtwoord"
           intro="Kies een nieuw wachtwoord voor je beheerdersaccount."
         />
         <div className="ec-container">

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, ShoppingCart } from "lucide-react";
+import { Check, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/products";
 import { useSignedSrc } from "@/lib/signed-image";
@@ -21,7 +21,7 @@ export function PartModelCard({ product, eager = false }: { product: PartProduct
   const inStock = product.stock_status === "in_stock";
   const price = Number(product.price);
   const sale = product.is_sale || !!product.old_price;
-  const compat = [product.brand, ...(product.compatible_models ?? []).slice(0, 2)].filter(Boolean).join(" · ");
+  const compat = [product.brand, ...(product.compatible_models ?? []).slice(0, 2)].filter(Boolean).join(", ");
   const subline = product.short_description || (product.article_number ? `Art.nr. ${product.article_number}` : product.sku ? `SKU ${product.sku}` : "");
   const detail = { to: "/onderdeel/$slug" as const, params: { slug: product.slug } };
 
@@ -39,7 +39,7 @@ export function PartModelCard({ product, eager = false }: { product: PartProduct
       {subline && <p className="part-subline">{subline}</p>}
       <div className="ec-model-price"><div>{product.old_price ? <del>{formatPrice(Number(product.old_price))}</del> : null}<strong>{price > 0 ? formatPrice(price) : "Op aanvraag"}</strong></div><span>incl. BTW</span></div>
       {soldOut ? <Button disabled className="ec-action ec-outline ec-model-action"><span>Uitverkocht</span></Button>
-        : colors.length > 0 || price <= 0 ? <Button asChild className="ec-action ec-model-action"><Link {...detail}><span>{price <= 0 ? "Bekijk" : "Kies variant"} <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+        : colors.length > 0 || price <= 0 ? <Button asChild className="ec-action ec-model-action"><Link {...detail}><span>{price <= 0 ? "Bekijk" : "Kies variant"}</span></Link></Button>
         : <Button className="ec-action ec-model-action" onClick={() => { cart.add(product.slug, 1); setAdded(true); }} aria-live="polite"><span>{added ? <>Toegevoegd <Check aria-hidden="true" /></> : <><ShoppingCart aria-hidden="true" /> In winkelwagen</>}</span></Button>}
     </div>
   </article>;

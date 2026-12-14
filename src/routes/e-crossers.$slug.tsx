@@ -15,7 +15,7 @@ import { instalmentOptions, INSTALMENTS_MAX } from "@/lib/financing";
 import { PRODUCT_SLUG_REDIRECTS, isBikeType } from "@/lib/product-url";
 import { productTypeForSlug } from "@/lib/product-url.functions";
 import { OCCASION_NEW_MODEL, PRODUCT_INTROS, fillIntro, occasionIntro } from "@/content/product-intros";
-import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
+import { BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { OccasionModelCard } from "@/components/site/OccasionModelCard";
@@ -40,7 +40,7 @@ function buildProductFaqs(p: Product): Faq[] {
   return [
     { q: `Wat kost de ${p.name}?`, a: `De ${p.name} kost bij EWaves ${priceTxt}. ${MOTOR_DELIVERY_LINE}.` },
     { q: `Mag de ${p.name} op de openbare weg?`, a: homolog },
-    { q: `Wat is de actieradius van de ${p.name}?`, a: p.range ? `De opgegeven actieradius is ${p.range}. In de praktijk haal je 50–80% van die opgave afhankelijk van rijstijl en terrein.` : `De actieradius hangt af van rijstijl, terrein en accu-conditie. Neem contact op voor exacte cijfers per uitvoering.` },
+    { q: `Wat is de actieradius van de ${p.name}?`, a: p.range ? `De opgegeven actieradius is ${p.range}. In de praktijk haal je minder dan de fabrieksopgave; hoeveel hangt af van rijstijl, gewicht, temperatuur en terrein.` : `De actieradius hangt af van rijstijl, terrein en accu-conditie. Neem contact op voor exacte cijfers per uitvoering.` },
     { q: `Wat is het vermogen van de ${p.name}?`, a: p.power ? `De ${p.name} heeft een vermogen van ${p.power}.` : `Vraag onze showroom naar de exacte vermogensspecificaties, deze verschillen per uitvoering.` },
     { q: `Krijg ik garantie op de ${p.name}?`, a: `Ja. EWaves levert fabrieksgarantie en regelt service en reparatie vanuit onze eigen werkplaats in Heemstede, geen gedoe met buitenlandse importeurs.` },
     { q: `Voor wie is de ${p.name} geschikt?`, a: p.category === "instap" ? `De ${p.name} is een instapmodel, geschikt voor beginnende rijders en recreatief offroad gebruik.` : p.category === "high-end" ? `De ${p.name} is een high-end model voor ervaren rijders die maximaal vermogen en prestaties zoeken.` : `De ${p.name} richt zich op gevorderde rijders die meer willen dan een instapmodel maar geen pure race-machine zoeken.` },
@@ -339,7 +339,7 @@ function ProductDetail() {
             />
 
             <div className="ec-detail-info">
-              <p className="ec-eyebrow">{product.brand}{isOccasion ? " · Occasion" : ""}</p>
+              <p className="ec-eyebrow">{product.brand}{isOccasion ? ", Occasion" : ""}</p>
               <h1>{product.name}</h1>
               {product.shortDescription && <p className="ec-detail-intro">{product.shortDescription}</p>}
 
@@ -364,13 +364,13 @@ function ProductDetail() {
               )}
               {!soldOut && (
                 <p className="ec-detail-stock">
-                  {product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede · bekijken op afspraak" : "Op bestelling leverbaar"}
-                  {leadTime ? ` · levertijd ${leadTime}` : product.stock != null && product.stock > 0 ? "" : " · levertijd in overleg"}
+                  {product.stock != null && product.stock > 0 ? "Op voorraad in Heemstede, bekijken op afspraak" : "Op bestelling leverbaar"}
+                  {leadTime ? `, levertijd ${leadTime}` : product.stock != null && product.stock > 0 ? "" : ", levertijd in overleg"}
                 </p>
               )}
               <dl className="ec-detail-facts">
                 <div><dt>Kenteken</dt><dd>{plateFact}</dd></div>
-                <div><dt>Bezorging</dt><dd>NL · BE · DE in overleg</dd></div>
+                <div><dt>Bezorging</dt><dd>NL, BE, DE in overleg</dd></div>
                 <div><dt>Onderhoud</dt><dd>Eigen werkplaats Heemstede</dd></div>
               </dl>
               {reg.classes.length > 0 && (
@@ -387,12 +387,12 @@ function ProductDetail() {
 
               {supportsPlate && (
                 <DetailOptionGroup label="Kenteken">
-                  <DetailOption active={withPlate} onClick={() => setWithPlate(true)} title="Mét kenteken" sub={`+ ${formatPriceExact(PLATE_FEE)} · Direct rijklaar`} />
+                  <DetailOption active={withPlate} onClick={() => setWithPlate(true)} title="Mét kenteken" sub={`+ ${formatPriceExact(PLATE_FEE)}, Direct rijklaar`} />
                   <DetailOption active={!withPlate} onClick={() => setWithPlate(false)} title="Zonder kenteken" sub="Zelfstandig regelen" />
                 </DetailOptionGroup>
               )}
               <DetailOptionGroup label="Aflevering">
-                <DetailOption active={fulfillment === "deliver"} onClick={() => setFulfillment("deliver")} title="Bezorgen" sub="NL · BE · DE · kosten op aanvraag" />
+                <DetailOption active={fulfillment === "deliver"} onClick={() => setFulfillment("deliver")} title="Bezorgen" sub="NL, BE, DE, kosten op aanvraag" />
                 <DetailOption active={fulfillment === "pickup"} onClick={() => setFulfillment("pickup")} title="Ophalen" sub="In onze showroom, op afspraak" />
               </DetailOptionGroup>
 
@@ -430,8 +430,8 @@ function ProductDetail() {
 
               {(brandPage || comparisons.length > 0) && (
                 <div className="ec-detail-links">
-                  {brandPage && <a href={brandPage}>Meer over {product.brand} →</a>}
-                  {comparisons.map((c) => <a key={c.to} href={c.to}>Vergelijk {c.label} →</a>)}
+                  {brandPage && <a href={brandPage}>Meer over {product.brand}</a>}
+                  {comparisons.map((c) => <a key={c.to} href={c.to}>Vergelijk {c.label}</a>)}
                 </div>
               )}
             </div>
@@ -463,14 +463,14 @@ function ProductDetail() {
           {related.length > 0 && (
             <DetailSection
               title={isOccasion ? "Meer occasions" : "Gerelateerde modellen"}
-              aside={<Link to={isOccasion ? "/occasions" : "/e-crossers"} className="ec-detail-more">{isOccasion ? "Alle occasions" : "Alle modellen"} →</Link>}
+              aside={<Link to={isOccasion ? "/occasions" : "/e-crossers"} className="ec-detail-more">{isOccasion ? "Alle occasions" : "Alle modellen"}</Link>}
             >
               <div className="ec-model-grid">
                 {related.map((p) => isOccasion ? <OccasionModelCard key={p.slug} product={p} /> : <ECrosserModelCard key={p.slug} product={p} />)}
               </div>
               {brandPage && (
                 <div className="ec-detail-links">
-                  <Link to={brandPage}>Alle {product.brand} modellen →</Link>
+                  <Link to={brandPage}>Alle {product.brand} modellen</Link>
                 </div>
               )}
               {brandPosts.length > 0 && (
@@ -478,7 +478,7 @@ function ProductDetail() {
                   <h3>Lees meer over {product.brand}</h3>
                   <ul>
                     {brandPosts.map((b) => (
-                      <li key={b.slug}><Link to="/blog/$slug" params={{ slug: b.slug }}>{b.title} →</Link></li>
+                      <li key={b.slug}><Link to="/blog/$slug" params={{ slug: b.slug }}>{b.title}</Link></li>
                     ))}
                   </ul>
                 </div>
@@ -489,11 +489,11 @@ function ProductDetail() {
 
         <div className="ec-container">
           <DetailHelp
-            eyebrow="Persoonlijk advies · Heemstede"
+            eyebrow="Persoonlijk advies, Heemstede"
             title={isOccasion ? "Vragen over deze occasion?" : "Vragen over dit model?"}
             text="Bel, mail of WhatsApp voor eerlijk advies, of plan een proefrit op afspraak in onze showroom in Heemstede."
           >
-            <Button asChild className="ec-action"><Link to="/contact" search={testRide}><span>Plan een proefrit <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+            <Button asChild className="ec-action"><Link to="/contact" search={testRide}><span>Plan een proefrit</span></Link></Button>
             <Button asChild className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" /> WhatsApp</span></a></Button>
           </DetailHelp>
         </div>

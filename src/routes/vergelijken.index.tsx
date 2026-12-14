@@ -3,7 +3,7 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
-import { ArrowRight, ArrowUpRight, Trophy } from "lucide-react";
+import { Trophy } from "lucide-react";
 import { EcVersus, loadCompareData } from "@/components/site/CompareHub";
 import { useDbProducts, type Product } from "@/lib/products";
 import { brandFromPath, pickFlagship } from "@/lib/brand-media";
@@ -108,7 +108,6 @@ function Page() {
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Vergelijken" }]}
           eyebrow="Koopgids 2027"
           title="Beste elektrische crossmotor 2027: alle modellen vergeleken"
-          accent="2027"
           intro={COMPARE_ANSWER}
           media={top.left || top.right ? <EcVersus left={top.left} right={top.right} /> : undefined}
         >
@@ -117,7 +116,7 @@ function Page() {
 
         <section className="ec-section is-band" aria-labelledby="beste-keuze">
           <div className="ec-container ec-narrow">
-            <SectionHead id="beste-keuze" eyebrow="Overzicht" title="Beste keuze per situatie" accent="per situatie" intro="Per situatie het voordeligste leverbare model in ons aanbod, afgeleid uit categorie, kentekenklasse en prijs. De andere modellen in dezelfde groep staan erbij." />
+            <SectionHead id="beste-keuze" title="Beste keuze per situatie" intro="Per situatie het voordeligste leverbare model in ons aanbod, afgeleid uit categorie, kentekenklasse en prijs. De andere modellen in dezelfde groep staan erbij." />
             <div className="ec-card-grid">
               {picks.map(({ key, winner, others }) => (
                 <div key={key} className="ec-panel">
@@ -146,7 +145,7 @@ function Page() {
 
         <section className="ec-section">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="Vergelijken" title="Directe vergelijkingen" accent="vergelijkingen" />
+            <SectionHead title="Directe vergelijkingen" />
             <div className="ec-card-grid cols-3">
               {COMPARES.map((c) => {
                 const shots = compareShots(products, c.slug);
@@ -155,7 +154,7 @@ function Page() {
                   <EcVersus left={shots.left} right={shots.right} compact />
                   <h3>{c.title}</h3>
                   <p>{c.desc}</p>
-                  <span className="ec-card-cta mt-auto pt-5">Vergelijk <ArrowRight aria-hidden="true" /></span>
+                  <span className="ec-card-cta mt-auto pt-5">Vergelijk</span>
                 </a>
                 );
               })}
@@ -165,10 +164,10 @@ function Page() {
 
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
-            <SectionHead eyebrow="FAQ" title="Veelgestelde vragen" accent="vragen" />
+            <SectionHead title="Veelgestelde vragen" />
             <DetailFaq faqs={FAQS} />
             <div className="ec-center-cta">
-              <Link to="/contact" className="ec-action"><span>Vraag persoonlijk advies <ArrowUpRight aria-hidden="true" /></span></Link>
+              <Link to="/contact" className="ec-action"><span>Vraag persoonlijk advies</span></Link>
             </div>
           </div>
         </section>

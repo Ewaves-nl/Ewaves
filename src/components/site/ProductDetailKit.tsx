@@ -156,9 +156,7 @@ export function DetailQty({ value, onChange }: { value: number; onChange: (n: nu
 export function DetailUsps({ items }: { items: { icon: LucideIcon; label: string }[] }) {
   return (
     <ul className="ec-detail-usps">
-      {items.map(({ icon: Icon, label }) => (
-        <li key={label}><Icon aria-hidden="true" />{label}</li>
-      ))}
+      {items.map(({ label }) => <li key={label}>{label}</li>)}
     </ul>
   );
 }
@@ -204,7 +202,7 @@ export function DetailFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
 export function DetailHelp({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children: ReactNode }) {
   return (
     <section className="ec-help ec-detail-help">
-      <div><p className="ec-eyebrow">{eyebrow}</p><h2 className="mt-3">{title}</h2><p>{text}</p></div>
+      <div><h2>{title}</h2><p>{text}</p></div>
       <div className="ec-help-actions">{children}</div>
     </section>
   );

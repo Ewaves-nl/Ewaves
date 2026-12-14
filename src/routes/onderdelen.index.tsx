@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { ArrowUpRight, MessageCircle, PackageCheck, Search, Truck, Wrench, X, Zap } from "lucide-react";
+import { MessageCircle, PackageCheck, Search, Truck, Wrench, X, Zap } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
@@ -79,8 +79,7 @@ function Onderdelen() {
 
   return <Layout><div className="ewaves-theme ec-overview parts-overview">
     <section className="ec-hero"><div className="ec-container relative">
-      <p className="ec-eyebrow">Onderdelen · origineel</p>
-      <h1><span>Onderdelen</span> voor elektrische crossmotoren</h1>
+      <h1>Onderdelen voor elektrische crossmotoren</h1>
       <p className="ec-hero-intro">Originele onderdelen voor Sur-Ron, Talaria, E-Ride Pro, 79Bike en meer, ook voor montage in onze eigen werkplaats in Heemstede.</p>
       <div className="ec-usps">
         <span><PackageCheck aria-hidden="true" />Originele onderdelen</span>
@@ -113,17 +112,17 @@ function Onderdelen() {
         <p>Er zijn geen onderdelen die passen bij deze filters. Wij leveren vrijwel elk onderdeel, vraag het ons gerust.</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         <div className="parts-actions">
-          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
         </div>
       </section> : <section className="ec-category" aria-labelledby="parts-offer">
-        <div className="ec-category-heading"><div><h2 id="parts-offer">{activeCat ? activeCat.title : brand ? `${brand.label} onderdelen` : "Het onderdelenaanbod"}</h2><p>{brand ? brand.tagline : "79Bike · Altis"}</p></div><span>{label}</span></div>
+        <div className="ec-category-heading"><div><h2 id="parts-offer">{activeCat ? activeCat.title : brand ? `${brand.label} onderdelen` : "Het onderdelenaanbod"}</h2><p>{brand ? brand.tagline : "79Bike, Altis"}</p></div><span>{label}</span></div>
         <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
       </section>}
       <section className="ec-help">
-        <div><p className="ec-eyebrow">Bestellen · Heemstede</p><h2 className="mt-3">Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>
+        <div><h2>Onderdeel niet gevonden?</h2><p>We kunnen vrijwel elk onderdeel bestellen en monteren het ook in onze eigen werkplaats. Laat ons weten wat je zoekt.</p></div>
         <div className="ec-help-actions">
-          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag onderdeel aan</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
           <Link to="/werkplaats" className="ec-compare">Plan montage in de werkplaats</Link>
         </div>

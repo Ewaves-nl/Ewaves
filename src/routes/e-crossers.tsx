@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Layout } from "@/components/site/Layout";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, MessageCircle, PackageCheck, Search as SearchIcon, ShieldCheck, Truck, Wrench, X } from "lucide-react";
+import { MessageCircle, PackageCheck, Search as SearchIcon, ShieldCheck, Truck, Wrench, X } from "lucide-react";
 import { useSiteContent } from "@/lib/site-content";
 import { brands, categories, fetchDbProducts, useDbProducts } from "@/lib/products";
 import { supabase } from "@/integrations/supabase/client";
@@ -134,8 +134,7 @@ function ECrossersOverview() {
       <div className="ewaves-theme ec-overview">
         <section className="ec-hero">
           <div className="ec-container relative">
-            <p className="ec-eyebrow">E-crossers · met kenteken</p>
-            <h1>Elektrische <span>crossmotoren</span> kopen</h1>
+            <h1>Elektrische crossmotoren kopen</h1>
             <p className="ec-hero-intro">{ECROSSERS_ANSWER} Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.</p>
             <p className="ec-hero-intro ec-hero-brands">
               Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>. {SHOWROOM_LINE}
@@ -165,8 +164,8 @@ function ECrossersOverview() {
               <FilterChip active={!brand} onClick={() => void setBrand(undefined)}>Alle merken</FilterChip>
               {brands.map((b) => <FilterChip key={b.name} active={brand === b.name} onClick={() => void setBrand(b.name)}>{b.name}</FilterChip>)}
             </div></div>
-            {brand && brandPage(brand) && <a href={brandPage(brand)} className="ec-brand-more">Alles over {brand} →</a>}
-            {brand && (ON_REQUEST_BRANDS as readonly string[]).includes(brand) && <p className="ec-brand-more">{brand} leveren we op aanvraag. <Link to="/contact">Neem contact op →</Link></p>}
+            {brand && brandPage(brand) && <a href={brandPage(brand)} className="ec-brand-more">Alles over {brand}</a>}
+            {brand && (ON_REQUEST_BRANDS as readonly string[]).includes(brand) && <p className="ec-brand-more">{brand} leveren we op aanvraag. <Link to="/contact">Neem contact op</Link></p>}
             <div className="ec-search-row">
               <div className="ec-search"><SearchIcon aria-hidden="true" /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Zoek een model…" aria-label="Zoek een model" type="search" /></div>
               <span className="ec-mobile-count" aria-live="polite">{filtered.length} modellen</span>
@@ -186,11 +185,11 @@ function ECrossersOverview() {
           })}
 
           <section className="ec-help">
-            <div><p className="ec-eyebrow">Persoonlijk advies · Heemstede</p><h2 className="mt-3">Twijfel je welk model bij je past?</h2><p>Bespreek jouw wensen met ons of ervaar het verschil tijdens een proefrit op afspraak.</p></div>
+            <div><h2>Twijfel je welk model bij je past?</h2><p>Bespreek jouw wensen met ons of ervaar het verschil tijdens een proefrit op afspraak.</p></div>
             <div className="ec-help-actions">
-              <Button asChild className="ec-action"><Link to="/contact"><span>Plan een proefrit <ArrowUpRight aria-hidden="true" /></span></Link></Button>
+              <Button asChild className="ec-action"><Link to="/contact"><span>Plan een proefrit</span></Link></Button>
               <Button asChild variant="outline" className="ec-action ec-outline"><a href={`https://wa.me/${content.company.whatsapp}`} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
-              <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids →</Link>
+              <Link to="/vergelijken" className="ec-compare">Bekijk de vergelijkingsgids</Link>
             </div>
           </section>
         </div>
