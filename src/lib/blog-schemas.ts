@@ -8,7 +8,7 @@ const BASE_SCHEMA: Record<string, unknown[]> = {
   "79bike-falcon-pro-tuning-upgrades": [
     {
       "@type": "HowTo",
-      name: "79Bike Falcon Pro tunen: 8 essentiële upgrades",
+      name: "79Bike Falcon Pro tunen: 8 upgrades die het meeste opleveren",
       description:
         "Stap-voor-stap gids voor het upgraden van je 79Bike Falcon Pro: banden, vering, remmen, controller en meer.",
       totalTime: "PT6H",

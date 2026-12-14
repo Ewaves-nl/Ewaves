@@ -138,7 +138,7 @@ function PrivacyPage() {
               wordt niet door de cookiebanner geblokkeerd. We gebruiken geen advertentietags.
             </p>
             <p>
-              Lovable telt bezoeken zonder je te identificeren. Bezochte pagina’s, tijd op de
+              Lovable telt bezoeken zonder je te identificeren. Bezochte pagina's, tijd op de
               pagina, laadsnelheid en foutmeldingen blijven daarbij meetellen, ook bij weigeren.
               In de EU/EER, het Verenigd Koninkrijk, Zwitserland, Canada en wanneer je locatie
               onbekend is, wachten klikken en andere acties op je keuze. Elders zijn ze actief
@@ -157,13 +157,13 @@ function PrivacyPage() {
 
           <Section title="Cookievrije statistieken (Rampify)">
             <p>
-              Daarnaast gebruiken we Rampify om te zien via welke bron bezoekers binnenkomen en
-              welke pagina’s tot contact of een bestelling leiden. Rampify registreert
+              We gebruiken ook Rampify om te zien via welke bron bezoekers binnenkomen en
+              welke pagina's tot contact of een bestelling leiden. Rampify registreert
               paginabezoeken, uitgaande klikken en conversies: een verzonden contactformulier of
               terugbelverzoek, een klik op WhatsApp of ons telefoonnummer, een aangevraagde
               proefrit en een afgeronde bestelling. Daarbij worden geen persoonsgegevens
               meegestuurd. Deze meting plaatst geen cookies en valt daarom buiten de
-              cookiebanner. Op de inlog- en beheerpagina’s is ze niet actief.
+              cookiebanner. Op de inlog- en beheerpagina's is ze niet actief.
             </p>
           </Section>
 

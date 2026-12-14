@@ -62,8 +62,8 @@ export function comparisonsFor(brand: string | null | undefined) {
 }
 
 export const DEALER_LINE = `Officieel dealer van ${DEALER_BRANDS.slice(0, -1).join(", ")} en ${DEALER_BRANDS[DEALER_BRANDS.length - 1]}`;
-export const ON_REQUEST_LINE = "Daarnaast leveren we Ventus en Stark op aanvraag.";
-export const VISIT_LINE = "Bezoek uitsluitend op afspraak — plan via WhatsApp, telefoon of het contactformulier.";
+export const ON_REQUEST_LINE = "Ventus en Stark leveren we op aanvraag.";
+export const VISIT_LINE = "Bezoek uitsluitend op afspraak: plan via WhatsApp, telefoon of het contactformulier.";
 export const SHOWROOM_LINE = "Showroom en werkplaats in Heemstede, uitsluitend op afspraak.";
 /** Motorcycle delivery is never free; parts keep their own shipping terms. */
 export const MOTOR_DELIVERY_LINE = "Bezorging in NL, BE en DE in overleg (kosten op aanvraag)";

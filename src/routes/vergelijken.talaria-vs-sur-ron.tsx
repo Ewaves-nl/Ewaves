@@ -46,7 +46,7 @@ function Page() {
       intro2={
         <>
           <p>
-            <strong>Talaria</strong> is sinds 2020 in Europa de directe concurrent van Sur-Ron geworden. Het merk pakt elke iteratie iets meer marktaandeel door op de zwakke punten van Sur-Ron te springen: meer koppel uit lage snelheden, grotere accu en stuggere geometrie. <strong>Sur-Ron</strong> blijft pionier en heeft als groot voordeel een gigantische aftermarket waar je vrijwel alles voor kunt vinden, van bredere zwenkarmen tot complete vermogen-upgrades.
+            Talaria is sinds 2020 in Europa de directe concurrent van Sur-Ron geworden. Het merk pakt elke iteratie iets meer marktaandeel door op de zwakke punten van Sur-Ron te springen: meer koppel uit lage snelheden, grotere accu en stuggere geometrie. Sur-Ron blijft pionier en heeft als groot voordeel een gigantische aftermarket waar je vrijwel alles voor kunt vinden, van bredere zwenkarmen tot complete vermogen-upgrades.
           </p>
           <p>
             In de praktijk merk je het verschil vooral op losse ondergrond: een Talaria voelt steviger en trekt eerder weg, een Sur-Ron is speelser en wendbaarder. Voor wie veel single-track rijdt is Sur-Ron vaak prettiger; voor wie zandvlaktes of zware offroad doet, is Talaria de logischere keuze.
@@ -68,7 +68,7 @@ function Page() {
       verdict={
         <>
           <p>
-            Wij verkopen beide merken, en meestal is de keuze snel gemaakt. Ben je beginner of zoek je vooral wendbaarheid, dan past de <strong>Sur-Ron Light Bee X</strong> het best. Wil je meer koppel en een grotere accu, kies dan de <strong>Talaria Sting MX5</strong>. In het high-end segment is de Sur-Ron Ultra Bee HP 2025 het meest compleet; de Talaria Komodo past beter bij wie een agressievere geometrie zoekt.
+            Wij verkopen beide merken, en meestal is de keuze snel gemaakt. Ben je beginner of zoek je vooral wendbaarheid, dan past de Sur-Ron Light Bee X het best. Wil je meer koppel en een grotere accu, kies dan de Talaria Sting MX5. In het high-end segment is de Sur-Ron Ultra Bee HP 2025 het meest compleet; de Talaria Komodo past beter bij wie een agressievere geometrie zoekt.
           </p>
           <p>
             Twijfel je? Plan een testrit in onze showroom, vijf minuten op beide en je weet welke bij je past.

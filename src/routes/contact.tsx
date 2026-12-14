@@ -275,7 +275,7 @@ function Contact() {
               <button type="submit" disabled={sent || sending} className="ec-action ec-submit ec-full">
                 <span>
                   {!sent && !sending && <Send aria-hidden="true" />}
-                  {sent ? "Bericht verstuurd, we bellen je snel ✓" : sending ? "Versturen..." : "Verstuur bericht"}
+                  {sent ? "Bericht verstuurd, we nemen snel contact op" : sending ? "Versturen..." : "Verstuur bericht"}
                 </span>
               </button>
 

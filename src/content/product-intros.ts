@@ -32,7 +32,7 @@ export const PRODUCT_INTROS: Record<string, string[]> = {
   // TODO (eigenaar): voor wie raden jullie de Omega in de praktijk aan (ervaring, circuitgebruik)? Nu staat er alleen wat uit de specificaties volgt.
   "altis-omega": [
     `De Altis Omega is het topmodel van Altis en staat in ons aanbod in de categorie high-end. Hij is leverbaar met L3e-kenteken; daarvoor heb je ${L3E} nodig.`,
-    "De Omega heeft een 144V 35Ah-accu (circa 5.040 Wh), 51.000 tot 61.000 W piekvermogen, een topsnelheid van circa 128 km/u en weegt 115 kg. Ter vergelijking: de Altis Sigma heeft een 97,2V 35Ah-accu, circa 23.000 W en weegt 84 kg. De Omega is daarmee het zwaardere en krachtigere van de twee Altis-modellen, gericht op high-performance gebruik.",
+    "De Omega heeft een 144V 35Ah-accu (circa 5.040 Wh), 51.000 tot 61.000 W piekvermogen, een topsnelheid van circa 128 km/u en weegt 115 kg. Ter vergelijking: de Altis Sigma heeft een 97,2V 35Ah-accu, circa 23.000 W en weegt 84 kg. De Omega is daarmee het zwaardere en krachtigere van de twee Altis-modellen, gericht op zwaar gebruik en hoge snelheden.",
     `De Altis Omega kost {price}; een kenteken via EWaves kost {plateFee} extra. ${VISIT}`,
   ],
   // TODO (eigenaar): vanaf welke leeftijd/lengte adviseren jullie de Hyper Bee? Dat staat niet in de productgegevens.

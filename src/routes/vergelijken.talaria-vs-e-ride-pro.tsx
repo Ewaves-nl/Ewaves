@@ -37,7 +37,7 @@ function Page() {
       ]}
       intro2={
         <p>
-          <strong>Talaria Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg, haalt ca. 80 km (fabrieksopgave) en is leverbaar met L1e-kenteken. <strong>E-Ride Pro 3.0</strong> levert 15,8 kW piek / 6 kW nominaal, heeft een 72V 50Ah accu (3.600 Wh), weegt eveneens 76 kg en is leverbaar als L1e of L3e. In het high-end segment staan de Talaria Komodo (32 kW, 97V 45Ah, 98 kg, L3e) en de E-Ride Pro SR (25 kW, 72V 50Ah, 83 kg, L1e of L3e) tegenover elkaar.
+          Talaria Sting MX5 heeft een 72V 40Ah accu, weegt 76 kg, haalt ca. 80 km (fabrieksopgave) en is leverbaar met L1e-kenteken. E-Ride Pro 3.0 levert 15,8 kW piek / 6 kW nominaal, heeft een 72V 50Ah accu (3.600 Wh), weegt eveneens 76 kg en is leverbaar als L1e of L3e. In het high-end segment staan de Talaria Komodo (32 kW, 97V 45Ah, 98 kg, L3e) en de E-Ride Pro SR (25 kW, 72V 50Ah, 83 kg, L1e of L3e) tegenover elkaar.
         </p>
       }
       whoLeft={[
@@ -54,7 +54,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Voor <strong>recreatief gebruik en beginners</strong>: Talaria Sting MX5. Voor <strong>ervaren rijders die maximaal vermogen willen</strong>: Talaria Komodo of E-Ride Pro SR. De E-Ride Pro 3.0 is een prima middenweg.
+          Voor recreatief gebruik en beginners: Talaria Sting MX5. Voor ervaren rijders die maximaal vermogen willen: Talaria Komodo of E-Ride Pro SR. De E-Ride Pro 3.0 is een prima middenweg.
         </p>
       }
       faqs={FAQS}

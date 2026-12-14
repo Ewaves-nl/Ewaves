@@ -62,7 +62,7 @@ function ApexxPage() {
         "Topsnelheid volgens fabrikant 60+ mph (ca. 96 km/u)",
         "Offroad-model: crossbaan of afgesloten privéterrein",
       ]}
-      about={<p>De <strong>Apexx Maverick</strong> is er in twee wielmaten: 17"/14" en 14"/12". Bij EWaves voeren we de <strong>Maverick 17"/14"</strong> met banden 70/100-17 voor en 90/100-14 achter, een zware 420-ketting en 11" (ca. 28 cm) bodemvrijheid. De Maverick heeft geen kenteken en is bedoeld voor offroad gebruik.</p>}
+      about={<p>De Apexx Maverick is er in twee wielmaten: 17"/14" en 14"/12". Bij EWaves voeren we de Maverick 17"/14" met banden 70/100-17 voor en 90/100-14 achter, een zware 420-ketting en 11" (ca. 28 cm) bodemvrijheid. De Maverick heeft geen kenteken en is bedoeld voor offroad gebruik.</p>}
       extendedSections={
         <>
           <h2>Specificaties Apexx Maverick 17"/14"</h2>

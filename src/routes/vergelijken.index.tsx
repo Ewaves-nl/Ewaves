@@ -70,9 +70,9 @@ export const Route = createFileRoute("/vergelijken/")({
 
 const COMPARES = [
   { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "Twee bekende namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
-  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria's premium tegenover 79Bike's prijs/kwaliteit: wie wint per categorie?" },
+  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria of 79Bike: verschillen in prijs, specs en afwerking per categorie." },
   { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Talaria Sting MX5 en Komodo tegenover E-Ride Pro 3.0 en SR." },
-  { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "De gevestigde naam tegen de uitdager. Aftermarket, specs en wederverkoopwaarde." },
+  { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "Het oudere merk tegen de nieuwkomer. Aftermarket, specs en wederverkoopwaarde." },
   { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Light Bee en Ultra Bee tegen E-Ride Pro 2.0 SE, 3.0, 4.0 en SR." },
   { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee uitdagers in een markt waar Sur-Ron de maat zet." },
 ];

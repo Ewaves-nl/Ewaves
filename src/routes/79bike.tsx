@@ -4,7 +4,7 @@ import { BrandHub, brandHubHead, loadBrandHubData, type BrandFaq } from "@/compo
 const EYEBROW = "Officieel 79Bike-dealer in Nederland";
 
 const FAQS: BrandFaq[] = [
-  { q: "Wie zit er achter 79Bike?", a: "79Bike is een Chinees merk dat zich richt op het premium prijs/kwaliteit-segment. Sterke specs op papier, een uitstekend gefinishte frame en, bij de Falcon Pro, een 10 kW motor met 72V/35Ah LG-accu die je voor minder geld dan een vergelijkbare Sur-Ron of Talaria binnenhaalt." },
+  { q: "Wie zit er achter 79Bike?", a: "79Bike is een Chinees merk dat veel specs biedt voor een lagere prijs. Het frame is netjes afgewerkt en, bij de Falcon Pro, een 10 kW motor met 72V/35Ah LG-accu die je voor minder geld dan een vergelijkbare Sur-Ron of Talaria binnenhaalt." },
   { q: "Welke 79Bike modellen verkoopt EWaves?", a: "In onze webshop staan de 79Bike Falcon Pro (L1e met kenteken-optie), de Falcon GT en de Lynx; de actuele beschikbaarheid zie je hierboven. De standaard Falcon (instap) is op aanvraag leverbaar. Alle modellen worden door onze werkplaats afgesteld vóór levering." },
   { q: "Is 79Bike net zo betrouwbaar als Sur-Ron?", a: "Op specs is 79Bike opvallend concurrerend en de bouwkwaliteit van de Falcon-serie is hoog. Het merk is jonger dan Sur-Ron en de aftermarket is kleiner, maar onderdelen zijn via ons gewoon leverbaar." },
   { q: "Wat is de actieradius van een 79Bike Falcon?", a: "Met de 72V/35Ah LG-accu haalt de Falcon Pro circa 70–120 km, afhankelijk van rijmodus en terrein. In eco-stand op vlakke ondergrond zit je richting het maximum; offroad in sport-stand zakt het bereik richting 50–60 km." },
@@ -53,16 +53,16 @@ function BikePage79() {
       about={
         <>
           <p>
-            <strong>79Bike</strong> is een Chinees merk dat zich bewust positioneert tegenover de gevestigde namen Sur-Ron en Talaria. De aanpak: dezelfde of betere componenten, een goed afgewerkt frame en een prijs die significant lager ligt. In de praktijk werkt die formule: de <strong>79Bike Falcon Pro</strong> levert 10 kW vermogen, een 72V/35Ah LG-accu en topsnelheden tot 95 km/u, voor het geld van een instap-Talaria.
+            79Bike is een Chinees merk dat zich bewust positioneert tegenover de gevestigde namen Sur-Ron en Talaria. De aanpak: dezelfde of betere componenten, een goed afgewerkt frame en een prijs die significant lager ligt. In de praktijk werkt die formule: de 79Bike Falcon Pro levert 10 kW vermogen, een 72V/35Ah LG-accu en topsnelheden tot 95 km/u, voor het geld van een instap-Talaria.
           </p>
           <p>
-            De nieuwste <strong>79Bike Falcon GT</strong> is sportiever afgesteld, met een agressievere geometrie en upgrade-bare vering. Voor wie minder budget heeft is er de standaard <strong>79Bike Falcon</strong> als instap (op aanvraag leverbaar). Alle Falcon-modellen delen dezelfde basis en zijn dus eenvoudig door te ontwikkelen met aftermarket-onderdelen.
+            De nieuwste 79Bike Falcon GT is sportiever afgesteld, met een agressievere geometrie en upgrade-bare vering. Voor wie minder budget heeft is er de standaard 79Bike Falcon als instap (op aanvraag leverbaar). Alle Falcon-modellen delen dezelfde basis en zijn dus eenvoudig door te ontwikkelen met aftermarket-onderdelen.
           </p>
           <p>
-            <strong>79Bike in Nederland</strong> is nog een nichemerk, maar groeit hard. Deze bikes verdienen meer aandacht dan ze nu krijgen. Vooral kopers die geen badge-snobisme hebben en gewoon de meeste e-crosser voor hun geld willen, komen na een testrit met een glimlach naar buiten.
+            79Bike in Nederland is nog een nichemerk, maar groeit hard. Deze bikes verdienen meer aandacht dan ze nu krijgen. Vooral kopers die geen badge-snobisme hebben en gewoon de meeste e-crosser voor hun geld willen, komen na een testrit met een glimlach naar buiten.
           </p>
           <p>
-            <strong>Kenteken?</strong> Ja, de Falcon Pro is leverbaar in L1e uitvoering, met geldige typegoedkeuring voor de openbare weg. Wij regelen de kentekenregistratie en leveren rijklaar inclusief verzekeringsadvies.
+            Kenteken? Ja, de Falcon Pro is leverbaar in L1e uitvoering, met geldige typegoedkeuring voor de openbare weg. Wij regelen de kentekenregistratie en leveren rijklaar inclusief verzekeringsadvies.
           </p>
         </>
       }
@@ -70,39 +70,39 @@ function BikePage79() {
         <>
           <h2>Wie is 79Bike?</h2>
           <p>
-            <strong>79Bike</strong> is een relatief jong Chinees merk (opgericht in 2020) dat zich onderscheidt door <strong>premium componenten uit Zuid-Korea en Japan</strong> tegen een lagere prijs dan gevestigde concurrenten. De keuze voor <strong>LG-accucellen</strong> in plaats van goedkopere Chinese alternatieven is de meest opvallende differentiator, die cellen zijn identiek aan wat in high-end elektrische fietsen en e-scooters wordt gebruikt en hebben een levensduur van 800+ laadcycli.
+            79Bike is een relatief jong Chinees merk (opgericht in 2020) dat zich onderscheidt door componenten uit Zuid-Korea en Japan tegen een lagere prijs dan gevestigde concurrenten. De keuze voor LG-accucellen in plaats van goedkopere Chinese alternatieven is de meest opvallende differentiator, die cellen zijn identiek aan wat in high-end elektrische fietsen en e-scooters wordt gebruikt en hebben een levensduur van 800+ laadcycli.
           </p>
           <p>
-            Het merk heeft in korte tijd erkenning gekregen op internationale e-crosser reviews, met name in Europa waar de <strong>Falcon-serie</strong> steeds vaker als "value pick" wordt aanbevolen.
+            Het merk heeft in korte tijd erkenning gekregen op internationale e-crosser reviews, met name in Europa waar de Falcon-serie steeds vaker als "value pick" wordt aanbevolen.
           </p>
 
           <h2>79Bike Falcon modellen</h2>
           <h3>79Bike Falcon (instap)</h3>
           <p>
-            De standaard <strong>Falcon</strong> is 79Bike's toegangsmodel: 60V-architectuur, ~6 kW piekvermogen, hydraulische remmen en een 21"/18" wielsetup. Ideaal voor rijders die net beginnen of een tweede motor zoeken voor recreatief gebruik. De Falcon is bij EWaves op aanvraag leverbaar.
+            De standaard Falcon is 79Bike's toegangsmodel: 60V-architectuur, ~6 kW piekvermogen, hydraulische remmen en een 21"/18" wielsetup. Geschikt voor rijders die net beginnen of een tweede motor zoeken voor recreatief gebruik. De Falcon is bij EWaves op aanvraag leverbaar.
           </p>
           <h3>79Bike Falcon Pro</h3>
           <p>
-            De <strong>Falcon Pro</strong> is het populairste model in de line-up. <strong>72V/35Ah LG-accu</strong>, 10 kW piekvermogen, Fast ACE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met <strong>L1e-homologatie</strong> voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting, maar voor minder geld.
+            De Falcon Pro is het populairste model in de line-up. 72V/35Ah LG-accu, 10 kW piekvermogen, Fast ACE USD-voorvork, hydraulische Brembo-stijl remmen en topsnelheid tot 95 km/u. Beschikbaar met L1e-homologatie voor de openbare weg. Onze werkplaats plaatst de Falcon Pro qua rijgevoel tussen de Sur-Ron Ultra Bee en Talaria Sting, maar voor minder geld.
           </p>
           <h3>79Bike Falcon GT (nieuw)</h3>
           <p>
-            De nieuwste <strong>Falcon GT</strong> is sportiever afgesteld: strakkere geometrie, verbeterde koeling en een controller-update die piekprestaties langer volhoudt zonder terugregelen. Voor rijders die competitief offroad willen rijden zonder direct richting de €10.000-klasse te schuiven.
+            De nieuwste Falcon GT is sportiever afgesteld: strakkere geometrie, verbeterde koeling en een controller-update die piekprestaties langer volhoudt zonder terugregelen. Voor rijders die competitief offroad willen rijden zonder direct richting de €10.000-klasse te schuiven.
           </p>
 
           <h2>79Bike met kenteken: L1e met kentekenprocedure</h2>
           <p>
-            De <strong>Falcon Pro L1e</strong> is volledig gehomologeerd voor de Europese openbare weg. Dat betekent 45 km/u begrensd, met kenteken en verzekering rijden met een AM-rijbewijs (vanaf 16 jaar). EWaves regelt de complete registratie via de RDW; je haalt de motor rijklaar op inclusief gele plaat en groene kaart.
+            De Falcon Pro L1e is volledig gehomologeerd voor de Europese openbare weg. Dat betekent 45 km/u begrensd, met kenteken en verzekering rijden met een AM-rijbewijs (vanaf 16 jaar). EWaves regelt de complete registratie via de RDW; je haalt de motor rijklaar op inclusief gele plaat en groene kaart.
           </p>
 
           <h2>Onderhoud, service en garantie</h2>
           <p>
-            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria, jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. <strong>Garantie:</strong> volgens de voorwaarden van de fabrikant. Directe afhandeling zonder buitenlandse RMA.
+            Omdat 79Bike LG-cellen gebruikt, is de accu-onderhoudscyclus vergelijkbaar met Sur-Ron en Talaria, jaarlijkse check, capaciteitsmeting en firmware-update. Onze werkplaats voert alle service in-house uit en heeft de meest gevraagde onderdelen (remblokken, ketting, tandwielen, controllers) op voorraad. De garantie loopt volgens de voorwaarden van de fabrikant. Directe afhandeling zonder buitenlandse RMA.
           </p>
 
           <h2>Voor wie is een 79Bike?</h2>
           <p>
-            Kies 79Bike als je <strong>maximale specs voor je budget</strong> wilt en niet vastzit aan een merknaam. De Falcon Pro is objectief een van de sterkste value picks in de markt van 2026. Vergelijk hem rechtstreeks tegen <Link to="/vergelijken/talaria-vs-79bike" className="text-brand hover:underline">Talaria</Link> of <Link to="/vergelijken/sur-ron-vs-79bike" className="text-brand hover:underline">Sur-Ron</Link>, of bekijk alle <Link to="/e-crossers" className="text-brand hover:underline">e-crossers</Link> in onze webshop.
+            Kies 79Bike als je maximale specs voor je budget wilt en niet vastzit aan een merknaam. De Falcon Pro is objectief een van de sterkste value picks in de markt van 2026. Vergelijk hem rechtstreeks tegen <Link to="/vergelijken/talaria-vs-79bike" className="text-brand hover:underline">Talaria</Link> of <Link to="/vergelijken/sur-ron-vs-79bike" className="text-brand hover:underline">Sur-Ron</Link>, of bekijk alle <Link to="/e-crossers" className="text-brand hover:underline">e-crossers</Link> in onze webshop.
           </p>
         </>
       }

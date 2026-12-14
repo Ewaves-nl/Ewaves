@@ -75,10 +75,10 @@ function ERidePage() {
       about={
         <>
           <p>
-            <strong>E-Ride Pro</strong> heeft een duidelijke opbouw: hoe hoger het modelnummer, hoe meer vermogen. De <strong>Mini R</strong> is een compacte offroad-pitbike met 14"/12" wielen voor jongere en kleinere rijders. De <strong>2.0 SE</strong> is de lichte instapper met brommerkenteken (65 kg, 10 kW piek).
+            E-Ride Pro heeft een duidelijke opbouw: hoe hoger het modelnummer, hoe meer vermogen. De Mini R is een compacte offroad-pitbike met 14"/12" wielen voor jongere en kleinere rijders. De 2.0 SE is de lichte instapper met brommerkenteken (65 kg, 10 kW piek).
           </p>
           <p>
-            De <strong>3.0</strong> en <strong>4.0</strong> delen een 72V 50Ah accu van 3.600 Wh; de 4.0 heeft 18 kW piekvermogen, een achteruitrijfunctie en regeneratief remmen. De <strong>SR</strong> is het vlaggenschip met tot 25 kW piekvermogen en volledig verstelbare FASTACE-vering.
+            De 3.0 en 4.0 delen een 72V 50Ah accu van 3.600 Wh; de 4.0 heeft 18 kW piekvermogen, een achteruitrijfunctie en regeneratief remmen. De SR is het vlaggenschip met tot 25 kW piekvermogen en volledig verstelbare FASTACE-vering.
           </p>
           <p>
             Kies je op de productpagina voor "Mét kenteken", dan regelen wij kenteken en registratie. Zo rijd je je E-Ride Pro direct legaal de weg op.

@@ -137,7 +137,7 @@ function ECrossersOverview() {
             <h1>Elektrische crossmotoren kopen</h1>
             <p className="ec-hero-intro">{ECROSSERS_ANSWER} Een elektrische crossmotor (e-crosser) is een crossmotor die wordt aangedreven door een accu en een elektromotor.</p>
             <p className="ec-hero-intro ec-hero-brands">
-              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Daarnaast leveren we Ventus en Stark op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>. {SHOWROOM_LINE}
+              Officieel dealer van {BRAND_PAGES.map((b, i) => <span key={b.to}>{i > 0 && (i === BRAND_PAGES.length - 1 ? " en " : ", ")}<a href={b.to}>{b.brand}</a></span>)}. Ventus en Stark leveren we op aanvraag. Wil je de weg op? Kies een <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>. {SHOWROOM_LINE}
             </p>
             <div className="ec-usps">
               <span><PackageCheck aria-hidden="true" />Uit voorraad / op aanvraag</span>

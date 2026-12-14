@@ -38,7 +38,7 @@ function Page() {
       ]}
       intro2={
         <p>
-          <strong>79Bike Falcon Pro</strong> levert 10 kW met een 72V 35Ah LG-accu, weegt 59 kg en is leverbaar als L1e. <strong>E-Ride Pro 3.0</strong> levert 15,8 kW piek / 6 kW nominaal met een 72V 50Ah accu (3.600 Wh), weegt 76 kg en is leverbaar als L1e of L3e. Wie meer vermogen zoekt, kijkt bij E-Ride Pro naar de 4.0 (18 kW) of SR (25 kW).
+          79Bike Falcon Pro levert 10 kW met een 72V 35Ah LG-accu, weegt 59 kg en is leverbaar als L1e. E-Ride Pro 3.0 levert 15,8 kW piek / 6 kW nominaal met een 72V 50Ah accu (3.600 Wh), weegt 76 kg en is leverbaar als L1e of L3e. Wie meer vermogen zoekt, kijkt bij E-Ride Pro naar de 4.0 (18 kW) of SR (25 kW).
         </p>
       }
       whoLeft={[
@@ -55,7 +55,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Wie puur naar value kijkt: <strong>79Bike Falcon Pro</strong>. Wie meer vermogen en accucapaciteit wil: <strong>E-Ride Pro 3.0</strong>. Vraag naar de actuele voorraad.
+          Wie puur naar value kijkt: 79Bike Falcon Pro. Wie meer vermogen en accucapaciteit wil: E-Ride Pro 3.0. Vraag naar de actuele voorraad.
         </p>
       }
       faqs={FAQS}

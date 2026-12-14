@@ -38,7 +38,7 @@ function Page() {
       ]}
       intro2={
         <p>
-          Beide vlaggenschepen mikken op ervaren rijders. <strong>Sur-Ron Ultra Bee HP 2025</strong> levert 18 kW (21 kW turbo) met een 74V 60Ah accu, weegt 85 kg en is leverbaar met L3e-kenteken. <strong>E-Ride Pro SR</strong> heeft 25 kW piekvermogen, een 72V 50Ah accu (3.600 Wh), FASTACE-vering, weegt 83 kg en is leverbaar als L1e of L3e.
+          Beide vlaggenschepen mikken op ervaren rijders. Sur-Ron Ultra Bee HP 2025 levert 18 kW (21 kW turbo) met een 74V 60Ah accu, weegt 85 kg en is leverbaar met L3e-kenteken. E-Ride Pro SR heeft 25 kW piekvermogen, een 72V 50Ah accu (3.600 Wh), FASTACE-vering, weegt 83 kg en is leverbaar als L1e of L3e.
         </p>
       }
       whoLeft={[
@@ -55,7 +55,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Voor <strong>community, aftermarket en een 74V 60Ah accu</strong>: Sur-Ron Ultra Bee HP 2025. Voor <strong>het hoogste piekvermogen</strong>: E-Ride Pro SR. Beide zijn leverbaar met kenteken. Twijfel? Vraag advies bij EWaves.
+          Voor community, aftermarket en een 74V 60Ah accu: Sur-Ron Ultra Bee HP 2025. Voor het hoogste piekvermogen: E-Ride Pro SR. Beide zijn leverbaar met kenteken. Twijfel? Vraag advies bij EWaves.
         </p>
       }
       faqs={FAQS}

@@ -65,16 +65,16 @@ function TalariaPage() {
       about={
         <>
           <p>
-            <strong>Talaria</strong> is het Chinese merk dat sinds 2020 razendsnel terrein wint in het Europese e-crosser-segment. Waar Sur-Ron pioneer was, heeft Talaria die formule verder doorontwikkeld: meer koppel, grotere accu en een stuggere geometrie die op losse ondergrond beter grip houdt. Het merk richt zich uitdrukkelijk op offroad-rijders die een volwaardige opvolger zoeken van een benzine 125cc.
+            Talaria is het Chinese merk dat sinds 2020 razendsnel terrein wint in het Europese e-crosser-segment. Waar Sur-Ron pioneer was, heeft Talaria die formule verder doorontwikkeld: meer koppel, grotere accu en een stuggere geometrie die op losse ondergrond beter grip houdt. Het merk richt zich uitdrukkelijk op offroad-rijders die een volwaardige opvolger zoeken van een benzine 125cc.
           </p>
           <p>
-            In onze webshop staan de <strong>Talaria Sting MX5</strong> (instap-tot-gevorderd, met 72V 40Ah accu) en het nieuwste vlaggenschip, de <strong>Talaria Komodo</strong>: een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers. De <strong>Talaria XXX</strong> (sportief, hogere topsnelheid en doorgewerkte vering) is op aanvraag leverbaar.
+            In onze webshop staan de Talaria Sting MX5 (instap-tot-gevorderd, met 72V 40Ah accu) en het nieuwste vlaggenschip, de Talaria Komodo: een high-end e-crosser met agressieve geometrie en een merkbaar hoger trekvermogen dan zijn voorgangers. De Talaria XXX (sportief, hogere topsnelheid en doorgewerkte vering) is op aanvraag leverbaar.
           </p>
           <p>
-            <strong>Talaria in Nederland</strong> betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede helpt met setup-tips, reparaties en advies over welk model bij jouw rijstijl past.
+            Talaria in Nederland betekent voor veel kopers ook: importzekerheid. Door rechtstreeks via EWaves te kopen heb je geen risico op grijze import, weet je dat het serienummer schoon is en regelen wij garantie, onderdelen en eventueel kentekenregistratie volledig zelf. Onze werkplaats in Heemstede helpt met setup-tips, reparaties en advies over welk model bij jouw rijstijl past.
           </p>
           <p>
-            <strong>Geschikt voor de openbare weg?</strong> Bepaalde Talaria-uitvoeringen zijn als L1e (45 km/u) gehomologeerd en mogen met kenteken en AM-rijbewijs op de weg. Niet-gehomologeerde modellen rijd je op privéterrein of een crosscircuit. Wij adviseren je per model wat in jouw situatie kan.
+            Geschikt voor de openbare weg? Bepaalde Talaria-uitvoeringen zijn als L1e (45 km/u) gehomologeerd en mogen met kenteken en AM-rijbewijs op de weg. Niet-gehomologeerde modellen rijd je op privéterrein of een crosscircuit. Wij adviseren je per model wat in jouw situatie kan.
           </p>
         </>
       }
@@ -82,7 +82,7 @@ function TalariaPage() {
         <>
           <h2>De opkomst van Talaria</h2>
           <p>
-            <strong>Talaria Electric</strong> werd opgericht in 2019. Waar Sur-Ron de pioniersrol vervulde, positioneerde Talaria zich bewust als <strong>"de sterkere alternatieve keuze"</strong>: grotere accu's, meer koppel op het achterwiel en een frame dat qua geometrie dichter bij een klassieke motocross ligt. Daardoor is Talaria vooral interessant voor offroad-rijders die meer willen dan een lichte instap-e-crosser.
+            Talaria Electric werd opgericht in 2019. Waar Sur-Ron de pioniersrol vervulde, positioneerde Talaria zich bewust als "de sterkere alternatieve keuze": grotere accu's, meer koppel op het achterwiel en een frame dat qua geometrie dichter bij een klassieke motocross ligt. Daardoor is Talaria vooral interessant voor offroad-rijders die meer willen dan een lichte instap-e-crosser.
           </p>
           <p>
             Talaria is opgezet als samenwerking tussen ex-ingenieurs van grote Chinese motorfabrikanten en Europese distributeurs. Dat verklaart waarom de kwaliteitsstandaarden (lasnaden, kabelrouting, IP-rating) merkbaar strakker liggen dan bij veel andere Aziatische e-crossmerken.
@@ -91,33 +91,33 @@ function TalariaPage() {
           <h2>Talaria modellen: de volledige line-up</h2>
           <h3>Talaria Sting MX4 &amp; MX5</h3>
           <p>
-            De <strong>Sting</strong> is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De Sting MX5 staat in onze webshop; de MX4 is op aanvraag leverbaar. De <strong>Sting MX5</strong> heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
+            De Sting is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De Sting MX5 staat in onze webshop; de MX4 is op aanvraag leverbaar. De Sting MX5 heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
           </p>
           <h3>Talaria XXX</h3>
           <p>
-            De <strong>XXX</strong> is de sportieve upgrade met doorgewerkte vering. De XXX is bij EWaves op aanvraag leverbaar; vraag ons naar de actuele specificaties.
+            De XXX is de sportieve upgrade met doorgewerkte vering. De XXX is bij EWaves op aanvraag leverbaar; vraag ons naar de actuele specificaties.
           </p>
           <h3>Talaria X3 &amp; Komodo</h3>
           <p>
-            De <strong>X3</strong> en het vlaggenschip <strong>Komodo</strong> vertegenwoordigen Talaria's high-end aanbod. De Komodo: 32 kW, 97V 45Ah accu (ca. 4.374 Wh), 98 kg, L3e. Verder geavanceerde app-connectiviteit en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo staat in onze webshop, de X3 is op aanvraag leverbaar. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
+            De X3 en het vlaggenschip Komodo vertegenwoordigen Talaria's high-end aanbod. De Komodo: 32 kW, 97V 45Ah accu (ca. 4.374 Wh), 98 kg, L3e. Verder een app-koppeling en een frame dat is doorontwikkeld voor race-omstandigheden. De Komodo staat in onze webshop, de X3 is op aanvraag leverbaar. De Komodo wordt door onze werkplaats aangeraden voor rijders die van een 250cc-benzinemotor overstappen.
           </p>
 
           <h2>Talaria met kenteken: L1e uitvoeringen</h2>
           <p>
-            Meerdere Talaria-modellen zijn beschikbaar met <strong>L1e-B homologatie</strong> (bromfietscategorie, max 45 km/u). Met een <strong>AM-rijbewijs</strong> (vanaf 16 jaar) mag je hiermee de openbare weg op. EWaves regelt de volledige kentekenprocedure via de RDW: COC-papieren, keuring en gele plaat inbegrepen. Voor de zwaardere Talaria's onderzoeken we per aanvraag of <strong>L3e-registratie</strong> mogelijk is; dat vereist een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen) maar geeft je onbeperkte snelheid op de weg.
+            Meerdere Talaria-modellen zijn beschikbaar met L1e-B homologatie (bromfietscategorie, max 45 km/u). Met een AM-rijbewijs (vanaf 16 jaar) mag je hiermee de openbare weg op. EWaves regelt de volledige kentekenprocedure via de RDW: COC-papieren, keuring en gele plaat inbegrepen. Voor de zwaardere Talaria's onderzoeken we per aanvraag of L3e-registratie mogelijk is; dat vereist een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen) maar geeft je onbeperkte snelheid op de weg.
           </p>
 
           <h2>Onderhoud, tuning en garantie</h2>
           <p>
-            Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een <strong>jaarlijkse check-up</strong> waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn <strong>sterkere veren</strong>, een <strong>72V-conversie</strong> voor de Sting, en <strong>rugsteun/onderbescherming</strong>.
+            Talaria's zijn ontworpen op relatief lage service-intervallen. Onze werkplaats adviseert een jaarlijkse check-up waarbij ketting, remmen, vering, remleidingen, wielspaken en accu worden nagekeken. Populaire aftermarket-upgrades die we regelmatig installeren zijn sterkere veren, een 72V-conversie voor de Sting, en rugsteun/onderbescherming.
           </p>
           <p>
-            <strong>Garantie:</strong> volgens de voorwaarden van de fabrikant. Alle garantieclaims lopen rechtstreeks via EWaves, geen buitenlandse RMA-procedures.
+            De garantie loopt volgens de voorwaarden van de fabrikant. Alle garantieclaims lopen rechtstreeks via EWaves, geen buitenlandse RMA-procedures.
           </p>
 
           <h2>Voor wie is een Talaria?</h2>
           <p>
-            Kies Talaria als je meer koppel, meer bereik en een steviger frame wilt dan een Sur-Ron Light Bee kan bieden, zonder direct naar de allerzwaarste (en duurdere) modellen te grijpen. Voor beginners is de <strong>Sting MX5</strong> ideaal; voor gevorderden de <strong>XXX</strong>; en voor de meest veeleisende rijders de <strong>Komodo</strong>. Twijfel je nog tussen merken? Bekijk onze <Link to="/vergelijken/talaria-vs-sur-ron" className="text-brand hover:underline">Talaria vs Sur-Ron vergelijking</Link> of <Link to="/vergelijken/talaria-vs-e-ride-pro" className="text-brand hover:underline">Talaria vs E-Ride Pro</Link>.
+            Kies Talaria als je meer koppel, meer bereik en een steviger frame wilt dan een Sur-Ron Light Bee kan bieden, zonder direct naar de allerzwaarste (en duurdere) modellen te grijpen. Voor beginners past de Sting MX5 het best; voor gevorderden de XXX; en voor de meest veeleisende rijders de Komodo. Twijfel je nog tussen merken? Bekijk onze <Link to="/vergelijken/talaria-vs-sur-ron" className="text-brand hover:underline">Talaria vs Sur-Ron vergelijking</Link> of <Link to="/vergelijken/talaria-vs-e-ride-pro" className="text-brand hover:underline">Talaria vs E-Ride Pro</Link>.
           </p>
         </>
       }

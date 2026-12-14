@@ -116,7 +116,7 @@ function AltisPage() {
       showHelp
       eyebrow={EYEBROW}
       title="Altis kopen in Nederland"
-      intro="Altis (Altis Powersports) is een merk van high-performance elektrische crossmotoren. EWaves is officieel Altis-dealer en verkoopt de Altis Sigma en het topmodel Altis Omega, met L3e-kenteken, originele onderdelen en service in onze eigen werkplaats in Heemstede."
+      intro="Altis (Altis Powersports) is een merk van krachtige elektrische crossmotoren. EWaves is officieel Altis-dealer en verkoopt de Altis Sigma en het topmodel Altis Omega, met L3e-kenteken, originele onderdelen en service in onze eigen werkplaats in Heemstede."
       highlights={[
         { icon: "battery", label: "Accu", value: "97,2V of 144V (35Ah)" },
         { icon: "gauge", label: "Vermogen", value: "± 23 kW tot 51/61 kW" },
@@ -138,13 +138,13 @@ function AltisPage() {
       about={
         <>
           <p>
-            De <strong>Altis Sigma</strong> is een high-performance elektrische dirtbike, gebouwd voor zwaar offroad-gebruik. Het lichte, gesmede aluminium frame geeft stabiliteit en wendbaarheid; het krachtige 98V-systeem, het hoge koppel en de geavanceerde elektronica maken hem geschikt voor rijders die het uiterste uit hun e-crosser willen halen.
+            De Altis Sigma is een krachtige elektrische dirtbike, gebouwd voor zwaar offroad-gebruik. Het lichte, gesmede aluminium frame geeft stabiliteit en wendbaarheid; het krachtige 98V-systeem, het hoge koppel en de uitgebreide elektronica maken hem geschikt voor rijders die het uiterste uit hun e-crosser willen halen.
           </p>
           <p>
-            De <strong>Altis Omega</strong> is het flagship van Altis en gebouwd voor maximale prestaties op professioneel niveau. Met zijn 144V-platform, hoge koppel en geavanceerde rijmodi is hij ontworpen voor motocross en zwaar terrein.
+            De Altis Omega is het flagship van Altis en gebouwd voor maximale prestaties op professioneel niveau. Met zijn 144V-platform, hoge koppel en meerdere rijmodi is hij ontworpen voor motocross en zwaar terrein.
           </p>
           <p>
-            Bij EWaves koop je beide modellen met <strong>L3e-kenteken</strong>. Wij regelen de registratie, leveren rijklaar af en verzorgen onderhoud, reparatie en garantie in onze eigen werkplaats in Heemstede.
+            Bij EWaves koop je beide modellen met L3e-kenteken. Wij regelen de registratie, leveren rijklaar af en verzorgen onderhoud, reparatie en garantie in onze eigen werkplaats in Heemstede.
           </p>
         </>
       }
@@ -152,7 +152,7 @@ function AltisPage() {
         <>
           <h2>Altis met kenteken (L3e)</h2>
           <p>
-            De Altis Sigma en Altis Omega staan bij ons als <strong>L3e-uitvoering</strong> in het aanbod. L3e is de categorie voor motorfietsen: je rijdt ermee op de openbare weg met kenteken en een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen). Welke rijbewijscategorie voor jouw model nodig is, staat op het kentekenbewijs/COC; wij adviseren je per model. EWaves regelt de kentekenregistratie via de RDW.
+            De Altis Sigma en Altis Omega staan bij ons als L3e-uitvoering in het aanbod. L3e is de categorie voor motorfietsen: je rijdt ermee op de openbare weg met kenteken en een motorrijbewijs (A1, A2 of A, afhankelijk van het vermogen). Welke rijbewijscategorie voor jouw model nodig is, staat op het kentekenbewijs/COC; wij adviseren je per model. EWaves regelt de kentekenregistratie via de RDW.
           </p>
           <p>
             Meer weten? Bekijk alle <Link to={PLATE_PAGE} className="text-brand hover:underline">elektrische crossmotoren met kenteken</Link> of lees de <a href={PLATE_GUIDE} className="text-brand hover:underline">kentekengids: L1e of L3e uitgelegd</a>.

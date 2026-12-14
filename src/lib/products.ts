@@ -102,7 +102,7 @@ export const brands: { name: Brand; tagline: string }[] = [
   { name: "Sur-Ron", tagline: "De oorsprong van de e-crosser." },
   { name: "Talaria", tagline: "Lichtgewicht performance." },
   { name: "E-Ride Pro", tagline: "Snel en wendbaar." },
-  { name: "79Bike", tagline: "Premium prijs-kwaliteit." },
+  { name: "79Bike", tagline: "Veel motor voor je geld." },
   { name: "Altis", tagline: "Robuust en serieus." },
   { name: "Ventus", tagline: "Hoger segment, hoge afwerking." },
   { name: "Stark", tagline: "High-end racemachines." },
@@ -180,7 +180,7 @@ export const products: Product[] = [
     status: "sold-out",
     category: "instap",
     street: "offroad",
-    shortDescription: "De klassieker. Lichtgewicht, wendbaar, betrouwbaar.",
+    shortDescription: "Licht en wendbaar instapmodel met veel onderdelen en upgrades verkrijgbaar.",
   },
   {
     slug: "surron-ultra-bee-hp-2025-l3e",

@@ -5,7 +5,7 @@ const FAQS: CompareFaq[] = [
   { q: "Is 79Bike net zo betrouwbaar als Sur-Ron?", a: "De bouwkwaliteit van de Falcon-serie is hoog en LG-accucellen zijn bewezen. Sur-Ron heeft langere staat van dienst (sinds 2018) en grotere aftermarket. Bij EWaves krijgen beide dezelfde garantie." },
   { q: "Welke is sneller?", a: "Op papier 79Bike Falcon Pro (10 kW, 72V, 95 km/u) tegen Sur-Ron Light Bee X (6 kW, 60V, 75 km/u). 79Bike trekt sneller weg en haalt hogere topsnelheid. Sur-Ron Ultra Bee zit dichter bij 79Bike Falcon Pro qua prestaties." },
   { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, met grote afstand. Voor 79Bike vind je standaard onderdelen via EWaves, maar tuning-aftermarket is beperkt." },
-  { q: "Wat is de wederverkoopwaarde?", a: "Sur-Ron Light Bee X houdt waarde uitstekend. 79Bike is jonger op de markt; de wederverkoopwaarde is redelijk maar lager dan Sur-Ron." },
+  { q: "Wat is de wederverkoopwaarde?", a: "Sur-Ron Light Bee X houdt zijn waarde goed. 79Bike is jonger op de markt; de wederverkoopwaarde is redelijk maar lager dan Sur-Ron." },
   { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X, voorspelbaarder gedrag, lichter (~60 kg) en grote community om mee te leren." },
 ];
 
@@ -38,12 +38,12 @@ function Page() {
         { label: "Gewicht", left: "~60 kg", right: "~59 kg" },
         { label: "Kenteken (L1e)", left: "Ja (Z)", right: "Ja" },
         { label: "Aftermarket", left: "Zeer ruim", right: "Beperkt" },
-        { label: "Wederverkoopwaarde", left: "Uitstekend", right: "Redelijk" },
+        { label: "Wederverkoopwaarde", left: "Goed", right: "Redelijk" },
         { label: "Prijsindicatie", left: "€4.700+", right: "€4.490+" },
       ]}
       intro2={
         <p>
-          Op pure specs wint <strong>79Bike</strong>: meer vermogen, hogere accuspanning, langere actieradius, lager startbedrag. Op <strong>community, aftermarket en wederverkoopwaarde</strong> wint Sur-Ron met grote afstand. Welke beter is, hangt af van wat jij belangrijk vindt.
+          Op pure specs wint 79Bike: meer vermogen, hogere accuspanning, langere actieradius, lager startbedrag. Op community, aftermarket en wederverkoopwaarde wint Sur-Ron met grote afstand. Welke beter is, hangt af van wat jij belangrijk vindt.
         </p>
       }
       whoLeft={[
@@ -60,7 +60,7 @@ function Page() {
       ]}
       verdict={
         <p>
-          Voor <strong>beginners en lange-termijn-bezitters</strong>: Sur-Ron Light Bee X. Voor <strong>pure value-for-money en wie meer power wil</strong>: 79Bike Falcon Pro. In het hogere segment is Sur-Ron Ultra Bee een logischere vergelijking met 79Bike Falcon GT, beide krachtigere modellen.
+          Voor beginners en lange-termijn-bezitters: Sur-Ron Light Bee X. Voor pure value-for-money en wie meer power wil: 79Bike Falcon Pro. In het hogere segment is Sur-Ron Ultra Bee een logischere vergelijking met 79Bike Falcon GT, beide krachtigere modellen.
         </p>
       }
       faqs={FAQS}

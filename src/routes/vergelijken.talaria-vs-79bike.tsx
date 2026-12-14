@@ -26,8 +26,8 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Talaria vs 79Bike: premium of prijs/kwaliteit?"
-      intro="Talaria heeft het premium-imago, 79Bike biedt vergelijkbare specs voor minder geld. Welke wint per categorie?"
+      title="Talaria vs 79Bike: wat krijg je voor je geld?"
+      intro="Talaria is het duurdere merk; 79Bike heeft vergelijkbare specs voor minder geld. Welke wint per categorie?"
       leftBrand="Talaria Sting MX5"
       rightBrand="79Bike Falcon Pro"
       rows={[
@@ -62,7 +62,7 @@ function Page() {
       verdict={
         <>
           <p>
-            Pure rationele keuze: <strong>79Bike Falcon Pro</strong>. Meer kW, hogere accuspanning, lichter en goedkoper. Voor wie de bike binnen 2–3 jaar weer verkoopt of waarde hecht aan een groter merknetwerk: <strong>Talaria Sting MX5</strong>. Beide krijgen bij EWaves dezelfde service en garantie.
+            Pure rationele keuze: 79Bike Falcon Pro. Meer kW, hogere accuspanning, lichter en goedkoper. Voor wie de bike binnen 2–3 jaar weer verkoopt of waarde hecht aan een groter merknetwerk: Talaria Sting MX5. Beide krijgen bij EWaves dezelfde service en garantie.
           </p>
         </>
       }
