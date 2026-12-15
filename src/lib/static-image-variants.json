@@ -217,5 +217,1425 @@
     "avif": "/__l5e/assets-v1/8f09f66c-ffd9-4025-93ee-9088e0be980f/hero-bg-bike-1080.avif"
    }
   ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/15e0f605-dd38-4d5d-8322-b81022f50e7a.png": {
+  "w": 1946,
+  "h": 1365,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-400.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-640.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-828.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1080.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1280.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1600.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1946.webp",
+    "avif": "/media/producten/15e0f605-dd38-4d5d-8322-b81022f50e7a-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/d0d8dd57-a032-4f0b-a39a-c6208eb9225d.png": {
+  "w": 2500,
+  "h": 1754,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-400.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-640.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-828.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1080.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1280.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1600.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1920.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-1920.avif"
+   },
+   {
+    "w": 2500,
+    "url": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-2500.webp",
+    "avif": "/media/producten/d0d8dd57-a032-4f0b-a39a-c6208eb9225d-2500.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/6e884b30-9456-45c9-981b-5abaf1ec33f4.png": {
+  "w": 2500,
+  "h": 1754,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-400.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-640.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-828.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1080.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1280.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1600.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1920.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-1920.avif"
+   },
+   {
+    "w": 2500,
+    "url": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-2500.webp",
+    "avif": "/media/producten/6e884b30-9456-45c9-981b-5abaf1ec33f4-2500.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc.jpeg": {
+  "w": 1600,
+  "h": 1200,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-400.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-640.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-828.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1080.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1280.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1600.webp",
+    "avif": "/media/producten/02ca3655-1502-4b2d-a0f8-d0350d4b4fbc-1600.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/d7248665-6a4c-4ec2-b3ae-95c88300e74d.jpeg": {
+  "w": 1200,
+  "h": 1600,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-400.webp",
+    "avif": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-640.webp",
+    "avif": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-828.webp",
+    "avif": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-1080.webp",
+    "avif": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-1080.avif"
+   },
+   {
+    "w": 1200,
+    "url": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-1200.webp",
+    "avif": "/media/producten/d7248665-6a4c-4ec2-b3ae-95c88300e74d-1200.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/bc038b90-8490-40bf-8733-a2de9f96f5a2.jpeg": {
+  "w": 1200,
+  "h": 1600,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-400.webp",
+    "avif": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-640.webp",
+    "avif": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-828.webp",
+    "avif": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-1080.webp",
+    "avif": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-1080.avif"
+   },
+   {
+    "w": 1200,
+    "url": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-1200.webp",
+    "avif": "/media/producten/bc038b90-8490-40bf-8733-a2de9f96f5a2-1200.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/df95bf4f-c3a3-46c1-93ff-823fcbffa49e.jpeg": {
+  "w": 1600,
+  "h": 1200,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-400.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-640.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-828.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1080.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1280.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1600.webp",
+    "avif": "/media/producten/df95bf4f-c3a3-46c1-93ff-823fcbffa49e-1600.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/024eacff-c5b4-4f4f-83bd-748606e4d22c.jpeg": {
+  "w": 1200,
+  "h": 1600,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-400.webp",
+    "avif": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-640.webp",
+    "avif": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-828.webp",
+    "avif": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-1080.webp",
+    "avif": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-1080.avif"
+   },
+   {
+    "w": 1200,
+    "url": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-1200.webp",
+    "avif": "/media/producten/024eacff-c5b4-4f4f-83bd-748606e4d22c-1200.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1.jpeg": {
+  "w": 1200,
+  "h": 1600,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-400.webp",
+    "avif": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-640.webp",
+    "avif": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-828.webp",
+    "avif": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-1080.webp",
+    "avif": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-1080.avif"
+   },
+   {
+    "w": 1200,
+    "url": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-1200.webp",
+    "avif": "/media/producten/56c2f2f9-a6e6-4450-b2f7-0b8ff70b1af1-1200.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/648a14ff-13c2-4565-8eab-be31665f870d.png": {
+  "w": 990,
+  "h": 695,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-400.webp",
+    "avif": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-640.webp",
+    "avif": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-828.webp",
+    "avif": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-990.webp",
+    "avif": "/media/producten/648a14ff-13c2-4565-8eab-be31665f870d-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/432368b1-90ab-4bda-bc27-d3dbcdb280a5.png": {
+  "w": 990,
+  "h": 695,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-400.webp",
+    "avif": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-640.webp",
+    "avif": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-828.webp",
+    "avif": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-990.webp",
+    "avif": "/media/producten/432368b1-90ab-4bda-bc27-d3dbcdb280a5-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/2854c825-1a5d-4951-9438-a38bf9eaa1df.png": {
+  "w": 990,
+  "h": 695,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-400.webp",
+    "avif": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-640.webp",
+    "avif": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-828.webp",
+    "avif": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-990.webp",
+    "avif": "/media/producten/2854c825-1a5d-4951-9438-a38bf9eaa1df-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/45978bfa-bd80-4587-a258-047f2cbe7967.png": {
+  "w": 990,
+  "h": 695,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-400.webp",
+    "avif": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-640.webp",
+    "avif": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-828.webp",
+    "avif": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-990.webp",
+    "avif": "/media/producten/45978bfa-bd80-4587-a258-047f2cbe7967-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/c48c1d44-3b64-4547-9bb0-2e7b4a66facd.png": {
+  "w": 990,
+  "h": 695,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-400.webp",
+    "avif": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-640.webp",
+    "avif": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-828.webp",
+    "avif": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-990.webp",
+    "avif": "/media/producten/c48c1d44-3b64-4547-9bb0-2e7b4a66facd-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/8aca2c42-c9ea-4ea9-aa46-41bf0c613961.png": {
+  "w": 1946,
+  "h": 1301,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-400.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-640.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-828.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1080.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1280.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1600.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1946.webp",
+    "avif": "/media/producten/8aca2c42-c9ea-4ea9-aa46-41bf0c613961-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/bc913a25-0f64-46dc-b287-59149cdfd966.png": {
+  "w": 1100,
+  "h": 619,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-400.webp",
+    "avif": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-640.webp",
+    "avif": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-828.webp",
+    "avif": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-828.avif"
+   },
+   {
+    "w": 1100,
+    "url": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-1100.webp",
+    "avif": "/media/producten/bc913a25-0f64-46dc-b287-59149cdfd966-1100.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/77fe4e81-2564-452e-820c-471bff1cb005.png": {
+  "w": 1946,
+  "h": 1301,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-400.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-640.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-828.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1080.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1280.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1600.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1946.webp",
+    "avif": "/media/producten/77fe4e81-2564-452e-820c-471bff1cb005-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/c82ffcfe-4149-406f-9925-603f0b934d90.jpg": {
+  "w": 1100,
+  "h": 622,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-400.webp",
+    "avif": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-640.webp",
+    "avif": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-828.webp",
+    "avif": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-828.avif"
+   },
+   {
+    "w": 1100,
+    "url": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-1100.webp",
+    "avif": "/media/producten/c82ffcfe-4149-406f-9925-603f0b934d90-1100.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/540d75b7-8207-4d72-999c-6c3d0060fb8a.png": {
+  "w": 990,
+  "h": 685,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-400.webp",
+    "avif": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-640.webp",
+    "avif": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-828.webp",
+    "avif": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-990.webp",
+    "avif": "/media/producten/540d75b7-8207-4d72-999c-6c3d0060fb8a-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/2f516c58-d220-4d7f-a372-694c67b61f54.png": {
+  "w": 1946,
+  "h": 1438,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-400.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-640.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-828.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1080.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1280.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1600.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1946.webp",
+    "avif": "/media/producten/2f516c58-d220-4d7f-a372-694c67b61f54-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/27e9764c-9c1e-4e76-bcff-7227528282cb.png": {
+  "w": 823,
+  "h": 688,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-400.webp",
+    "avif": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-640.webp",
+    "avif": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-640.avif"
+   },
+   {
+    "w": 823,
+    "url": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-823.webp",
+    "avif": "/media/producten/27e9764c-9c1e-4e76-bcff-7227528282cb-823.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/069f3aca-6f0a-4d0e-9691-55493cca5de6.png": {
+  "w": 823,
+  "h": 688,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-400.webp",
+    "avif": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-640.webp",
+    "avif": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-640.avif"
+   },
+   {
+    "w": 823,
+    "url": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-823.webp",
+    "avif": "/media/producten/069f3aca-6f0a-4d0e-9691-55493cca5de6-823.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04.png": {
+  "w": 2500,
+  "h": 1830,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-400.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-640.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-828.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1080.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1280.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1600.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1920.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-1920.avif"
+   },
+   {
+    "w": 2500,
+    "url": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-2500.webp",
+    "avif": "/media/producten/8df7b4f0-0e6b-4636-9b15-afcaf9c7ac04-2500.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/8964d489-68a8-4761-8cac-78bb55eec9b0.png": {
+  "w": 990,
+  "h": 685,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-400.webp",
+    "avif": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-640.webp",
+    "avif": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-828.webp",
+    "avif": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-828.avif"
+   },
+   {
+    "w": 990,
+    "url": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-990.webp",
+    "avif": "/media/producten/8964d489-68a8-4761-8cac-78bb55eec9b0-990.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/61c50142-08fd-4abb-898f-d63072505fa9.png": {
+  "w": 1946,
+  "h": 1294,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-400.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-640.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-828.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1080.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1280.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1600.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1946.webp",
+    "avif": "/media/producten/61c50142-08fd-4abb-898f-d63072505fa9-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/9aa4ae29-f061-4714-a9f2-393553e55511.png": {
+  "w": 1946,
+  "h": 1327,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-400.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-640.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-828.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1080.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1280.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1600.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1946.webp",
+    "avif": "/media/producten/9aa4ae29-f061-4714-a9f2-393553e55511-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/0a2d7f89-de54-4482-8dc6-9e423131ae6d.jpeg": {
+  "w": 1536,
+  "h": 2040,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-400.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-640.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-828.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1080.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1280.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1280.avif"
+   },
+   {
+    "w": 1536,
+    "url": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1536.webp",
+    "avif": "/media/producten/0a2d7f89-de54-4482-8dc6-9e423131ae6d-1536.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/dee63a24-88b9-4957-a954-1544f6cc52a4.jpeg": {
+  "w": 1536,
+  "h": 2040,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-400.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-640.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-828.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1080.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1280.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1280.avif"
+   },
+   {
+    "w": 1536,
+    "url": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1536.webp",
+    "avif": "/media/producten/dee63a24-88b9-4957-a954-1544f6cc52a4-1536.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/59621a97-a185-407e-b63d-0ad3ba2a4fb9.jpeg": {
+  "w": 1536,
+  "h": 2040,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-400.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-640.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-828.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1080.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1280.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1280.avif"
+   },
+   {
+    "w": 1536,
+    "url": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1536.webp",
+    "avif": "/media/producten/59621a97-a185-407e-b63d-0ad3ba2a4fb9-1536.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/04211c8b-2531-413e-b60f-b5ab434fe2a8.jpeg": {
+  "w": 1536,
+  "h": 2040,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-400.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-640.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-828.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1080.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1280.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1280.avif"
+   },
+   {
+    "w": 1536,
+    "url": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1536.webp",
+    "avif": "/media/producten/04211c8b-2531-413e-b60f-b5ab434fe2a8-1536.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/67604a54-8025-4267-8368-bee37a9f339b.jpeg": {
+  "w": 1536,
+  "h": 2040,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-400.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-640.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-828.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1080.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1280.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1280.avif"
+   },
+   {
+    "w": 1536,
+    "url": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1536.webp",
+    "avif": "/media/producten/67604a54-8025-4267-8368-bee37a9f339b-1536.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/8e032da6-72b3-4a45-87ce-e03e878875f7.png": {
+  "w": 1426,
+  "h": 1000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-400.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-640.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-828.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1080.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1280.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1280.avif"
+   },
+   {
+    "w": 1426,
+    "url": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1426.webp",
+    "avif": "/media/producten/8e032da6-72b3-4a45-87ce-e03e878875f7-1426.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/84adaa16-5893-4bfa-9368-73fb7c9178e6.png": {
+  "w": 2400,
+  "h": 1684,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-400.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-640.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-828.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1080.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1280.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1600.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1920.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-1920.avif"
+   },
+   {
+    "w": 2400,
+    "url": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-2400.webp",
+    "avif": "/media/producten/84adaa16-5893-4bfa-9368-73fb7c9178e6-2400.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/f3daa592-12bc-4385-9857-56bc0e5ca76b.png": {
+  "w": 1946,
+  "h": 1365,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-400.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-640.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-828.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1080.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1280.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1600.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1946.webp",
+    "avif": "/media/producten/f3daa592-12bc-4385-9857-56bc0e5ca76b-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/81fdc192-06bf-449f-997c-b39ef8a0f00d.png": {
+  "w": 2400,
+  "h": 1684,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-400.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-640.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-828.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1080.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1280.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1600.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1920.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-1920.avif"
+   },
+   {
+    "w": 2400,
+    "url": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-2400.webp",
+    "avif": "/media/producten/81fdc192-06bf-449f-997c-b39ef8a0f00d-2400.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/387a6a9f-ee16-4df9-89d6-2cec517781af.png": {
+  "w": 2400,
+  "h": 1684,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-400.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-640.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-828.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1080.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1280.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1600.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1920.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-1920.avif"
+   },
+   {
+    "w": 2400,
+    "url": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-2400.webp",
+    "avif": "/media/producten/387a6a9f-ee16-4df9-89d6-2cec517781af-2400.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/2a209c48-de11-4546-a513-fbf7eca04974.png": {
+  "w": 2400,
+  "h": 1684,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-400.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-640.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-828.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1080.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1280.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1600.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1920.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-1920.avif"
+   },
+   {
+    "w": 2400,
+    "url": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-2400.webp",
+    "avif": "/media/producten/2a209c48-de11-4546-a513-fbf7eca04974-2400.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/5873162c-5714-45be-9037-1bdb876c1f0a.png": {
+  "w": 1946,
+  "h": 1365,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-400.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-640.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-828.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1080.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1280.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1600.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1946.webp",
+    "avif": "/media/producten/5873162c-5714-45be-9037-1bdb876c1f0a-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/d8eccba6-bc69-4612-b45b-f5084fe227e0.png": {
+  "w": 1946,
+  "h": 1365,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-400.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-640.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-828.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1080.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1280.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1600.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1946.webp",
+    "avif": "/media/producten/d8eccba6-bc69-4612-b45b-f5084fe227e0-1946.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/300da8a3-a791-4228-aee8-63e7a9255825.png": {
+  "w": 1946,
+  "h": 1365,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-400.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-640.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-828.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1080.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1280.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1600.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1600.avif"
+   },
+   {
+    "w": 1946,
+    "url": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1946.webp",
+    "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1946.avif"
+   }
+  ]
  }
 }

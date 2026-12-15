@@ -1,4 +1,3 @@
-import falconPro from "@/assets/79bike-falcon-pro.png.asset.json";
 import onderdelenCover from "@/assets/onderdelen-cover.png.asset.json";
 import accessoiresCover from "@/assets/accessoires-cover.png.asset.json";
 import occasionsCover from "@/assets/occasions-cover.webp.asset.json";
@@ -15,11 +14,16 @@ export const images: Record<string, string | undefined> = {
   occasions: occasionsCover.url,
 };
 
+/** 79Bike Falcon Pro (Kenshi Black - Purple), studio photo in product storage with pre-built variants. */
+export const FALCON_PRO_PHOTO = "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/8aca2c42-c9ea-4ea9-aa46-41bf0c613961.png";
+/** 79Bike Falcon Pro seen from the front, used on the home page entry-level card. */
+export const FALCON_PRO_FRONT = "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/069f3aca-6f0a-4d0e-9691-55493cca5de6.png";
+
 export const brandImage: Record<Brand, string | undefined> = {
   "Sur-Ron": undefined,
   Talaria: undefined,
   "E-Ride Pro": undefined,
-  "79Bike": falconPro.url,
+  "79Bike": FALCON_PRO_PHOTO,
   Altis: undefined,
   Ventus: undefined,
   Stark: undefined,
@@ -28,7 +32,7 @@ export const brandImage: Record<Brand, string | undefined> = {
 
 // Per-product overrides (echte productfotografie)
 export const productImage: Record<string, string> = {
-  "79bike-falcon-pro": falconPro.url,
+  "79bike-falcon-pro": FALCON_PRO_PHOTO,
 };
 
 export function getProductImage(slug: string, brand: Brand | string): string {
@@ -40,6 +44,12 @@ const SHOPIFY_RE = /^https?:\/\/cdn\.shopify\.com\//i;
 const UPLOAD_SIZE_RE = /_(\d{2,5})x(\d{2,5})\.[a-z0-9]+(?:[?#]|$)/i;
 type Variant = { w: number; url: string; avif?: string };
 const STATIC_VARIANTS = staticVariants as Record<string, { w: number; h: number; variants: Variant[] }>;
+/**
+ * Supabase image transformations (the /render/image endpoint) need a paid Supabase plan. Set
+ * VITE_SUPABASE_IMAGE_TRANSFORMS=false where the project has none: storage photos are then served from
+ * their pre-built variants in public/media (static-image-variants.json) or as the original file.
+ */
+const STORAGE_RENDER = (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_SUPABASE_IMAGE_TRANSFORMS !== "false";
 
 // TODO: hero-bg-bike en hero-varg zijn maar 1080 px breed. Voor een scherpe full-width hero op 4K is een
 // origineel van minimaal 2560 px breed nodig (nieuwe foto aanleveren; niet upscalen). Daarna
@@ -78,7 +88,7 @@ const defaultQuality = (width: number) => (width <= 1280 ? 75 : 70);
 
 /** True when the URL can be served in multiple widths. */
 export function isResizable(url: string | undefined | null): boolean {
-  return !!url && (STORAGE_PUBLIC_RE.test(url) || SHOPIFY_RE.test(url) || url in STATIC_VARIANTS);
+  return !!url && ((STORAGE_RENDER && STORAGE_PUBLIC_RE.test(url)) || SHOPIFY_RE.test(url) || url in STATIC_VARIANTS);
 }
 
 /** Intrinsic size when known: bundled images, and admin uploads that carry `_<w>x<h>` in their file name. */
@@ -111,14 +121,17 @@ function staticVariant(url: string, width: number): string | undefined {
 /** Resized rendition (storage render endpoint, Shopify width param, or pre-built WebP variant); other URLs unchanged. */
 export function storageImg(url: string | undefined | null, width: number, quality = defaultQuality(width)): string {
   if (!url) return "";
+  const pre = staticVariant(url, width);
+  if (pre) return pre;
   const m = url.match(STORAGE_PUBLIC_RE);
+  if (m && !STORAGE_RENDER) return url;
   if (m) return `${m[1]}/storage/v1/render/image/public/${m[2]}/${m[3]}?width=${Math.min(width, STORAGE_MAX_WIDTH)}&quality=${quality}&resize=contain`;
   if (SHOPIFY_RE.test(url)) {
     const u = new URL(url);
     u.searchParams.set("width", String(width));
     return u.toString();
   }
-  return staticVariant(url, width) ?? url;
+  return url;
 }
 
 /**
