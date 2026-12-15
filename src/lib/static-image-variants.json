@@ -1639,8 +1639,8 @@
   ]
  },
  "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-2-0-se-road-legal/SE1.webp": {
-  "w": 1280,
-  "h": 1280,
+  "w": 2560,
+  "h": 2560,
   "variants": [
    {
     "w": 400,
@@ -1666,12 +1666,27 @@
     "w": 1280,
     "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1280.webp",
     "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1920.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1920.avif"
+   },
+   {
+    "w": 2560,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-2560.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-2560.avif"
    }
   ]
  },
  "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-2-0-se-road-legal/SE.webp": {
-  "w": 1280,
-  "h": 1280,
+  "w": 2560,
+  "h": 2560,
   "variants": [
    {
     "w": 400,
@@ -1697,6 +1712,21 @@
     "w": 1280,
     "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1280.webp",
     "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1600.avif"
+   },
+   {
+    "w": 1920,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1920.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1920.avif"
+   },
+   {
+    "w": 2560,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-2560.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-2560.avif"
    }
   ]
  },
