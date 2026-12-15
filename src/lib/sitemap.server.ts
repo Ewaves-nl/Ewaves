@@ -1,4 +1,5 @@
 import { productPath } from "@/lib/product-url";
+import { fixGallery } from "@/lib/photo-fixes";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export interface SitemapEntry {
@@ -50,7 +51,7 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
         if (!p.slug) continue;
         entries.push({
           path: productPath(p.slug, p.product_type),
-          images: absImages([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])]),
+          images: absImages(fixGallery([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])].filter((u): u is string => typeof u === "string"))),
           lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
           changefreq: "weekly",
           priority: "0.8",

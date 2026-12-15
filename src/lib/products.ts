@@ -2,6 +2,7 @@ import { normalizeStreet } from "./registration";
 // Echte product data van ewaves.nl
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { fixGallery, fixPhoto } from "@/lib/photo-fixes";
 
 export type SpecRow = { label: string; value: string };
 export type ColorVariant = { id: string; label: string; swatch: string; image: string; images?: string[] };
@@ -57,8 +58,8 @@ export function mapDbProduct(row: any): Product {
     seoTitle: row.seo_title || undefined,
     metaDescription: row.meta_description || undefined,
     longDescription: row.long_description ?? undefined,
-    imageUrl: row.image_url ?? undefined,
-    gallery: Array.isArray(row.gallery) ? row.gallery : [],
+    imageUrl: fixPhoto(row.image_url),
+    gallery: fixGallery(Array.isArray(row.gallery) ? row.gallery : []),
     specs: Array.isArray(row.specs) ? row.specs : [],
     colors: Array.isArray(row.colors) ? row.colors.map((c: any) => ({ ...c, images: Array.isArray(c.images) ? c.images : (c.image ? [c.image] : []) })) : [],
     stock: row.stock ?? 0,
