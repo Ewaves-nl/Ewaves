@@ -76,9 +76,11 @@ export function Nav() {
             <img
               src={ewavesLogo}
               alt="EWaves.nl"
-              width={921}
-              height={417}
+              width={3847}
+              height={1368}
               className="block h-9 xl:h-12 w-auto"
+              fetchPriority="high"
+              decoding="async"
             />
           </Link>
 

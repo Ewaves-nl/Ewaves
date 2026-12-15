@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Body, Container, Head, Heading, Hr, Html, Link, Preview, Section, Text } from "@react-email/components";
+import { Body, Container, Head, Heading, Hr, Html, Img, Link, Preview, Section, Text } from "@react-email/components";
 
 export type OrderMailLine = { title: string; detail: string; total: string };
 export type OrderMailData = {
@@ -30,7 +30,7 @@ export type OrderMailData = {
   company?: { name?: string; email?: string; phone?: string; whatsapp?: string; address?: string };
 };
 
-const ORANGE = "#f26a1b";
+const ORANGE = "#ff6400";
 const INK = "#141414";
 
 export function OrderLayout({ preview, title, children, company }: { preview: string; title: string; children: ReactNode; company?: OrderMailData["company"] }) {
@@ -42,7 +42,7 @@ export function OrderLayout({ preview, title, children, company }: { preview: st
       <Body style={main}>
         <Container style={container}>
           <Section style={header}>
-            <Text style={brand}>E<span style={{ color: ORANGE }}>WAVES</span></Text>
+            <Img src="https://ewaves.nl/email-logo.png" width="150" height="54" alt="EWaves.nl" style={{ display: "block", border: 0 }} />
           </Section>
           <Section style={content}>
             <Heading style={h1}>{title}</Heading>

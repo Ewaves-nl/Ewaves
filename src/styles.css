@@ -43,7 +43,7 @@
 
 :root {
   --header-background: oklch(0.1448 0 0);
-  --header-accent: oklch(0.7049 0.2012 44.77);
+  --header-accent: #ff6400; /* EWaves merkoranje (brand kit) */
   --header-surface: oklch(0.1913 0 0);
   --header-border: oklch(0.285 0 0);
   --header-foreground: oklch(0.92 0 0);
@@ -55,7 +55,7 @@
   --surface: oklch(0.13 0 0);               /* #131313 */
   --foreground: oklch(1 0 0);               /* #FFFFFF */
 
-  --brand: oklch(0.7 0.2 45);               /* #FF6B00 */
+  --brand: #ff6400;                        /* EWaves merkoranje */
   --brand-foreground: oklch(1 0 0);
 
   --card: oklch(0.13 0 0);
