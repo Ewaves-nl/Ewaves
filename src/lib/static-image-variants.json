@@ -1637,5 +1637,3696 @@
     "avif": "/media/producten/300da8a3-a791-4228-aee8-63e7a9255825-1946.avif"
    }
   ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-2-0-se-road-legal/SE1.webp": {
+  "w": 1280,
+  "h": 1280,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE1-1280.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-2-0-se-road-legal/SE.webp": {
+  "w": 1280,
+  "h": 1280,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-2-0-se-road-legal-SE-1280.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4935.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4935-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4943.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4943-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4966.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4966-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4960.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4960-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4952.webp": {
+  "w": 1333,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-1080.avif"
+   },
+   {
+    "w": 1333,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-1333.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4952-1333.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4928.webp": {
+  "w": 1333,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-1080.avif"
+   },
+   {
+    "w": 1333,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-1333.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4928-1333.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4972.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_4972-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_9638.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-3-0-road-legal-IMG_9638-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1951.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1951-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1929.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1929-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1938.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1938-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1952.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1952-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1936.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1936-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1947.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1947-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1960.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1960-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1944.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1944-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1932.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1932-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1933.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1933-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1934.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1934-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1937.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1937-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1939.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1939-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1940.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1940-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1941.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1941-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1945.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1945-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1948.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1948-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1950.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1950-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1961.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1961-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1962.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1962-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1963.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1963-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1964.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1964-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1965.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1965-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1966.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1966-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1967.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1967-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1968.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1968-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1969.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1969-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1970.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1970-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1971.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1971-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1972.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1972-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-4-0-short-seat-road-legal/DSC_1973.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-4-0-short-seat-road-legal-DSC_1973-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3700-zwart.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-zwart-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3712-zwart.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-zwart-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3731-zwart.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-zwart-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3726-zwart.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-zwart-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3720-zwart.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-zwart-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3700-wit.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3700-wit-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3712-wit.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3712-wit-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3731-wit.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3731-wit-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3726-wit.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3726-wit-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-mini-r/IMG_3720-wit.webp": {
+  "w": 2000,
+  "h": 2000,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-mini-r-IMG_3720-wit-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3928.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3928-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3920.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3920-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3945.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3945-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3939.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3939-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3961.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3961-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3970.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3970-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3989.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3989-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/_20250522182919.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182919-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/_20250522182835.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20250522182835-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3902.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3902-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3921.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3921-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3946.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3946-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3947.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3947-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3949.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3949-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3950.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3950-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3954.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3954-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3955.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3955-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3957.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3957-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3965.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3965-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3978.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3978-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3987.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3987-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3988.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3988-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3993.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3993-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3995.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3995-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3996.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3996-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3997.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3997-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_4000.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4000-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_4001.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_4001-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5765.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5765-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5768.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5768-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5772.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5772-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5779.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5779-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5784.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5784-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5789.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5789-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5794.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5794-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/_20260703100246_610_371.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-400.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-640.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-828.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1080.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1280.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1600.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-2000.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100246_610_371-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/_20260703100247_611_371.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-400.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-640.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-828.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1080.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1280.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1600.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-2000.webp",
+    "avif": "/media/producten/uct-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-_20260703100247_611_371-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_3899.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_3899-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5800.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5800-2000.avif"
+   }
+  ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-sr-long-seat-road-legal/IMG_5803.webp": {
+  "w": 2000,
+  "h": 1333,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-400.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-640.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-828.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1080.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1280.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1280.avif"
+   },
+   {
+    "w": 1600,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1600.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-1600.avif"
+   },
+   {
+    "w": 2000,
+    "url": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-2000.webp",
+    "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-2000.avif"
+   }
+  ]
  }
 }
