@@ -9,13 +9,12 @@ import { ReadMore } from "@/components/site/EcMedia";
 import { AccentTitle } from "@/components/site/EcPageHero";
 import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { categories, fetchDbProducts, formatPrice, useDbProducts, type Product } from "@/lib/products";
-import { getProductImage, heroPreloadLink, FULL_WIDTHS, SIZES, FALCON_PRO_FRONT } from "@/lib/images";
+import { getProductImage, heroPreloadLink, SIZES, FALCON_PRO_FRONT, FALCON_PRO_PHOTO } from "@/lib/images";
 import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
 import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
-import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
 import { DEALER_LINE } from "@/lib/business-facts";
 import { HOME_ANSWER } from "@/content/answer-blocks";
@@ -25,7 +24,9 @@ const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
 /** Dealer brands come from business-facts, so the snippet never names a brand we are not dealer of. */
 const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
-const HERO_PRELOAD = heroPreloadLink(heroBgBike.url, "100vw");
+/** Rendered width of the hero bike: full width minus padding on phones, beside the text from lg. */
+const HERO_SIZES = "(min-width:1024px) min(50vw, 900px), 92vw";
+const HERO_PRELOAD = heroPreloadLink(FALCON_PRO_PHOTO, HERO_SIZES);
 const BRAND_ROUTES: Record<string, string> = {
   "Sur-Ron": "/sur-ron",
   Talaria: "/talaria",
@@ -192,21 +193,18 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
   ];
   return (
     <section className="ec-hero home-hero flex flex-col-reverse lg:block">
-      <div className="relative lg:static">
+      <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="home-hero-photo" aria-label="Bekijk de 79Bike Falcon Pro">
         <ResponsiveImg
-          src={heroBgBike.url}
-          widths={FULL_WIDTHS}
-          sizes="100vw"
-          width={1080}
-          height={1080}
-          alt="Elektrische crossmotor in de EWaves showroom"
+          src={FALCON_PRO_PHOTO}
+          sizes={HERO_SIZES}
+          width={1946}
+          height={1301}
+          alt="79Bike Falcon Pro elektrische crossmotor in Kenshi Black met paars"
           priority
-          className="block w-full aspect-[4/3] object-cover object-center lg:absolute lg:inset-0 lg:size-full lg:aspect-auto lg:opacity-50"
+          className="block w-full h-auto"
         />
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-br from-background via-background/80 to-background/30" />
-        <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-background to-transparent lg:hidden" />
-      </div>
+        <span className="home-hero-caption">79Bike Falcon Pro</span>
+      </Link>
       <div className="ec-container relative home-hero-inner">
         <h1 className="text-balance">
           Elektrische crossmotor kopen met kenteken
