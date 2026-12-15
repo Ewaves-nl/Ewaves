@@ -25,7 +25,7 @@ const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
 const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 /** Rendered width of the hero bike: full width minus padding on phones, beside the text from lg. */
-const HERO_SIZES = "(min-width:1024px) min(50vw, 900px), 92vw";
+const HERO_SIZES = "(min-width:1024px) min(50vw, 900px), 82vw";
 const HERO_PRELOAD = heroPreloadLink(FALCON_PRO_PHOTO, HERO_SIZES);
 const BRAND_ROUTES: Record<string, string> = {
   "Sur-Ron": "/sur-ron",
@@ -192,7 +192,7 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
     { icon: ShieldCheck, label: "Fabrieksgarantie" },
   ];
   return (
-    <section className="ec-hero home-hero flex flex-col-reverse lg:block">
+    <section className="ec-hero home-hero flex flex-col lg:block">
       <Link to="/e-crossers/$slug" params={{ slug: "79bike-falcon-pro" }} className="home-hero-photo" aria-label="Bekijk de 79Bike Falcon Pro">
         <ResponsiveImg
           src={FALCON_PRO_PHOTO}
