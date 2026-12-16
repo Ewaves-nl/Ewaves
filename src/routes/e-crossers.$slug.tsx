@@ -232,9 +232,10 @@ function ProductDetail() {
   const reg = getRegistration(product);
   const plateFact = reg.classes.length === 2 ? "L1e of L3e (keuze bij bestelling)" : reg.classes[0] ?? (reg.offroad ? "Offroad (geen kenteken)" : "Op aanvraag, neem contact op");
   const supportsPlate = product.supportsPlate ?? !!plate;
-  const [withPlate, setWithPlate] = useState<boolean>(supportsPlate);
+  // Starts without plate so the shown price matches the list price in structured data and Google results.
+  const [withPlate, setWithPlate] = useState<boolean>(false);
   const [fulfillment, setFulfillment] = useState<"deliver" | "pickup">("deliver");
-  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(supportsPlate); setFulfillment("deliver"); }, [product.slug, supportsPlate]);
+  useEffect(() => { setColorIdx(0); setActiveIdx(0); setWithPlate(false); setFulfillment("deliver"); }, [product.slug, supportsPlate]);
   useEffect(() => { setActiveIdx(0); }, [colorIdx]);
   useEffect(() => { trackEvent("product_view", { product_slug: product.slug, value: product.price }); }, [product.slug, product.price]);
 
