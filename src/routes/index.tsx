@@ -14,13 +14,13 @@ import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
 import { popularProducts } from "@/lib/brand-media";
-import { DEALER_LINE } from "@/lib/business-facts";
 import { HOME_ANSWER } from "@/content/answer-blocks";
+import { LICENCES } from "@/lib/licence-rules";
 
 const SITE_URL = "https://ewaves.nl";
-const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
+const HOME_TITLE = "Elektrische crossmotor kopen, ook met kenteken | EWaves";
 /** Dealer brands come from business-facts, so the snippet never names a brand we are not dealer of. */
-const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
+const HOME_DESC = "Elektrische crossmotor of dirtbike kopen, voor volwassenen en jeugd, offroad of met L1e/L3e-kenteken. Officieel dealer met eigen werkplaats in Heemstede.";
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 /** Rendered width of the hero bike: full width minus padding on phones, beside the text from lg. */
 const HERO_SIZES = "(min-width:1024px) min(46vw, 880px), 72vw";
@@ -81,8 +81,16 @@ function buildFaqs(products: Product[]) {
   const brandList = [...new Set(news.map((p) => p.brand))].join(", ");
   const l1e = news.filter((p) => fmtStreet(p.street) === "L1e").map((p) => p.name);
   const l3e = news.filter((p) => fmtStreet(p.street) === "L3e").map((p) => p.name);
+  const grown = news.filter((p) => p.category === "gevorderd" || p.category === "high-end").map((p) => p.name);
   return [
-    { q: "Wat is een e-crosser?", a: "Een e-crosser is een elektrische crossmotor die wordt aangedreven door een accu en een elektromotor." },
+    { q: "Wat is een e-crosser?", a: "Een e-crosser is een elektrische crossmotor die wordt aangedreven door een accu en een elektromotor. Je hoort ook elektrische crosser, elektrische dirtbike of, met een L1e-kenteken, elektrische crossbrommer: het gaat om hetzelfde soort motor." },
+    {
+      q: "Welke elektrische crossmotor is geschikt voor volwassenen?",
+      a: grown.length
+        ? `Volwassen rijders kiezen meestal een model uit de klasse gevorderd of high-end, met meer vermogen en een grotere accu, zoals ${grown.slice(0, 4).join(", ")}. Wil je de weg op, kies dan een uitvoering met L1e- of L3e-kenteken.`
+        : "Volwassen rijders kiezen meestal een model uit de klasse gevorderd of high-end, met meer vermogen en een grotere accu. Wil je de weg op, kies dan een uitvoering met L1e- of L3e-kenteken.",
+    },
+    { q: "Hoe oud moet je zijn voor een elektrische crossmotor?", a: `Op de openbare weg rijd je een L1e-model vanaf ${LICENCES.AM.minAge} jaar met het AM-rijbewijs. Voor een L3e-model heb je een motorrijbewijs nodig, A1 kan vanaf ${LICENCES.A1.minAge} jaar. Op privéterrein of een circuit geldt geen rijbewijsplicht.` },
     {
       q: "Wat kost een elektrische crossmotor?",
       a: prices.length
@@ -469,11 +477,14 @@ function SeoText({ products }: { products: Product[] }) {
           <h2 className="ec-bar-heading"><span><AccentTitle text="Elektrische crossmotor kopen bij EWaves" accent="EWaves" /></span></h2>
           <p>
             EWaves is een e-crosser dealer in Heemstede. Wij verkopen elektrische crossmotoren van {brands.join(", ")}, met en zonder kenteken.
-            Een e-crosser (elektrische crossmotor) rijdt op een accu en een elektromotor: direct koppel, weinig geluid en geen uitstoot tijdens het rijden. Met de juiste homologatie mag hij ook de openbare weg op.
+            Een e-crosser (elektrische crossmotor, ook wel elektrische dirtbike of crossbrommer genoemd) rijdt op een accu en een elektromotor: direct koppel, weinig geluid en geen uitstoot tijdens het rijden. Met de juiste homologatie mag hij ook de openbare weg op.
           </p>
           <ReadMore>
           <p>
             In ons huidige aanbod vind je onder meer {names.slice(0, 8).join(", ")}. Per model zie je de specificaties zoals vermogen, accu, gewicht en kentekenklasse, zodat je modellen eerlijk kunt vergelijken.
+          </p>
+          <p>
+            Zoek je een elektrische crossmotor voor volwassenen, kijk dan naar de gevorderde en high-end modellen: meer vermogen, een grotere accu en een stevig onderstel. Voor jongere of lichtere rijders zijn de instapmodellen en compacte pitbikes geschikter.
           </p>
           <p>
             Wil je de weg op? Kies dan een L1e-model (45 km/u, AM-rijbewijs) of een L3e-model (motorkenteken, A1/A2/A-rijbewijs). Wij helpen bij de keuze en leveren in Nederland, België en Duitsland.

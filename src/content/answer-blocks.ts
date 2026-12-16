@@ -15,7 +15,7 @@ export const HOME_ANSWER =
   `Showroom en werkplaats op afspraak; ${DELIVERY}.`;
 
 export const ECROSSERS_ANSWER =
-  "Hieronder staan alle elektrische crossmotoren uit ons aanbod, van instapmodel tot high-end, voor offroad of met L1e- of L3e-kenteken, met prijs en specificaties per model.";
+  "Hieronder staan alle elektrische crossmotoren (e-crossers of elektrische dirtbikes) uit ons aanbod, van instapmodel tot high-end, voor offroad of met L1e- of L3e-kenteken, met prijs en specificaties per model.";
 
 export const PLATE_ANSWER =
   `Een elektrische crossmotor met kenteken koop je bij EWaves in Heemstede, officieel dealer van ${BRANDS}. ` +
