@@ -3,6 +3,7 @@ import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
 import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import bike79Falcon from "@/assets/79bike-falcon.mp4.asset.json";
 import altisSigma from "@/assets/altis-sigma.mp4.asset.json";
+import { isHostedMedia } from "./media-available";
 
 /** Brand page paths → brand name as stored on products. */
 export const BRAND_BY_PATH: Record<string, string> = {
@@ -22,7 +23,7 @@ export function brandFromPath(path?: string): string | undefined {
 export type BrandVideo = { src: string; label: string };
 
 /** Existing brand videos in the asset library, keyed by lowercase brand name. */
-export const BRAND_VIDEOS: Record<string, BrandVideo[]> = {
+const ALL_BRAND_VIDEOS: Record<string, BrandVideo[]> = {
   talaria: [
     { src: talariaSting.url, label: "Video Talaria Sting" },
     { src: talariaKomodo.url, label: "Video Talaria Komodo" },
@@ -30,6 +31,11 @@ export const BRAND_VIDEOS: Record<string, BrandVideo[]> = {
   "79bike": [{ src: bike79Falcon.url, label: "Video 79Bike Falcon" }],
   altis: [{ src: altisSigma.url, label: "Video Altis Sigma" }],
 };
+
+/** Only videos that actually load on this host (see media-available.ts). */
+export const BRAND_VIDEOS: Record<string, BrandVideo[]> = Object.fromEntries(
+  Object.entries(ALL_BRAND_VIDEOS).map(([k, list]) => [k, list.filter((v) => isHostedMedia(v.src))]),
+);
 
 const same = (a: unknown, b: string) => String(a ?? "").toLowerCase() === b.toLowerCase();
 export const isNewModel = (p: Product) => !p.isOccasion && p.productType !== "occasion";

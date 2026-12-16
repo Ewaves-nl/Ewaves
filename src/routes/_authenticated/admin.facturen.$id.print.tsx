@@ -2,7 +2,10 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSignedSrc } from "@/lib/signed-image";
-import ewavesLogoAsset from "@/assets/ewaves-logo.png.asset.json";
+import { isHostedMedia } from "@/lib/media-available";
+/** Brand-kit logo for invoices (orange on transparent, prints well on white). */
+const INVOICE_LOGO = "/email-logo.png";
+const invoiceLogo = (u?: string | null) => (isHostedMedia(u) ? u : INVOICE_LOGO);
 import { Button } from "@/components/ui/button";
 import { Printer, ArrowLeft } from "lucide-react";
 
@@ -82,7 +85,7 @@ function InvoicePrintPage() {
   const navigate = useNavigate();
   const [inv, setInv] = useState<any | null>(null);
   const [items, setItems] = useState<any[]>([]);
-  const logoSrc = useSignedSrc(inv?.company_logo_url || ewavesLogoAsset.url);
+  const logoSrc = useSignedSrc(invoiceLogo(inv?.company_logo_url));
 
   useEffect(() => {
     (async () => {

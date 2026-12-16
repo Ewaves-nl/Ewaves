@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
-import { heroPreloadLink } from "@/lib/images";
+import { heroPreloadLink, FALCON_PRO_PHOTO } from "@/lib/images";
 import { ResponsiveImg } from "@/components/site/ResponsiveImg";
-import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { PartModelCard } from "@/components/site/PartModelCard";
@@ -42,7 +41,7 @@ export const Route = createFileRoute("/tuning")({
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/tuning";
     // The hero photo is only on the page while there are no tuning products yet.
-    const preload = loaderData && loaderData.products.length === 0 ? heroPreloadLink(heroBgBike.url, TUNING_HERO_SIZES) : undefined;
+    const preload = loaderData && loaderData.products.length === 0 ? heroPreloadLink(FALCON_PRO_PHOTO, TUNING_HERO_SIZES) : undefined;
     const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
     const DESC = "Aftermarket tuning van externe topmerken voor Sur-Ron, Talaria, 79Bike en E-Ride Pro: controllers, accu's, vering en wielen. Vraag advies in Heemstede.";
     return {
@@ -173,7 +172,7 @@ function TuningComingSoon({ wa }: { wa: string }) {
     <section className="tuning-soon" aria-labelledby="tuning-soon-heading">
       <div className="tuning-soon-hero">
         <div className="tuning-soon-media">
-          <ResponsiveImg src={heroBgBike.url} sizes={TUNING_HERO_SIZES} alt="Elektrische crossmotor in de EWaves showroom" width={1080} height={1080} priority />
+          <ResponsiveImg src={FALCON_PRO_PHOTO} sizes={TUNING_HERO_SIZES} alt="79Bike Falcon Pro elektrische crossmotor" width={1946} height={1301} priority className="object-contain" />
         </div>
         <div className="tuning-soon-copy">
           <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>

@@ -6,7 +6,10 @@ import { formatPrice } from "@/lib/products";
 import { useSiteContent } from "@/lib/site-content";
 import { uploadToBucket } from "@/lib/upload";
 import { useSignedSrc } from "@/lib/signed-image";
-import ewavesLogoAsset from "@/assets/ewaves-logo.png.asset.json";
+import { isHostedMedia } from "@/lib/media-available";
+/** Brand-kit logo for invoices (orange on transparent, prints well on white). */
+const INVOICE_LOGO = "/email-logo.png";
+const invoiceLogo = (u?: string | null) => (isHostedMedia(u) ? u : INVOICE_LOGO);
 import {
   saveInvoice, deleteInvoice, duplicateInvoice, createInvoiceFromOrder,
 } from "@/lib/invoices.functions";
@@ -149,7 +152,7 @@ function InvoicesAdmin() {
       company_country: company.country,
       company_email: company.email,
       company_phone: company.phone,
-      company_logo_url: ewavesLogoAsset.url,
+      company_logo_url: INVOICE_LOGO,
       header_description: "",
       reverse_charge: false,
       invoice_discount_type: "percent",
@@ -191,7 +194,7 @@ function InvoicesAdmin() {
       company_country: row.company_country || c.country,
       company_email: row.company_email || c.email,
       company_phone: row.company_phone || c.phone,
-      company_logo_url: row.company_logo_url || ewavesLogoAsset.url,
+      company_logo_url: invoiceLogo(row.company_logo_url),
       items: (items ?? []).map((i: any) => ({
         product_id: i.product_id ?? null,
         product_name: i.product_name,
@@ -492,7 +495,7 @@ function InvoiceEditor({
   const dirtyRef = useRef(false);
   const fRef = useRef(f);
   fRef.current = f;
-  const logoSrc = useSignedSrc(f.company_logo_url || ewavesLogoAsset.url);
+  const logoSrc = useSignedSrc(invoiceLogo(f.company_logo_url));
 
   // Stage 1: per-line nets after line discount
   const stage = useMemo(() => {

@@ -11,10 +11,12 @@ import talariaKomodo from "@/assets/talaria-komodo.mp4.asset.json";
 import talariaSting from "@/assets/talaria-sting.mp4.asset.json";
 import bike79Falcon from "@/assets/79bike-falcon.mp4.asset.json";
 import { videoPoster } from "@/lib/video-posters";
+import { isHostedMedia } from "@/lib/media-available";
 
-const showroomVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, bike79Falcon.url];
+const showroomVideos = [altisSigma.url, talariaKomodo.url, talariaSting.url, bike79Falcon.url].filter(isHostedMedia);
 
 function VideoGrid() {
+  if (showroomVideos.length === 0) return null;
   return (
     <div className="ec-video-grid">
       {showroomVideos.map((src) => (

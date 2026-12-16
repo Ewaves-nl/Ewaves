@@ -6,10 +6,11 @@ import { FULL_WIDTHS, SIZES } from "@/lib/images";
 import { videoPoster } from "@/lib/video-posters";
 import { ResponsiveImg } from "./ResponsiveImg";
 import type { Product } from "@/lib/products";
-import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
+import { isHostedMedia } from "@/lib/media-available";
 
 /** Muted looping showroom/brand video. */
 export function EcVideo({ src, label, className = "" }: { src: string; label: string; className?: string }) {
+  if (!isHostedMedia(src)) return null;
   return <video className={`ec-media-video ${className}`} src={src} poster={videoPoster(src)} autoPlay muted loop playsInline preload="metadata" aria-label={label} />;
 }
 
@@ -48,11 +49,8 @@ export function EcProductShot({ product, eager, caption = true }: { product: Pro
 
 /** Subtle dark showroom photo behind small pages (cart, checkout, sign-in, payment, 404). */
 export function EcBackdrop() {
-  return (
-    <div className="ec-backdrop" aria-hidden="true">
-      <ResponsiveImg src={heroBgBike.url} widths={FULL_WIDTHS} sizes={SIZES.backdrop} alt="" aria-hidden="true" width={1080} height={1080} />
-    </div>
-  );
+  // The showroom photo behind these pages was on the old Lovable CDN; the dark theme stands on its own without it.
+  return <div className="ec-backdrop" aria-hidden="true" />;
 }
 
 /** Collapses long copy behind a "Lees meer" button; the full text stays in the HTML. */

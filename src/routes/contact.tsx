@@ -4,6 +4,7 @@ import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { EcVideo } from "@/components/site/EcMedia";
+import { isHostedMedia } from "@/lib/media-available";
 import { videoObjects } from "@/lib/video-schema";
 import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
@@ -65,7 +66,7 @@ export const Route = createFileRoute("/contact")({
               name: "Contact EWaves",
               url,
               isPartOf: { "@id": "https://ewaves.nl/#website" },
-              video: videoObjects([showroomVideo.url]),
+              video: videoObjects([showroomVideo.url].filter(isHostedMedia)),
               mainEntity: {
                 "@type": "Organization",
                 "@id": "https://ewaves.nl/#organization",
@@ -148,10 +149,12 @@ function Contact() {
             />
             <QuickCard icon={Calendar} label="Plan een proefrit" value="Boek een tijdslot" sub="Gratis & vrijblijvend" href="#contactform" />
             </div>
-            <div className="ec-contact-media">
-              <EcVideo src={showroomVideo.url} label="Video uit de EWaves showroom in Heemstede" />
-              <span className="ec-contact-media-tag"><MapPin aria-hidden="true" />Showroom &amp; werkplaats, Heemstede</span>
-            </div>
+            {isHostedMedia(showroomVideo.url) && (
+              <div className="ec-contact-media">
+                <EcVideo src={showroomVideo.url} label="Video uit de EWaves showroom in Heemstede" />
+                <span className="ec-contact-media-tag"><MapPin aria-hidden="true" />Showroom &amp; werkplaats, Heemstede</span>
+              </div>
+            )}
           </div>
           <div className="ec-container mt-4">
             <div className="ec-trust-row">

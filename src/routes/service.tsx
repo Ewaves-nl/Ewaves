@@ -5,6 +5,7 @@ import { EcPageHero } from "@/components/site/EcPageHero";
 import { SectionHead } from "@/components/site/EcSection";
 import { DetailFaq } from "@/components/site/ProductDetailKit";
 import { EcVideo } from "@/components/site/EcMedia";
+import { isHostedMedia } from "@/lib/media-available";
 import werkplaatsVideo from "@/assets/werkplaats-2.mp4.asset.json";
 import { MapPin, MessageCircle, ShieldCheck, Truck, type LucideIcon } from "lucide-react";
 
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/service")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "WebPage", "@id": `${url}#webpage`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" }, video: videoObjects([werkplaatsVideo.url]) },
+            { "@type": "WebPage", "@id": `${url}#webpage`, url, name: TITLE, description: DESC, isPartOf: { "@id": "https://ewaves.nl/#website" }, video: videoObjects([werkplaatsVideo.url].filter(isHostedMedia)) },
             {
               "@type": "BreadcrumbList",
               itemListElement: [
@@ -96,8 +97,7 @@ function Service() {
           eyebrow="Service & garantie"
           title="Service en garantie voor je e-crosser"
           intro="Alle nieuwe e-crossers worden geleverd met garantie. In onze eigen werkplaats kun je terecht voor onderhoud, reparatie en tuning."
-          media={<EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />}
-          mediaMode="background"
+          {...(isHostedMedia(werkplaatsVideo.url) ? { media: <EcVideo src={werkplaatsVideo.url} label="Video uit de EWaves werkplaats" />, mediaMode: "background" as const } : {})}
         />
         <section className="ec-section">
           <div className="ec-container ec-narrow">
