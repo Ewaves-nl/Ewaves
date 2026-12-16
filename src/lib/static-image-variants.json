@@ -5358,5 +5358,41 @@
     "avif": "/media/producten/product-images-e-ride-pro-e-ride-pro-sr-long-seat-road-legal-IMG_5803-2000.avif"
    }
   ]
+ },
+ "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/f5dac5e1-fc69-49a5-a24d-c972801cccdf.png": {
+  "w": 1516,
+  "h": 1516,
+  "variants": [
+   {
+    "w": 400,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-400.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-400.avif"
+   },
+   {
+    "w": 640,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-640.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-640.avif"
+   },
+   {
+    "w": 828,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-828.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-828.avif"
+   },
+   {
+    "w": 1080,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1080.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1080.avif"
+   },
+   {
+    "w": 1280,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1280.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1280.avif"
+   },
+   {
+    "w": 1516,
+    "url": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1516.webp",
+    "avif": "/media/producten/product-images-f5dac5e1-fc69-49a5-a24d-c972801cccdf-1516.avif"
+   }
+  ]
  }
 }

@@ -9,12 +9,10 @@ import { ReadMore } from "@/components/site/EcMedia";
 import { AccentTitle } from "@/components/site/EcPageHero";
 import { SectionHead, MoreLink } from "@/components/site/EcSection";
 import { categories, fetchDbProducts, formatPrice, useDbProducts, type Product } from "@/lib/products";
-import { getProductImage, heroPreloadLink, SIZES, FALCON_PRO_FRONT, FALCON_PRO_PHOTO } from "@/lib/images";
+import { getProductImage, heroPreloadLink, SIZES, FALCON_PRO_FRONT, FALCON_PRO_PHOTO, ERIDE_30_PHOTO, ALTIS_OMEGA_PHOTO } from "@/lib/images";
 import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
-import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
-import highendImg from "@/assets/highend-cover.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
 import { DEALER_LINE } from "@/lib/business-facts";
 import { HOME_ANSWER } from "@/content/answer-blocks";
@@ -321,7 +319,7 @@ function CategoriesSection({ products }: { products: Product[] }) {
             return (
               <Link key={c.id} to="/e-crossers" search={{ cat: c.id }} className={`${SNAP_ITEM} ec-model-card is-link`} aria-label={`Bekijk ${c.label}`}>
                 <div className="ec-model-image">
-                  <Placeholder aspect="size-full" className="ec-card-photo" src={[FALCON_PRO_FRONT, gevorderdImg.url, highendImg.url][idx]} alt={`${c.label} e-crosser categorie`} sizes={SIZES.homeCard} imageClassName="object-contain" />
+                  <Placeholder aspect="size-full" className="ec-card-photo" src={[FALCON_PRO_FRONT, ERIDE_30_PHOTO, ALTIS_OMEGA_PHOTO][idx]} alt={`${c.label} e-crosser categorie`} sizes={SIZES.homeCard} imageClassName="object-contain" />
                 </div>
                 <div className="ec-model-content">
                   {range && <p className="ec-eyebrow">{range}</p>}

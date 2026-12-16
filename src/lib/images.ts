@@ -19,6 +19,11 @@ export const FALCON_PRO_PHOTO = "https://ueqyqmoyxsymrahasbew.supabase.co/storag
 /** 79Bike Falcon Pro seen from the front, used on the home page entry-level card. */
 export const FALCON_PRO_FRONT = "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/069f3aca-6f0a-4d0e-9691-55493cca5de6.png";
 
+/** E-Ride Pro 3.0 side view, for the "gevorderd" category card. */
+export const ERIDE_30_PHOTO = "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/e-ride-pro/e-ride-pro-3-0-road-legal/IMG_4935.webp";
+/** Altis Omega, for the "high-end" category card. */
+export const ALTIS_OMEGA_PHOTO = "https://ueqyqmoyxsymrahasbew.supabase.co/storage/v1/object/public/product-images/f5dac5e1-fc69-49a5-a24d-c972801cccdf.png";
+
 export const brandImage: Record<Brand, string | undefined> = {
   "Sur-Ron": undefined,
   Talaria: undefined,
