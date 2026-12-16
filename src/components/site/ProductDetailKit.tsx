@@ -195,6 +195,7 @@ export function DetailFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
           <p>{f.a}</p>
         </details>
       ))}
+      <p className="ec-faq-more">Meer vragen over kenteken, accu of onderhoud? <a href="/blog">Lees het in onze blog &amp; nieuws</a></p>
     </div>
   );
 }

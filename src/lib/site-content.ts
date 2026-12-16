@@ -102,7 +102,7 @@ export const DEFAULT_CONTENT: SiteContent = {
       { to: "/onderdelen", label: "Onderdelen" },
       { to: "/tuning", label: "Tuning" },
       { to: "/werkplaats", label: "Werkplaats" },
-      { to: "/blog", label: "Blog" },
+      { to: "/blog", label: "Blog & nieuws" },
       { to: "/contact", label: "Contact" },
     ],
     cta_label: "Bekijk motoren",
@@ -155,6 +155,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         links: [
           { to: "/over-ons", label: "Over EWaves" },
           { to: "/blog", label: "Blog & nieuws" },
+          { to: "/nieuws", label: "Laatste nieuws" },
           { to: "/contact", label: "Contact" },
         ],
       },

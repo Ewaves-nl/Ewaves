@@ -1220,3 +1220,6 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 /* Home hero trust points: small outline icons in brand orange, aligned with the text. */
 .home-hero .ec-usps li { gap: 10px; }
 .home-hero .ec-usps li svg { display: block; width: 18px; height: 18px; color: var(--header-accent); flex-shrink: 0; }
+
+.ec-faq-more { margin-top: 18px; font-size: 14px; color: var(--header-muted); }
+.ec-faq-more a { color: var(--header-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

@@ -35,7 +35,7 @@ const BRAND_ROUTES: Record<string, string> = {
 };
 const brandHref = (b: string) => BRAND_ROUTES[b] ?? `/e-crossers?brand=${encodeURIComponent(b)}`;
 
-type BlogCard = { slug: string; title: string; excerpt: string | null; cover_image: string | null };
+type BlogCard = { slug: string; title: string; excerpt: string | null; cover_image: string | null; category?: string | null };
 
 const isNew = (p: Product) => !p.isOccasion && p.productType !== "occasion";
 const fmtStreet = (s?: string) => {
@@ -102,7 +102,7 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     const [products, blog, reviews] = await Promise.all([
       fetchDbProducts(["e-crosser", "occasion"]),
-      supabase.from("blog_posts").select("slug,title,excerpt,cover_image").eq("is_published", true).order("published_at", { ascending: false }).limit(3),
+      supabase.from("blog_posts").select("slug,title,excerpt,cover_image,category").eq("is_published", true).order("published_at", { ascending: false }).limit(3),
       supabase.from("testimonials").select("id,name,location,rating,quote,product_ref").eq("is_visible", true).order("sort_order").limit(6),
     ]);
     return { products, posts: (blog.data ?? []) as BlogCard[], reviews: (reviews.data ?? []) as Testimonial[] };
@@ -426,7 +426,7 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
   return (
     <section className="ec-section is-band home-blog">
       <div className="ec-container">
-        <SectionHead title="Uitleg, vergelijkingen en nieuws" action={<MoreLink href="/blog">Alle artikelen</MoreLink>} />
+        <SectionHead eyebrow="Blog & nieuws" title="Vragen? Hier staat het antwoord" intro="Kenteken, rijbewijs, onderhoud, reviews en het laatste nieuws uit Heemstede." action={<MoreLink href="/blog">Naar blog & nieuws</MoreLink>} />
         <div className={`${SNAP} sm:grid-cols-3`}>
           {posts.map((p) => (
             <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className={`${SNAP_ITEM} ec-model-card is-link`}>
@@ -438,7 +438,7 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
               <div className="ec-model-content">
                 <h3>{p.title}</h3>
                 {p.excerpt && <p className="ec-model-description">{p.excerpt}</p>}
-                <div className="ec-card-meta"><span>Artikel</span><CardCta>Lees artikel</CardCta></div>
+                <div className="ec-card-meta"><span>{p.category === "nieuws" ? "Nieuws" : "Blog"}</span><CardCta>Lees artikel</CardCta></div>
               </div>
             </Link>
           ))}

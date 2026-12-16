@@ -87,7 +87,7 @@ export function Nav() {
           <nav aria-label="Hoofdnavigatie" className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {links.map((l) => {
               const active =
-                pathname === l.to || pathname.startsWith(l.to + "/");
+                pathname === l.to || pathname.startsWith(l.to + "/") || (l.to === "/blog" && pathname.startsWith("/nieuws"));
               return (
                 <a
                   key={l.to + l.label}
@@ -156,7 +156,7 @@ export function Nav() {
           <nav aria-label="Mobiele navigatie" className="flex flex-col">
             {links.map((l) => {
               const active =
-                pathname === l.to || pathname.startsWith(l.to + "/");
+                pathname === l.to || pathname.startsWith(l.to + "/") || (l.to === "/blog" && pathname.startsWith("/nieuws"));
               return (
                 <a
                   key={l.to + l.label}
