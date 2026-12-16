@@ -23,7 +23,7 @@ const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
 const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 /** Rendered width of the hero bike: full width minus padding on phones, beside the text from lg. */
-const HERO_SIZES = "(min-width:1024px) min(50vw, 900px), 72vw";
+const HERO_SIZES = "(min-width:1024px) min(46vw, 880px), 72vw";
 const HERO_PRELOAD = heroPreloadLink(FALCON_PRO_PHOTO, HERO_SIZES);
 const BRAND_ROUTES: Record<string, string> = {
   "Sur-Ron": "/sur-ron",
