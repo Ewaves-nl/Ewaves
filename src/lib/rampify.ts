@@ -1,4 +1,3 @@
-import { trackEvent } from "./track";
 
 /** Rampify: cookieless visitor statistics and conversions (outside the cookie banner, see the privacy page). */
 export const RAMPIFY_SITE_ID = "ec66ece9-b642-4501-97b9-fc228c5e278c";
@@ -28,7 +27,6 @@ export function contactConversion(topic: string): ConversionLabel {
 export function trackConversion(label: ConversionLabel) {
   if (typeof window === "undefined" || isUntrackedPath(window.location.pathname)) return;
   // Leads also go to our own statistics (only with analytics permission), so the admin sees which pages bring in customers.
-  if (label !== "purchase_order") void trackEvent("lead", { meta: { label } }).catch(() => {});
   try {
     (window as unknown as { rampify?: { trackConversion?: (o: { label: string }) => void } }).rampify?.trackConversion?.({ label });
   } catch { /* statistics must never break the page */ }
