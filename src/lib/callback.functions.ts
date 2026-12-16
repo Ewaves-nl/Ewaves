@@ -52,6 +52,8 @@ export const requestCallback = createServerFn({ method: "POST" })
       message: lines.join("\n"),
     });
     if (error) throw new Error("Kon terugbelverzoek niet opslaan.");
+    const { sendLeadMail } = await import("./lead-mail.server");
+    await sendLeadMail(supabaseAdmin, { name: data.name, email: data.email, phone: data.phone, topic: "Terugbelverzoek", message: lines.join("\n") });
 
     return { ok: true as const };
   });

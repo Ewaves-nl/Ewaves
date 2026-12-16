@@ -21,5 +21,7 @@ export const submitContactMessage = createServerFn({ method: "POST" })
       message: data.message,
     });
     if (error) throw new Error("Kon bericht niet versturen.");
+    const { sendLeadMail } = await import("./lead-mail.server");
+    await sendLeadMail(supabaseAdmin, { name: data.name, email: data.email, phone: data.phone, topic: data.topic, message: data.message });
     return { ok: true as const };
   });
