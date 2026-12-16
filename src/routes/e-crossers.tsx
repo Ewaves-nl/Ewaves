@@ -184,6 +184,14 @@ function ECrossersOverview() {
             </section>;
           })}
 
+          <section className="ec-copy ec-listing-copy" aria-labelledby="dirtbike-heading">
+            <h2 id="dirtbike-heading">Elektrische dirtbike kopen: waar let je op?</h2>
+            <p>Een elektrische dirtbike, e-crosser of elektrische crossmotor: het zijn namen voor hetzelfde soort motor, met een accu en een elektromotor in plaats van een benzinemotor. Wat je nodig hebt, hangt vooral af van waar je wilt rijden en hoe zwaar en ervaren je bent.</p>
+            <p><strong>Dirtbike met kenteken.</strong> Wil je de openbare weg op, kies dan een model met L1e-kenteken (bromfiets, 45 km/u) of L3e-kenteken (motorfiets). Alle modellen met kenteken staan op <Link to="/elektrische-crossmotor-met-kenteken">elektrische crossmotor met kenteken</Link>; meer over rijden met 45 km/u lees je in <a href="/blog/elektrische-crossbrommer-45-km-u">elektrische crossbrommer</a>.</p>
+            <p><strong>Voor volwassenen.</strong> Volwassen rijders kiezen meestal een model uit de klasse gevorderd of high-end hierboven: meer vermogen, een grotere accu en een groter frame. Hoe je kiest, lees je in <a href="/blog/elektrische-crossmotor-voor-volwassenen">elektrische crossmotor voor volwassenen</a>.</p>
+            <p><strong>Alleen offroad.</strong> Modellen zonder kenteken zijn bedoeld voor privéterrein of een circuit. Ze zijn vaak lichter en voordeliger, en geschikt om mee te beginnen. Lees ook de <a href="/blog/elektrische-dirt-bike-beginners-gids">beginnersgids voor een elektrische dirtbike</a>.</p>
+          </section>
+
           <section className="ec-help">
             <div><h2>Twijfel je welk model bij je past?</h2><p>Bespreek jouw wensen met ons of ervaar het verschil tijdens een proefrit op afspraak.</p></div>
             <div className="ec-help-actions">

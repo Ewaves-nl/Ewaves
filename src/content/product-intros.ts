@@ -15,7 +15,7 @@ export const PRODUCT_INTROS: Record<string, string[]> = {
   "79bike-falcon-pro": [
     `De 79Bike Falcon Pro is het instapmodel van 79Bike in ons aanbod en het 79Bike-model dat we met L1e-kenteken leveren. Met kenteken is hij begrensd op 45 km/u en rijd je hem met ${AM} op de openbare weg.`,
     "Hij heeft 10.000 W vermogen, een 72V 35Ah-accu met LG-cellen en weegt 59 kg. Daarmee is hij tien kilo lichter dan de Falcon GT (16.000 W, 72V 40Ah, 69 kg), die alleen als offroad-model leverbaar is.",
-    `De Falcon Pro is er in meerdere kleuren en kost {price}; een kenteken via EWaves kost {plateFee} extra. Twijfel je tussen de modellen van 79Bike? ${VISIT}`,
+    `De Falcon Pro is er in drie kleuren (Kenshi Black met paars, rood of geel) en kost {price}; een kenteken via EWaves kost {plateFee} extra. Twijfel je tussen de modellen van 79Bike? ${VISIT}`,
   ],
   // TODO (eigenaar): in de database staat de Falcon GT in categorie "instap", terwijl de omschrijving hem "next-level" noemt — klopt de categorie?
   "79bike-falcon-gt": [
@@ -27,6 +27,7 @@ export const PRODUCT_INTROS: Record<string, string[]> = {
   "altis-sigma": [
     `De Altis Sigma staat in ons aanbod als model voor gevorderde rijders en is leverbaar met L3e-kenteken, het kenteken voor motorfietsen. Daarvoor heb je ${L3E} nodig.`,
     "De Sigma heeft circa 23.000 W vermogen, een 97,2V 35Ah-accu met Samsung 50S-cellen, een topsnelheid van circa 112 km/u en weegt 84 kg. Dat maakt hem het lichtere en voordeligere Altis-model naast de Omega, het topmodel met een 144V 35Ah-accu en een gewicht van 115 kg.",
+    "Zoek je een Altis Sigma met L1e-kenteken (brommerkenteken)? Wij leveren de Sigma met L3e-kenteken; wil je met een brommerkenteken rijden, kijk dan naar onze L1e-modellen.",
     `De Altis Sigma kost {price}; een kenteken via EWaves kost {plateFee} extra. ${VISIT}`,
   ],
   // TODO (eigenaar): voor wie raden jullie de Omega in de praktijk aan (ervaring, circuitgebruik)? Nu staat er alleen wat uit de specificaties volgt.
