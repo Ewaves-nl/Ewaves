@@ -47,7 +47,7 @@ const GROUPS: NavGroup[] = [
       { to: "/admin/navigatie", label: "Navigatie & Footer", icon: Menu },
       { to: "/admin/faqs", label: "FAQ's", icon: HelpCircle },
       { to: "/admin/reviews", label: "Klantreviews", icon: Star },
-      { to: "/admin/blogs", label: "Blogs", icon: FileText },
+      { to: "/admin/blogs", label: "Blogs & nieuws", icon: FileText },
       { to: "/admin/media", label: "Mediabibliotheek", icon: ImageIcon },
     ],
   },

@@ -38,6 +38,7 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
       { path: "/service", changefreq: "monthly", priority: "0.6" },
       { path: "/over-ons", changefreq: "monthly", priority: "0.5" },
       { path: "/blog", changefreq: "weekly", priority: "0.7" },
+      { path: "/nieuws", changefreq: "weekly", priority: "0.6" },
       { path: "/contact", changefreq: "monthly", priority: "0.6" },
       { path: "/privacy", changefreq: "yearly", priority: "0.3" },
     ];

@@ -217,8 +217,8 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
           </Link>
         </div>
         <ul className="ec-usps" aria-label="Waarom EWaves">
-          {trust.map(({ label }) => <li key={label}>{label}</li>)}
-          {avg > 0 && <li>Google-beoordeling {avg.toFixed(1).replace(".", ",")} uit 5</li>}
+          {trust.map(({ icon: Icon, label }) => <li key={label}><Icon aria-hidden="true" strokeWidth={1.75} />{label}</li>)}
+          {avg > 0 && <li><Star aria-hidden="true" strokeWidth={1.75} />Google-beoordeling {avg.toFixed(1).replace(".", ",")} uit 5</li>}
         </ul>
       </div>
     </section>

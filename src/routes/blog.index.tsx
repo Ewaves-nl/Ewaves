@@ -14,6 +14,7 @@ export const Route = createFileRoute("/blog/")({
       .from("blog_posts")
       .select("slug,title,excerpt,cover_image,published_at,updated_at")
       .eq("is_published", true)
+      .eq("category", "blog")
       .order("published_at", { ascending: false })
       .limit(50);
     return { postList: data ?? [] };
@@ -89,6 +90,7 @@ function Blog() {
       .from("blog_posts")
       .select("slug,title,excerpt,cover_image,published_at")
       .eq("is_published", true)
+      .eq("category", "blog")
       .order("published_at", { ascending: false })
       .then(({ data }) => setPosts(data ?? []));
   }, []);
@@ -100,7 +102,7 @@ function Blog() {
       <div className="ewaves-theme ec-overview">
         <EcPageHero
           breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog" }]}
-          eyebrow="Blog & nieuws"
+          eyebrow="Blog"
           title="Tests, reviews en updates"
           intro="Hier delen wij onze ervaringen en de laatste updates uit onze werkplaats."
         />

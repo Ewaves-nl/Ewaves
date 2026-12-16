@@ -141,7 +141,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 "@type": "BreadcrumbList",
                 itemListElement: [
                   { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-                  { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                  { "@type": "ListItem", position: 2, name: p.category === "nieuws" ? "Nieuws" : "Blog", item: `${SITE_URL}/${p.category === "nieuws" ? "nieuws" : "blog"}` },
                   { "@type": "ListItem", position: 3, name: p.title, item: url },
                 ],
               },
@@ -206,8 +206,8 @@ function BlogPost() {
       <div className="ewaves-theme ec-overview">
         <EcPageHero
           className="is-article"
-          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Blog", to: "/blog" }, { label: post.title }]}
-          eyebrow={`Blog${post.published_at ? `, ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
+          breadcrumbs={[{ label: "Home", to: "/" }, post.category === "nieuws" ? { label: "Nieuws", to: "/nieuws" } : { label: "Blog", to: "/blog" }, { label: post.title }]}
+          eyebrow={`${post.category === "nieuws" ? "Nieuws" : "Blog"}${post.published_at ? `, ${new Date(post.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}` : ""}`}
           title={post.title}
         />
         <div className="ec-container">

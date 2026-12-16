@@ -1216,3 +1216,7 @@ textarea.ec-field { height: auto; padding: 12px 14px; resize: none; line-height:
 .ec-page main :is(.prose, .blog-content) blockquote { border-left: 1px solid var(--header-border); }
 
 .ec-about-heading { font-size: 30px; line-height: 1.15; margin-bottom: 18px; }
+
+/* Home hero trust points: small outline icons in brand orange, aligned with the text. */
+.home-hero .ec-usps li { gap: 10px; }
+.home-hero .ec-usps li svg { display: block; width: 18px; height: 18px; color: var(--header-accent); flex-shrink: 0; }

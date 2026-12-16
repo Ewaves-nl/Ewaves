@@ -41,6 +41,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as ECrossersSlugRouteImport } from './routes/e-crossers.$slug'
 import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as NieuwsIndexRouteImport } from './routes/nieuws.index'
 import { Route as OnderdeelSlugRouteImport } from './routes/onderdeel.$slug'
 import { Route as OnderdelenIndexRouteImport } from './routes/onderdelen.index'
 import { Route as OnderdelenSlugRouteImport } from './routes/onderdelen.$slug'
@@ -234,6 +235,11 @@ const ECrossersSlugRoute = ECrossersSlugRouteImport.update({
 const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
   id: '/email/unsubscribe',
   path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NieuwsIndexRoute = NieuwsIndexRouteImport.update({
+  id: '/nieuws/',
+  path: '/nieuws/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OnderdeelSlugRoute = OnderdeelSlugRouteImport.update({
@@ -469,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
   '/blog/': typeof BlogIndexRoute
+  '/nieuws/': typeof NieuwsIndexRoute
   '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -534,6 +541,7 @@ export interface FileRoutesByTo {
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
   '/blog': typeof BlogIndexRoute
+  '/nieuws': typeof NieuwsIndexRoute
   '/onderdelen': typeof OnderdelenIndexRoute
   '/vergelijken': typeof VergelijkenIndexRoute
   '/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -603,6 +611,7 @@ export interface FileRoutesById {
   '/vergelijken/talaria-vs-e-ride-pro': typeof VergelijkenTalariaVsERideProRoute
   '/vergelijken/talaria-vs-sur-ron': typeof VergelijkenTalariaVsSurRonRoute
   '/blog/': typeof BlogIndexRoute
+  '/nieuws/': typeof NieuwsIndexRoute
   '/onderdelen/': typeof OnderdelenIndexRoute
   '/vergelijken/': typeof VergelijkenIndexRoute
   '/_authenticated/admin/berichten': typeof AuthenticatedAdminBerichtenRoute
@@ -672,6 +681,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
     | '/blog/'
+    | '/nieuws/'
     | '/onderdelen/'
     | '/vergelijken/'
     | '/admin/berichten'
@@ -737,6 +747,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
     | '/blog'
+    | '/nieuws'
     | '/onderdelen'
     | '/vergelijken'
     | '/admin/berichten'
@@ -805,6 +816,7 @@ export interface FileRouteTypes {
     | '/vergelijken/talaria-vs-e-ride-pro'
     | '/vergelijken/talaria-vs-sur-ron'
     | '/blog/'
+    | '/nieuws/'
     | '/onderdelen/'
     | '/vergelijken/'
     | '/_authenticated/admin/berichten'
@@ -871,6 +883,7 @@ export interface RootRouteChildren {
   VergelijkenTalariaVsERideProRoute: typeof VergelijkenTalariaVsERideProRoute
   VergelijkenTalariaVsSurRonRoute: typeof VergelijkenTalariaVsSurRonRoute
   BlogIndexRoute: typeof BlogIndexRoute
+  NieuwsIndexRoute: typeof NieuwsIndexRoute
   VergelijkenIndexRoute: typeof VergelijkenIndexRoute
   ApiPublicMollieWebhookRoute: typeof ApiPublicMollieWebhookRoute
   ApiPublicTrackRoute: typeof ApiPublicTrackRoute
@@ -1101,6 +1114,13 @@ declare module '@tanstack/react-router' {
       path: '/email/unsubscribe'
       fullPath: '/email/unsubscribe'
       preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nieuws/': {
+      id: '/nieuws/'
+      path: '/nieuws'
+      fullPath: '/nieuws/'
+      preLoaderRoute: typeof NieuwsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/onderdeel/$slug': {
@@ -1483,6 +1503,7 @@ const rootRouteChildren: RootRouteChildren = {
   VergelijkenTalariaVsERideProRoute: VergelijkenTalariaVsERideProRoute,
   VergelijkenTalariaVsSurRonRoute: VergelijkenTalariaVsSurRonRoute,
   BlogIndexRoute: BlogIndexRoute,
+  NieuwsIndexRoute: NieuwsIndexRoute,
   VergelijkenIndexRoute: VergelijkenIndexRoute,
   ApiPublicMollieWebhookRoute: ApiPublicMollieWebhookRoute,
   ApiPublicTrackRoute: ApiPublicTrackRoute,

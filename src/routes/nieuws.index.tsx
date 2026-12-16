@@ -1,0 +1,142 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Layout } from "@/components/site/Layout";
+import { EcPageHero } from "@/components/site/EcPageHero";
+import { Placeholder } from "@/components/site/Placeholder";
+import { SignedImg } from "@/components/SignedImg";
+import { SIZES } from "@/lib/images";
+
+import { supabase } from "@/integrations/supabase/client";
+
+export const Route = createFileRoute("/nieuws/")({
+  loader: async () => {
+    const { data } = await supabase
+      .from("blog_posts")
+      .select("slug,title,excerpt,cover_image,published_at,updated_at")
+      .eq("is_published", true)
+      .eq("category", "nieuws")
+      .order("published_at", { ascending: false })
+      .limit(50);
+    return { postList: data ?? [] };
+  },
+  head: ({ loaderData }) => {
+    const url = "https://ewaves.nl/nieuws";
+    const TITLE = "Nieuws | EWaves e-crosser dealer Heemstede";
+    const DESC = "Nieuw binnen, voorraad, openingstijden en acties bij EWaves in Heemstede: het laatste nieuws over onze e-crossers en de werkplaats.";
+    const posts = loaderData?.postList ?? [];
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "CollectionPage",
+              "@id": `${url}#blog`,
+              name: "EWaves nieuws",
+              url,
+              description: DESC,
+              publisher: { "@id": "https://ewaves.nl/#organization" },
+              ...(posts.length > 0 ? {
+                hasPart: posts.slice(0, 20).map((p: any) => ({
+                  "@type": "NewsArticle",
+                  headline: p.title,
+                  url: `https://ewaves.nl/blog/${p.slug}`,
+                  ...(p.published_at ? { datePublished: new Date(p.published_at).toISOString() } : {}),
+                  ...(p.updated_at ? { dateModified: new Date(p.updated_at).toISOString() } : {}),
+                })),
+              } : {}),
+            },
+            ...(posts.length > 0 ? [{
+              "@type": "ItemList",
+              name: "Nieuwsberichten van EWaves",
+              numberOfItems: posts.length,
+              itemListElement: posts.map((p: any, i: number) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                url: `https://ewaves.nl/blog/${p.slug}`,
+                name: p.title,
+              })),
+            }] : []),
+          ],
+        }),
+      }],
+    };
+  },
+  component: Nieuws,
+});
+
+
+const fallbackPosts: any[] = [];
+
+function Nieuws() {
+  const { postList } = Route.useLoaderData();
+  const [posts, setPosts] = useState<any[] | null>(postList.length ? postList : null);
+
+  useEffect(() => {
+    supabase
+      .from("blog_posts")
+      .select("slug,title,excerpt,cover_image,published_at")
+      .eq("is_published", true)
+      .eq("category", "nieuws")
+      .order("published_at", { ascending: false })
+      .then(({ data }) => setPosts(data ?? []));
+  }, []);
+
+  const list = posts && posts.length > 0 ? posts : posts === null ? [] : fallbackPosts;
+
+  return (
+    <Layout>
+      <div className="ewaves-theme ec-overview">
+        <EcPageHero
+          breadcrumbs={[{ label: "Home", to: "/" }, { label: "Nieuws" }]}
+          eyebrow="Nieuws"
+          title="Nieuws uit de showroom"
+          intro="Nieuw binnen, voorraad, acties en wat er speelt in onze showroom en werkplaats in Heemstede."
+        />
+        <section className="ec-container pt-10">
+          {list.length === 0 && posts !== null && (
+            <p className="ec-empty">Nog geen nieuwsberichten.</p>
+          )}
+          <div className="ec-model-grid">
+            {list.map((p: any) => (
+              <Link
+                key={p.slug ?? p.title}
+                to="/blog/$slug"
+                params={{ slug: p.slug ?? "" }}
+                className="ec-model-card is-link"
+              >
+                <div className="ec-model-image ec-card-cover">
+                  {p.cover_image ? (
+                    <SignedImg src={p.cover_image} sizes={SIZES.modelCard} width={800} height={500} alt={p.title} />
+                  ) : (
+                    <Placeholder aspect="size-full" className="ec-card-photo" label="Artikel" alt={p.title} />
+                  )}
+                </div>
+                <div className="ec-model-content">
+                  {p.published_at && (
+                    <p className="ec-eyebrow">{new Date(p.published_at).toLocaleDateString("nl-NL", { year: "numeric", month: "long", day: "numeric" })}</p>
+                  )}
+                  <h2 className="text-[20px] leading-snug">{p.title}</h2>
+                  {p.excerpt && <p className="ec-model-description">{p.excerpt}</p>}
+                  <div className="ec-card-meta">
+                    <span>Nieuws</span>
+                    <span className="ec-card-cta">Lees meer</span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+    </Layout>
+  );
+}

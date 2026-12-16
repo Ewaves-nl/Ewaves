@@ -62,6 +62,7 @@ export type Database = {
       }
       blog_posts: {
         Row: {
+          category: string
           content: string
           cover_image: string | null
           created_at: string
@@ -77,6 +78,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          category?: string
           content?: string
           cover_image?: string | null
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          category?: string
           content?: string
           cover_image?: string | null
           created_at?: string
