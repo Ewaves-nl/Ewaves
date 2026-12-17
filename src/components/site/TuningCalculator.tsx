@@ -21,6 +21,7 @@ const GOALS: { goal: TuningGoal; label: string }[] = [
   { goal: "stock", label: "Standaard" },
 ];
 const nl = (n: number) => (Math.round(n * 10) / 10).toLocaleString("nl-NL", { useGrouping: false });
+const sameSetup = (a: TuningSetup, b: TuningSetup) => a.teeth === b.teeth && a.kitId === b.kitId;
 const signed = (n: number) => `${n > 0 ? "+" : "−"}${nl(Math.abs(n))}`;
 
 function setupParts(s: TuningSetup, r: TuningResult, bike: TuningBike) {
@@ -157,8 +158,9 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
         ) : torque === null || bike.torque === null ? (
           <Meter
             label="Koppel"
-            value={`${torquePct > 0 ? "+" : torquePct < 0 ? "−" : ""}${Math.abs(torquePct)}`}
-            unit="%"
+            value={torquePct ? `${torquePct > 0 ? "+" : "−"}${Math.abs(torquePct)}` : "Onbekend"}
+            unit={torquePct ? "%" : ""}
+            text={!torquePct}
             from={1}
             to={r.torqueFactor}
             max={2}
@@ -238,7 +240,11 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
             <h3 id="tuning-goal">Wat wil je bereiken?</h3>
             <div className="tuning-calc-goals" role="group" aria-labelledby="tuning-goal">
               {GOALS.map(({ goal, label }) => (
-                <Chip key={goal} onClick={() => setSetup(bestSetup(bike, goal))}>
+                <Chip
+                  key={goal}
+                  disabled={goal !== "stock" && sameSetup(bestSetup(bike, goal), stockSetup(bike))}
+                  onClick={() => setSetup(bestSetup(bike, goal))}
+                >
                   {label}
                 </Chip>
               ))}
@@ -364,10 +370,12 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
 function Chip({
   children,
   active,
+  disabled,
   onClick,
 }: {
   children: React.ReactNode;
   active?: boolean;
+  disabled?: boolean;
   onClick: () => void;
 }) {
   return (
@@ -375,6 +383,7 @@ function Chip({
       variant="outline"
       className={`ec-chip${active ? " is-active" : ""}`}
       aria-pressed={active}
+      disabled={disabled}
       onClick={onClick}
     >
       <span>{children}</span>
@@ -385,6 +394,7 @@ function Chip({
 function Meter({
   label,
   value,
+  text,
   unit,
   from,
   to,
@@ -395,6 +405,8 @@ function Meter({
   label: string;
   /** Left out when there is no figure to show. */
   value?: string;
+  /** The value is a word instead of a figure. */
+  text?: boolean;
   unit: string;
   from: number;
   to: number;
@@ -406,7 +418,7 @@ function Meter({
   return (
     <div>
       <p>{label}</p>
-      <strong className={value === undefined ? "is-text" : undefined}>
+      <strong className={value === undefined || text ? "is-text" : undefined}>
         {value ?? "Op maat"}
         <small>{unit}</small>
       </strong>
