@@ -5,6 +5,7 @@ import { SignedImg } from "@/components/SignedImg";
 import { Button } from "@/components/ui/button";
 import { TUNING_BIKES, TUNING_BRANDS, type TuningBike } from "@/content/tuning-data";
 import { SIZES } from "@/lib/images";
+import { tuningPhotoStyle } from "@/lib/tuning-photo";
 import {
   bestSetup,
   computeTuning,
@@ -206,6 +207,7 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
                 width={960}
                 height={720}
                 priority
+                style={tuningPhotoStyle(photo)}
               />
             ) : (
               <span className="ec-image-missing">
