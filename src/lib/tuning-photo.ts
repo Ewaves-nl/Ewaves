@@ -25,7 +25,7 @@ const FRAMES: PhotoFrame[] = [
   { file: "maverick-zijkant-transparant", aspect: 0.964, box: [0.016, 0.015, 0.983, 0.983] },
 ];
 
-/** The photo frame is 4:3; the bike may use 94% of its width and 76% of its height (labels sit above and below). */
+/** The photo frame is 4:3; the bike may use 94% of its width and 76% of its height (part labels sit below). */
 const FRAME_HEIGHT = 0.75;
 const MAX_WIDTH = 0.94;
 const MAX_HEIGHT = FRAME_HEIGHT * 0.76;

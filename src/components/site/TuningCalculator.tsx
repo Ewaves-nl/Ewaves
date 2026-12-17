@@ -214,9 +214,6 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
                 {bike.brand} {bike.name}
               </span>
             )}
-            <p className="tuning-calc-name">
-              {bike.brand} <strong>{bike.name}</strong>
-            </p>
             {changed.length > 0 && (
               <ul className="tuning-calc-tags" aria-label="Aangepaste onderdelen">
                 {changed.map((label) => (
