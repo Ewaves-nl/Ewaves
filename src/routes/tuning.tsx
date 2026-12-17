@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownUp, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
-import { heroPreloadLink, FALCON_PRO_PHOTO } from "@/lib/images";
+import { FALCON_PRO_PHOTO } from "@/lib/images";
 import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
+import { TuningCalculator, type TuningPhotos } from "@/components/site/TuningCalculator";
+import { TUNING_BIKES } from "@/content/tuning-data";
 import { PartModelCard } from "@/components/site/PartModelCard";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -26,6 +28,18 @@ const COMING: { icon: LucideIcon; label: string }[] = [
 /** Width of the "coming soon" photo: half the container on desktop, full width below 1024px. */
 const TUNING_HERO_SIZES = "(min-width:1680px) 740px, (min-width:1024px) 46vw, 92vw";
 
+/** Photo of each bike in the tuning calculator, from its own product row. */
+async function fetchTuningPhotos(): Promise<TuningPhotos> {
+  const { data } = await supabase.from("products").select("slug, image_url, gallery").eq("is_visible", true)
+    .in("slug", TUNING_BIKES.map((b) => b.slug));
+  const photos: TuningPhotos = {};
+  for (const row of data ?? []) {
+    const photo = row.image_url || (Array.isArray(row.gallery) ? row.gallery[0] : undefined);
+    if (typeof photo === "string" && photo) photos[row.slug] = photo;
+  }
+  return photos;
+}
+
 export const Route = createFileRoute("/tuning")({
   validateSearch: (s: Record<string, unknown>): TuningSearch => ({
     cat: typeof s.cat === "string" ? s.cat : undefined,
@@ -36,12 +50,10 @@ export const Route = createFileRoute("/tuning")({
   loader: async () => {
     const { data } = await supabase.from("products").select("*").eq("is_visible", true).eq("product_type", "accessoire")
       .order("is_bestseller", { ascending: false }).order("sort_order").order("name").limit(1000);
-    return { products: (data ?? []) as any as PartProduct[] };
+    return { products: (data ?? []) as any as PartProduct[], photos: await fetchTuningPhotos() };
   },
-  head: ({ loaderData }) => {
+  head: () => {
     const url = "https://ewaves.nl/tuning";
-    // The hero photo is only on the page while there are no tuning products yet.
-    const preload = loaderData && loaderData.products.length === 0 ? heroPreloadLink(FALCON_PRO_PHOTO, TUNING_HERO_SIZES) : undefined;
     const TITLE = "Tuning & aftermarket upgrades voor e-crossers | EWaves";
     const DESC = "Aftermarket tuning van externe topmerken voor Sur-Ron, Talaria, 79Bike en E-Ride Pro: controllers, accu's, vering en wielen. Vraag advies in Heemstede.";
     return {
@@ -54,7 +66,7 @@ export const Route = createFileRoute("/tuning")({
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: url }, ...(preload ? [preload] : [])],
+      links: [{ rel: "canonical", href: url }],
       scripts: [{ type: "application/ld+json", children: JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
@@ -119,6 +131,7 @@ function Tuning() {
         <span><Truck aria-hidden="true" />Bezorging NL / BE / DE</span>
       </div>
     </div></section>
+    <div className="ec-container"><TuningCalculator wa={wa} photos={Route.useLoaderData()?.photos ?? {}} /></div>
     {all?.length !== 0 && <div className="ec-filter-bar"><div className="ec-container ec-filter-inner">
       <div className="ec-chip-row" role="group" aria-label="Filter op categorie">
         <FilterChip active={!search.cat} onClick={() => update({ cat: undefined })}>Alle</FilterChip>
@@ -172,7 +185,7 @@ function TuningComingSoon({ wa }: { wa: string }) {
     <section className="tuning-soon" aria-labelledby="tuning-soon-heading">
       <div className="tuning-soon-hero">
         <div className="tuning-soon-media">
-          <ResponsiveImg src={FALCON_PRO_PHOTO} sizes={TUNING_HERO_SIZES} alt="79Bike Falcon Pro elektrische crossmotor" width={1946} height={1301} priority className="object-contain" />
+          <ResponsiveImg src={FALCON_PRO_PHOTO} sizes={TUNING_HERO_SIZES} alt="79Bike Falcon Pro elektrische crossmotor" width={1946} height={1301} className="object-contain" />
         </div>
         <div className="tuning-soon-copy">
           <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>
