@@ -318,6 +318,78 @@
 .tuning-overview .tuning-disclaimer { margin-top: 24px; font-size: 12px; line-height: 1.6; color: var(--header-muted); max-width: 760px; }
 .tuning-overview .ec-tools .ec-brands + .ec-brands { margin-top: -6px; }
 
+/* Tuning calculator on /tuning: reuses ec-chip, ec-action, ec-detail-qty and the header palette. */
+.tuning-calc { padding-top: 44px; color-scheme: dark; }
+.tuning-calc .ec-category-heading h2 { font-size: 36px; line-height: 1.1; }
+.tuning-calc h3, .tuning-calc legend { font-family: var(--font-display); font-size: 18px; font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 1.2; margin-bottom: 12px; }
+.tuning-calc-intro { color: var(--header-muted); font-size: 16px; line-height: 1.7; max-width: 630px; margin-bottom: 24px; }
+.tuning-calc-models { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; min-height: 44px; }
+.tuning-calc-models button { min-height: 44px; font-size: 15px; font-weight: 700; color: var(--header-muted); border-bottom: 2px solid transparent; transition: color 250ms, border-color 250ms; }
+.tuning-calc-models button:hover { color: var(--header-accent); }
+.tuning-calc-models button[aria-pressed="true"] { color: var(--header-foreground); border-color: var(--header-accent); }
+.tuning-calc-read { position: sticky; top: 68px; z-index: 20; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 16px; margin-top: 16px; background: var(--header-background); border-block: 1px solid var(--header-border); }
+.tuning-calc-read p { font-size: 13px; line-height: 1.5; color: var(--header-muted); }
+.tuning-calc-read p b { color: var(--header-accent); font-weight: 700; white-space: nowrap; }
+.tuning-calc-read strong { display: block; font-family: var(--font-display); font-size: 46px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tuning-calc-read .is-text { font-size: 30px; line-height: 1.69; }
+.tuning-calc-read small { font-size: 0.42em; margin-left: 0.25em; }
+.tuning-calc-bar { position: relative; height: 6px; margin-top: 8px; background: var(--header-surface); overflow: hidden; }
+.tuning-calc-bar i { position: absolute; inset: 0 auto 0 0; background: var(--header-accent); transition: width 250ms; }
+.tuning-calc-bar i + i { background: var(--header-foreground); }
+.tuning-calc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: start; padding-top: 28px; }
+.tuning-calc-view { position: sticky; top: 216px; }
+.tuning-calc-photo { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: radial-gradient(75% 65% at 50% 55%, oklch(0.42 0 0), var(--header-surface)); border: 1px solid var(--header-border); border-radius: 4px; }
+.tuning-calc-photo img { width: 100%; height: 100%; object-fit: contain; padding: 48px 16px 16px; }
+.tuning-calc-name { position: absolute; top: 14px; left: 16px; padding: 4px 10px; background: var(--header-background); border-radius: 2px; font-size: 14px; color: var(--header-muted); }
+.tuning-calc-name strong { color: var(--header-foreground); }
+.tuning-calc-tags { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tuning-calc-tags li { padding: 5px 10px; background: var(--header-accent); color: var(--header-background); border-radius: 2px; font-size: 13px; font-weight: 800; }
+.tuning-calc-view .ec-card-cta { min-height: 44px; margin-top: 8px; }
+.tuning-calc-remarks { display: grid; gap: 10px; margin-top: 18px; font-size: 15px; line-height: 1.6; color: color-mix(in oklab, var(--header-foreground) 85%, transparent); }
+.tuning-calc-remarks li { position: relative; padding-left: 18px; }
+.tuning-calc-remarks li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--header-accent); transform: skewX(-12deg); }
+.tuning-calc-controls { display: grid; gap: 34px; }
+.tuning-calc-goals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tuning-calc .tuning-calc-goals .ec-chip { white-space: normal; padding-block: 8px; }
+.tuning-calc-teeth { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.tuning-calc .tuning-calc-teeth .ec-chip { min-height: 52px; padding: 4px 6px; font-size: 15px; }
+.tuning-calc-teeth .ec-chip > span { display: block; line-height: 1.2; }
+.tuning-calc-teeth small { display: block; font-size: 11px; font-weight: 600; text-transform: none; }
+.tuning-calc-ends { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--header-muted); }
+.tuning-calc-ends span:last-child { text-align: right; }
+.tuning-calc-small { font-size: 13px; line-height: 1.6; color: var(--header-muted); }
+.tuning-calc-ends + .tuning-calc-small { margin-top: 10px; }
+.tuning-calc-check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 6px; font-size: 15px; cursor: pointer; }
+.tuning-calc :is(.tuning-calc-check, .tuning-calc-kit) input { width: 20px; height: 20px; accent-color: var(--header-accent); flex-shrink: 0; }
+.tuning-calc-kit { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 14px 16px; margin-bottom: 8px; background: var(--header-surface); border: 1px solid var(--header-border); border-radius: 3px; cursor: pointer; transition: border-color 250ms; }
+.tuning-calc-kit:hover { border-color: color-mix(in oklab, var(--header-accent) 55%, var(--header-border)); }
+.tuning-calc-kit:has(input:checked) { border-color: var(--header-accent); box-shadow: inset 0 0 0 1px var(--header-accent); }
+.tuning-calc-kit strong { font-size: 15px; font-weight: 700; }
+.tuning-calc-kit b { font-family: var(--font-display); font-size: 16px; font-weight: 800; text-align: right; white-space: nowrap; }
+.tuning-calc-kit span { grid-column: 2 / -1; font-size: 13px; line-height: 1.6; color: var(--header-muted); }
+.tuning-calc-order { border-top: 1px solid var(--header-border); padding-top: 26px; }
+.tuning-calc-order > p:not(.tuning-calc-small) { font-size: 15px; line-height: 1.6; margin-bottom: 18px; }
+.tuning-calc-order .ec-action { margin: 0 5px 16px; }
+.tuning-calc-method { margin-top: 36px; border-block: 1px solid var(--header-border); }
+.tuning-calc-method summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-size: 16px; font-weight: 700; cursor: pointer; list-style: none; }
+.tuning-calc-method summary::-webkit-details-marker { display: none; }
+.tuning-calc-method summary::after { content: "+"; font-size: 22px; color: var(--header-accent); }
+.tuning-calc-method[open] summary::after { content: "−"; }
+.tuning-calc-method summary:hover { color: var(--header-accent); }
+.tuning-calc-method p { max-width: 760px; margin-bottom: 14px; font-size: 15px; line-height: 1.7; color: var(--header-muted); }
+@media (min-width: 1280px) { .tuning-calc-read { top: 72px; } }
+@media (max-width: 1023px) { .tuning-calc-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; } .tuning-calc-view { position: static; } }
+@media (max-width: 639px) {
+  .tuning-calc { padding-top: 28px; } .tuning-calc .ec-category-heading h2 { font-size: 26px; }
+  .tuning-calc-read { gap: 14px; padding-block: 12px; } .tuning-calc-read strong { font-size: 27px; } .tuning-calc-read .is-text { font-size: 20px; line-height: 1.49; } .tuning-calc-read p { font-size: 12px; } .tuning-calc-read p b { display: block; white-space: normal; }
+}
+
+@media (max-width: 767px) {
+  .blog-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .blog-content th, .blog-content td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+}
+
+
 @media (max-width: 767px) {
   .blog-content table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .blog-content th, .blog-content td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
