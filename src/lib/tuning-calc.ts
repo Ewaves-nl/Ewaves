@@ -12,7 +12,6 @@ export type TuningResult = {
   kw: number;
   /** New overall gearing relative to stock; above 1 is shorter (more pull). */
   gearing: number;
-  torqueFactor: number;
   torque: number | null;
   topSpeed: number;
   /** Another motor: its rpm and torque differ, so torque and speed cannot be derived from stock. */
@@ -28,10 +27,16 @@ export const stockSetup = (bike: TuningBike): TuningSetup => ({
   front: false,
 });
 
-/** Estimated speed (km/h) where air and rolling resistance use up 85% of peak power, upright 80 kg rider. */
+/** Share of peak power that is left at top speed: losses, voltage sag and heat. Deliberately on the low side. */
+const POWER_AT_SPEED = 0.65;
+/** Part of the calculated speed gain we show; on the road the motor never reaches its full no-load speed. */
+const GAIN_SHARE = 0.7;
+
+/** Estimated speed (km/h) that this peak power can hold against air and rolling resistance, upright 80 kg rider. */
 export function powerSpeed(kw: number, bikeWeight: number) {
   let v = 5;
-  while (0.39 * v * v * v + 0.02 * (bikeWeight + 80) * 9.81 * v < kw * 850) v += 0.1;
+  while (0.39 * v * v * v + 0.02 * (bikeWeight + 80) * 9.81 * v < kw * 1000 * POWER_AT_SPEED)
+    v += 0.1;
   return v * 3.6;
 }
 
@@ -42,15 +47,15 @@ export function computeTuning(bike: TuningBike, setup: TuningSetup): TuningResul
     setup.front && bike.frontOption ? bike.frontOption.stock / bike.frontOption.option : 1;
   const rear = setup.teeth && bike.stockTeeth ? setup.teeth / bike.stockTeeth : 1;
   const gearing = rear * front;
-  const torqueFactor = gearing * (kit?.torqueFactor ?? 1);
-  const wanted = (bike.topSpeed * (kit?.voltageRatio ?? 1)) / gearing;
+  const geared = (bike.topSpeed * (kit?.voltageRatio ?? 1)) / gearing;
+  const wanted =
+    geared > bike.topSpeed ? bike.topSpeed + (geared - bike.topSpeed) * GAIN_SHARE : geared;
   const speedCeiling = Math.max(bike.topSpeed, powerSpeed(kw, bike.weight));
   return {
     kit,
     kw,
     gearing,
-    torqueFactor,
-    torque: bike.torque === null ? null : bike.torque * torqueFactor,
+    torque: bike.torque === null ? null : bike.torque * gearing,
     topSpeed: Math.min(wanted, speedCeiling),
     customMotor: !!kit?.parts.includes("motor"),
     powerLimited: wanted > speedCeiling + 0.5,
@@ -65,7 +70,7 @@ export function bestSetup(bike: TuningBike, goal: TuningGoal): TuningSetup {
   const score = (s: TuningSetup) => {
     const r = computeTuning(bike, s);
     if (goal === "power") return r.kw;
-    return goal === "speed" ? Math.round(r.topSpeed) : Math.round(r.torqueFactor * 1000);
+    return goal === "speed" ? Math.floor(r.topSpeed) : Math.round(r.gearing * 1000);
   };
   const stock = bike.stockTeeth;
   const sizes =

@@ -43,11 +43,20 @@ describe("tuning calculator", () => {
     const b = bike("eride-sr");
     assert.strictEqual(computeTuning(b, { ...stockSetup(b), kitId: "ebmx" }).kw, b.kw);
   });
+  it("matches the published torque of the Sigma with 44T (601 Nm)", () => {
+    const b = bike("sigma");
+    const r = computeTuning(b, { ...stockSetup(b), teeth: 44 });
+    assert.ok(Math.abs(r.torque! - 601) < 2);
+  });
   it("speed stays below what the power allows", () => {
     const b = bike("falcon-pro");
     const r = computeTuning(b, { ...stockSetup(b), teeth: 40 });
     assert.ok(r.powerLimited);
-    assert.ok(r.topSpeed < 114);
+    assert.strictEqual(r.topSpeed, Math.max(b.topSpeed, r.speedCeiling));
+  });
+  it("speed gains stay modest: never more than 25% over stock", () => {
+    for (const b of TUNING_BIKES)
+      assert.ok(computeTuning(b, bestSetup(b, "speed")).topSpeed <= b.topSpeed * 1.25, b.id);
   });
   it("speed and torque goals never rely on another motor", () => {
     for (const b of TUNING_BIKES)

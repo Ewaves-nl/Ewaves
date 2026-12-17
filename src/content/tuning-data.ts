@@ -1,6 +1,7 @@
 /**
  * Stock specifications, rear sprocket sizes and tuning kits for the calculator on /tuning.
  * All figures are published ones (EWaves product page first, then the URLs in `sources`); nothing is estimated here.
+ * When sources disagree the lowest reliable figure is used, so the page never promises too much.
  * Rules: `null` means nobody publishes the figure, never fill it with a guess; `teethOptions` only holds sizes that
  * are sold for that bike, so the page never offers a sprocket that does not exist.
  * Top speed is the unrestricted figure, not the L1e limit. BMS bypass figures are left out on purpose (fire risk).
@@ -14,7 +15,6 @@ export type TuningKit = {
   kw: number | null;
   parts: TuningPart[];
   text: string;
-  torqueFactor?: number;
   voltageRatio?: number;
 };
 export type TuningBike = {
@@ -60,7 +60,7 @@ export const TUNING_BIKES: TuningBike[] = [
         name: "Torp TC1000 2.0",
         kw: 27,
         parts: ["controller"],
-        text: "Op de standaard motor en standaard accu van de 2025-versie.",
+        text: "Standaard motor en standaard accu van de 2025-versie. Torp geeft tot 27 kW op.",
       },
       {
         id: "ebmx",
@@ -74,7 +74,7 @@ export const TUNING_BIKES: TuningBike[] = [
         name: "Torp TC1000 2.0 en 80V-accu",
         kw: 32,
         parts: ["controller", "battery"],
-        text: "Standaard motor met 80V-tuningaccu.",
+        text: "Standaard motor met 80V-tuningaccu. Torp geeft tot 32 kW op.",
         voltageRatio: 80 / 74,
       },
       {
@@ -82,7 +82,7 @@ export const TUNING_BIKES: TuningBike[] = [
         name: "Torp TC1000, TM50-motor en 80V-accu",
         kw: 50,
         parts: ["controller", "battery", "motor"],
-        text: "Opgave geldt voor de Ultra Bee. Passing op de HP 2025 eerst laten controleren.",
+        text: "Torp geeft tot 50 kW op. Passing op de HP 2025 eerst laten controleren.",
         voltageRatio: 80 / 74,
       },
     ],
@@ -92,6 +92,7 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://revrides.com/products/ebmx-x-9000-v3-controller-full-kit-sur-ron-talaria-e-ride-pro-altis-sigma",
       "https://surron-eu.com/product/ultra-bee-sprocket-46t/",
       "https://mojomotosport.com/products/warp-9-surron-ultra-bee-rear-sprocket-s-ulrear",
+      "https://www.torpmotors.com/compare/controllers/",
     ],
   },
   {
@@ -135,15 +136,14 @@ export const TUNING_BIKES: TuningBike[] = [
         name: "Torp TC500",
         kw: 17,
         parts: ["controller"],
-        text: "Standaard motor en accu. Een Torp-dealer noemt 30% meer koppel.",
-        torqueFactor: 1.3,
+        text: "Standaard motor en accu, tot 17 kW met een Greenway-accu. Met een SCUD-accu blijft het vermogen dicht bij standaard.",
       },
       {
         id: "tc1000",
         name: "Torp TC1000 2.0",
         kw: 17,
         parts: ["controller"],
-        text: "Met de standaard accu evenveel vermogen als de TC500. Pas met een andere accu heb je er meer aan.",
+        text: "Standaard motor en accu, tot 17 kW met een Greenway-accu. Met een SCUD-accu blijft het vermogen dicht bij standaard. Pas met een 80V-accu levert hij meer dan de TC500.",
       },
       {
         id: "ebmx",
@@ -157,14 +157,14 @@ export const TUNING_BIKES: TuningBike[] = [
         name: "Torp TC500 en 72V-tuningaccu",
         kw: 20,
         parts: ["controller", "battery"],
-        text: "Standaard motor, accu met hogere stroomafgifte.",
+        text: "Standaard motor met 72V-tuningaccu. Torp geeft tot 20 kW op.",
       },
       {
         id: "tc1000b",
         name: "Torp TC1000 2.0 en 80V-accu",
         kw: 23,
         parts: ["controller", "battery"],
-        text: "Standaard motor. Het hoogste cijfer dat voor de MX5 wordt opgegeven.",
+        text: "Standaard motor met 80V-tuningaccu. Torp geeft tot 23 kW op.",
         voltageRatio: 80 / 72,
       },
     ],
@@ -176,7 +176,9 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://revrides.com/products/ebmx-x-9000-v3-controller-full-kit-sur-ron-talaria-e-ride-pro-altis-sigma",
       "https://mxpartshop.com/products/rear-sprocket-40t-44t-48t-50t-54t-tooth-for-talaria-sting-mx5-pro",
       "https://warp9racing.com/products/talaria-sting-mx5-sprocket",
+      "https://www.torpmotors.com/bikes/talaria/",
     ],
+    note: "Talaria noemt 95 km/u. We rekenen met de 90 km/u van EWaves.",
   },
   {
     id: "komodo",
@@ -190,7 +192,7 @@ export const TUNING_BIKES: TuningBike[] = [
     chain: "520",
     stockTeeth: 53,
     teethOptions: [46, 50, 53, 54, 58, 60],
-    note: "EWaves geeft 105 tot 120 km/u op. We rekenen met 105.",
+    note: "754 Nm geldt met 14T voor en 53T achter.",
     gearNote: "Origineel is 53T achter en 14T voor. Talaria noemt ook 50T achter.",
     noKits: "Voor het 97V-systeem van de Komodo vonden we geen controller met bevestigde passing.",
     kits: [],
@@ -199,6 +201,8 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://www.cmpoparts.com/part/SPKRKT131",
       "https://creatureracing.com/shop/products/talaria-komodo-oem-rear-sprocket",
       "https://mxpartshop.com/products/rear-sprocket-520-chain-46-60-teeth-for-talaria-komodo",
+      "https://rideterramoto.com/electric-motos/talaria-komodo/",
+      "https://tbelectricmoto.com/blogs/bike-reviews/talaria-komodo-review",
     ],
   },
   {
@@ -208,7 +212,7 @@ export const TUNING_BIKES: TuningBike[] = [
     slug: "e-ride-pro-mini-r",
     kw: 8,
     topSpeed: 80,
-    torque: 270,
+    torque: 230,
     weight: 53.5,
     chain: "420",
     stockTeeth: 41,
@@ -216,7 +220,11 @@ export const TUNING_BIKES: TuningBike[] = [
     gearNote: "Voor de Mini R vonden we alleen het originele 41T-tandwiel.",
     noKits: "We vonden geen controller- of motorpakket met bevestigde passing voor de Mini R.",
     kits: [],
-    sources: ["https://www.eridepros.co.uk/products/e-ride-pro-mini-r"],
+    sources: [
+      "https://www.eridepros.co.uk/products/e-ride-pro-mini-r",
+      "https://ebmx.com.au/product/e-ride-pro-mini/",
+    ],
+    note: "Bronnen noemen 210 tot 270 Nm. We houden 230 Nm aan.",
   },
   {
     id: "eride-2-se",
@@ -224,13 +232,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "2.0 SE",
     slug: "e-ride-pro-2-0-se-road-legal",
     kw: 10,
-    topSpeed: 97,
-    torque: null,
+    topSpeed: 90,
+    torque: 471,
     weight: 65,
     chain: "420",
     stockTeeth: 55,
     teethOptions: [40, 42, 48, 50, 52, 54, 55, 58, 60, 62, 64],
-    note: "97 km/u is de opgave voor de onbegrensde SS 2.0. Met L1e-kenteken is hij begrensd op 45 km/u.",
+    note: "90 km/u is onbegrensd. Met L1e-kenteken is hij begrensd op 45 km/u.",
     kits: [
       {
         id: "ebmx",
@@ -242,9 +250,9 @@ export const TUNING_BIKES: TuningBike[] = [
       {
         id: "vtb",
         name: "VTB-motor, V9600 en tuningaccu",
-        kw: 28,
+        kw: 23.5,
         parts: ["controller", "battery", "motor"],
-        text: "Andere motor en een accu met hoge stroomafgifte. Koppel en topsnelheid stellen we op maat af.",
+        text: "Andere motor en een accu met hoge stroomafgifte. 23,5 kW is het vermogen aan het wiel volgens een dealer. Passing laten we vooraf controleren.",
       },
     ],
     sources: [
@@ -254,6 +262,8 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://warp9racing.com/products/e-moto-sprocket",
       "https://go-off-roadbarnsley.co.uk/products/e-ride-pro-se-preorder",
       "https://gritshift.com/collections/e-ride-pro-ss/products/ebmx-e-ride-pro-v2-x9000-controller-w-skid-plate-mount-kit-copy",
+      "https://vectorebike.com/products/e-ride-pro-se",
+      "https://revrides.com/products/ventus-motor-vtb-v9600-controller-combo-kit-28kw-power-upgrade-for-emoto-by-ventus-bikes",
     ],
   },
   {
@@ -262,13 +272,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "3.0",
     slug: "e-ride-pro-3-0-road-legal",
     kw: 15.8,
-    topSpeed: 100,
+    topSpeed: 90,
     torque: 520,
     weight: 76,
     chain: "428",
     stockTeeth: 58,
     teethOptions: [40, 44, 45, 48, 50, 52, 54, 58],
-    note: "100 km/u is de onbegrensde opgave. EWaves levert de L3e-versie met 90 km/u.",
+    note: "90 km/u is de L3e-opgave van EWaves. De fabrikant noemt onbegrensd 100 km/u.",
     kits: [
       {
         id: "ebmx",
@@ -280,9 +290,9 @@ export const TUNING_BIKES: TuningBike[] = [
       {
         id: "vtb",
         name: "VTB-motor, V9600 en tuningaccu",
-        kw: 28,
+        kw: 23.5,
         parts: ["controller", "battery", "motor"],
-        text: "Andere motor en een accu met hoge stroomafgifte. Koppel en topsnelheid stellen we op maat af.",
+        text: "Andere motor en een accu met hoge stroomafgifte. 23,5 kW is het vermogen aan het wiel volgens een dealer. Passing laten we vooraf controleren.",
       },
     ],
     sources: [
@@ -293,6 +303,7 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://www.eridepro.com/collections/parts-for-sr-ss3-0",
       "https://tbelectricmoto.com/collections/e-ride-pro",
       "https://warp9racing.com/products/e-ride-pro-3-0-sr-rear-sprocket",
+      "https://revrides.com/products/ventus-motor-vtb-v9600-controller-combo-kit-28kw-power-upgrade-for-emoto-by-ventus-bikes",
     ],
   },
   {
@@ -301,13 +312,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "4.0",
     slug: "e-ride-pro-4-0-short-seat-road-legal",
     kw: 18,
-    topSpeed: 97,
-    torque: null,
+    topSpeed: 95,
+    torque: 480,
     weight: 73,
     chain: "428",
     stockTeeth: 58,
     teethOptions: [40, 44, 45, 48, 50, 52, 54, 58],
-    note: "97 km/u is de onbegrensde opgave.",
+    note: "95 km/u is onbegrensd. Met L1e-kenteken is hij begrensd op 45 km/u.",
     gearNote:
       "Dit zijn de 428-maten voor de 3.0 en SR. We bevestigen de passing op de 4.0 bij je aanvraag.",
     noKits:
@@ -320,6 +331,7 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://www.eridepro.com/collections/parts-for-sr-ss3-0",
       "https://tbelectricmoto.com/collections/e-ride-pro",
       "https://warp9racing.com/products/e-ride-pro-3-0-sr-rear-sprocket",
+      "https://www.eridepro.com/",
     ],
   },
   {
@@ -328,13 +340,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "SR",
     slug: "e-ride-pro-sr",
     kw: 25,
-    topSpeed: 110,
+    topSpeed: 104,
     torque: 630,
     weight: 83,
     chain: "428",
     stockTeeth: 58,
     teethOptions: [40, 44, 45, 48, 50, 52, 54, 58],
-    note: "110 km/u is de onbegrensde opgave. Andere bronnen noemen 100 tot 113 km/u.",
+    note: "104 km/u is met GPS gemeten door een dealer. De fabrikant noemt 113 km/u.",
     kits: [
       {
         id: "ebmx",
@@ -359,6 +371,7 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://www.eridepro.com/collections/parts-for-sr-ss3-0",
       "https://tbelectricmoto.com/collections/e-ride-pro",
       "https://warp9racing.com/products/e-ride-pro-3-0-sr-rear-sprocket",
+      "https://tbelectricmoto.com/blogs/bike-reviews/e-ride-pro-sr-review",
     ],
   },
   {
@@ -367,13 +380,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "Falcon Pro",
     slug: "79bike-falcon-pro",
     kw: 10,
-    topSpeed: 95,
+    topSpeed: 88,
     torque: 410,
     weight: 59,
     chain: "420",
     stockTeeth: 48,
     teethOptions: [40, 42, 48, 50, 52, 54, 58, 60, 62, 64],
-    note: "Andere dealers geven 90 km/u op.",
+    note: "88 km/u is de laagste opgave van 79Bike zelf.",
     kits: [
       {
         id: "ebmx",
@@ -392,9 +405,9 @@ export const TUNING_BIKES: TuningBike[] = [
       {
         id: "vtb",
         name: "VTB-motor, V9600 en tuningaccu",
-        kw: 28,
+        kw: 23.5,
         parts: ["controller", "battery", "motor"],
-        text: "Andere motor en een accu met hoge stroomafgifte. Koppel en topsnelheid stellen we op maat af.",
+        text: "Andere motor en een accu met hoge stroomafgifte. 23,5 kW is het vermogen aan het wiel volgens een dealer. Passing laten we vooraf controleren.",
       },
     ],
     sources: [
@@ -405,6 +418,8 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://79bike-parts.com/products/79bike-rear-sprocket",
       "https://warp9racing.com/products/e-moto-sprocket",
       "https://gritshift.com/products/warp-9-e-bike-rear-sprocket",
+      "https://79bike.com/products/79bike-falcon-pro",
+      "https://revrides.com/products/ventus-motor-vtb-v9600-controller-combo-kit-28kw-power-upgrade-for-emoto-by-ventus-bikes",
     ],
   },
   {
@@ -413,13 +428,13 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "Falcon GT",
     slug: "79bike-falcon-gt",
     kw: 16,
-    topSpeed: 100,
+    topSpeed: 95,
     torque: 610,
     weight: 69,
     chain: "420",
     stockTeeth: 58,
     teethOptions: [40, 42, 48, 50, 52, 54, 58, 60, 62, 64],
-    note: "79Bike zelf geeft 95 km/u op.",
+    note: "95 km/u is de opgave van 79Bike zelf.",
     kits: [
       {
         id: "v96",
@@ -431,9 +446,9 @@ export const TUNING_BIKES: TuningBike[] = [
       {
         id: "vtb",
         name: "VTB-motor, V9600 en tuningaccu",
-        kw: 28,
+        kw: 23.5,
         parts: ["controller", "battery", "motor"],
-        text: "Andere motor en een accu met hoge stroomafgifte. Koppel en topsnelheid stellen we op maat af.",
+        text: "Andere motor en een accu met hoge stroomafgifte. 23,5 kW is het vermogen aan het wiel volgens een dealer. Passing laten we vooraf controleren.",
       },
     ],
     sources: [
@@ -443,6 +458,7 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://chargedcycleworks.com/products/ventus-28-kw-light-emoto-motor",
       "https://79bike-parts.com/products/79bike-rear-sprocket",
       "https://gritshift.com/products/warp-9-e-bike-rear-sprocket",
+      "https://revrides.com/products/ventus-motor-vtb-v9600-controller-combo-kit-28kw-power-upgrade-for-emoto-by-ventus-bikes",
     ],
   },
   {
@@ -461,7 +477,10 @@ export const TUNING_BIKES: TuningBike[] = [
       "De Lynx heeft een 428-ketting. Het aantal tanden is nergens gepubliceerd, dus we rekenen hier niets voor. Vraag ons naar de maten.",
     noKits: "De Lynx staat nog niet op de passingslijsten van Torp, EBMX of VTB die we vonden.",
     kits: [],
-    sources: ["https://tbelectricmoto.com/collections/79bike-lynx"],
+    sources: [
+      "https://tbelectricmoto.com/collections/79bike-lynx",
+      "https://79bike.com/products/lynx",
+    ],
   },
   {
     id: "sigma",
@@ -469,11 +488,11 @@ export const TUNING_BIKES: TuningBike[] = [
     name: "Sigma",
     slug: "altis-sigma",
     kw: 23,
-    topSpeed: 112,
-    torque: 601,
+    topSpeed: 103,
+    torque: 533,
     weight: 84,
     chain: "428",
-    stockTeeth: 44,
+    stockTeeth: 39,
     teethOptions: [39, 40, 42, 44, 48, 54, 58],
     frontOption: {
       stock: 13,
@@ -496,21 +515,24 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://parts.electriccyclerider.com/products/altis-sigma-sprocket",
       "https://tbelectricmoto.com/products/warp-9-428-sprocket-e-ride-3-0-sr",
       "https://mxpartshop.com/products/rear-sprocket-42t-44t-for-altis-sigma-sigma-mx",
+      "https://electriccyclerider.com/2025/03/22/2025-altis-sigma-first-ride-review/",
+      "https://www.motawill.com/altis-sigma-vs-e-ride-pro-ss-3-0/",
     ],
+    note: "Gerekend met de gewone Sigma: 39T achter en 533 Nm. De MX-versie heeft 44T. 103 km/u is een GPS-meting; op de teller staat meer.",
   },
   {
     id: "omega",
     brand: "Altis",
     name: "Omega",
     slug: "altis-omega",
-    kw: 61,
-    topSpeed: 128,
+    kw: 55,
+    topSpeed: 120,
     torque: 1054,
     weight: 115,
     chain: "520",
     stockTeeth: 48,
     teethOptions: [48],
-    note: "EWaves geeft 51 kW op, met 61 kW piek.",
+    note: "55 kW is de opgave van Altis. 120 km/u is de opgave van Altis Europa.",
     gearNote: "Voor de Omega vonden we alleen het originele 48T-tandwiel.",
     noKits:
       "De Omega draait op 144V. Dat is te hoog voor de EBMX X-9000 V3 (120V) en de Torp TC1000 HV (110V).",
@@ -521,6 +543,8 @@ export const TUNING_BIKES: TuningBike[] = [
       "https://darwinev.com/products/torp-tc1000-2-controller-sur-ron-ultra-bee",
       "https://www.altispowersports.com/products/altis-omega-sprocket-1",
       "https://radmotousa.com/products/altis-omega-114v-55kw",
+      "https://www.altispowersports.com/products/altis-omega",
+      "https://altispowersports.eu/produkt/altis-omega/",
     ],
   },
   {
@@ -540,7 +564,11 @@ export const TUNING_BIKES: TuningBike[] = [
     noKits:
       "Standaard zit er een 72V 100A-controller op. We vonden geen pakket met bevestigde passing.",
     kits: [],
-    sources: ["https://www.rideandglide.co.uk/product/apexx-maverick-17-14-offroad-electric-bike/"],
+    sources: [
+      "https://www.rideandglide.co.uk/product/apexx-maverick-17-14-offroad-electric-bike/",
+      "https://apexx.uk/products/maverick-big-wheel",
+    ],
+    note: "Apexx noemt 96 km/u. We rekenen met de 90 km/u van EWaves.",
   },
 ];
 

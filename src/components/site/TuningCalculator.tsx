@@ -42,7 +42,7 @@ function remarks(bike: TuningBike, s: TuningSetup, r: TuningResult) {
     );
   if (r.powerLimited && !r.customMotor)
     out.push(
-      `Met ${nl(r.kw)} kW is ongeveer ${Math.round(r.speedCeiling)} km/u het maximum door de luchtweerstand. Nog langer gearen levert niets op.`,
+      `Met ${nl(r.kw)} kW is ongeveer ${Math.floor(r.speedCeiling)} km/u het maximum door de luchtweerstand. Nog langer gearen levert niets op.`,
     );
   if (r.gearing < 0.995)
     out.push(
@@ -58,7 +58,7 @@ function remarks(bike: TuningBike, s: TuningSetup, r: TuningResult) {
     out.push(
       `Voor ${r.kit.name} is geen betrouwbaar vermogenscijfer op deze bike bekend. De winst is daarom niet meegeteld.`,
     );
-  if (r.kit && r.kw > bike.kw && !r.kit.torqueFactor && !r.customMotor)
+  if (r.kit && r.kw > bike.kw && !r.customMotor)
     out.push(
       "Meer vermogen geeft meestal ook meer koppel. Voor dit pakket is dat niet opgegeven en dus niet meegeteld.",
     );
@@ -85,9 +85,11 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
     ...(r.kit?.parts ?? []).map((part) => PART_LABEL[part]),
   ];
   const unknownPower = !!r.kit && r.kit.kw === null;
-  const speed = Math.round(r.topSpeed);
-  const torque = r.torque === null ? null : Math.round(r.torque);
-  const torquePct = Math.round((r.torqueFactor - 1) * 100);
+  // Calculated figures are rounded down, so the page never promises too much.
+  const speed = Math.floor(r.topSpeed);
+  const torque =
+    r.torque === null ? null : r.gearing === 1 ? r.torque : Math.floor(r.torque / 5) * 5;
+  const torquePct = Math.round((r.gearing - 1) * 100);
 
   const pick = (next: TuningBike) => {
     setBike(next);
@@ -163,13 +165,13 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
             unit={torquePct ? "%" : ""}
             text={!torquePct}
             from={1}
-            to={r.torqueFactor}
+            to={r.gearing}
             max={2}
             was="Nm niet opgegeven"
           />
         ) : (
           <Meter
-            label="Koppel"
+            label={torque === bike.torque ? "Koppel" : "Koppel (berekend)"}
             value={String(torque)}
             unit="Nm"
             from={bike.torque}
@@ -183,7 +185,7 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           <Meter label="Topsnelheid" unit="" from={0} to={0} max={1} was="hangt af van de motor" />
         ) : (
           <Meter
-            label="Topsnelheid"
+            label={speed === bike.topSpeed ? "Topsnelheid" : "Topsnelheid (berekend)"}
             value={String(speed)}
             unit="km/u"
             from={bike.topSpeed}
@@ -347,19 +349,23 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
       <details className="tuning-calc-method">
         <summary>Zo rekenen we</summary>
         <p>
-          Koppel is gemeten aan het achterwiel en verandert evenredig met het aantal tanden: 10%
-          meer tanden geeft 10% meer koppel en ongeveer 9% minder snelheid.
+          We rekenen voorzichtig. Noemen bronnen verschillende cijfers, dan nemen we de laagste
+          betrouwbare opgave. Berekende waarden ronden we naar beneden af.
         </p>
         <p>
-          Meer topsnelheid kan alleen als er genoeg vermogen is voor de luchtweerstand. Die grens is
-          een schatting voor een rechtop zittende rijder van 80 kg. Een controller alleen telt niet
-          mee als extra topsnelheid, een hogere accuspanning wel.
+          Koppel is het koppel aan het achterwiel en verandert evenredig met het aantal tanden: 10%
+          meer tanden geeft 10% meer koppel. Koppelwinst van een controller tellen we niet mee.
         </p>
         <p>
-          Het vermogen per pakket is een opgave van fabrikant of dealer. Is er geen cijfer, dan
-          staat er &ldquo;op aanvraag&rdquo;. Koppel en topsnelheid na het tunen zijn berekend. De
-          uitkomst in de praktijk hangt af van rijder, accu, temperatuur en terrein. Het omzeilen
-          van de accubeveiliging (BMS) rekenen we niet mee vanwege het brandrisico.
+          Van de berekende snelheidswinst tonen we 70%, en nooit meer dan het vermogen aankan tegen
+          de luchtweerstand (schatting, rijder van 80 kg rechtop). Een controller alleen telt niet
+          mee als extra topsnelheid.
+        </p>
+        <p>
+          Het vermogen per pakket is het maximum volgens fabrikant of dealer. Is er geen cijfer, dan
+          staat er &ldquo;op aanvraag&rdquo;. De uitkomst in de praktijk hangt af van rijder, accu,
+          temperatuur en terrein. Het omzeilen van de accubeveiliging (BMS) rekenen we niet mee
+          vanwege het brandrisico.
         </p>
       </details>
     </section>
