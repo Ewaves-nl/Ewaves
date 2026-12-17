@@ -44,6 +44,8 @@ function remarks(bike: TuningBike, s: TuningSetup, r: TuningResult) {
     out.push(
       `Met ${nl(r.kw)} kW is ongeveer ${Math.floor(r.speedCeiling)} km/u het maximum door de luchtweerstand. Nog langer gearen levert niets op.`,
     );
+  if (!r.customMotor && (r.gearing !== 1 || r.topSpeed !== bike.topSpeed))
+    out.push("Koppel en topsnelheid zijn voorzichtig berekend, niet gemeten.");
   if (r.gearing < 0.995)
     out.push(
       "Langere gearing: hogere topsnelheid mogelijk, minder trekkracht onderin en een warmere motor bij langzaam of steil rijden.",
@@ -170,7 +172,8 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           />
         ) : (
           <Meter
-            label={torque === bike.torque ? "Koppel" : "Koppel (berekend)"}
+            label="Koppel"
+            calculated={torque !== bike.torque}
             value={String(torque)}
             unit="Nm"
             from={bike.torque}
@@ -184,7 +187,8 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           <Meter label="Topsnelheid" unit="" from={0} to={0} max={1} was="hangt af van de motor" />
         ) : (
           <Meter
-            label={speed === bike.topSpeed ? "Topsnelheid" : "Topsnelheid (berekend)"}
+            label="Topsnelheid"
+            calculated={speed !== bike.topSpeed}
             value={String(speed)}
             unit="km/u"
             from={bike.topSpeed}
@@ -328,7 +332,7 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           </h3>
           <p>
             {parts.length
-              ? `${parts.join(", ")}. Wij bestellen, monteren en stellen af in Heemstede.`
+              ? `${parts.join(", ").replace(/^./, (c) => c.toUpperCase())}. Wij bestellen, monteren en stellen af in Heemstede.`
               : "Nog standaard. Kies hierboven een tandwiel of pakket, of vraag ons om advies."}
           </p>
         </div>
@@ -402,6 +406,7 @@ function Chip({
 
 function Meter({
   label,
+  calculated,
   value,
   text,
   unit,
@@ -414,6 +419,8 @@ function Meter({
   label: string;
   /** Left out when there is no figure to show. */
   value?: string;
+  /** Our own calculation instead of a published figure. */
+  calculated?: boolean;
   /** The value is a word instead of a figure. */
   text?: boolean;
   unit: string;
@@ -426,7 +433,10 @@ function Meter({
   const pct = (n: number) => `${Math.min(100, (n / max) * 100).toFixed(1)}%`;
   return (
     <div>
-      <p>{label}</p>
+      <p>
+        {label}
+        {calculated && <span> (berekend)</span>}
+      </p>
       <strong className={value === undefined || text ? "is-text" : undefined}>
         {value ?? "Op maat"}
         <small>{unit}</small>
