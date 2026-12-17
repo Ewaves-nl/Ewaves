@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownUp, Award, BatteryCharging, CircleDot, Disc, MessageCircle, Palette, Search, Truck, Users, Wrench, X, Zap, type LucideIcon } from "lucide-react";
-import { FALCON_PRO_PHOTO } from "@/lib/images";
-import { ResponsiveImg } from "@/components/site/ResponsiveImg";
+import { Award, MessageCircle, Search, Truck, Users, Wrench, X } from "lucide-react";
 import { Layout } from "@/components/site/Layout";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
 import { TuningCalculator, type TuningPhotos } from "@/components/site/TuningCalculator";
@@ -15,18 +13,15 @@ import { partMatchesQuery, type PartProduct } from "@/lib/parts";
 
 type TuningSearch = { cat?: string; past?: string; merk?: string; q?: string };
 const FITS = ["Sur-Ron", "Talaria", "79Bike", "E-Ride Pro", "Altis"];
-/** Upgrade categories shown while the tuning shop is still empty. */
-const COMING: { icon: LucideIcon; label: string }[] = [
-  { icon: Zap, label: "Performance" },
-  { icon: BatteryCharging, label: "Accu" },
-  { icon: ArrowDownUp, label: "Vering" },
-  { icon: CircleDot, label: "Wielen" },
-  { icon: Disc, label: "Remmen" },
-  { icon: Palette, label: "Styling" },
+/** Upgrades on request, shown while the tuning shop is still empty. */
+const ON_REQUEST: { label: string; text: string }[] = [
+  { label: "Performance", text: "Controllers, motoren en tandwielen" },
+  { label: "Accu", text: "Accu's met meer vermogen of bereik" },
+  { label: "Vering", text: "Voorvork en schokdemper, afgesteld op jouw gewicht" },
+  { label: "Wielen", text: "Andere wielmaten, velgen en banden" },
+  { label: "Remmen", text: "Remsets, schijven en remblokken" },
+  { label: "Styling", text: "Stuur, zadel, kappen en stickers" },
 ];
-
-/** Width of the "coming soon" photo: half the container on desktop, full width below 1024px. */
-const TUNING_HERO_SIZES = "(min-width:1680px) 740px, (min-width:1024px) 46vw, 92vw";
 
 /** Photo of each bike in the tuning calculator, from its own product row. */
 async function fetchTuningPhotos(): Promise<TuningPhotos> {
@@ -155,7 +150,7 @@ function Tuning() {
           {hasFilters && <Button variant="ghost" className="ec-reset" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
         </div>
       </div>}
-      {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : all.length === 0 ? <TuningComingSoon wa={wa} /> : filtered.length === 0 ? <section className="ec-empty parts-empty">
+      {all === null ? <div className="ec-empty" role="status">Producten laden…</div> : all.length === 0 ? <TuningOnRequest wa={wa} /> : filtered.length === 0 ? <section className="ec-empty parts-empty">
         <h2>Geen tuningproducten gevonden</h2>
         <p>{all.length === 0 ? "Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel." : "Er zijn geen producten die passen bij deze filters. Vraag het ons gerust, we bestellen vrijwel elk aftermarket onderdeel."}</p>
         {hasFilters && <Button variant="ghost" className="ec-reset mb-4" onClick={reset}><X aria-hidden="true" />Reset filters</Button>}
@@ -167,43 +162,38 @@ function Tuning() {
         <div className="ec-category-heading"><div><h2 id="tuning-offer">{search.cat ?? "Alle upgrades"}</h2><p>Aftermarket, topmerken</p></div><span>{label}</span></div>
         <div className="ec-model-grid parts-grid">{filtered.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
       </section>}
-      <section className="ec-help">
+      {all?.length !== 0 && <section className="ec-help">
         <div><h2>Op zoek naar een specifieke upgrade?</h2><p>We kunnen vrijwel elk aftermarket onderdeel bestellen bij externe merken, en monteren en afstellen het in onze eigen werkplaats.</p></div>
         <div className="ec-help-actions">
           <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
           <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
           <Link to="/werkplaats" className="ec-compare">Plan montage in de werkplaats</Link>
         </div>
-      </section>
+      </section>}
       <p className="tuning-disclaimer">Sommige performance-upgrades zijn alleen bedoeld voor gebruik op privéterrein of circuit en kunnen de typegoedkeuring (L1e/L3e) en je verzekering beïnvloeden.</p>
     </div>
   </div></Layout>;
 }
 
-function TuningComingSoon({ wa }: { wa: string }) {
+function TuningOnRequest({ wa }: { wa: string }) {
   return (
-    <section className="tuning-soon" aria-labelledby="tuning-soon-heading">
-      <div className="tuning-soon-hero">
-        <div className="tuning-soon-media">
-          <ResponsiveImg src={FALCON_PRO_PHOTO} sizes={TUNING_HERO_SIZES} alt="79Bike Falcon Pro elektrische crossmotor" width={1946} height={1301} className="object-contain" />
-        </div>
-        <div className="tuning-soon-copy">
-          <h2 id="tuning-soon-heading">Geen tuningproducten gevonden</h2>
-          <p>Onze tuningproducten komen binnenkort online. Zoek je nu al een specifieke upgrade? Vraag het ons, we bestellen vrijwel elk aftermarket onderdeel.</p>
-          <div className="parts-actions">
-            <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
-            <Button asChild variant="outline" className="ec-action ec-outline"><a href={wa} target="_blank" rel="noopener noreferrer"><span><MessageCircle aria-hidden="true" />WhatsApp ons</span></a></Button>
-          </div>
+    <section className="tuning-request" aria-labelledby="tuning-request-heading">
+      <div className="tuning-request-copy">
+        <h2 id="tuning-request-heading">Upgrade op aanvraag</h2>
+        <p>Staat je upgrade niet in de calculator? We bestellen vrijwel elk aftermarket onderdeel en monteren het in onze eigen werkplaats in Heemstede.</p>
+        <div className="parts-actions">
+          <Button asChild className="ec-action"><Link to="/contact"><span>Vraag een upgrade aan</span></Link></Button>
+          <Button asChild variant="outline" className="ec-action ec-outline"><Link to="/werkplaats"><span>Plan montage</span></Link></Button>
         </div>
       </div>
-      <div className="ec-category-heading mt-14"><div><h2>Categorieën</h2><p>Binnenkort online, nu al op aanvraag</p></div></div>
-      <ul className="tuning-soon-grid">
-        {COMING.map(({ icon: Icon, label }) => (
+      <ul>
+        {ON_REQUEST.map(({ label, text }) => (
           <li key={label}>
-            <Link to="/contact" className="ec-link-tile is-stack">
+            <a href={`${wa}?text=${encodeURIComponent(`Hoi EWaves, ik zoek een upgrade voor mijn e-crosser: ${label.toLowerCase()}. Mijn model is: `)}`} target="_blank" rel="noopener noreferrer">
               <h3>{label}</h3>
-              <span className="ec-card-cta mt-auto pt-4">Vraag aan</span>
-            </Link>
+              <p>{text}</p>
+              <span>WhatsApp</span>
+            </a>
           </li>
         ))}
       </ul>

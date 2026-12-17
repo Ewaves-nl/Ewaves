@@ -44,6 +44,8 @@ function remarks(bike: TuningBike, s: TuningSetup, r: TuningResult) {
     out.push(
       `Met ${nl(r.kw)} kW is ongeveer ${Math.floor(r.speedCeiling)} km/u het maximum door de luchtweerstand. Nog langer gearen levert niets op.`,
     );
+  if (!r.customMotor && (r.gearing !== 1 || r.topSpeed !== bike.topSpeed))
+    out.push("Koppel en topsnelheid zijn voorzichtig berekend, niet gemeten.");
   if (r.gearing < 0.995)
     out.push(
       "Langere gearing: hogere topsnelheid mogelijk, minder trekkracht onderin en een warmere motor bij langzaam of steil rijden.",
@@ -105,7 +107,6 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
       <div className="ec-category-heading">
         <div>
           <h2 id="tuning-calc-heading">Wat zit er nog in jouw bike?</h2>
-          <p>Tuningcalculator</p>
         </div>
       </div>
       <p className="tuning-calc-intro">
@@ -171,7 +172,8 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           />
         ) : (
           <Meter
-            label={torque === bike.torque ? "Koppel" : "Koppel (berekend)"}
+            label="Koppel"
+            calculated={torque !== bike.torque}
             value={String(torque)}
             unit="Nm"
             from={bike.torque}
@@ -185,7 +187,8 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
           <Meter label="Topsnelheid" unit="" from={0} to={0} max={1} was="hangt af van de motor" />
         ) : (
           <Meter
-            label={speed === bike.topSpeed ? "Topsnelheid" : "Topsnelheid (berekend)"}
+            label="Topsnelheid"
+            calculated={speed !== bike.topSpeed}
             value={String(speed)}
             unit="km/u"
             from={bike.topSpeed}
@@ -319,32 +322,37 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
               </label>
             ))}
           </fieldset>
-
-          <div className="tuning-calc-order">
-            <h3>Dit laten monteren</h3>
-            <p>
-              {bike.brand} {bike.name}:{" "}
-              {parts.length ? parts.join(", ") : "nog geen aanpassingen gekozen"}.
-            </p>
-            <Button asChild className="ec-action">
-              <a
-                href={`${wa}?text=${encodeURIComponent(message)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  <MessageCircle aria-hidden="true" />
-                  Vraag prijs via WhatsApp
-                </span>
-              </a>
-            </Button>
-            <p className="tuning-calc-small">
-              Met L1e-kenteken is je bike begrensd op 45 km/u. Getuned rijden is alleen voor
-              privéterrein of circuit.
-            </p>
-          </div>
         </div>
       </div>
+
+      <div className="tuning-calc-order">
+        <div>
+          <h3>
+            Jouw {bike.brand} {bike.name}
+          </h3>
+          <p>
+            {parts.length
+              ? `${parts.join(", ").replace(/^./, (c) => c.toUpperCase())}. Wij bestellen, monteren en stellen af in Heemstede.`
+              : "Nog standaard. Kies hierboven een tandwiel of pakket, of vraag ons om advies."}
+          </p>
+        </div>
+        <Button asChild className="ec-action">
+          <a
+            href={`${wa}?text=${encodeURIComponent(message)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              <MessageCircle aria-hidden="true" />
+              {parts.length ? "Vraag prijs via WhatsApp" : "Vraag advies via WhatsApp"}
+            </span>
+          </a>
+        </Button>
+      </div>
+      <p className="tuning-calc-small tuning-calc-legal">
+        Met L1e-kenteken is je bike begrensd op 45 km/u. Getuned rijden is alleen voor privéterrein
+        of circuit.
+      </p>
 
       <details className="tuning-calc-method">
         <summary>Zo rekenen we</summary>
@@ -398,6 +406,7 @@ function Chip({
 
 function Meter({
   label,
+  calculated,
   value,
   text,
   unit,
@@ -410,6 +419,8 @@ function Meter({
   label: string;
   /** Left out when there is no figure to show. */
   value?: string;
+  /** Our own calculation instead of a published figure. */
+  calculated?: boolean;
   /** The value is a word instead of a figure. */
   text?: boolean;
   unit: string;
@@ -422,7 +433,10 @@ function Meter({
   const pct = (n: number) => `${Math.min(100, (n / max) * 100).toFixed(1)}%`;
   return (
     <div>
-      <p>{label}</p>
+      <p>
+        {label}
+        {calculated && <span> (berekend)</span>}
+      </p>
       <strong className={value === undefined || text ? "is-text" : undefined}>
         {value ?? "Op maat"}
         <small>{unit}</small>
@@ -432,7 +446,7 @@ function Meter({
         {diff && (
           <>
             {" "}
-            <b>{diff}</b>
+            <b className={to < from ? "is-less" : undefined}>{diff}</b>
           </>
         )}
       </p>
