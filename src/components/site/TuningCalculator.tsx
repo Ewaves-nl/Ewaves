@@ -105,7 +105,6 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
       <div className="ec-category-heading">
         <div>
           <h2 id="tuning-calc-heading">Wat zit er nog in jouw bike?</h2>
-          <p>Tuningcalculator</p>
         </div>
       </div>
       <p className="tuning-calc-intro">
@@ -319,32 +318,37 @@ export function TuningCalculator({ wa, photos }: { wa: string; photos: TuningPho
               </label>
             ))}
           </fieldset>
-
-          <div className="tuning-calc-order">
-            <h3>Dit laten monteren</h3>
-            <p>
-              {bike.brand} {bike.name}:{" "}
-              {parts.length ? parts.join(", ") : "nog geen aanpassingen gekozen"}.
-            </p>
-            <Button asChild className="ec-action">
-              <a
-                href={`${wa}?text=${encodeURIComponent(message)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  <MessageCircle aria-hidden="true" />
-                  Vraag prijs via WhatsApp
-                </span>
-              </a>
-            </Button>
-            <p className="tuning-calc-small">
-              Met L1e-kenteken is je bike begrensd op 45 km/u. Getuned rijden is alleen voor
-              privéterrein of circuit.
-            </p>
-          </div>
         </div>
       </div>
+
+      <div className="tuning-calc-order">
+        <div>
+          <h3>
+            Jouw {bike.brand} {bike.name}
+          </h3>
+          <p>
+            {parts.length
+              ? `${parts.join(", ")}. Wij bestellen, monteren en stellen af in Heemstede.`
+              : "Nog standaard. Kies hierboven een tandwiel of pakket, of vraag ons om advies."}
+          </p>
+        </div>
+        <Button asChild className="ec-action">
+          <a
+            href={`${wa}?text=${encodeURIComponent(message)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              <MessageCircle aria-hidden="true" />
+              {parts.length ? "Vraag prijs via WhatsApp" : "Vraag advies via WhatsApp"}
+            </span>
+          </a>
+        </Button>
+      </div>
+      <p className="tuning-calc-small tuning-calc-legal">
+        Met L1e-kenteken is je bike begrensd op 45 km/u. Getuned rijden is alleen voor privéterrein
+        of circuit.
+      </p>
 
       <details className="tuning-calc-method">
         <summary>Zo rekenen we</summary>
@@ -432,7 +436,7 @@ function Meter({
         {diff && (
           <>
             {" "}
-            <b>{diff}</b>
+            <b className={to < from ? "is-less" : undefined}>{diff}</b>
           </>
         )}
       </p>
