@@ -17,13 +17,11 @@ import gevorderdImg from "@/assets/gevorderd-cover.png.asset.json";
 import highendImg from "@/assets/highend-cover.png.asset.json";
 import heroBgBike from "@/assets/hero-bg-bike.png.asset.json";
 import { popularProducts } from "@/lib/brand-media";
-import { DEALER_LINE } from "@/lib/business-facts";
-import { HOME_ANSWER } from "@/content/answer-blocks";
+import { HOME_ADULT, HOME_ANSWER, HOME_EXTRA_FAQS } from "@/content/answer-blocks";
 
 const SITE_URL = "https://ewaves.nl";
-const HOME_TITLE = "Elektrische crossmotor kopen | Sur-Ron & Talaria | EWaves";
-/** Dealer brands come from business-facts, so the snippet never names a brand we are not dealer of. */
-const HOME_DESC = `Elektrische crossmotor kopen met of zonder kenteken (L1e/L3e). ${DEALER_LINE}. Heemstede, op afspraak`;
+const HOME_TITLE = "Elektrische crossmotor kopen | met kenteken L1e/L3e | EWaves";
+const HOME_DESC = "Elektrische crossmotor kopen? Met kenteken (L1e/L3e) of offroad. Dealer van Sur-Ron, Talaria, 79Bike, Altis en E-Ride Pro. Showroom en werkplaats Heemstede.";
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 const HERO_PRELOAD = heroPreloadLink(heroBgBike.url, "100vw");
 const BRAND_ROUTES: Record<string, string> = {
@@ -96,6 +94,7 @@ function buildFaqs(products: Product[]) {
     { q: "Hoe snel gaat een elektrische crossmotor?", a: `Een L1e-model is begrensd op 45 km/u${l1e.length ? ` (bijvoorbeeld ${l1e.slice(0, 3).join(", ")})` : ""}. L3e-modellen${l3e.length ? ` zoals ${l3e.slice(0, 3).join(", ")}` : ""} mogen sneller; de topsnelheid staat per model bij de specificaties.` },
     { q: "Hoe ver kun je rijden met een e-crosser?", a: "Het bereik hangt af van de accucapaciteit, rijstijl, gewicht en terrein. De accuspecificaties staan per model op de productpagina." },
     { q: "Wat zijn de voordelen van elektrisch crossen?", a: "Elektrisch crossen geeft direct koppel, weinig geluid, geen uitstoot tijdens het rijden en geen olie of versnellingsbak om te onderhouden." },
+    ...HOME_EXTRA_FAQS,
   ];
 }
 
@@ -172,6 +171,7 @@ function Home() {
         <CategoriesSection products={newProducts} />
         <PopularSection products={popularProducts(products)} />
         <KentekenSection />
+        <AdultSection products={newProducts} />
         <CompareSection />
         <ShopSection />
         <ReviewsSection initial={reviews} />
@@ -211,7 +211,7 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
       <div className="ec-container relative home-hero-inner">
         <p className="ec-eyebrow">E-crosser dealer in Heemstede</p>
         <h1 className="text-balance">
-          Elektrische crossmotor kopen — <span>met kenteken</span>
+          Elektrische crossmotor kopen — <span>met of zonder kenteken</span>
         </h1>
         <p className="ec-hero-intro">
           {HOME_ANSWER}{" "}
@@ -470,6 +470,53 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
               </div>
             </Link>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** "Elektrische crossmotor voor volwassenen": copy from src/content, models and facts from the product rows. */
+function AdultSection({ products }: { products: Product[] }) {
+  const news = products.filter(isNew);
+  const rows = news.filter((p) => p.category === "gevorderd" || p.category === "high-end").sort((a, b) => a.price - b.price);
+  const entry = news.filter((p) => p.category === "instap").sort((a, b) => a.price - b.price);
+  if (!rows.length) return null;
+  return (
+    <section className="ec-section" aria-labelledby="adult-heading">
+      <div className="ec-container">
+        <div className="ec-copy">
+          <h2 id="adult-heading" className="ec-bar-heading"><span><AccentTitle text={HOME_ADULT.title} accent="volwassenen" /></span></h2>
+          {HOME_ADULT.paragraphs.map((t) => <p key={t}>{t}</p>)}
+        </div>
+        <div className="ec-table-wrap mt-8">
+          <table className="ec-table min-w-[640px]">
+            <thead><tr><th>Model</th><th>Vermogen</th><th>Gewicht</th><th>Kenteken</th><th>Prijs</th></tr></thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.slug}>
+                  <td><Link to="/e-crossers/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link></td>
+                  <td>{p.power || "—"}</td>
+                  <td>{p.weight || "—"}</td>
+                  <td>{plateLabel(p)}</td>
+                  <td className="is-price">{formatPrice(p.price)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="ec-copy">
+          {entry.length > 0 && (
+            <p>
+              Instapmodellen in ons aanbod:{" "}
+              {entry.map((p, i) => (
+                <span key={p.slug}>{i > 0 && ", "}<Link to="/e-crossers/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link> ({formatPrice(p.price)})</span>
+              ))}.
+            </p>
+          )}
+          <p>
+            Bekijk elke <Link to="/elektrische-crossmotor-met-kenteken" className="underline">elektrische crossmotor met kenteken</Link>, de <Link to="/vergelijken" className="underline">beste elektrische crossmotor per situatie</Link>, onze <Link to="/occasions" className="underline">occasions</Link> of lees meer over <Link to="/service" className="underline">service en garantie</Link>.
+          </p>
         </div>
       </div>
     </section>

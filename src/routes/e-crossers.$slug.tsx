@@ -12,7 +12,8 @@ import { getRegistration, registrationLabel, roadLegalAnswer } from "@/lib/regis
 import { useCart, PLATE_FEE } from "@/lib/cart";
 import { PRODUCT_SLUG_REDIRECTS, isBikeType } from "@/lib/product-url";
 import { productTypeForSlug } from "@/lib/product-url.functions";
-import { OCCASION_NEW_MODEL, PRODUCT_INTROS, fillIntro, occasionIntro } from "@/content/product-intros";
+import { OCCASION_NEW_MODEL, PRODUCT_EXTRAS, PRODUCT_INTROS, fillIntro, occasionIntro } from "@/content/product-intros";
+import { productSeo } from "@/content/product-seo";
 import { ArrowUpRight, BatteryCharging, Bell, CalendarDays, Check, Gauge, MessageCircle, RotateCcw, ShieldCheck, ShoppingCart, Weight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";
@@ -44,6 +45,7 @@ function buildProductFaqs(p: Product): Faq[] {
     { q: `Voor wie is de ${p.name} geschikt?`, a: p.category === "instap" ? `De ${p.name} is een instapmodel — geschikt voor beginnende riders en recreatief offroad gebruik.` : p.category === "high-end" ? `De ${p.name} is een high-end model voor ervaren riders die maximaal vermogen en prestaties zoeken.` : `De ${p.name} richt zich op gevorderde riders die meer willen dan een instapmodel maar geen pure race-machine zoeken.` },
     { q: `Kan ik de ${p.name} proefrijden?`, a: `Ja, in onze showroom in Heemstede. ${VISIT_LINE}` },
     { q: `Levert EWaves ${brand} ook in België of Duitsland?`, a: `Ja. ${MOTOR_DELIVERY_LINE}. Ophalen in onze showroom in Heemstede kan ook, op afspraak.` },
+    ...(PRODUCT_EXTRAS[p.slug]?.faqs ?? []),
   ];
 }
 
@@ -94,10 +96,12 @@ export const Route = createFileRoute("/e-crossers/$slug")({
     const p = loaderData.product;
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/e-crossers/${params.slug}`;
-    const title = p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
+    // Reviewable snippet from src/content/product-seo.ts wins over the product's own SEO fields.
+    const seo = productSeo(p.slug, formatPrice(p.price), p.stock != null && p.stock > 0);
+    const title = seo.title || p.seoTitle || `${p.name} kopen — ${p.brand ?? "E-crosser"} | EWaves`;
     const ogImage = p.imageUrl ? (cutoutOgImage(p.imageUrl) ?? storageImg(p.imageUrl, 1200)) : "";
     const ldImages = Array.from(new Set([p.imageUrl, ...(p.gallery ?? [])].filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u)))).slice(0, 10);
-    const desc = truncateWords(p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Uit voorraad of op bestelling, met garantie en service van EWaves in Heemstede.`, 158);
+    const desc = truncateWords(seo.description || p.metaDescription || p.shortDescription || `${p.name} elektrische crossmotor bij EWaves. Uit voorraad of op bestelling, met garantie en service van EWaves in Heemstede.`, 158);
     const faqs = buildProductFaqs(p);
     const isUsed = p.productType === "occasion" || !!p.isOccasion;
 
@@ -307,6 +311,12 @@ function ProductDetail() {
     ? (newModelSlug ? occasionIntro(product.name, occasionSpecs(product).slice(0, 2).filter((f): f is { label: string; value: string } => !!f.value)) : [])
     : PRODUCT_INTROS[product.slug] ?? [];
   const intro = introSource.map((t) => fillIntro(t, formatPrice(product.price), plateFeeLabel));
+  // Extra copy (who it is for, alternatives from our own offer); alternatives that are not visible are left out.
+  const extra = isOccasion ? undefined : PRODUCT_EXTRAS[product.slug];
+  const alternatives = (extra?.alternatives ?? []).flatMap((alt) => {
+    const m = (newList ?? []).find((x) => x.slug === alt.slug);
+    return m ? [{ slug: m.slug, name: m.name, text: fillIntro(alt.text, formatPrice(m.price), plateFeeLabel) }] : [];
+  });
   const listLink = isOccasion ? { label: "Occasions", to: "/occasions" } : { label: "E-crossers", to: "/e-crossers" };
   const crumbs = [
     { label: "Home", to: "/" },
@@ -419,6 +429,23 @@ function ProductDetail() {
                   <div className="ec-detail-text ec-detail-lead">
                     {intro.map((t) => <p key={t}>{t}</p>)}
                     {newModelSlug && <p>Liever nieuw? Bekijk de <Link to="/e-crossers/$slug" params={{ slug: newModelSlug }}>nieuwe {product.name}</Link>.</p>}
+                  </div>
+                )}
+                {extra && (
+                  <div className="ec-detail-text ec-detail-lead ec-detail-extra">
+                    <h3>Voor wie is de {product.name}?</h3>
+                    {extra.who.map((t) => <p key={t}>{t}</p>)}
+                    {alternatives.length > 0 && (
+                      <>
+                        <h3>Alternatieven voor de {product.name}</h3>
+                        <ul>
+                          {alternatives.map((alt) => (
+                            <li key={alt.slug}><Link to="/e-crossers/$slug" params={{ slug: alt.slug }}>{alt.name}</Link>: {alt.text}</li>
+                          ))}
+                        </ul>
+                        <p>Meer modellen naast elkaar zien? Bekijk de <Link to="/vergelijken">beste elektrische crossmotor per situatie</Link>.</p>
+                      </>
+                    )}
                   </div>
                 )}
                 {product.longDescription && <div className="ec-detail-text">{product.longDescription}</div>}

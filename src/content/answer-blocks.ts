@@ -5,6 +5,7 @@
 import { DEALER_BRANDS, MOTOR_DELIVERY_LINE } from "@/lib/business-facts";
 import { formatPrice, type Product } from "@/lib/products";
 import { getRegistration } from "@/lib/registration";
+import { LICENCES } from "@/lib/licence-rules";
 
 const BRANDS = `${DEALER_BRANDS.slice(0, -1).join(", ")} en ${DEALER_BRANDS[DEALER_BRANDS.length - 1]}`;
 const DELIVERY = MOTOR_DELIVERY_LINE.charAt(0).toLowerCase() + MOTOR_DELIVERY_LINE.slice(1);
@@ -15,7 +16,33 @@ export const HOME_ANSWER =
   `Showroom en werkplaats zijn uitsluitend op afspraak geopend; ${DELIVERY}.`;
 
 export const ECROSSERS_ANSWER =
-  "Hieronder staan alle elektrische crossmotoren uit ons aanbod, van instapmodel tot high-end, voor offroad of met L1e- of L3e-kenteken, met prijs en specificaties per model.";
+  "Een e-crosser kopen doe je bij EWaves in Heemstede. Hieronder staan alle elektrische crossers uit ons aanbod, van instapmodel tot high-end, voor offroad of met L1e- of L3e-kenteken, met prijs en specificaties per model.";
+
+/** Homepage section for "elektrische crossmotor volwassenen"; the model table next to it comes from the product rows. */
+export const HOME_ADULT = {
+  title: "Elektrische crossmotor voor volwassenen",
+  paragraphs: [
+    "Zoek je een elektrische crossmotor voor volwassenen? In de tabel staan de modellen uit onze categorieën gevorderd en high-end, met vermogen, gewicht, kentekenklasse en prijs.",
+    `Wil je ermee de openbare weg op, kies dan een model met kenteken. Met L1e-kenteken (max. 45 km/u) rijd je met rijbewijs AM vanaf ${LICENCES.AM.minAge} jaar; met L3e-kenteken heb je een motorrijbewijs nodig (A1 vanaf ${LICENCES.A1.minAge} jaar, A2 vanaf ${LICENCES.A2.minAge} jaar, A vanaf ${LICENCES.A.minAge} jaar). Modellen zonder kenteken zijn alleen voor eigen terrein of circuit.`,
+  ],
+};
+
+/** Extra homepage FAQs (visible and in FAQPage). */
+export const HOME_EXTRA_FAQS = [
+  { q: "Is een elektrische crossmotor geschikt voor volwassenen?", a: `Ja. Ons aanbod loopt van instapmodellen tot modellen voor gevorderde rijders en high-end modellen. Voor de openbare weg kies je een model met L1e-kenteken (rijbewijs AM, vanaf ${LICENCES.AM.minAge} jaar) of L3e-kenteken (motorrijbewijs); modellen zonder kenteken zijn voor eigen terrein of circuit.` },
+  { q: "Waar koop ik een elektrische crossmotor met kenteken?", a: "Bij EWaves in Heemstede. Op de pagina Elektrische crossmotor met kenteken staan alle modellen die we met L1e- of L3e-kenteken leveren; wij regelen de registratie bij de RDW en leveren rijklaar af." },
+];
+
+/** Plate landing page: the "dirtbike" wording and the insurance duty (source: Rijksoverheid, Wam). */
+export const WA_INSURANCE_URL = "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/auto/wa-verzekering-voertuig";
+export const PLATE_DIRTBIKE =
+  "Een elektrische dirtbike met kenteken is hetzelfde als een elektrische crossmotor met kenteken: dirtbike, crossmotor en e-crosser zijn verschillende namen voor hetzelfde type motor. Zoek je een dirtbike met kenteken, dan kies je dus uit de L1e- en L3e-modellen op deze pagina.";
+export const PLATE_INSURANCE =
+  "Staat er een kenteken op je naam, dan moet het voertuig volgens de Wet aansprakelijkheidsverzekering motorrijtuigen (Wam) WA-verzekerd zijn. Dat geldt voor een e-crosser met L1e-kenteken (bromfiets) en met L3e-kenteken (motorfiets). De verzekering sluit je zelf af bij een verzekeraar naar keuze.";
+export const PLATE_INSURANCE_FAQ = {
+  q: "Moet ik een elektrische crossmotor met kenteken verzekeren?",
+  a: "Ja. Voor een voertuig met een kenteken op jouw naam is een WA-verzekering wettelijk verplicht (Wet aansprakelijkheidsverzekering motorrijtuigen). Dat geldt voor L1e en L3e. De verzekering sluit je zelf af bij een verzekeraar naar keuze.",
+};
 
 export const PLATE_ANSWER =
   `Een elektrische crossmotor met kenteken koop je bij EWaves in Heemstede, officieel dealer van ${BRANDS}. ` +

@@ -1,4 +1,6 @@
 import { productPath } from "@/lib/product-url";
+import { PRODUCT_SEO } from "@/content/product-seo";
+import { BLOG_EXTRAS } from "@/content/blog-extras";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 
 export interface SitemapEntry {
@@ -8,6 +10,13 @@ export interface SitemapEntry {
   priority?: string;
   images?: string[];
 }
+
+/** Last change of a page: the row's own timestamp, or the date its written copy in code changed when that is newer. */
+const lastmod = (rowDate: string | null | undefined, copyDate?: string) => {
+  const row = rowDate ? new Date(rowDate).toISOString().slice(0, 10) : undefined;
+  if (!copyDate) return row;
+  return !row || copyDate > row ? copyDate : row;
+};
 
 const absImages = (list: unknown[]) => Array.from(new Set(list.filter((u): u is string => typeof u === "string" && /^https?:\/\//i.test(u)))).slice(0, 10);
 
@@ -51,7 +60,7 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
         entries.push({
           path: productPath(p.slug, p.product_type),
           images: absImages([p.image_url, ...(Array.isArray(p.gallery) ? p.gallery : [])]),
-          lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
+          lastmod: lastmod(p.updated_at, PRODUCT_SEO[p.slug]?.modified),
           changefreq: "weekly",
           priority: "0.8",
         });
@@ -67,7 +76,7 @@ export async function sitemapEntries(): Promise<SitemapEntry[]> {
         if (p.slug) entries.push({
           images: absImages([p.cover_image]),
           path: `/blog/${p.slug}`,
-          lastmod: p.updated_at ? new Date(p.updated_at).toISOString().slice(0, 10) : undefined,
+          lastmod: lastmod(p.updated_at, BLOG_EXTRAS[p.slug]?.modified),
           changefreq: "monthly",
           priority: "0.6",
         });

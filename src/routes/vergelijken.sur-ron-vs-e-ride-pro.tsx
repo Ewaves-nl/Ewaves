@@ -14,7 +14,7 @@ export const Route = createFileRoute("/vergelijken/sur-ron-vs-e-ride-pro")({
   head: () => compareHubHead({
     path: "/vergelijken/sur-ron-vs-e-ride-pro",
     title: "Sur-Ron vs E-Ride Pro — Ultra Bee HP of SR? | EWaves",
-    desc: "Sur-Ron Light Bee en Ultra Bee vergeleken met E-Ride Pro 2.0 SE, 3.0, 4.0 en SR. Vermogen, accu, gewicht, kenteken en aftermarket.",
+    desc: "Sur-Ron vs E-Ride Pro: Hyper Bee en Ultra Bee HP 2025 naast de E-Ride Pro 2.0 SE, 3.0, 4.0 en SR. Vergelijk vermogen, accu, gewicht, kenteken en prijs.",
     leftBrand: "Sur-Ron",
     rightBrand: "E-Ride Pro",
     faqs: FAQS,
