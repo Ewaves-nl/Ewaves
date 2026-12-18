@@ -21,7 +21,7 @@ export const Route = createFileRoute("/service")({
   head: () => {
     const url = "https://ewaves.nl/service";
     const TITLE = "Service, garantie & advies e-crosser | EWaves Nederland";
-    const DESC = "Service en garantie staan bij EWaves voorop. Nieuwe e-crossers met fabrieksgarantie, eigen werkplaats voor reparatie en persoonlijk advies.";
+    const DESC = "Service en garantie bij EWaves: nieuwe e-crossers met fabrieksgarantie, reparatie in eigen werkplaats in Heemstede en persoonlijk advies. Bezoek op afspraak.";
     return {
       meta: [
         { title: TITLE },

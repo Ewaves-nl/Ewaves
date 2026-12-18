@@ -14,7 +14,7 @@ import { ResponsiveImg } from "@/components/site/ResponsiveImg";
 import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
 import { popularProducts } from "@/lib/brand-media";
-import { HOME_ANSWER } from "@/content/answer-blocks";
+import { HOME_ADULT, HOME_ANSWER, HOME_EXTRA_FAQS } from "@/content/answer-blocks";
 import { LICENCES } from "@/lib/licence-rules";
 
 const SITE_URL = "https://ewaves.nl";
@@ -103,6 +103,7 @@ function buildFaqs(products: Product[]) {
     { q: "Hoe snel gaat een elektrische crossmotor?", a: `Een L1e-model is begrensd op 45 km/u${l1e.length ? ` (bijvoorbeeld ${l1e.slice(0, 3).join(", ")})` : ""}. L3e-modellen${l3e.length ? ` zoals ${l3e.slice(0, 3).join(", ")}` : ""} mogen sneller; de topsnelheid staat per model bij de specificaties.` },
     { q: "Hoe ver kun je rijden met een e-crosser?", a: "Het bereik hangt af van de accucapaciteit, rijstijl, gewicht en terrein. De accuspecificaties staan per model op de productpagina." },
     { q: "Wat zijn de voordelen van elektrisch crossen?", a: "Elektrisch crossen geeft direct koppel, weinig geluid, geen uitstoot tijdens het rijden en geen olie of versnellingsbak om te onderhouden." },
+    ...HOME_EXTRA_FAQS,
   ];
 }
 
@@ -179,6 +180,7 @@ function Home() {
         <PopularSection products={popularProducts(products)} />
         <ERideSection products={newProducts.filter((p) => p.brand === "E-Ride Pro").sort((a, b) => a.price - b.price)} />
         <KentekenSection />
+        <AdultSection products={newProducts} />
         <ShopSection />
         <ReviewsSection initial={reviews} />
         <BlogSection posts={data?.posts ?? []} />
@@ -451,6 +453,53 @@ function BlogSection({ posts }: { posts: BlogCard[] }) {
               </div>
             </Link>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** "Elektrische crossmotor voor volwassenen": copy from src/content, models and facts from the product rows. */
+function AdultSection({ products }: { products: Product[] }) {
+  const news = products.filter(isNew);
+  const rows = news.filter((p) => p.category === "gevorderd" || p.category === "high-end").sort((a, b) => a.price - b.price);
+  const entry = news.filter((p) => p.category === "instap").sort((a, b) => a.price - b.price);
+  if (!rows.length) return null;
+  return (
+    <section className="ec-section" aria-labelledby="adult-heading">
+      <div className="ec-container">
+        <div className="ec-copy">
+          <h2 id="adult-heading" className="ec-bar-heading"><span><AccentTitle text={HOME_ADULT.title} accent="volwassenen" /></span></h2>
+          {HOME_ADULT.paragraphs.map((t) => <p key={t}>{t}</p>)}
+        </div>
+        <div className="ec-table-wrap mt-8">
+          <table className="ec-table min-w-[640px]">
+            <thead><tr><th>Model</th><th>Vermogen</th><th>Gewicht</th><th>Kenteken</th><th>Prijs</th></tr></thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.slug}>
+                  <td><Link to="/e-crossers/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link></td>
+                  <td>{p.power || "—"}</td>
+                  <td>{p.weight || "—"}</td>
+                  <td>{plateLabel(p)}</td>
+                  <td className="is-price">{formatPrice(p.price)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="ec-copy">
+          {entry.length > 0 && (
+            <p>
+              Instapmodellen in ons aanbod:{" "}
+              {entry.map((p, i) => (
+                <span key={p.slug}>{i > 0 && ", "}<Link to="/e-crossers/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link> ({formatPrice(p.price)})</span>
+              ))}.
+            </p>
+          )}
+          <p>
+            Bekijk elke <Link to="/elektrische-crossmotor-met-kenteken" className="underline">elektrische crossmotor met kenteken</Link>, de <Link to="/vergelijken" className="underline">beste elektrische crossmotor per situatie</Link>, onze <Link to="/occasions" className="underline">occasions</Link> of lees meer over <Link to="/service" className="underline">service en garantie</Link>.
+          </p>
         </div>
       </div>
     </section>

@@ -10,14 +10,14 @@ import { fetchDbProducts, useDbProducts, type Product } from "@/lib/products";
 import { isNewModel } from "@/lib/brand-media";
 import { BRAND_PAGES, MOTOR_DELIVERY_LINE, PLATE_GUIDE, PLATE_PAGE, SITE_URL, VISIT_LINE } from "@/lib/business-facts";
 import { plateGroups } from "@/lib/plate-landing";
-import { PLATE_ANSWER } from "@/content/answer-blocks";
+import { PLATE_ANSWER, PLATE_DIRTBIKE, PLATE_INSURANCE, PLATE_INSURANCE_FAQ, WA_INSURANCE_URL } from "@/content/answer-blocks";
 import { PLATE_FEE } from "@/lib/cart";
 import { useSiteContent } from "@/lib/site-content";
 import { A1_LINE, A2_LINE, AM_LINE, A_LINE, LICENCES, RDW_LICENCES_URL } from "@/lib/licence-rules";
 
 const URL = `${SITE_URL}${PLATE_PAGE}`;
 const TITLE = "Elektrische crossmotor met kenteken (L1e/L3e) | EWaves";
-const DESC = "Elektrische crossmotor of dirtbike met kenteken kopen? Alle L1e- en L3e-modellen uit ons aanbod, uitleg over rijbewijs AM, A1, A2 en A, en kenteken via EWaves.";
+const DESC = "Elektrische crossmotor of dirtbike met kenteken kopen? Alle L1e- en L3e-modellen, uitleg over rijbewijs AM en A1, verzekering en kenteken via EWaves.";
 const RDW_CATEGORIES = "https://www.rdw.nl/paginas/voertuigcategorieen";
 const RDW_LICENCES = RDW_LICENCES_URL;
 const fee = new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(PLATE_FEE);
@@ -35,6 +35,7 @@ function buildFaqs(products: Product[]) {
     { q: "Wat is het verschil tussen L1e en L3e?", a: "L1e is de categorie voor lichte tweewielers (bromfietsen) met een maximumsnelheid van 45 km/u. L3e is de categorie voor motorfietsen. Voor L1e heb je een AM-rijbewijs nodig, voor L3e een motorrijbewijs (A1, A2 of A)." },
     { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L1e-kenteken?", a: `Rijbewijs AM. De minimumleeftijd is ${LICENCES.AM.minAge} jaar (bron: RDW).` },
     { q: "Welk rijbewijs heb ik nodig voor een e-crosser met L3e-kenteken?", a: `Een motorrijbewijs. ${A1_LINE}. ${A2_LINE}. A is voor onbeperkt vermogen: ${A_LINE.charAt(0).toLowerCase()}${A_LINE.slice(1)} (bron: RDW). De benodigde categorie per model staat op het kentekenbewijs/COC; EWaves adviseert je per model.` },
+    PLATE_INSURANCE_FAQ,
     { q: "Regelt EWaves het kenteken?", a: `Ja. Bij een model met kentekenoptie regelen wij de kentekenregistratie via de RDW (${fee}) en leveren we de motor rijklaar af.` },
     { q: "Kan ik een e-crosser met kenteken proefrijden?", a: `Ja, in onze showroom in Heemstede. ${VISIT_LINE}` },
     { q: "Wordt een e-crosser met kenteken bezorgd?", a: `${MOTOR_DELIVERY_LINE}. Ophalen in onze showroom in Heemstede kan ook, op afspraak.` },
@@ -170,7 +171,25 @@ function PlatePage() {
           </div>
         </section>
 
-        <section className="ec-section" aria-labelledby="ewaves-regelt">
+        <section className="ec-section" aria-labelledby="dirtbike-verzekering">
+          <div className="ec-container">
+            <SectionHead id="dirtbike-verzekering" eyebrow="Goed om te weten" title="Dirtbike met kenteken en verzekering" accent="met kenteken" />
+            <div className="ec-card-grid">
+              <div className="ec-panel">
+                <p className="ec-eyebrow">Dirtbike</p>
+                <h3 className="mt-2">Elektrische dirtbike met kenteken</h3>
+                <p className="mt-4">{PLATE_DIRTBIKE}</p>
+              </div>
+              <div className="ec-panel">
+                <p className="ec-eyebrow">Verzekering</p>
+                <h3 className="mt-2">WA-verzekering verplicht</h3>
+                <p className="mt-4">{PLATE_INSURANCE} (<a href={WA_INSURANCE_URL} target="_blank" rel="noopener noreferrer" className="underline">bron: Rijksoverheid</a>)</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="ec-section is-band" aria-labelledby="ewaves-regelt">
           <div className="ec-container">
             <SectionHead id="ewaves-regelt" title="Wat EWaves voor je regelt" />
             <ul className="ec-list cols-2 max-w-4xl">
@@ -192,14 +211,14 @@ function PlatePage() {
           </div>
         </section>
 
-        <section className="ec-section is-band">
+        <section className="ec-section">
           <div className="ec-container ec-narrow">
             <SectionHead title="Veelgestelde vragen over e-crossers met kenteken" />
             <DetailFaq faqs={faqs} />
           </div>
         </section>
 
-        <section className="ec-section">
+        <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
             <SectionHead title="Merken en meer" />
             <div className="ec-card-grid cols-3">

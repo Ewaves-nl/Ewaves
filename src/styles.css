@@ -557,6 +557,15 @@
 .ec-detail-lead { white-space: normal; margin-bottom: 24px; }
 .ec-detail-lead p + p { margin-top: 14px; }
 .ec-detail-lead a { color: var(--header-accent); text-decoration: underline; text-underline-offset: 3px; }
+.ec-detail-extra h3 { font-size: 20px; line-height: 1.25; margin: 26px 0 10px; color: var(--header-foreground); }
+.ec-detail-extra ul { list-style: disc; padding-left: 1.3em; margin-top: 10px; }
+.ec-detail-extra li + li { margin-top: 8px; }
+.ec-detail-extra li::marker { color: var(--header-accent); }
+.ec-detail-extra ul + p { margin-top: 14px; }
+.blog-faq { margin-top: 2.5em; }
+.blog-faq .ec-detail-faq { margin-top: 1.2em; }
+.blog-extra { margin-top: 2em; }
+.parts-cat-text { margin-top: 56px; }
 .ec-detail-specs { border-top: 1px solid var(--header-border); }
 .ec-detail-specs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--header-border); }
 .ec-detail-specs dt { color: var(--header-muted); font-size: 13px; }

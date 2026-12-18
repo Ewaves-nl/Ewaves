@@ -10,9 +10,15 @@ import { storageImg, FULL_WIDTHS, SIZES } from "@/lib/images";
 import { supabase } from "@/integrations/supabase/client";
 import { BLOG_EXTRA_SCHEMA } from "@/lib/blog-schemas";
 import { BLOG_SLUG_REDIRECTS, blogModels } from "@/lib/product-url";
-import { fetchDbProducts } from "@/lib/products";
+import { fetchDbProducts, formatPrice } from "@/lib/products";
 import { blogPicks } from "@/lib/blog-picks";
 import { ECrosserModelCard } from "@/components/site/ECrosserModelCard";
+import { blogExtra } from "@/content/blog-extras";
+import { plateGroups } from "@/lib/plate-landing";
+import { PLATE_FEE } from "@/lib/cart";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 const BRAND_ROUTES: Record<string, { label: string; to: string; blurb: string }> = {
   "altis": { label: "Bekijk alle Altis modellen", to: "/altis", blurb: "Altis Sigma en Altis Omega met L3e-kenteken, uit voorraad of op bestelling, met originele Altis-onderdelen en service via onze eigen werkplaats." },
@@ -73,29 +79,39 @@ export const Route = createFileRoute("/blog/$slug")({
     }
 
     // Webshop models this article is about: product buttons after the intro and at the end.
-    const { data: bikes } = await supabase
-      .from("products")
-      .select("slug,name")
-      .eq("is_visible", true)
-      .eq("product_type", "e-crosser")
-      .order("sort_order");
-    const models = blogModels(params.slug, data.title, bikes ?? []);
+    const bikes = await fetchDbProducts("e-crosser").catch(() => []);
+    const models = blogModels(params.slug, data.title, bikes.map((b) => ({ slug: b.slug, name: b.name })));
     // General articles (no brand or model of their own) end with bikes that fit the question.
-    const picks = !brand && models.length === 0 ? blogPicks(params.slug, data.title, await fetchDbProducts("e-crosser").catch(() => [])) : null;
+    const picks = !brand && models.length === 0 ? blogPicks(params.slug, data.title, bikes) : null;
 
-    return { post: data, related, brand, models, picks };
+    // Reviewable additions from src/content/blog-extras.ts (snippet, extra sections, visible FAQ), with live prices.
+    const { l1e, l3e } = plateGroups(bikes);
+    const lite = (list: typeof bikes) => list.map((b) => ({ slug: b.slug, name: b.name }));
+    const extra = blogExtra(params.slug, {
+      price: (slug) => { const b = bikes.find((x) => x.slug === slug); return b && b.price > 0 ? formatPrice(b.price) : null; },
+      l1e: lite(l1e),
+      l3e: lite(l3e),
+      plateFee: new Intl.NumberFormat("nl-NL", { style: "currency", currency: "EUR", minimumFractionDigits: 2 }).format(PLATE_FEE),
+    });
+
+    return { post: data, related, brand, models, picks, extra };
   },
   head: ({ loaderData, params }) => {
     if (!loaderData) return { meta: [] };
     const p = loaderData.post;
     const SITE_URL = "https://ewaves.nl";
     const url = `${SITE_URL}/blog/${params.slug}`;
-    const desc = truncateWords(p.seo_description || p.excerpt || p.title, 158);
-    const plainBody = (p.content ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const extra = loaderData.extra;
+    const desc = truncateWords(extra?.seoDescription || p.seo_description || p.excerpt || p.title, 158);
+    const plainBody = plain(`${p.content ?? ""} ${extra?.html ?? ""} ${(extra?.faqs ?? []).map((f) => `${f.q} ${f.a}`).join(" ")}`);
+    // The article counts as modified when its text in the database or its additions in code changed, whichever is later.
+    const rowModified = new Date(p.updated_at ?? p.published_at ?? p.created_at);
+    const copyModified = extra?.modified ? new Date(`${extra.modified}T12:00:00Z`) : null;
+    const modified = (copyModified && copyModified > rowModified ? copyModified : rowModified).toISOString();
     const wordCount = plainBody ? plainBody.split(" ").filter(Boolean).length : 0;
     return {
       meta: [
-        { title: blogTitle(p.title, p.seo_title) },
+        { title: blogTitle(p.title, extra?.seoTitle || p.seo_title) },
         { name: "description", content: desc },
         { property: "og:title", content: p.title },
         { property: "og:description", content: desc },
@@ -104,7 +120,7 @@ export const Route = createFileRoute("/blog/$slug")({
         ...(p.cover_image ? [{ property: "og:image", content: storageImg(p.cover_image, 1200) }, { name: "twitter:image", content: storageImg(p.cover_image, 1200) }] : []),
         { property: "article:publisher", content: SITE_URL },
         ...(p.published_at ? [{ property: "article:published_time", content: new Date(p.published_at).toISOString() }] : []),
-        ...(p.updated_at ? [{ property: "article:modified_time", content: new Date(p.updated_at).toISOString() }] : []),
+        { property: "article:modified_time", content: modified },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -120,7 +136,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 description: desc,
                 ...(p.cover_image ? { image: p.cover_image } : {}),
                 datePublished: new Date(p.published_at ?? p.created_at).toISOString(),
-                dateModified: new Date(p.updated_at ?? p.published_at ?? p.created_at).toISOString(),
+                dateModified: modified,
                 author: {
                   "@type": "Organization",
                   name: "EWaves",
@@ -146,6 +162,8 @@ export const Route = createFileRoute("/blog/$slug")({
                 ],
               },
               ...(BLOG_EXTRA_SCHEMA[params.slug] ?? []),
+              // FAQPage only for the questions the page shows (rendered below the article from the same list).
+              ...(extra?.faqs.length ? [{ "@type": "FAQPage", mainEntity: extra.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
             ],
           }),
         },
@@ -176,9 +194,10 @@ export const Route = createFileRoute("/blog/$slug")({
 });
 
 function BlogPost() {
-  const { post, related, brand, models, picks } = Route.useLoaderData();
+  const { post, related, brand, models, picks, extra } = Route.useLoaderData();
   const brandCta = brand ? BRAND_ROUTES[brand] : null;
   const html = sanitizeBlogHtml(post.content);
+  const extraHtml = extra?.html ? sanitizeBlogHtml(extra.html) : "";
   // Split after the first paragraph so the model buttons sit right below the intro.
   const cut = models.length ? html.indexOf("</p>") : -1;
   const intro = cut >= 0 ? html.slice(0, cut + 4) : html;
@@ -211,6 +230,13 @@ function BlogPost() {
             <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: intro }} />
             {models.length > 0 && modelLinks}
             {rest && <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: rest }} />}
+            {extraHtml && <div className="blog-content prose blog-extra" dangerouslySetInnerHTML={{ __html: extraHtml }} />}
+            {extra && extra.faqs.length > 0 && (
+              <section className="blog-faq" aria-labelledby="blog-faq-heading">
+                <div className="blog-content prose"><h2 id="blog-faq-heading">Veelgestelde vragen</h2></div>
+                <DetailFaq faqs={extra.faqs} />
+              </section>
+            )}
 
             {brandCta && (
               <aside className="ec-help blog-cta">
