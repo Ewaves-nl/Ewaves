@@ -16,17 +16,23 @@ const SITE = "https://ewaves.nl";
 const TITLE = "Beste elektrische crossmotor 2027: alle modellen vergeleken";
 const DESC = "Beste elektrische crossmotor 2027: per situatie het voordeligste model uit ons aanbod, van instap tot high-end, met L1e- of L3e-kenteken. Vergelijk de modellen.";
 
-const FAQS = [
-  { q: "Welke e-crosser is in 2026 de beste keuze?", a: "Er is geen één 'beste', de keuze hangt af van rijstijl, gebruik en budget. Voor beginners adviseren we Sur-Ron Light Bee of 79Bike Falcon. Voor gevorderden Talaria Sting MX5 of Sur-Ron Ultra Bee. Voor high-end gebruik E-Ride Pro SR of Talaria Komodo." },
-  { q: "Wat is het verschil tussen Sur-Ron en Talaria?", a: "Sur-Ron is voorspelbaarder en heeft een grote aftermarket. Talaria heeft meer koppel en grotere accu's. In het instapsegment voelt Sur-Ron speelser; in het mid-segment trekt Talaria sterker uit lage snelheden." },
-  { q: "Is 79Bike net zo goed als Sur-Ron of Talaria?", a: "Op specs concurrerend en bouwkwaliteit hoog. Aftermarket is kleiner, maar onderdelen leverbaar via EWaves. Vooral interessant als prijs/kwaliteit voor jou zwaarder weegt dan badge-prestige." },
-  { q: "Welke e-crosser kan op kenteken?", a: "L1e-uitvoeringen (45 km/u): Sur-Ron Light Bee Z, Talaria Sting/XXX L1e, 79Bike Falcon Pro L1e. L3e (motor): bepaalde Sur-Ron Ultra Bee HP uitvoeringen. EWaves regelt registratie." },
-  { q: "Wat is de gemiddelde levensduur van een e-crosser accu?", a: "Bij normaal gebruik tussen 500 en 1.000 volledige laadcycli, vergelijkbaar met 30.000–60.000 km. Vermijd langdurig op 100% laten staan en lage temperaturen om de levensduur te verlengen." },
-];
+/** Overview FAQ. Model names and plate classes come from the product rows, so the answers only name models we sell. */
+function buildFaqs(products: Product[]) {
+  const fresh = products.filter((p) => !p.isOccasion && p.status !== "sold-out");
+  const withPlate = (c: "L1e" | "L3e") => fresh.filter((p) => (registrationLabel(p) ?? "").includes(c)).map((p) => p.name);
+  const list = (names: string[]) => (names.length ? names.join(", ") : "op aanvraag");
+  return [
+    { q: "Welke e-crosser is de beste keuze?", a: "Er is niet één beste: het hangt af van je rijervaring, of je de weg op wilt en je budget. Hierboven staat per situatie het voordeligste model uit ons aanbod; in de directe vergelijkingen zie je per merk wie wint op vermogen, accu, gewicht en prijs. Voor persoonlijk advies kun je op afspraak langskomen in Heemstede." },
+    { q: "Wat is het verschil tussen Sur-Ron en Talaria?", a: "Sur-Ron heeft de grootste aftermarket en community. Talaria levert in ons aanbod meer vermogen voor het geld: in het topsegment heeft de Talaria Komodo meer vermogen dan de Sur-Ron Ultra Bee HP 2025, die op zijn beurt lichter is. De exacte cijfers staan in de vergelijking Talaria vs Sur-Ron." },
+    { q: "Is 79Bike net zo goed als Sur-Ron of Talaria?", a: "79Bike biedt veel e-crosser voor de prijs. De Falcon Pro is licht en voordelig, maar heeft minder vermogen dan bijvoorbeeld de Talaria Sting MX5. De aftermarket is kleiner; standaard onderdelen levert EWaves zelf." },
+    { q: "Welke e-crossers kunnen op kenteken?", a: `Met L1e-kenteken (bromfiets, 45 km/u, AM-rijbewijs): ${list(withPlate("L1e"))}. Met L3e-kenteken (motorfiets, motorrijbewijs): ${list(withPlate("L3e"))}. EWaves regelt het kenteken.` },
+    { q: "Hoe lang gaat een e-crosser accu mee?", a: "Dat hangt vooral af van gebruik en onderhoud. Laat de accu niet lang volledig vol of leeg staan, laad en bewaar hem niet in de vorst en gebruik de originele lader. Dan gaat een accu jarenlang mee." },
+  ];
+}
 
 export const Route = createFileRoute("/vergelijken/")({
   loader: () => loadCompareData(),
-  head: () => ({
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
@@ -59,7 +65,7 @@ export const Route = createFileRoute("/vergelijken/")({
           },
           {
             "@type": "FAQPage",
-            mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            mainEntity: buildFaqs(loaderData?.products ?? []).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           },
         ],
       }),
@@ -69,12 +75,12 @@ export const Route = createFileRoute("/vergelijken/")({
 });
 
 const COMPARES = [
-  { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "Twee bekende namen in het mid-segment vergeleken op koppel, accu, gewicht en geschiktheid." },
-  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Talaria of 79Bike: verschillen in prijs, specs en afwerking per categorie." },
+  { slug: "talaria-vs-sur-ron", title: "Talaria vs Sur-Ron", desc: "Komodo tegen Ultra Bee HP 2025 en Sting MX5 tegen Hyper Bee: vermogen, accu, gewicht en prijs." },
+  { slug: "talaria-vs-79bike", title: "Talaria vs 79Bike", desc: "Sting MX5 tegen Falcon Pro: meer vermogen of de beste prijs-kwaliteitverhouding?" },
   { slug: "talaria-vs-e-ride-pro", title: "Talaria vs E-Ride Pro", desc: "Talaria Sting MX5 en Komodo tegenover E-Ride Pro 3.0 en SR." },
-  { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "Het oudere merk tegen de nieuwkomer. Aftermarket, specs en wederverkoopwaarde." },
-  { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Light Bee en Ultra Bee tegen E-Ride Pro 2.0 SE, 3.0, 4.0 en SR." },
-  { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Twee uitdagers in een markt waar Sur-Ron de maat zet." },
+  { slug: "sur-ron-vs-79bike", title: "Sur-Ron vs 79Bike", desc: "Gevestigd merk tegen uitdager: specs, prijs, aftermarket en restwaarde." },
+  { slug: "sur-ron-vs-e-ride-pro", title: "Sur-Ron vs E-Ride Pro", desc: "Ultra Bee HP 2025 tegen E-Ride Pro SR, en Hyper Bee tegen Mini R." },
+  { slug: "79bike-vs-e-ride-pro", title: "79Bike vs E-Ride Pro", desc: "Falcon Pro tegen E-Ride Pro 2.0 SE en 3.0: prijs, vermogen en accu." },
 ];
 
 /** Situation labels for the data-derived picks (lib/best-picks.ts): the lowest-priced available model per group. */
@@ -165,7 +171,7 @@ function Page() {
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
             <SectionHead title="Veelgestelde vragen" />
-            <DetailFaq faqs={FAQS} />
+            <DetailFaq faqs={buildFaqs(products)} />
             <div className="ec-center-cta">
               <Link to="/contact" className="ec-action"><span>Vraag persoonlijk advies</span></Link>
             </div>

@@ -25,7 +25,7 @@ export const Route = createFileRoute("/blog/")({
   head: ({ loaderData }) => {
     const url = "https://ewaves.nl/blog";
     const TITLE = "Blog & nieuws over elektrische crossmotoren | EWaves";
-    const DESC = "Antwoord op je vragen over e-crossers: kenteken en rijbewijs, kopen, onderhoud en accu, reviews van Sur-Ron, Talaria, E-Ride Pro en meer. Plus nieuws uit Heemstede.";
+    const DESC = "Antwoorden over e-crossers: kenteken en rijbewijs, kopen, onderhoud en accu, en reviews van Sur-Ron, Talaria en E-Ride Pro. Plus nieuws uit Heemstede.";
     const posts = loaderData?.postList ?? [];
     return {
       meta: [

@@ -9,6 +9,7 @@ import { ECrosserModelCard } from "./ECrosserModelCard";
 import { SignedImg } from "@/components/SignedImg";
 import { fetchDbProducts, useDbProducts, type Product } from "@/lib/products";
 import { brandFromPath, brandModels, pickModel } from "@/lib/brand-media";
+import { SPEC_LABELS, specValue, type SpecKey } from "@/lib/spec-format";
 
 /** Comparison route loader: product rows for the hero photos and model cards (server-rendered). */
 export async function loadCompareData() {
@@ -39,31 +40,63 @@ export type CompareFaq = { q: string; a: string };
 
 export type CompareRow = { label: string; left: string; right: string };
 
+/** Looks up a webshop model by slug and formats one of its specs, so copy quotes the product data. */
+export type CompareSpecs = {
+  model: (slug: string) => Product | undefined;
+  spec: (slug: string, key: SpecKey) => string;
+  name: (slug: string) => string;
+};
+
+export function compareSpecs(products: Product[] | undefined): CompareSpecs {
+  const list = products ?? [];
+  const model = (slug: string) => list.find((p) => p.slug === slug);
+  return {
+    model,
+    spec: (slug, key) => specValue(model(slug), key),
+    name: (slug) => model(slug)?.name ?? slug,
+  };
+}
+
+/** One spec table: two webshop models side by side, every value straight from their product rows. */
+export type ComparePair = { left: string; right: string; title?: string };
+
+const PAIR_KEYS: SpecKey[] = ["power", "battery", "topSpeed", "range", "weight", "plate", "price"];
+
+type Content<T> = T | ((s: CompareSpecs) => T);
+const resolve = <T,>(c: Content<T>, s: CompareSpecs): T => (typeof c === "function" ? (c as (s: CompareSpecs) => T)(s) : c);
+
 export type CompareHubProps = {
   eyebrow: string;
   title: string;
   intro: string;
   leftBrand: string;
   rightBrand: string;
-  rows: CompareRow[];
-  intro2?: ReactNode;
+  /** Spec tables from product data; the first pair also sets the hero photos. */
+  pairs: ComparePair[];
+  /** Non-spec rows (aftermarket, resale) under the first table: brand-level judgements, not product data. */
+  extraRows?: CompareRow[];
+  intro2?: Content<ReactNode>;
   whoLeft: string[];
   whoRight: string[];
-  verdict: ReactNode;
-  faqs: CompareFaq[];
+  verdict: Content<ReactNode>;
+  faqs: Content<CompareFaq[]>;
   leftLink?: { label: string; to: string };
   rightLink?: { label: string; to: string };
 };
 
 export function CompareHub({
-  eyebrow, title, intro, leftBrand, rightBrand, rows, intro2, whoLeft, whoRight, verdict, faqs, leftLink, rightLink,
+  eyebrow, title, intro, leftBrand, rightBrand, pairs, extraRows, intro2, whoLeft, whoRight, verdict, faqs, leftLink, rightLink,
 }: CompareHubProps) {
   const loaderData = useLoaderData({ strict: false }) as { products?: Product[] } | undefined;
   const products = useDbProducts("e-crosser", loaderData?.products) ?? [];
+  const specs = compareSpecs(products);
   const leftKey = brandFromPath(leftLink?.to);
   const rightKey = brandFromPath(rightLink?.to);
-  const leftShot = leftKey ? pickModel(products, leftBrand, leftKey) : undefined;
-  const rightShot = rightKey ? pickModel(products, rightBrand, rightKey) : undefined;
+  const first = pairs[0];
+  const leftShot = (first && specs.model(first.left)) || (leftKey ? pickModel(products, leftBrand, leftKey) : undefined);
+  const rightShot = (first && specs.model(first.right)) || (rightKey ? pickModel(products, rightBrand, rightKey) : undefined);
+  const shownPairs = pairs.filter((p) => specs.model(p.left) && specs.model(p.right));
+  const intro2Node = intro2 === undefined ? undefined : resolve(intro2, specs);
   const leftModels = leftKey ? brandModels(products, leftKey) : [];
   const rightModels = rightKey ? brandModels(products, rightKey) : [];
   return (
@@ -77,37 +110,52 @@ export function CompareHub({
           media={leftShot || rightShot ? <EcVersus left={leftShot} right={rightShot} /> : undefined}
         />
 
-        {intro2 && (
+        {intro2Node && (
           <section className="ec-container pt-10">
-            <div className="ec-text-cols prose">{intro2}</div>
+            <div className="ec-text-cols prose">{intro2Node}</div>
           </section>
         )}
 
-        <section className="ec-section mt-16" aria-labelledby="compare-table-heading">
-          <div className="ec-container ec-narrow">
-            <SectionHead id="compare-table-heading" title={`${leftBrand} vs ${rightBrand}`} />
-            <div className="ec-table-wrap">
-              <table className="ec-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Specificatie</th>
-                    <th scope="col" className="is-accent">{leftBrand}</th>
-                    <th scope="col" className="is-accent">{rightBrand}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r.label}>
-                      <td>{r.label}</td>
-                      <td>{r.left}</td>
-                      <td>{r.right}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+        {shownPairs.map((pair, i) => {
+          const l = specs.model(pair.left)!;
+          const r = specs.model(pair.right)!;
+          const id = `compare-table-${i}`;
+          return (
+            <section key={pair.left + pair.right} className={`ec-section${i === 0 ? " mt-16" : ""}`} aria-labelledby={id}>
+              <div className="ec-container ec-narrow">
+                <SectionHead id={id} title={pair.title ?? `${l.name} vs ${r.name}`} />
+                <div className="ec-table-wrap">
+                  <table className="ec-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Specificatie</th>
+                        <th scope="col" className="is-accent"><a href={`/e-crossers/${l.slug}`}>{l.name}</a></th>
+                        <th scope="col" className="is-accent"><a href={`/e-crossers/${r.slug}`}>{r.name}</a></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PAIR_KEYS.map((key) => (
+                        <tr key={key}>
+                          <td>{SPEC_LABELS[key]}</td>
+                          <td>{specValue(l, key)}</td>
+                          <td>{specValue(r, key)}</td>
+                        </tr>
+                      ))}
+                      {i === 0 && (extraRows ?? []).map((row) => (
+                        <tr key={row.label}>
+                          <td>{row.label}</td>
+                          <td>{row.left}</td>
+                          <td>{row.right}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="ec-table-note">Specificaties volgens fabrieksopgave, zoals op de productpagina. Vermogen is het maximale (piek)vermogen; actieradius hangt af van rijstijl, gewicht en terrein.</p>
+              </div>
+            </section>
+          );
+        })}
 
         {(leftModels.length > 0 || rightModels.length > 0) && (
           <section className="ec-section is-band" aria-labelledby="compare-models-heading">
@@ -130,7 +178,7 @@ export function CompareHub({
 
             <div className="ec-panel is-accent mt-10">
               <p className="ec-eyebrow flex items-center gap-2"><Scale className="size-4" aria-hidden="true" />Ons oordeel</p>
-              <div className="prose mt-4">{verdict}</div>
+              <div className="prose mt-4">{resolve(verdict, specs)}</div>
             </div>
           </div>
         </section>
@@ -138,7 +186,7 @@ export function CompareHub({
         <section className="ec-section is-band">
           <div className="ec-container ec-narrow">
             <SectionHead title="Veelgestelde vragen" />
-            <DetailFaq faqs={faqs} />
+            <DetailFaq faqs={resolve(faqs, specs)} />
             <div className="ec-center-cta">
               <Link to="/contact" className="ec-action">
                 <span>Vraag persoonlijk advies</span>
@@ -182,8 +230,9 @@ function WhoBlock({ title, items, link }: { title: string; items: string[]; link
 }
 
 export function compareHubHead({
-  path, title, desc, faqs, leftBrand, rightBrand,
-}: { path: string; title: string; desc: string; faqs: CompareFaq[]; leftBrand: string; rightBrand: string }) {
+  path, title, desc, faqs: faqContent, leftBrand, rightBrand, products,
+}: { path: string; title: string; desc: string; faqs: Content<CompareFaq[]>; leftBrand: string; rightBrand: string; products?: Product[] }) {
+  const faqs = resolve(faqContent, compareSpecs(products));
   const SITE = "https://ewaves.nl";
   const url = `${SITE}${path}`;
   return {

@@ -383,11 +383,12 @@ function KentekenSection() {
           <MoreLink href="/elektrische-crossmotor-met-kenteken">Elektrische crossmotor met kenteken</MoreLink>
           <MoreLink href="/blog/e-crosser-kenteken-l1e-l3e-uitleg">L1e en L3e uitgelegd</MoreLink>
           <MoreLink href="/blog/e-ride-pro-kenteken-l1e-l3e-rijbewijs">E-Ride Pro met kenteken</MoreLink>
+          <MoreLink href="/blog/hoe-oud-moet-je-zijn-voor-een-elektrische-crossmotor">Hoe oud moet je zijn?</MoreLink>
         </div>
         <div className="home-compare">
           <div className="home-links">
             {COMPARES.map(([label, href]) => <MoreLink key={href} href={href}>{label}</MoreLink>)}
-            <MoreLink href="/vergelijken">Alle vergelijkingen</MoreLink>
+            <MoreLink href="/vergelijken">Beste elektrische crossmotor: alle vergelijkingen</MoreLink>
           </div>
         </div>
       </div>

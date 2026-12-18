@@ -78,17 +78,35 @@ export function brandGallery(products: Product[], brand: string, max = 8): strin
   return out;
 }
 
-/** Unique by name (new beats occasion), featured first, brands interleaved. */
+/**
+ * Model pages that get the most Google clicks (Search Console, Nov-Dec 2026), in order.
+ * They lead the popular lists so the pages searchers want are linked most prominently.
+ * Only models that are visible, new and not sold out are shown; update when Search Console changes.
+ */
+export const SEARCH_TOP_SLUGS = [
+  "altis-sigma",
+  "79bike-falcon-pro",
+  "e-ride-pro-4-0-short-seat-road-legal",
+  "altis-omega",
+  "e-ride-pro-2-0-se-road-legal",
+] as const;
+
+/** Unique by name (new beats occasion), most-searched models first, then featured, brands interleaved. */
 export function popularProducts(products: Product[], max = 8): Product[] {
   const byName = new Map<string, Product>();
   for (const p of products) {
     const cur = byName.get(p.name);
     if (!cur || (!isNewModel(cur) && isNewModel(p))) byName.set(p.name, p);
   }
-  const unique = [...byName.values()].sort((a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured));
+  const all = [...byName.values()];
+  const pinned = SEARCH_TOP_SLUGS
+    .map((slug) => all.find((p) => p.slug === slug && isNewModel(p) && p.status !== "sold-out"))
+    .filter((p): p is Product => !!p)
+    .slice(0, max);
+  const unique = all.filter((p) => !pinned.includes(p)).sort((a, b) => Number(!!b.isFeatured) - Number(!!a.isFeatured));
   const buckets = new Map<string, Product[]>();
   for (const p of unique) buckets.set(String(p.brand), [...(buckets.get(String(p.brand)) ?? []), p]);
-  const out: Product[] = [];
+  const out: Product[] = [...pinned];
   while (out.length < max && [...buckets.values()].some((b) => b.length)) {
     for (const b of buckets.values()) {
       const next = b.shift();

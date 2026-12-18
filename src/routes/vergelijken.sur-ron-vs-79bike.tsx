@@ -1,23 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq, type CompareSpecs } from "@/components/site/CompareHub";
 
-const FAQS: CompareFaq[] = [
-  { q: "Is 79Bike net zo betrouwbaar als Sur-Ron?", a: "De bouwkwaliteit van de Falcon-serie is hoog en LG-accucellen zijn bewezen. Sur-Ron heeft langere staat van dienst (sinds 2018) en grotere aftermarket. Bij EWaves krijgen beide dezelfde garantie." },
-  { q: "Welke is sneller?", a: "Op papier 79Bike Falcon Pro (10 kW, 72V, 95 km/u) tegen Sur-Ron Light Bee X (6 kW, 60V, 75 km/u). 79Bike trekt sneller weg en haalt hogere topsnelheid. Sur-Ron Ultra Bee zit dichter bij 79Bike Falcon Pro qua prestaties." },
-  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, met grote afstand. Voor 79Bike vind je standaard onderdelen via EWaves, maar tuning-aftermarket is beperkt." },
-  { q: "Wat is de wederverkoopwaarde?", a: "Sur-Ron Light Bee X houdt zijn waarde goed. 79Bike is jonger op de markt; de wederverkoopwaarde is redelijk maar lager dan Sur-Ron." },
-  { q: "Welke past beter bij beginners?", a: "Sur-Ron Light Bee X, voorspelbaarder gedrag, lichter (~60 kg) en grote community om mee te leren." },
+// Every number below comes from the product rows (CompareSpecs); only the judgements are written here.
+// If the product data changes so that a judgement no longer holds, update the text.
+const ULTRA = "surron-ultra-bee-hp-2025";
+const FALCON = "79bike-falcon-pro";
+const HYPER = "sur-ron-hyper-bee";
+const LYNX = "79bike-lynx";
+
+const faqs = (s: CompareSpecs): CompareFaq[] => [
+  { q: "Welke is krachtiger: Sur-Ron of 79Bike?", a: `Met kenteken de Sur-Ron Ultra Bee HP 2025: ${s.spec(ULTRA, "power")} tegen ${s.spec(FALCON, "power")} voor de 79Bike Falcon Pro. Let op: de Ultra Bee HP is een ${s.spec(ULTRA, "plate")}-motor, de Falcon Pro een ${s.spec(FALCON, "plate")}-e-crosser. Bij de overige modellen heeft de 79Bike Lynx (${s.spec(LYNX, "power")}) meer vermogen dan de Sur-Ron Hyper Bee (${s.spec(HYPER, "power")}).` },
+  { q: "Welke is voordeliger?", a: `79Bike. De Falcon Pro kost ${s.spec(FALCON, "price")}, de Ultra Bee HP 2025 ${s.spec(ULTRA, "price")}. Bij de overige modellen is de Sur-Ron Hyper Bee (${s.spec(HYPER, "price")}) voordeliger dan de 79Bike Lynx (${s.spec(LYNX, "price")}), maar die zitten in een andere vermogensklasse.` },
+  { q: "Welke heeft meer aftermarket?", a: "Sur-Ron, met grote afstand. Voor 79Bike levert EWaves de standaard onderdelen zelf, maar het aanbod aan upgrades is beperkt." },
+  { q: "Wat is de restwaarde?", a: "Sur-Ron houdt op de tweedehandsmarkt over het algemeen beter zijn waarde, omdat het merk langer bekend is. 79Bike is jonger op de markt." },
+  { q: "Welke kan op kenteken?", a: `De Sur-Ron Ultra Bee HP 2025 met ${s.spec(ULTRA, "plate")}-kenteken (motorrijbewijs) en de 79Bike Falcon Pro met ${s.spec(FALCON, "plate")}-kenteken (45 km/u, AM-rijbewijs). De Sur-Ron Hyper Bee is een offroad-model zonder kenteken; voor de 79Bike Lynx vertellen we je graag de mogelijkheden.` },
 ];
 
 export const Route = createFileRoute("/vergelijken/sur-ron-vs-79bike")({
   loader: () => loadCompareData(),
-  head: () => compareHubHead({
+  head: ({ loaderData }) => compareHubHead({
     path: "/vergelijken/sur-ron-vs-79bike",
-    title: "Sur-Ron vs 79Bike: gevestigd merk tegen uitdager | EWaves",
-    desc: "Sur-Ron Light Bee X vs 79Bike Falcon Pro: aftermarket, wederverkoopwaarde, specs en prijs naast elkaar. Eerlijke vergelijking van dealer EWaves in Heemstede.",
+    title: "Sur-Ron vs 79Bike: specs, prijs en kenteken | EWaves",
+    desc: "Sur-Ron Ultra Bee HP en Hyper Bee tegen 79Bike Falcon Pro en Lynx: vermogen, accu, gewicht, kenteken en prijs uit ons aanbod naast elkaar.",
     leftBrand: "Sur-Ron",
     rightBrand: "79Bike",
-    faqs: FAQS,
+    faqs,
+    products: loaderData?.products,
   }),
   component: Page,
 });
@@ -26,44 +34,41 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Sur-Ron vs 79Bike: pionier tegen uitdager"
-      intro="Sur-Ron heeft de markt gemaakt; 79Bike wil hem opnieuw definiëren. Wie wint per categorie?"
-      leftBrand="Sur-Ron Light Bee X"
-      rightBrand="79Bike Falcon Pro"
-      rows={[
-        { label: "Vermogen (continu)", left: "6 kW", right: "10 kW" },
-        { label: "Accu", left: "60V 32Ah", right: "72V 35Ah (LG)" },
-        { label: "Topsnelheid", left: "75 km/u", right: "95 km/u" },
-        { label: "Actieradius", left: "40–80 km", right: "70–120 km" },
-        { label: "Gewicht", left: "~60 kg", right: "~59 kg" },
-        { label: "Kenteken (L1e)", left: "Ja (Z)", right: "Ja" },
-        { label: "Aftermarket", left: "Zeer ruim", right: "Beperkt" },
-        { label: "Wederverkoopwaarde", left: "Goed", right: "Redelijk" },
-        { label: "Prijsindicatie", left: "€4.700+", right: "€4.490+" },
+      title="Sur-Ron vs 79Bike: gevestigd merk tegen uitdager"
+      intro="Sur-Ron is het bekendste merk met de grootste aftermarket; 79Bike concurreert op prijs. We zetten de modellen uit ons aanbod naast elkaar."
+      leftBrand="Sur-Ron"
+      rightBrand="79Bike"
+      pairs={[
+        { left: ULTRA, right: FALCON, title: "Met kenteken: Sur-Ron Ultra Bee HP 2025 vs 79Bike Falcon Pro" },
+        { left: HYPER, right: LYNX, title: "Lichter instapmodel tegen sterkere crosser: Sur-Ron Hyper Bee vs 79Bike Lynx" },
       ]}
-      intro2={
+      extraRows={[
+        { label: "Aftermarket", left: "Zeer ruim", right: "Beperkt" },
+        { label: "Restwaarde", left: "Goed", right: "Redelijk" },
+      ]}
+      intro2={(s) => (
         <p>
-          Op pure specs wint 79Bike: meer vermogen, hogere accuspanning, langere actieradius, lager startbedrag. Op community, aftermarket en wederverkoopwaarde wint Sur-Ron met grote afstand. Welke beter is, hangt af van wat jij belangrijk vindt.
+          Deze modellen zitten niet in precies dezelfde klasse. De Sur-Ron Ultra Bee HP 2025 is een {s.spec(ULTRA, "plate")}-motor met {s.spec(ULTRA, "power")} voor {s.spec(ULTRA, "price")}; de 79Bike Falcon Pro is een {s.spec(FALCON, "plate")}-e-crosser met {s.spec(FALCON, "power")} voor {s.spec(FALCON, "price")}. Daarnaast is de 79Bike Lynx ({s.spec(LYNX, "power")}) een stuk sterker dan de lichte Sur-Ron Hyper Bee ({s.spec(HYPER, "power")}, {s.spec(HYPER, "weight")}). Sur-Ron wint op aftermarket en restwaarde, 79Bike op prijs.
         </p>
-      }
+      )}
       whoLeft={[
-        "Je bent beginner, voorspelbaar en lichter karakter",
-        "Wederverkoopwaarde is je belangrijk",
-        "Je wilt later tunen / uitbreiden",
+        "Je wilt een krachtige motor met L3e-kenteken (Ultra Bee HP)",
+        "Je zoekt een licht instapmodel voor eigen terrein (Hyper Bee)",
+        "Restwaarde en aftermarket zijn belangrijk",
         "Je waardeert een grote community",
       ]}
       whoRight={[
-        "Je wilt maximale specs voor je geld",
-        "Hogere topsnelheid en grotere actieradius",
-        "Geen behoefte aan uitgebreide aftermarket",
-        "L1e kenteken zonder gedoe",
+        "Je wilt de beste prijs-kwaliteitverhouding",
+        "Je wilt de weg op met L1e-kenteken (Falcon Pro)",
+        "Je wilt op eigen terrein veel vermogen voor je geld (Lynx)",
+        "Geen behoefte aan uitgebreide upgrades",
       ]}
-      verdict={
+      verdict={(s) => (
         <p>
-          Voor beginners en lange-termijn-bezitters: Sur-Ron Light Bee X. Voor pure value-for-money en wie meer power wil: 79Bike Falcon Pro. In het hogere segment is Sur-Ron Ultra Bee een logischere vergelijking met 79Bike Falcon GT, beide krachtigere modellen.
+          Wil je het meeste vermogen met kenteken en de grootste aftermarket: Sur-Ron Ultra Bee HP 2025 ({s.spec(ULTRA, "power")}). Wil je de beste prijs-kwaliteitverhouding met kenteken: 79Bike Falcon Pro ({s.spec(FALCON, "price")}). Voor eigen terrein: de Sur-Ron Hyper Bee als licht instapmodel, de 79Bike Lynx als je meer vermogen wilt.
         </p>
-      }
-      faqs={FAQS}
+      )}
+      faqs={faqs}
       leftLink={{ label: "Bekijk Sur-Ron", to: "/sur-ron" }}
       rightLink={{ label: "Bekijk 79Bike", to: "/79bike" }}
     />

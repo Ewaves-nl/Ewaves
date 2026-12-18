@@ -1,23 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq, type CompareSpecs } from "@/components/site/CompareHub";
 
-const FAQS: CompareFaq[] = [
-  { q: "Is 79Bike een goed alternatief voor Talaria?", a: "Voor wie de specs van een Talaria Sting wil maar minder uit wil geven, is de 79Bike Falcon Pro een goed alternatief. Vergelijkbaar vermogen, LG-accucellen en hoge bouwkwaliteit voor minder geld." },
-  { q: "Welke heeft betere aftermarket?", a: "Talaria heeft een grotere aftermarket, vooral voor vering en accu-upgrades. 79Bike groeit, maar voor specifieke tuning-onderdelen is Talaria nog leverbaarder." },
-  { q: "Welke is sneller?", a: "Talaria Sting trekt in de praktijk iets sterker uit lage snelheden. Topsnelheid is vergelijkbaar (~85–95 km/u). Op rechte stukken voelen ze gelijkwaardig." },
-  { q: "Welke krijgt makkelijker een kenteken?", a: "Beide leverbaar in L1e uitvoering. EWaves regelt registratie voor zowel Talaria Sting L1e als 79Bike Falcon Pro L1e." },
-  { q: "Welke heeft hogere wederverkoopwaarde?", a: "Talaria, de naam staat steviger in de tweedehands markt. 79Bike houdt waarde redelijk, maar minder dan Talaria of Sur-Ron." },
+// Every number below comes from the product rows (CompareSpecs); only the judgements are written here.
+// If the product data changes so that a judgement ("meer vermogen", "lichter") no longer holds, update the text.
+const MX5 = "talaria-sting-mx5";
+const FALCON = "79bike-falcon-pro";
+
+const faqs = (s: CompareSpecs): CompareFaq[] => [
+  { q: "Welke is krachtiger: Talaria Sting MX5 of 79Bike Falcon Pro?", a: `De Talaria Sting MX5. Die levert ${s.spec(MX5, "power")} tegen ${s.spec(FALCON, "power")} voor de Falcon Pro (maximaal vermogen volgens fabrieksopgave). Ook de accu van de MX5 is groter: ${s.spec(MX5, "battery")} tegen ${s.spec(FALCON, "battery")}.` },
+  { q: "Welke heeft de beste prijs-kwaliteitverhouding?", a: `De 79Bike Falcon Pro. Die kost ${s.spec(FALCON, "price")} tegen ${s.spec(MX5, "price")} voor de MX5, weegt ${s.spec(FALCON, "weight")} tegen ${s.spec(MX5, "weight")} en heeft LG-accucellen. Je krijgt minder vermogen, maar veel e-crosser voor je geld.` },
+  { q: "Welke is lichter?", a: `De 79Bike Falcon Pro: ${s.spec(FALCON, "weight")}. De Talaria Sting MX5 weegt ${s.spec(MX5, "weight")}.` },
+  { q: "Kunnen ze allebei op kenteken?", a: `Ja. De Talaria Sting MX5 is leverbaar met ${s.spec(MX5, "plate")}-kenteken en de 79Bike Falcon Pro met ${s.spec(FALCON, "plate")}-kenteken. Als L1e zijn beide begrensd op 45 km/u en rijd je met een AM-rijbewijs. EWaves regelt het kenteken.` },
+  { q: "Welke heeft meer aftermarket en restwaarde?", a: "Talaria. Voor de Sting zijn meer upgrade-onderdelen te krijgen en de merknaam is bekender op de tweedehandsmarkt. Voor 79Bike levert EWaves de standaard onderdelen zelf." },
 ];
 
 export const Route = createFileRoute("/vergelijken/talaria-vs-79bike")({
   loader: () => loadCompareData(),
-  head: () => compareHubHead({
+  head: ({ loaderData }) => compareHubHead({
     path: "/vergelijken/talaria-vs-79bike",
-    title: "Talaria vs 79Bike: specs, prijs en conclusie | EWaves",
-    desc: "Talaria Sting MX5 vs 79Bike Falcon Pro vergeleken. Vermogen, accu, prijs, kenteken en wederverkoopwaarde. Wie wint per categorie?",
+    title: "Talaria Sting MX5 vs 79Bike Falcon Pro: specs en prijs | EWaves",
+    desc: "Talaria Sting MX5 tegen 79Bike Falcon Pro: vermogen, accu, gewicht, kenteken en prijs uit ons aanbod naast elkaar. Welke past bij jou?",
     leftBrand: "Talaria",
     rightBrand: "79Bike",
-    faqs: FAQS,
+    faqs,
+    products: loaderData?.products,
   }),
   component: Page,
 });
@@ -26,47 +32,38 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="Talaria vs 79Bike: wat krijg je voor je geld?"
-      intro="Talaria is het duurdere merk; 79Bike heeft vergelijkbare specs voor minder geld. Welke wint per categorie?"
-      leftBrand="Talaria Sting MX5"
-      rightBrand="79Bike Falcon Pro"
-      rows={[
-        { label: "Vermogen (continu)", left: "8 kW", right: "10 kW" },
-        { label: "Accu", left: "60V 40Ah", right: "72V 35Ah (LG)" },
-        { label: "Topsnelheid", left: "85 km/u", right: "95 km/u" },
-        { label: "Actieradius (gem.)", left: "60–110 km", right: "70–120 km" },
-        { label: "Gewicht", left: "~75 kg", right: "~59 kg" },
-        { label: "Vering", left: "Verstelbaar USD", right: "USD verstelbaar" },
-        { label: "Kenteken (L1e)", left: "Ja", right: "Ja" },
-        { label: "Aftermarket", left: "Groeiend", right: "Klein, groeiend" },
-        { label: "Wederverkoopwaarde", left: "Sterk", right: "Redelijk" },
-        { label: "Prijsindicatie", left: "€5.400+", right: "€4.490+" },
+      title="Talaria vs 79Bike: Sting MX5 of Falcon Pro?"
+      intro="Twee L1e-e-crossers in dezelfde klasse. De Talaria Sting MX5 heeft meer vermogen en een grotere accu; de 79Bike Falcon Pro is lichter en voordeliger."
+      leftBrand="Talaria"
+      rightBrand="79Bike"
+      pairs={[{ left: MX5, right: FALCON }]}
+      extraRows={[
+        { label: "Aftermarket", left: "Ruimer", right: "Beperkt, standaard onderdelen via EWaves" },
+        { label: "Restwaarde", left: "Sterker", right: "Redelijk" },
       ]}
-      intro2={
+      intro2={(s) => (
         <p>
-          Op papier wint 79Bike: meer kW, hoger voltage, lichter gewicht en lagere prijs. Talaria wint op merkwaarde, aftermarket en wederverkoopwaarde. In de praktijk komt het neer op hoe lang je de bike wilt houden en hoe belangrijk je upgrade-pad is.
+          Op vermogen en accu wint de Talaria Sting MX5: {s.spec(MX5, "power")} en een accu van {s.spec(MX5, "battery")}, tegen {s.spec(FALCON, "power")} en {s.spec(FALCON, "battery")} bij de 79Bike Falcon Pro. De Falcon Pro is wel {s.spec(FALCON, "weight")} tegen {s.spec(MX5, "weight")}, en kost {s.spec(FALCON, "price")} tegen {s.spec(MX5, "price")}. Daarmee is de Falcon Pro de keuze voor de beste prijs-kwaliteitverhouding, en de MX5 voor wie het meeste vermogen in deze klasse wil.
         </p>
-      }
+      )}
       whoLeft={[
-        "Je wilt op termijn doortunen met aftermarket",
-        "Wederverkoopwaarde over 2–3 jaar is belangrijk",
-        "Je waardeert een gevestigde merknaam",
-        "Je rijdt op losse ondergrond / zand",
+        "Je wilt het meeste vermogen en de grootste accu in deze klasse",
+        "Je wilt later upgraden met aftermarket-onderdelen",
+        "Restwaarde over een paar jaar is belangrijk",
+        "Je waardeert een bekende merknaam",
       ]}
       whoRight={[
-        "Je wilt de meeste specs voor je geld",
-        "LG-accucellen en hoog voltage trekken je",
-        "Lichtere bike voor wendbaarheid",
-        "Geen merkfetisj, pure value-for-money",
+        "Je wilt de beste prijs-kwaliteitverhouding",
+        "Je wilt een lichte, wendbare e-crosser",
+        "LG-accucellen spreken je aan",
+        "Je hebt geen uitgebreide upgrade-plannen",
       ]}
-      verdict={
-        <>
-          <p>
-            Pure rationele keuze: 79Bike Falcon Pro. Meer kW, hogere accuspanning, lichter en goedkoper. Voor wie de bike binnen 2–3 jaar weer verkoopt of waarde hecht aan een groter merknetwerk: Talaria Sting MX5. Beide krijgen bij EWaves dezelfde service en garantie.
-          </p>
-        </>
-      }
-      faqs={FAQS}
+      verdict={(s) => (
+        <p>
+          Wil je het meeste vermogen: de Talaria Sting MX5 ({s.spec(MX5, "power")}). Wil je de meeste e-crosser voor je geld: de 79Bike Falcon Pro ({s.spec(FALCON, "price")}, {s.spec(FALCON, "weight")}). Beide zijn leverbaar met kenteken en krijgen bij EWaves dezelfde service en garantie. Twijfel je? Kom op afspraak proefzitten in Heemstede.
+        </p>
+      )}
+      faqs={faqs}
       leftLink={{ label: "Bekijk Talaria", to: "/talaria" }}
       rightLink={{ label: "Bekijk 79Bike", to: "/79bike" }}
     />

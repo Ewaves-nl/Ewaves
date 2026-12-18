@@ -1,23 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CompareHub, compareHubHead, loadCompareData, type CompareFaq } from "@/components/site/CompareHub";
+import { CompareHub, compareHubHead, loadCompareData, type CompareFaq, type CompareSpecs } from "@/components/site/CompareHub";
 
-const FAQS: CompareFaq[] = [
-  { q: "Wat zijn de overeenkomsten tussen 79Bike en E-Ride Pro?", a: "Beide zijn jongere merken naast Sur-Ron en Talaria. Beide bieden L1e-uitvoeringen voor de openbare weg." },
-  { q: "Welke is krachtiger?", a: "79Bike Falcon Pro: 10 kW. E-Ride Pro 2.0 SE: 10 kW piek, 3.0: 15,8 kW piek, 4.0: 18 kW piek, SR: 25 kW piek." },
-  { q: "Welke is lichter?", a: "79Bike Falcon Pro: 59 kg. E-Ride Pro 2.0 SE: 65 kg, 4.0: 73 kg, 3.0: 76 kg, SR: 83 kg (incl. accu)." },
-  { q: "Welke is voordeliger?", a: "79Bike Falcon Pro start lager in prijs dan E-Ride Pro 3.0 of SR. Bekijk de actuele prijzen op de productpagina's." },
-  { q: "Welke kan op kenteken?", a: "Beide. 79Bike Falcon Pro is leverbaar als L1e (45 km/u). E-Ride Pro 2.0 SE als L1e; 3.0, 4.0 en SR als L1e of L3e. EWaves regelt registratie." },
+// Every number below comes from the product rows (CompareSpecs); only the judgements are written here.
+// If the product data changes so that a judgement no longer holds, update the text.
+const FALCON = "79bike-falcon-pro";
+const SE = "e-ride-pro-2-0-se-road-legal";
+const ERP3 = "e-ride-pro-3-0-road-legal";
+
+const faqs = (s: CompareSpecs): CompareFaq[] => [
+  { q: "Welke is krachtiger: 79Bike Falcon Pro of E-Ride Pro?", a: `De 79Bike Falcon Pro (${s.spec(FALCON, "power")}) en de E-Ride Pro 2.0 SE (${s.spec(SE, "power")}) zitten in dezelfde vermogensklasse. De E-Ride Pro 3.0 is krachtiger: ${s.spec(ERP3, "power")} (maximaal vermogen volgens fabrieksopgave).` },
+  { q: "Welke is lichter?", a: `De 79Bike Falcon Pro: ${s.spec(FALCON, "weight")}. E-Ride Pro 2.0 SE: ${s.spec(SE, "weight")}, E-Ride Pro 3.0: ${s.spec(ERP3, "weight")}.` },
+  { q: "Welke is voordeliger?", a: `De 79Bike Falcon Pro kost ${s.spec(FALCON, "price")}. De E-Ride Pro 2.0 SE kost ${s.spec(SE, "price")} en de 3.0 ${s.spec(ERP3, "price")}.` },
+  { q: "Welke heeft de grootste accu?", a: `De E-Ride Pro 3.0: ${s.spec(ERP3, "battery")}. De E-Ride Pro 2.0 SE heeft ${s.spec(SE, "battery")}, de 79Bike Falcon Pro ${s.spec(FALCON, "battery")}.` },
+  { q: "Welke kan op kenteken?", a: `Alle drie. 79Bike Falcon Pro: ${s.spec(FALCON, "plate")}. E-Ride Pro 2.0 SE: ${s.spec(SE, "plate")}. E-Ride Pro 3.0: ${s.spec(ERP3, "plate")}. EWaves regelt het kenteken.` },
 ];
 
 export const Route = createFileRoute("/vergelijken/79bike-vs-e-ride-pro")({
   loader: () => loadCompareData(),
-  head: () => compareHubHead({
+  head: ({ loaderData }) => compareHubHead({
     path: "/vergelijken/79bike-vs-e-ride-pro",
-    title: "79Bike vs E-Ride Pro: Falcon Pro of 3.0? | EWaves",
-    desc: "79Bike Falcon Pro vs E-Ride Pro 3.0 en SR: vermogen, accu, gewicht, kenteken en prijs eerlijk vergeleken. Advies en proefrit op afspraak bij EWaves Heemstede.",
+    title: "79Bike Falcon Pro vs E-Ride Pro 2.0 SE en 3.0 | EWaves",
+    desc: "79Bike Falcon Pro tegen E-Ride Pro 2.0 SE en 3.0: vermogen, accu, gewicht, kenteken en prijs uit ons aanbod. Advies en proefzitten op afspraak in Heemstede.",
     leftBrand: "79Bike",
     rightBrand: "E-Ride Pro",
-    faqs: FAQS,
+    faqs,
+    products: loaderData?.products,
   }),
   component: Page,
 });
@@ -26,39 +33,37 @@ function Page() {
   return (
     <CompareHub
       eyebrow="Vergelijking"
-      title="79Bike vs E-Ride Pro: twee uitdagers"
-      intro="Beide merken willen marktaandeel pakken van Sur-Ron en Talaria. 79Bike doet dat op prijs, E-Ride Pro met modellen tot 25 kW piek. Hier de directe vergelijking."
-      leftBrand="79Bike Falcon Pro"
-      rightBrand="E-Ride Pro 3.0"
-      rows={[
-        { label: "Piekvermogen", left: "10 kW", right: "15,8 kW" },
-        { label: "Accu", left: "72V 35Ah (LG)", right: "72V 50Ah (3.600 Wh)" },
-        { label: "Gewicht incl. accu", left: "59 kg", right: "76 kg" },
-        { label: "Kenteken", left: "L1e", right: "L1e of L3e" },
+      title="79Bike vs E-Ride Pro: Falcon Pro, 2.0 SE of 3.0?"
+      intro="Drie e-crossers met kenteken. De 79Bike Falcon Pro is de lichtste en voordeligste; de E-Ride Pro 3.0 heeft het meeste vermogen en de grootste accu."
+      leftBrand="79Bike"
+      rightBrand="E-Ride Pro"
+      pairs={[
+        { left: FALCON, right: SE, title: "Zelfde vermogensklasse: 79Bike Falcon Pro vs E-Ride Pro 2.0 SE" },
+        { left: FALCON, right: ERP3, title: "Een klasse hoger: 79Bike Falcon Pro vs E-Ride Pro 3.0" },
       ]}
-      intro2={
+      intro2={(s) => (
         <p>
-          79Bike Falcon Pro levert 10 kW met een 72V 35Ah LG-accu, weegt 59 kg en is leverbaar als L1e. E-Ride Pro 3.0 levert 15,8 kW piek / 6 kW nominaal met een 72V 50Ah accu (3.600 Wh), weegt 76 kg en is leverbaar als L1e of L3e. Wie meer vermogen zoekt, kijkt bij E-Ride Pro naar de 4.0 (18 kW) of SR (25 kW).
+          De 79Bike Falcon Pro en de E-Ride Pro 2.0 SE hebben allebei {s.spec(FALCON, "power")} maximaal vermogen. De Falcon Pro is lichter ({s.spec(FALCON, "weight")} tegen {s.spec(SE, "weight")}) en voordeliger ({s.spec(FALCON, "price")} tegen {s.spec(SE, "price")}); de 2.0 SE heeft een iets grotere accu ({s.spec(SE, "battery")}). Wie meer vermogen wil, kijkt naar de E-Ride Pro 3.0: {s.spec(ERP3, "power")} en {s.spec(ERP3, "battery")}, voor {s.spec(ERP3, "price")}.
         </p>
-      }
+      )}
       whoLeft={[
-        "Beste prijs/kwaliteit is doorslaggevend",
-        "Comfortabel offroad / recreatief",
-        "Laag gewicht (59 kg)",
-        "Direct L1e met kenteken",
+        "Beste prijs-kwaliteitverhouding is doorslaggevend",
+        "Je wilt een lichte, wendbare e-crosser",
+        "Je wilt de weg op met L1e-kenteken",
+        "LG-accucellen spreken je aan",
       ]}
       whoRight={[
-        "Meer vermogen en een grotere accu",
+        "Je wilt meer vermogen en een grotere accu (3.0)",
         "Je overweegt later de 4.0 of SR",
-        "Je wilt kunnen kiezen tussen L1e en L3e",
-        "Maximale prestaties zijn belangrijker dan prijs",
+        "Je wilt kunnen kiezen in kentekenuitvoering",
+        "Prestaties zijn belangrijker dan prijs",
       ]}
-      verdict={
+      verdict={(s) => (
         <p>
-          Wie puur naar value kijkt: 79Bike Falcon Pro. Wie meer vermogen en accucapaciteit wil: E-Ride Pro 3.0. Vraag naar de actuele voorraad.
+          Voor de beste prijs-kwaliteitverhouding: de 79Bike Falcon Pro ({s.spec(FALCON, "price")}). Zelfde vermogen, maar liever een iets grotere accu: de E-Ride Pro 2.0 SE. Meer vermogen en accu: de E-Ride Pro 3.0 ({s.spec(ERP3, "power")}). Vraag naar de actuele voorraad.
         </p>
-      }
-      faqs={FAQS}
+      )}
+      faqs={faqs}
       leftLink={{ label: "Bekijk 79Bike", to: "/79bike" }}
       rightLink={{ label: "Bekijk E-Ride Pro", to: "/e-ride-pro" }}
     />

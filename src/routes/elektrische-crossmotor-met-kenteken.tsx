@@ -16,7 +16,7 @@ import { useSiteContent } from "@/lib/site-content";
 import { A1_LINE, A2_LINE, AM_LINE, A_LINE, LICENCES, RDW_LICENCES_URL } from "@/lib/licence-rules";
 
 const URL = `${SITE_URL}${PLATE_PAGE}`;
-const TITLE = "Elektrische crossmotor of dirtbike met kenteken | EWaves";
+const TITLE = "Elektrische crossmotor met kenteken (L1e/L3e) | EWaves";
 const DESC = "Elektrische crossmotor of dirtbike met kenteken kopen? Alle L1e- en L3e-modellen uit ons aanbod, uitleg over rijbewijs AM, A1, A2 en A, en kenteken via EWaves.";
 const RDW_CATEGORIES = "https://www.rdw.nl/paginas/voertuigcategorieen";
 const RDW_LICENCES = RDW_LICENCES_URL;
