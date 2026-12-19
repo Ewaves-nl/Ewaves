@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { formatPrice } from "@/lib/products";
-import { DEALER_BRANDS, DEALER_LINE, NAP, NAP_ADDRESS, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE, VISIT_LINE, PLATE_GUIDE, PLATE_PAGE, brandPage } from "@/lib/business-facts";
+import { DEALER_BRANDS, DEALER_LINE, NAP, NAP_ADDRESS, ON_REQUEST_BRANDS, ON_REQUEST_LINE, SHOWROOM_LINE, VISIT_LINE, PLATE_GUIDE, PLATE_PAGE, WORKSHOP_RATES, MOTOR_DELIVERY_LINE, brandPage } from "@/lib/business-facts";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
 
 const BASE_URL = "https://ewaves.nl";
@@ -50,6 +50,20 @@ export const Route = createFileRoute("/llms.txt")({
         lines.push(`- Bezoek: ${VISIT_LINE}`);
         lines.push(`- Google Maps: ${NAP.mapsUrl}`);
         lines.push(`- Verkoopgebied: Nederland, België en Duitsland`, "");
+
+        lines.push("## Diensten", "");
+        lines.push(`- Verkoop van nieuwe elektrische crossmotoren (e-crossers) met en zonder kenteken: ${BASE_URL}/e-crossers`);
+        lines.push(`- Verkoop van occasions (gebruikte e-crossers): ${BASE_URL}/occasions`);
+        lines.push(`- Kenteken en RDW-registratie (L1e of L3e): ${BASE_URL}${PLATE_PAGE}`);
+        lines.push(`- Onderhoud en reparatie in de eigen werkplaats, ook voor e-crossers die elders zijn gekocht: ${BASE_URL}/werkplaats`);
+        lines.push(`- Tuning en upgrades, zoals controllerupgrades en 72V-conversies: ${BASE_URL}/tuning`);
+        lines.push(`- Garantieafhandeling voor bij EWaves gekochte nieuwe modellen`);
+        lines.push(`- Onderdelen voor elektrische crossmotoren: ${BASE_URL}/onderdelen`);
+        lines.push(`- ${MOTOR_DELIVERY_LINE}`, "");
+
+        lines.push("## Werkplaatstarieven", "");
+        for (const r of WORKSHOP_RATES) lines.push(`- ${r.label}: ${r.value}`);
+        lines.push(`- Afspraak: ${VISIT_LINE}`, "");
 
         lines.push("## Belangrijkste pagina's", "");
         lines.push(`- [E-crossers](${BASE_URL}/e-crossers): alle nieuwe modellen`);
