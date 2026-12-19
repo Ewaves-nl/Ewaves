@@ -37,6 +37,8 @@ export async function overLimit(
   max: number,
   windowSeconds: number,
 ): Promise<boolean> {
+  // Without a known IP all visitors would share one counter and block each other.
+  if (ip === "unknown") return false;
   try {
     const { data, error } = await (
       admin as unknown as {
