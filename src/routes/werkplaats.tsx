@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { videoObjects } from "@/lib/video-schema";
-import { NAP, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
+import { NAP, SHOWROOM_LINE, VISIT_LINE, WORKSHOP_RATES } from "@/lib/business-facts";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { WORKSHOP_ANSWER } from "@/content/answer-blocks";
@@ -101,13 +101,7 @@ export const Route = createFileRoute("/werkplaats")({
   component: Werkplaats,
 });
 
-/** Labour rate as agreed for the service price list (work time × hourly rate). */
-const RATES = [
-  { label: "Uurtarief werkplaats", value: "€ 100 excl. BTW (€ 121 incl. BTW)" },
-  { label: "Prijsberekening", value: "Werktijd × uurtarief, afgerond op € 5" },
-  { label: "Minimumbedrag", value: "€ 20" },
-  { label: "Onderdelen", value: "Niet inbegrepen, wordt apart berekend" },
-];
+const RATES = WORKSHOP_RATES;
 
 function Werkplaats() {
   const services = [
