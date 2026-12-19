@@ -17,12 +17,20 @@ const Schema = z.object({
   items: z.array(CartItemSchema).max(50).optional(),
   total: z.number().min(0).optional(),
   source: z.string().max(80).optional(),
+  // Honeypot: hidden from people, filled in by spam bots.
+  website: z.string().max(200).optional(),
 });
 
 export const requestCallback = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => Schema.parse(data))
   .handler(async ({ data }) => {
+    // A bot filled the hidden field: answer as if it worked, store and send nothing.
+    if (data.website) return { ok: true as const };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { overLimit, currentIp, LIMITS } = await import("./rate-limit.server");
+    if (await overLimit(supabaseAdmin, "callback", currentIp(), LIMITS.callback.max, LIMITS.callback.window)) {
+      throw new Error("Te veel verzoeken in korte tijd. Probeer het later opnieuw of bel ons.");
+    }
 
     const lines: string[] = [];
     lines.push("📞 Terugbelverzoek vanuit checkout/winkelwagen");

@@ -60,6 +60,10 @@ export const createMolliePayment = createServerFn({ method: "POST" })
       const apiKey = process.env["MOLLIE_API_KEY"];
       if (!apiKey) { console.error("[checkout] MOLLIE_API_KEY not configured"); return fail(GENERIC); }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { overLimit, currentIp, LIMITS } = await import("./rate-limit.server");
+      if (await overLimit(supabaseAdmin, "payment", currentIp(), LIMITS.payment.max, LIMITS.payment.window)) {
+        return fail("Te veel betaalpogingen in korte tijd. Er is niets afgeschreven. Wacht tien minuten of neem contact met ons op.");
+      }
       const { getMolliePayment, createPaymentFor, safeOrigin } = await import("./mollie.server");
       const { priceCart, discountFields } = await import("./order-create.server");
       const orders = supabaseAdmin as unknown as { from: (t: string) => any };
@@ -252,6 +256,10 @@ export const resumeOrderPayment = createServerFn({ method: "POST" })
       const apiKey = process.env["MOLLIE_API_KEY"];
       if (!apiKey) { console.error("[resume] MOLLIE_API_KEY not configured"); return fail(RESUME_FAIL); }
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { overLimit, currentIp, LIMITS } = await import("./rate-limit.server");
+      if (await overLimit(supabaseAdmin, "resume", currentIp(), LIMITS.resume.max, LIMITS.resume.window)) {
+        return fail("Te veel pogingen in korte tijd. Er is niets afgeschreven. Wacht tien minuten of neem contact met ons op.");
+      }
       const { getMolliePayment, createPaymentFor, cancelPaymentIfOpen } = await import("./mollie.server");
       const orders = supabaseAdmin as unknown as { from: (t: string) => any };
 

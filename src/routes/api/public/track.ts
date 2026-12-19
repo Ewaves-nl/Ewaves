@@ -83,9 +83,7 @@ export const Route = createFileRoute("/api/public/track")({
 
           const ua = request.headers.get("user-agent") ?? "";
           const country =
-            request.headers.get("cf-ipcountry") ||
             request.headers.get("x-vercel-ip-country") ||
-            request.headers.get("x-country") ||
             null;
 
           const { device, browser, os } = parseUA(ua);
@@ -93,6 +91,11 @@ export const Route = createFileRoute("/api/public/track")({
           const source = detectSource(data.referrer, data.utm_source, data.utm_medium);
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { overLimit, clientIp, LIMITS } = await import("@/lib/rate-limit.server");
+          // Flooding the statistics from one IP is silently ignored.
+          if (await overLimit(supabaseAdmin, "track", clientIp(request.headers), LIMITS.track.max, LIMITS.track.window)) {
+            return new Response("ok", { headers: { "cache-control": "no-store" } });
+          }
           await supabaseAdmin.from("page_views").insert({
             visitor_id: data.visitor_id,
             session_id: data.session_id,
@@ -119,15 +122,7 @@ export const Route = createFileRoute("/api/public/track")({
           return new Response("ok");
         }
       },
-      OPTIONS: async () =>
-        new Response(null, {
-          status: 204,
-          headers: {
-            "access-control-allow-origin": "*",
-            "access-control-allow-methods": "POST, OPTIONS",
-            "access-control-allow-headers": "content-type",
-          },
-        }),
+      OPTIONS: async () => new Response(null, { status: 204 }),
     },
   },
 });

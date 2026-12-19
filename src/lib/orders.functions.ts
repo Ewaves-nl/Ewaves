@@ -49,6 +49,10 @@ export const placeOrder = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<Result> => {
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { overLimit, currentIp, LIMITS } = await import("./rate-limit.server");
+      if (await overLimit(supabaseAdmin, "order", currentIp(), LIMITS.order.max, LIMITS.order.window)) {
+        return { ok: false, kind: "error", message: "Te veel bestelpogingen in korte tijd. Wacht tien minuten of neem contact met ons op." };
+      }
       const { priceCart, discountFields } = await import("./order-create.server");
       const { sendOrderMails } = await import("./order-mail.server");
       const orders = supabaseAdmin as unknown as { from: (t: string) => any };

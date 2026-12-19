@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { truncateWords, blogTitle } from "@/lib/seo-text";
-import sanitizeHtml from "sanitize-html";
+import { sanitizeBlogHtml } from "@/lib/blog-html";
 import { Layout } from "@/components/site/Layout";
 import { EcPageHero } from "@/components/site/EcPageHero";
 import { EcMessagePage } from "@/components/site/EcMessagePage";
@@ -178,15 +178,7 @@ export const Route = createFileRoute("/blog/$slug")({
 function BlogPost() {
   const { post, related, brand, models, picks } = Route.useLoaderData();
   const brandCta = brand ? BRAND_ROUTES[brand] : null;
-  const html = sanitizeHtml(post.content ?? "", {
-    allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2"]),
-    allowedAttributes: {
-      ...sanitizeHtml.defaults.allowedAttributes,
-      img: ["src", "alt", "title", "width", "height", "loading"],
-      a: ["href", "name", "target", "rel"],
-    },
-    allowedSchemes: ["http", "https", "mailto"],
-  });
+  const html = sanitizeBlogHtml(post.content);
   // Split after the first paragraph so the model buttons sit right below the intro.
   const cut = models.length ? html.indexOf("</p>") : -1;
   const intro = cut >= 0 ? html.slice(0, cut + 4) : html;

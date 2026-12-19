@@ -11,6 +11,7 @@ import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { uploadImageFile } from "@/lib/upload";
+import { sanitizeBlogHtml } from "@/lib/blog-html";
 import { Bold, Eye, ExternalLink, Heading2, Heading3, ImagePlus, Link2, List, ListOrdered, Pencil, Plus, Quote, Search, Trash2, Upload } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin/blogs")({
@@ -267,7 +268,7 @@ function BlogsAdmin() {
                 {preview ? (
                   <div className="rounded-md border border-border p-4 max-h-[50vh] overflow-y-auto">
                     {editing.excerpt && <p className="text-lg mb-4">{editing.excerpt}</p>}
-                    <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: editing.content }} />
+                    <div className="blog-content prose whitespace-pre-wrap" dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(editing.content) }} />
                   </div>
                 ) : (
                   <>

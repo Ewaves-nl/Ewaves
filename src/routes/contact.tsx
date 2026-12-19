@@ -8,6 +8,7 @@ import { isHostedMedia } from "@/lib/media-available";
 import { videoObjects } from "@/lib/video-schema";
 import showroomVideo from "@/assets/altis-sigma-showroom.mp4.asset.json";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { HoneypotField } from "@/components/site/HoneypotField";
 import { contactConversion, trackConversion } from "@/lib/rampify";
 import { NAP, NAP_ADDRESS, SHOWROOM_LINE, VISIT_LINE } from "@/lib/business-facts";
 import { DealerBrands, LocationSection, ServiceList, VisitSteps } from "@/components/site/LocalInfo";
@@ -103,6 +104,7 @@ function Contact() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
   const [message, setMessage] = useState(
     search.model ? ((search.onderwerp ?? "Proefrit") === "Proefrit" ? `Ik wil graag een proefrit plannen met de ${search.model}. ` : `Ik heb een vraag over de ${search.model}: `) : "",
   );
@@ -112,7 +114,7 @@ function Contact() {
     setSending(true);
     setFailed(false);
     try {
-      await submitContactMessage({ data: { name, email, phone, topic, message } });
+      await submitContactMessage({ data: { name, email, phone, topic, message, website } });
       trackConversion(contactConversion(topic));
       setSent(true);
     } catch {
@@ -217,6 +219,7 @@ function Contact() {
 
             {/* RIGHT: form */}
             <form onSubmit={handleSubmit} className="ec-panel is-outline ec-form-grid h-fit" data-testid="contact-form">
+              <HoneypotField value={website} onChange={setWebsite} />
               <div>
                 <h2 className="ec-bar-heading text-[24px]">Stuur ons een bericht</h2>
                 <p className="mt-2 text-sm text-[var(--header-muted)]">

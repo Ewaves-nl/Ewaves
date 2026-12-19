@@ -7,12 +7,20 @@ const Schema = z.object({
   phone: z.string().trim().max(40).optional().or(z.literal("")),
   topic: z.string().trim().max(80).optional().or(z.literal("")),
   message: z.string().trim().min(1).max(5000),
+  // Honeypot: hidden from people, filled in by spam bots.
+  website: z.string().max(200).optional(),
 });
 
 export const submitContactMessage = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => Schema.parse(data))
   .handler(async ({ data }) => {
+    // A bot filled the hidden field: answer as if it worked, store and send nothing.
+    if (data.website) return { ok: true as const };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { overLimit, currentIp, LIMITS } = await import("./rate-limit.server");
+    if (await overLimit(supabaseAdmin, "contact", currentIp(), LIMITS.contact.max, LIMITS.contact.window)) {
+      throw new Error("Te veel berichten in korte tijd. Probeer het later opnieuw of bel ons.");
+    }
     const { error } = await supabaseAdmin.from("contact_messages").insert({
       name: data.name,
       email: data.email,

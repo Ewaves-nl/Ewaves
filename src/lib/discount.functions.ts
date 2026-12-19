@@ -1,5 +1,4 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 const Schema = z.object({
@@ -23,8 +22,9 @@ export const validateDiscountCode = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { evaluateDiscount, rateLimited, recordFailedAttempt } = await import("./discount.server");
     const { buildPricedLines } = await import("./pricing.server");
-    const ip = (getRequestHeader("cf-connecting-ip") || getRequestHeader("x-forwarded-for") || "unknown").split(",")[0].trim();
-    const key = `ip:${ip}`;
+    const { currentIp, rateLimitKey } = await import("./rate-limit.server");
+    // Hashed IP from Vercel's own headers; a spoofed cf-connecting-ip no longer resets the limit.
+    const key = rateLimitKey("discount", currentIp());
     if (await rateLimited(supabaseAdmin, key)) {
       return { ok: false as const, error: "Te veel pogingen. Probeer het over 10 minuten opnieuw." };
     }

@@ -7,8 +7,13 @@ const Schema = z.object({
   event_type: z.enum(["product_view", "add_to_cart", "checkout_start", "checkout_complete", "checkout_redirect_payment", "purchase", "checkout_error", "checkout_fallback", "callback_request", "lead", "scroll", "click"]),
   path: z.string().max(500).optional().nullable(),
   product_slug: z.string().max(200).optional().nullable(),
-  value: z.number().optional().nullable(),
-  meta: z.record(z.string(), z.any()).optional().nullable(),
+  value: z.number().finite().min(-1e9).max(1e9).optional().nullable(),
+  // Small free-form details only; a huge object would fill the database.
+  meta: z
+    .record(z.string().max(60), z.any())
+    .refine((m) => Object.keys(m).length <= 20 && JSON.stringify(m).length <= 2000)
+    .optional()
+    .nullable(),
 });
 
 const BOT_RE = /bot|crawl|spider|slurp|lighthouse|headless|curl|wget|python-requests|axios|node-fetch|java\/|go-http-client|okhttp/i;
@@ -22,12 +27,16 @@ export const Route = createFileRoute("/api/public/track-event")({
           const data = Schema.parse(body);
           const ua = request.headers.get("user-agent") ?? "";
           const country =
-            request.headers.get("cf-ipcountry") ||
             request.headers.get("x-vercel-ip-country") ||
             null;
           const quality = !ua ? "suspicious" : BOT_RE.test(ua) ? "bot" : "human";
 
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { overLimit, clientIp, LIMITS } = await import("@/lib/rate-limit.server");
+          // Flooding the statistics from one IP is silently ignored.
+          if (await overLimit(supabaseAdmin, "track-event", clientIp(request.headers), LIMITS.trackEvent.max, LIMITS.trackEvent.window)) {
+            return new Response("ok", { headers: { "cache-control": "no-store" } });
+          }
           await supabaseAdmin.from("analytics_events").insert({
             visitor_id: data.visitor_id,
             session_id: data.session_id,
@@ -44,15 +53,7 @@ export const Route = createFileRoute("/api/public/track-event")({
           return new Response("ok");
         }
       },
-      OPTIONS: async () =>
-        new Response(null, {
-          status: 204,
-          headers: {
-            "access-control-allow-origin": "*",
-            "access-control-allow-methods": "POST, OPTIONS",
-            "access-control-allow-headers": "content-type",
-          },
-        }),
+      OPTIONS: async () => new Response(null, { status: 204 }),
     },
   },
 });

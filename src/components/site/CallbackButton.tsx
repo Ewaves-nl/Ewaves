@@ -5,6 +5,7 @@ import { trackEvent } from "@/lib/track";
 import { trackConversion } from "@/lib/rampify";
 import { Check, Loader2, Phone, X } from "lucide-react";
 import { useCart } from "@/lib/cart";
+import { HoneypotField } from "@/components/site/HoneypotField";
 
 export function CallbackButton({
   source,
@@ -41,6 +42,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
     email: "",
     preferred_time: "",
     note: "",
+    website: "",
   });
 
   const phoneOk = form.phone.replace(/\D/g, "").length >= 6;
@@ -65,6 +67,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
           })),
           total,
           source,
+          website: form.website,
         },
       });
       trackEvent("callback_request", { value: total, meta: { source } });
@@ -106,6 +109,7 @@ function CallbackModal({ source, onClose }: { source: string; onClose: () => voi
             </p>
 
             <div className="ec-form-grid">
+              <HoneypotField value={form.website} onChange={(v) => setForm({ ...form, website: v })} />
               <Row label="Naam" required>
                 <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} maxLength={100} className="ec-field" />
               </Row>
