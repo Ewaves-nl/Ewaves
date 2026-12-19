@@ -21,7 +21,7 @@ import {
 } from "@/lib/business-facts";
 import { getRegistration } from "@/lib/registration";
 import { AM_LINE, A1_LINE, A2_LINE, A_LINE, RDW_LICENCES_URL } from "@/lib/licence-rules";
-import { PLATE_INSURANCE_FAQ, priceRange } from "@/content/answer-blocks";
+import { priceRange } from "@/content/answer-blocks";
 import { bestPicks } from "@/lib/best-picks";
 import { productPath } from "@/lib/product-url";
 import { DEFAULT_CONTENT, type SiteContent } from "@/lib/site-content";
@@ -164,7 +164,6 @@ export const Route = createFileRoute("/llms.txt")({
             `Zonder kenteken (offroad) rijd je alleen op eigen terrein of een circuit. Bron: RDW (${RDW_LICENCES_URL}). Uitleg: ${BASE_URL}${PLATE_GUIDE}`,
           "",
         );
-        lines.push(`### ${PLATE_INSURANCE_FAQ.q}`, "", PLATE_INSURANCE_FAQ.a, "");
         lines.push(`### Kan ik mijn e-crosser bij EWaves laten onderhouden als ik hem ergens anders heb gekocht?`, "");
         lines.push(`Ja. De werkplaats werkt aan alle merken, ook grijze import. Garantieafhandeling geldt alleen voor bij EWaves gekochte modellen. Uurtarief: ${WORKSHOP_RATES[0].value}.`, "");
         lines.push(`### Bezorgt EWaves ook?`, "");
