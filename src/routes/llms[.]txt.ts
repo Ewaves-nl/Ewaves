@@ -5,6 +5,8 @@ import {
   COMPARISONS,
   DEALER_BRANDS,
   DEALER_LINE,
+  EXPERIENCE_LINE,
+  EXPERIENCE_YEARS,
   MOTOR_DELIVERY_LINE,
   NAP,
   NAP_ADDRESS,
@@ -100,7 +102,7 @@ export const Route = createFileRoute("/llms.txt")({
         // Title + summary: who, what, where, for how much — the part AI assistants quote first.
         lines.push(`# ${NAP.name}`, "");
         lines.push(
-          `> EWaves is een specialist in elektrische crossmotoren (e-crossers) in Heemstede, vlakbij Haarlem (Noord-Holland). ${DEALER_LINE}. ` +
+          `> EWaves is een specialist in elektrische crossmotoren (e-crossers) in Heemstede, vlakbij Haarlem (Noord-Holland), met ${EXPERIENCE_YEARS} jaar ervaring. ${DEALER_LINE}. ` +
             `Nieuwe modellen met en zonder kenteken${range ? ` ${range}` : ""}, occasions, kenteken en RDW-registratie, onderdelen, tuning en een eigen werkplaats. ` +
             `Verkoop in Nederland, België en Duitsland. ${SHOWROOM_LINE}`,
           "",
@@ -121,6 +123,7 @@ export const Route = createFileRoute("/llms.txt")({
         if (c.kvk) lines.push(`- KvK: ${c.kvk}`);
         lines.push(`- ${VISIT_LINE}`);
         lines.push(`- Google Maps: ${NAP.mapsUrl}`);
+        lines.push(`- Ervaring: ${EXPERIENCE_LINE}`);
         lines.push(`- Verkoopgebied: Nederland, België en Duitsland`);
         end();
 
@@ -143,7 +146,7 @@ export const Route = createFileRoute("/llms.txt")({
         // Short answers to the questions people ask AI assistants; every fact comes from the shared data modules.
         h2("Veelgestelde vragen");
         lines.push(`### Waar koop ik een elektrische crossmotor in de regio Haarlem?`, "");
-        lines.push(`Bij EWaves in Heemstede, vlakbij Haarlem. ${DEALER_LINE}. ${VISIT_LINE}`, "");
+        lines.push(`Bij EWaves in Heemstede, vlakbij Haarlem, met ${EXPERIENCE_LINE}. ${DEALER_LINE}. ${VISIT_LINE}`, "");
         if (range) {
           lines.push(`### Wat kost een elektrische crossmotor bij EWaves?`, "");
           lines.push(`Nieuwe modellen kosten ${range}. Alle prijzen per model staan hieronder en op ${BASE_URL}/e-crossers.`, "");

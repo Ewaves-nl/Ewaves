@@ -68,6 +68,10 @@ export const SHOWROOM_LINE = "Showroom en werkplaats in Heemstede, uitsluitend o
 /** Motorcycle delivery is never free; parts keep their own shipping terms. */
 export const MOTOR_DELIVERY_LINE = "Bezorging in NL, BE en DE in overleg (kosten op aanvraag)";
 
+/** Owner-confirmed (december 2026): years of experience with electric crossbikes. Update when it changes. */
+export const EXPERIENCE_YEARS = 3;
+export const EXPERIENCE_LINE = `${EXPERIENCE_YEARS} jaar ervaring met elektrische crossmotoren`;
+
 /** Workshop labour rates as agreed for the service price list (work time × hourly rate); shared by /werkplaats and llms.txt. */
 export const WORKSHOP_RATES = [
   { label: "Uurtarief werkplaats", value: "€ 100 excl. BTW (€ 121 incl. BTW)" },

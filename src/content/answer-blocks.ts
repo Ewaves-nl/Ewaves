@@ -2,7 +2,7 @@
  * Answer-first intros (2–3 sentences) shown directly under the H1, for Google and AI answers.
  * Facts only from lib/business-facts.ts and the product rows; no experience claims.
  */
-import { DEALER_BRANDS, MOTOR_DELIVERY_LINE } from "@/lib/business-facts";
+import { DEALER_BRANDS, EXPERIENCE_YEARS, MOTOR_DELIVERY_LINE } from "@/lib/business-facts";
 import { formatPrice, type Product } from "@/lib/products";
 import { getRegistration } from "@/lib/registration";
 
@@ -27,9 +27,9 @@ export const COMPARE_ANSWER =
   "Hieronder staat per situatie het voordeligste leverbare model uit ons aanbod, afgeleid uit categorie, kentekenklasse en prijs, gevolgd door directe merkvergelijkingen. " +
   `EWaves is officieel dealer van ${BRANDS}; advies en proefrit kunnen op afspraak in Heemstede.`;
 
-// TODO (eigenaar): noem hier eventueel jullie eigen ervaring (aantal jaren, certificeringen, doorlooptijd van een beurt); dat staat nu nergens in de gegevens.
+// TODO (eigenaar): eventueel nog certificeringen of doorlooptijd van een beurt aanvullen.
 export const WORKSHOP_ANSWER =
-  "De werkplaats van EWaves in Heemstede doet onderhoud, reparatie en tuning van elektrische crossmotoren, van klein onderhoud tot complete tuning. " +
+  `De werkplaats van EWaves in Heemstede doet onderhoud, reparatie en tuning van elektrische crossmotoren, van klein onderhoud tot complete tuning, met ${EXPERIENCE_YEARS} jaar ervaring. ` +
   "Je komt uitsluitend op afspraak: plan via WhatsApp, telefoon of het contactformulier.";
 
 type Lite = Pick<Product, "name" | "price" | "street" | "specs">;
