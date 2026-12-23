@@ -15,11 +15,14 @@ import { useSiteContent } from "@/lib/site-content";
 import { supabase } from "@/integrations/supabase/client";
 import { popularProducts } from "@/lib/brand-media";
 import { HOME_ADULT, HOME_ANSWER, HOME_EXTRA_FAQS } from "@/content/answer-blocks";
+import { GOOGLE_RATING_LABEL } from "@/lib/business-facts";
 import { LICENCES } from "@/lib/licence-rules";
 
 const SITE_URL = "https://ewaves.nl";
 const HOME_TITLE = "Elektrische crossmotor kopen, ook met kenteken | EWaves";
 /** Dealer brands come from business-facts, so the snippet never names a brand we are not dealer of. */
+const homeDesc = (from: string) =>
+  `Elektrische crossmotor kopen vanaf ${from}: offroad of met L1e/L3e-kenteken, voor volwassenen en jeugd. Officieel dealer met eigen werkplaats in Heemstede.`;
 const HOME_DESC = "Elektrische crossmotor of dirtbike kopen, voor volwassenen en jeugd, offroad of met L1e/L3e-kenteken. Officieel dealer met eigen werkplaats in Heemstede.";
 /** Preloads the hero photo (LCP); sizes must match the hero <img>. */
 /** Rendered width of the hero bike: full width minus padding on phones, beside the text from lg. */
@@ -120,7 +123,9 @@ export const Route = createFileRoute("/")({
     const TITLE = HOME_TITLE;
     const products = loaderData?.products ?? [];
     const brands = brandSummaries(products.filter(isNew)).map((b) => b.brand);
-    const DESC = HOME_DESC;
+    const entryPrices = priced(products.filter(isNew));
+    // Snippet with the live entry price from the product rows; the static text is the fallback.
+    const DESC = entryPrices.length ? homeDesc(formatPrice(Math.min(...entryPrices))) : HOME_DESC;
     return {
       meta: [
         { title: TITLE },
@@ -193,7 +198,6 @@ function Home() {
 }
 
 function Hero({ reviews }: { reviews: Testimonial[] }) {
-  const avg = reviews.length ? Math.round((reviews.reduce((a, r) => a + (r.rating || 0), 0) / reviews.length) * 10) / 10 : 0;
   const trust = [
     { icon: Wrench, label: "Eigen werkplaats Heemstede" },
     { icon: Truck, label: "Bezorging NL/BE/DE" },
@@ -228,7 +232,7 @@ function Hero({ reviews }: { reviews: Testimonial[] }) {
         </div>
         <ul className="ec-usps" aria-label="Waarom EWaves">
           {trust.map(({ icon: Icon, label }) => <li key={label}><Icon aria-hidden="true" strokeWidth={1.75} />{label}</li>)}
-          {avg > 0 && <li><Star aria-hidden="true" strokeWidth={1.75} />Google-beoordeling {avg.toFixed(1).replace(".", ",")} uit 5</li>}
+          <li><Star aria-hidden="true" strokeWidth={1.75} />Google-beoordeling {GOOGLE_RATING_LABEL}</li>
         </ul>
       </div>
     </section>

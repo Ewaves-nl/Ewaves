@@ -17,6 +17,13 @@ export const NAP = {
  * ("Vraag om reviews"), zodat het reviewvenster meteen opent; nu opent het bedrijfsprofiel in Google Maps.
  */
 export const GOOGLE_REVIEW_URL = NAP.mapsUrl;
+/**
+ * Score and review count of the Google Business Profile, as shown there (checked 2026-12-18).
+ * Update both numbers when they change on Google; the site never averages its own picked testimonials
+ * into a "Google" score, because that would differ from what searchers see on the listing.
+ */
+export const GOOGLE_RATING = { value: 4.9, count: 14, checked: "2026-12-18" } as const;
+export const GOOGLE_RATING_LABEL = `${GOOGLE_RATING.value.toFixed(1).replace(".", ",")} uit 5 (${GOOGLE_RATING.count} reviews)`;
 
 export const NAP_ADDRESS = `${NAP.street}, ${NAP.postalCode} ${NAP.city}`;
 
