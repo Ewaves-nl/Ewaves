@@ -117,7 +117,7 @@ export const BLOG_EXTRAS: Record<string, BlogExtra> = {
 
   "e-crosser-onderhoud-zelf": {
     seoTitle: "E-crosser onderhoud zelf doen: ketting, remmen en accu",
-    seoDescription: "E-crosser onderhoud zelf doen? Zo onderhoud je ketting, remmen, banden, accu en bouten en maak je je elektrische crossmotor schoon. Met checklist per onderdeel.",
+    seoDescription: "E-crosser onderhoud zelf doen? Zo onderhoud je ketting, remmen, banden, accu en bouten van je elektrische crossmotor. Met checklist per onderdeel.",
     modified: "2026-12-18",
     html: () => `
 <h2>Onderhoud per onderdeel</h2>
