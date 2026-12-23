@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Star, Quote } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { GOOGLE_RATING } from "@/lib/business-facts";
 
 export type Testimonial = {
   id: string;
@@ -30,9 +31,6 @@ export function ReviewsSection({ initial }: { initial?: Testimonial[] | null } =
   // Only real, imported Google reviews are shown — never placeholders.
   if (!items || items.length === 0) return null;
 
-  const avg =
-    Math.round((items.reduce((a, r) => a + (r.rating || 0), 0) / items.length) * 10) / 10;
-
   return (
     <section className="ec-overview ec-section" aria-labelledby="reviews-heading">
       <div className="ec-container">
@@ -44,8 +42,8 @@ export function ReviewsSection({ initial }: { initial?: Testimonial[] | null } =
             <a href={GOOGLE_URL} target="_blank" rel="noopener noreferrer" className="ec-rating" aria-label="Bekijk Google-reviews van EWaves">
               <Stars count={5} />
               <span>
-                <strong>{avg.toFixed(1).replace(".", ",")} / 5 op Google</strong>
-                <small>Alle reviews lezen</small>
+                <strong>{GOOGLE_RATING.value.toFixed(1).replace(".", ",")} / 5 op Google</strong>
+                <small>Alle {GOOGLE_RATING.count} reviews lezen</small>
               </span>
             </a>
           </div>

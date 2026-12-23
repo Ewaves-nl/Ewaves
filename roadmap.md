@@ -90,3 +90,10 @@
 - [x] 6. Betaalstatuspagina: polling 10×3 s + 15 s tot 5 min, live Mollie-check, authorized, nette ongeldige link
 - [x] 7. Foutpagina's en klantmeldingen in het Nederlands
 - [x] 8. Admin: kolommen, filters, testbestellingen, "Wacht op overboeking" — ingelogd in browser gecontroleerd op 10 december
+
+## SEO-verbeterronde Search Console (18 dec 2026)
+- [x] 1. Indexering: 301's en statussen gecontroleerd (143 onderdelen), dunne pagina's aangevuld (Hyper Bee, Komodo, /onderdelen/stuur, onderhoudsblog), korte descriptions verlengd, lastmod volgt tekstwijzigingen
+- [x] 2. Daling 6–10 nov onderzocht (onderdelen onder /e-crossers sinds 5 nov; hersteld op 10 dec)
+- [x] 3. Titels/descriptions/inhoud: homepage, /e-crossers, kentekenpagina, leeftijdsblog, MX5-blog, Light Bee-blog, Falcon Pro
+- [ ] 4. Na publiceren (eigenaar): "Stuur naar zoekmachines" in Admin → SEO & meta en top-10 URL-inspecties in Search Console
+- [ ] Wacht op eigenaar: MX4-specificaties voor een echte MX5/MX4-tabel; leeftijds-/lengteadvies Hyper Bee; rijbewijscategorie Komodo

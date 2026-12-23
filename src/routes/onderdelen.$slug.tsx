@@ -10,6 +10,9 @@ import { fetchPartCategoryBySlug, usePartCategoryBySlug, brandFromSlug, PART_BRA
 import { SignedImg } from "@/components/SignedImg";
 import { FULL_WIDTHS } from "@/lib/images";
 import { useSiteContent } from "@/lib/site-content";
+import { PART_CATEGORY_TEXTS } from "@/content/part-category-texts";
+import { DetailFaq } from "@/components/site/ProductDetailKit";
+import { formatPrice } from "@/lib/products";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/onderdelen/$slug")({
@@ -72,7 +75,11 @@ export const Route = createFileRoute("/onderdelen/$slug")({
                 name: p.name,
               })),
             }] : []),
-
+            // FAQPage only where the page shows the same questions (src/content/part-category-texts.ts).
+            ...(PART_CATEGORY_TEXTS[params.slug]?.faqs.length ? [{
+              "@type": "FAQPage",
+              mainEntity: PART_CATEGORY_TEXTS[params.slug]!.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+            }] : []),
           ],
         }),
       }],
@@ -118,6 +125,8 @@ function PartCategoryPage() {
   if (sort === "name") products = [...products].sort((a, b) => a.name.localeCompare(b.name));
 
   const label = `${products.length} ${products.length === 1 ? "onderdeel" : "onderdelen"}`;
+  const text = PART_CATEGORY_TEXTS[slug];
+  const tableRows = [...data.products].sort((a, b) => Number(a.price) - Number(b.price));
   const wa = `https://wa.me/${content.company.whatsapp}`;
 
   return (
@@ -185,6 +194,33 @@ function PartCategoryPage() {
             <section className="ec-category" aria-labelledby="parts-cat-offer">
               <div className="ec-category-heading"><div><h2 id="parts-cat-offer">{brand ? `${brand.label} ${cat.title.toLowerCase()}` : cat.title}</h2><p>{brand ? brand.tagline : "79Bike, Altis"}</p></div><span>{label}</span></div>
               <div className="ec-model-grid parts-grid">{products.map((p, i) => <PartModelCard key={p.id} product={p} eager={i === 0} />)}</div>
+            </section>
+          )}
+
+          {text && (
+            <section className="ec-category parts-cat-text" aria-labelledby="parts-cat-text">
+              <div className="ec-category-heading"><div><h2 id="parts-cat-text">{text.heading}</h2><p>Uitleg</p></div></div>
+              <div className="ec-copy">
+                {text.paragraphs.map((t) => <p key={t}>{t}</p>)}
+              </div>
+              {tableRows.length > 0 && (
+                <div className="ec-table-wrap mt-8">
+                  <table className="ec-table">
+                    <thead><tr><th>Onderdeel</th><th>Geschikt voor</th><th>Prijs incl. btw</th></tr></thead>
+                    <tbody>
+                      {tableRows.map((p) => (
+                        <tr key={p.id}>
+                          <td><Link to="/onderdeel/$slug" params={{ slug: p.slug }} className="underline">{p.name}</Link></td>
+                          <td>{(p.compatible_models ?? []).join(", ") || p.brand}</td>
+                          <td className="is-price">{formatPrice(Number(p.price))}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <h3 className="mt-10 mb-4 text-[20px]">Veelgestelde vragen over {cat.title.toLowerCase()}</h3>
+              <DetailFaq faqs={text.faqs} />
             </section>
           )}
 
