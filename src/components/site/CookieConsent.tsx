@@ -87,7 +87,7 @@ export function CookieConsent() {
         <p><Link to="/privacy">Lees ons privacybeleid</Link></p>
         {settings ? <>
           <div className="cookie-row"><div><strong>Noodzakelijk</strong><small>Voor de werking van de site, winkelwagen en inloggen.</small></div><span><ShieldCheck className="inline size-4 mr-1" aria-hidden="true" />Altijd actief</span></div>
-          <div className="cookie-row"><div><label htmlFor="cookie-analytics"><strong>Analytische statistieken</strong></label><small>Aangeboden door Lovable en EWaves.</small></div><Switch id="cookie-analytics" checked={analytics && !gpc} disabled={gpc} onCheckedChange={setAnalytics} /></div>
+          <div className="cookie-row"><div><label htmlFor="cookie-analytics"><strong>Analytische statistieken</strong></label><small>Eigen statistieken van EWaves.</small></div><Switch id="cookie-analytics" checked={analytics && !gpc} disabled={gpc} onCheckedChange={setAnalytics} /></div>
           {gpc && <p>Het privacysignaal van je browser geldt: analytische tracking staat uit.</p>}
           <Button variant="outline" className="cookie-save" onClick={() => save(analytics && !gpc)}>Voorkeuren opslaan</Button>
         </> : <>

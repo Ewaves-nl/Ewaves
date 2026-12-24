@@ -91,7 +91,7 @@ function TalariaPage() {
           <h2>Talaria modellen: de volledige line-up</h2>
           <h3>Talaria Sting MX4 &amp; MX5</h3>
           <p>
-            De Sting is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De Sting MX5 staat in onze webshop; de MX4 is op aanvraag leverbaar. De Sting MX5 heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met vetgemonteerde 19"/19" wielen, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
+            De Sting is Talaria's populairste model en de directe concurrent van de Sur-Ron Light Bee. De Sting MX5 staat in onze webshop; de MX4 is op aanvraag leverbaar. De Sting MX5 heeft een 72V 40Ah accu, weegt 76 kg en haalt ca. 80 km (fabrieksopgave), en is leverbaar met L1e-kenteken. Standaard geleverd met 19-inch wielen voor en achter, hydraulische remmen en een geüpdatete controller die vloeiender gasrespons geeft dan eerdere versies.
           </p>
           <h3>Talaria XXX</h3>
           <p>

@@ -29,7 +29,7 @@ function buildFaqs(products: Lite[] | undefined, names: string[]): BrandFaq[] {
   const plates = [sigma, omega].filter(Boolean).map((p) => registrationLabel(p as Lite));
   const allL3e = plates.length > 0 && plates.every((l) => l === "L3e");
   const diff = sigma && omega
-    ? `Volgens de productgegevens heeft de Sigma ${tidy(sigma.power)} vermogen, een ${tidy(sigma.battery)} accu en een gewicht van ${tidy(sigma.weight)}. De Omega heeft ${tidy(omega.power)} vermogen, een ${tidy(omega.battery)} accu en weegt ${tidy(omega.weight)}. De Omega is het topmodel (flagship) van Altis.`
+    ? `Volgens de productgegevens heeft de Sigma ${tidy(sigma.power)} vermogen, een ${tidy(sigma.battery)} accu en een gewicht van ${tidy(sigma.weight)}. De Omega heeft ${tidy(omega.power)} vermogen, een ${tidy(omega.battery)} accu en weegt ${tidy(omega.weight)}. De Omega is het topmodel van Altis.`
     : "Bekijk de specificaties per model hierboven.";
   return [
     { q: "Welke Altis modellen verkoopt EWaves?", a: list.length ? `Actueel in ons aanbod: ${list.join(", ")}. Alle modellen worden vóór levering gecontroleerd in onze eigen werkplaats in Heemstede.` : "Zie het actuele aanbod hierboven." },
@@ -98,7 +98,7 @@ function AltisComparison({ products }: { products: Lite[] }) {
           <div className="ec-panel">
             <p className="ec-eyebrow">Voor wie?</p>
             <h3 className="mt-2"><Link to="/e-crossers/$slug" params={{ slug: omega.slug }}>{omega.name}</Link></h3>
-            <p className="mt-3">Het flagship van Altis, gebouwd voor motocross, zwaar terrein en competitiegebruik, met rijmodi tot en met Race. In ons aanbod ingedeeld als high-end model.</p>
+            <p className="mt-3">Het topmodel van Altis, gebouwd voor motocross, zwaar terrein en competitiegebruik, met rijmodi tot en met Race. In ons aanbod ingedeeld als high-end model.</p>
           </div>
         </div>
       </div>
@@ -141,7 +141,7 @@ function AltisPage() {
             De Altis Sigma is een krachtige elektrische dirtbike, gebouwd voor zwaar offroad-gebruik. Het lichte, gesmede aluminium frame geeft stabiliteit en wendbaarheid; het krachtige 98V-systeem, het hoge koppel en de uitgebreide elektronica maken hem geschikt voor rijders die het uiterste uit hun e-crosser willen halen.
           </p>
           <p>
-            De Altis Omega is het flagship van Altis en gebouwd voor maximale prestaties op professioneel niveau. Met zijn 144V-platform, hoge koppel en meerdere rijmodi is hij ontworpen voor motocross en zwaar terrein.
+            De Altis Omega is het topmodel van Altis en gebouwd voor maximale prestaties op professioneel niveau. Met zijn 144V-platform, hoge koppel en meerdere rijmodi is hij ontworpen voor motocross en zwaar terrein.
           </p>
           <p>
             Bij EWaves koop je beide modellen met L3e-kenteken. Wij regelen de registratie, leveren rijklaar af en verzorgen onderhoud, reparatie en garantie in onze eigen werkplaats in Heemstede.

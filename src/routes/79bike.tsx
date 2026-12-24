@@ -11,7 +11,7 @@ const FAQS: BrandFaq[] = [
   { q: "Heeft 79Bike Falcon een kenteken?", a: "De Falcon Pro is leverbaar in een L1e uitvoering (45 km/u) die met kenteken en AM-rijbewijs de openbare weg op mag. EWaves regelt de kentekenregistratie indien gewenst." },
   { q: "Wat is de prijs van een 79Bike?", a: "De Falcon-serie zit afhankelijk van uitvoering tussen circa €4.500 en €6.000. Daarmee is 79Bike vaak voordeliger dan een vergelijkbaar uitgeruste Talaria of Sur-Ron Ultra Bee." },
   { q: "Krijg ik garantie op een 79Bike?", a: "Ja. EWaves levert fabrieksgarantie en verzorgt service en reparatie volledig in eigen huis." },
-  { q: "Voor wie is 79Bike geschikt?", a: "Voor wie maximale specs voor zijn geld zoekt en geen merkfetisj heeft. Beginners en gevorderden die graag een complete machine willen zonder de premie van het Sur-Ron of Talaria label." },
+  { q: "Voor wie is 79Bike geschikt?", a: "Voor wie maximale specs voor zijn geld zoekt en niet per se een bekende merknaam hoeft. Beginners en gevorderden die graag een complete machine willen zonder de premie van het Sur-Ron of Talaria label." },
 ];
 
 export const Route = createFileRoute("/79bike")({
@@ -70,10 +70,10 @@ function BikePage79() {
         <>
           <h2>Wie is 79Bike?</h2>
           <p>
-            79Bike is een relatief jong Chinees merk (opgericht in 2020) dat zich onderscheidt door componenten uit Zuid-Korea en Japan tegen een lagere prijs dan gevestigde concurrenten. De keuze voor LG-accucellen in plaats van goedkopere Chinese alternatieven is de meest opvallende differentiator, die cellen zijn identiek aan wat in high-end elektrische fietsen en e-scooters wordt gebruikt en hebben een levensduur van 800+ laadcycli.
+            79Bike is een relatief jong Chinees merk (opgericht in 2020) dat zich onderscheidt door componenten uit Zuid-Korea en Japan tegen een lagere prijs dan gevestigde concurrenten. De keuze voor LG-accucellen in plaats van goedkopere Chinese alternatieven is het meest opvallende verschil. Die cellen zijn identiek aan wat in high-end elektrische fietsen en e-scooters wordt gebruikt en hebben een levensduur van 800+ laadcycli.
           </p>
           <p>
-            Het merk heeft in korte tijd erkenning gekregen op internationale e-crosser reviews, met name in Europa waar de Falcon-serie steeds vaker als "value pick" wordt aanbevolen.
+            Het merk heeft in korte tijd erkenning gekregen op internationale e-crosser reviews, met name in Europa waar de Falcon-serie steeds vaker wordt aanbevolen als model met veel waar voor je geld.
           </p>
 
           <h2>79Bike Falcon modellen</h2>
@@ -102,7 +102,7 @@ function BikePage79() {
 
           <h2>Voor wie is een 79Bike?</h2>
           <p>
-            Kies 79Bike als je maximale specs voor je budget wilt en niet vastzit aan een merknaam. De Falcon Pro is objectief een van de sterkste value picks in de markt van 2026. Vergelijk hem rechtstreeks tegen <Link to="/vergelijken/talaria-vs-79bike" className="text-brand hover:underline">Talaria</Link> of <Link to="/vergelijken/sur-ron-vs-79bike" className="text-brand hover:underline">Sur-Ron</Link>, of bekijk alle <Link to="/e-crossers" className="text-brand hover:underline">e-crossers</Link> in onze webshop.
+            Kies 79Bike als je maximale specs voor je budget wilt en niet vastzit aan een merknaam. De Falcon Pro is objectief een van de modellen met de meeste waar voor je geld in 2026. Vergelijk hem rechtstreeks tegen <Link to="/vergelijken/talaria-vs-79bike" className="text-brand hover:underline">Talaria</Link> of <Link to="/vergelijken/sur-ron-vs-79bike" className="text-brand hover:underline">Sur-Ron</Link>, of bekijk alle <Link to="/e-crossers" className="text-brand hover:underline">e-crossers</Link> in onze webshop.
           </p>
         </>
       }

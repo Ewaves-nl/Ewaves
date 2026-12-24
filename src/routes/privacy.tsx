@@ -31,7 +31,7 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   const { company } = useSiteContent();
-  const updated = "10 december 2026";
+  const updated = "24 december 2026";
 
   return (
     <Layout>
@@ -101,8 +101,8 @@ function PrivacyPage() {
                 hebben toegang tot bestel- en klantgegevens.
               </li>
               <li>
-                Wachtwoorden worden niet door ons opgeslagen, authenticatie verloopt via onze
-                hostingprovider die wachtwoorden versleuteld bewaart.
+                Wachtwoorden worden niet door ons opgeslagen, authenticatie verloopt via Supabase,
+                dat wachtwoorden versleuteld (gehasht) bewaart.
               </li>
               <li>
                 Database-toegang is op rij-niveau beperkt: een klant kan alleen zijn eigen
@@ -117,7 +117,9 @@ function PrivacyPage() {
               Met elk van deze partijen hebben wij waar nodig een verwerkersovereenkomst.
             </p>
             <ul>
-              <li>Hosting, statistieken & gegevensopslag: Lovable / Cloudflare.</li>
+              <li>Hosting van de website: Vercel.</li>
+              <li>Database, inloggen, bestandsopslag en onze eigen statistieken: Supabase.</li>
+              <li>Online betalingen: Mollie.</li>
               <li>Cookievrije websitestatistieken: Rampify.</li>
               <li>Bezorging: door {company.name} zelf of een transportpartner die wij selecteren.</li>
               <li>E-mail: onze e-mailprovider voor bestel- en contactberichten.</li>
@@ -134,16 +136,13 @@ function PrivacyPage() {
           <Section title="Cookies & analytics">
             <p>
               Noodzakelijke cookies en lokale opslag houden de site, winkelwagen en het inloggen
-              werkend. De hostingcookie houdt je tijdens je bezoek op dezelfde websiteversie en
-              wordt niet door de cookiebanner geblokkeerd. We gebruiken geen advertentietags.
+              werkend. Deze worden niet door de cookiebanner geblokkeerd. We gebruiken geen
+              advertentietags.
             </p>
             <p>
-              Lovable telt bezoeken zonder je te identificeren. Bezochte pagina's, tijd op de
-              pagina, laadsnelheid en foutmeldingen blijven daarbij meetellen, ook bij weigeren.
-              In de EU/EER, het Verenigd Koninkrijk, Zwitserland, Canada en wanneer je locatie
-              onbekend is, wachten klikken en andere acties op je keuze. Elders zijn ze actief
-              totdat je weigert. In Canada buiten Quebec kunnen tags die uitsluitend via
-              Consent Mode worden gestuurd actief blijven totdat je weigert.
+              De website wordt gehost door Vercel. Vercel verwerkt daarbij technische
+              gegevens zoals je IP-adres om pagina's af te leveren en misbruik tegen te gaan; wij
+              gebruiken die niet om je te identificeren.
             </p>
             <p>
               Onze eigen EWaves-statistieken volgen je analytische privacykeuze en bewaren
